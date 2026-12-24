@@ -388,10 +388,10 @@ const HomePage: React.FC<{
                 id="home-hero-title"
                 className="mt-6 font-['Manrope'] text-[clamp(2.5rem,5.4vw,4.65rem)] font-bold leading-[1.03] tracking-[-0.04em] text-[#142737]"
               >
-                Des espaces plus clairs.
+                Marquage au sol industriel
                 <br />
                 <span className="font-editorial-serif text-[#A64A1D]">
-                  Des flux mieux structurés.
+                  et flux mieux structurés au Maroc.
                 </span>
               </h1>
               <p className="mt-6 max-w-xl text-base leading-[1.72] text-[#58656E] sm:text-[17px]">
@@ -1559,9 +1559,9 @@ const AboutPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> = ({ 
         <h1 className="max-w-3xl font-['Manrope'] text-4xl font-extrabold tracking-tight sm:text-5xl">
           {ROUTE_META['/a-propos/'].h1}
         </h1>
-        <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#EEECE5]/82">
-          Une approche sobre et pragmatique dédiée à la clarté des circulations et à l’organisation
-          visuelle des environnements industriels et logistiques.
+            <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#EEECE5]/82">
+              Une entreprise marocaine indépendante dédiée à la clarté des circulations et à
+              l’organisation visuelle des environnements industriels et logistiques.
         </p>
       </div>
     </section>
@@ -1573,10 +1573,9 @@ const AboutPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> = ({ 
             Notre vocation : rendre l’organisation industrielle visible
           </h2>
           <p>
-            Fondée en {COMPANY.foundedYear} sous la forme d’une {COMPANY.legalForm} basée à
-            Casablanca, {COMPANY.brandName} intervient autour de trois leviers complémentaires : le
-            marquage au sol industriel, la signalétique professionnelle et la conception de plans de
-            circulation.
+            {COMPANY.descriptionFr} Basée à Casablanca, {COMPANY.brandName} intervient autour de
+            trois leviers complémentaires : le marquage au sol industriel, la signalétique
+            professionnelle et la conception de plans de circulation.
           </p>
           <p>
             Notre conviction est simple : un espace bien identifié facilite le travail quotidien,
@@ -1592,7 +1591,7 @@ const AboutPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> = ({ 
 
         <aside className="rounded-2xl border border-[#142737]/12 bg-[#FFFFFF] p-7 lg:col-span-5">
           <h2 className="text-xs font-semibold tracking-[0.12em] text-[#A64A1D] uppercase">
-            Informations vérifiées
+            Informations d’entreprise publiées
           </h2>
           <dl className="mt-5 divide-y divide-[#142737]/10 text-sm">
             <div className="flex justify-between gap-4 py-3">
@@ -2151,6 +2150,11 @@ export default function App() {
   );
 
   const renderPage = () => {
+    const matchedGuide = currentRoute ? GUIDES.find((guide) => guide.route === currentRoute) : undefined;
+    if (matchedGuide) {
+      return <ResourceArticlePage guide={matchedGuide} onNavigate={navigate} />;
+    }
+
     switch (currentRoute) {
       case '/':
         return (
@@ -2176,12 +2180,6 @@ export default function App() {
         return <AboutPage onNavigate={navigate} />;
       case '/ressources/':
         return <ResourcesPage onNavigate={navigate} />;
-      case '/ressources/organiser-allees-entrepot/':
-        return <ResourceArticlePage guide={GUIDES[0]} onNavigate={navigate} />;
-      case '/ressources/signaletique-site-industriel/':
-        return <ResourceArticlePage guide={GUIDES[1]} onNavigate={navigate} />;
-      case '/ressources/separer-flux-pietons-engins/':
-        return <ResourceArticlePage guide={GUIDES[2]} onNavigate={navigate} />;
       case '/faq/':
         return <FaqPage onNavigate={navigate} />;
       case '/contact/':

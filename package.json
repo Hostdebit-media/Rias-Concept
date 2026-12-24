@@ -10,6 +10,7 @@
     "preview": "vite preview",
     "clean": "rm -rf dist server.js",
     "lint": "tsc --noEmit",
+    "test:seo": "node scripts/test-seo.mjs",
     "test:contact": "node scripts/test-contact-provider.mjs"
   },
   "dependencies": {

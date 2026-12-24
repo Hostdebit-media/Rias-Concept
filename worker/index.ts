@@ -8,10 +8,9 @@
  */
 
 import { COMPANY } from '../src/data/company';
-import { FAQ_GROUPS, SERVICE_FAQS } from '../src/data/faq';
-import { GUIDES } from '../src/data/guides';
 import { ROUTE_ALIASES } from '../src/data/routes';
 import { DEFAULT_SITE_URL, ROUTE_META } from '../src/data/seo-meta';
+import { getRouteJsonLd } from '../src/lib/structured-data';
 
 export interface WorkerEnv {
   ASSETS: { fetch(request: Request): Promise<Response> };
@@ -51,147 +50,6 @@ function getLegacyRedirect(pathname: string): string | null {
   return ROUTE_ALIASES[lower] || ROUTE_ALIASES[withTrailing] || STATIC_REDIRECTS[lower] || STATIC_REDIRECTS[withTrailing] || null;
 }
 
-function organizationSchema(siteUrl: string): Record<string, unknown> {
-  return {
-    '@type': 'Organization',
-    '@id': `${siteUrl}/#organization`,
-    name: COMPANY.brandName,
-    legalName: `${COMPANY.brandName} ${COMPANY.legalForm}`,
-    url: `${siteUrl}/`,
-    foundingDate: String(COMPANY.foundedYear),
-    email: COMPANY.email,
-    telephone: COMPANY.phoneE164,
-    address: {
-      '@type': 'PostalAddress',
-      streetAddress: 'Lotissement El Azhar, partie 1-4, rue 3, n°150, 2e étage, appartement n°3, Hay Sidi Moumen',
-      postalCode: '20400',
-      addressLocality: 'Casablanca',
-      addressCountry: 'MA',
-    },
-    areaServed: { '@type': 'AdministrativeArea', name: 'Casablanca-Settat' },
-  };
-}
-
-function getRouteJsonLd(path: string, canonical: string, siteUrl: string): Record<string, unknown>[] {
-  const meta = ROUTE_META[path as keyof typeof ROUTE_META];
-  if (!meta) return [];
-
-  const organization = organizationSchema(siteUrl);
-  const graph: Record<string, unknown>[] = [
-    organization,
-    {
-      '@type': 'WebSite',
-      '@id': `${siteUrl}/#website`,
-      url: `${siteUrl}/`,
-      name: COMPANY.brandName,
-      inLanguage: 'fr-MA',
-      publisher: { '@id': `${siteUrl}/#organization` },
-    },
-    {
-      '@type': 'WebPage',
-      '@id': `${canonical}#webpage`,
-      url: canonical,
-      name: meta.title,
-      description: meta.description,
-      inLanguage: 'fr-MA',
-      isPartOf: { '@id': `${siteUrl}/#website` },
-    },
-  ];
-
-  if (path !== '/') {
-    const isService =
-      path === '/marquage-au-sol-industriel/' ||
-      path === '/signaletique-industrielle/' ||
-      path === '/plans-circulation-industrielle/';
-    const isResourceArticle = path.startsWith('/ressources/') && path !== '/ressources/';
-    const items = [
-      { '@type': 'ListItem', position: 1, name: 'Accueil', item: `${siteUrl}/` },
-      ...(isService
-        ? [
-            { '@type': 'ListItem', position: 2, name: 'Expertises', item: `${siteUrl}/expertises/` },
-            { '@type': 'ListItem', position: 3, name: meta.breadcrumbLabel, item: canonical },
-          ]
-        : isResourceArticle
-          ? [
-              { '@type': 'ListItem', position: 2, name: 'Ressources', item: `${siteUrl}/ressources/` },
-              { '@type': 'ListItem', position: 3, name: meta.breadcrumbLabel, item: canonical },
-            ]
-        : [{ '@type': 'ListItem', position: 2, name: meta.breadcrumbLabel, item: canonical }]),
-    ];
-    graph.push({ '@type': 'BreadcrumbList', itemListElement: items });
-  }
-
-  if (path === '/contact/') {
-    graph.push({
-      '@type': 'ContactPage',
-      name: meta.title,
-      url: canonical,
-      mainEntity: { '@id': `${siteUrl}/#organization` },
-    });
-  }
-
-  if (
-    path === '/marquage-au-sol-industriel/' ||
-    path === '/signaletique-industrielle/' ||
-    path === '/plans-circulation-industrielle/'
-  ) {
-    graph.push({
-      '@type': 'Service',
-      name: meta.h1,
-      description: meta.description,
-      url: canonical,
-      provider: { '@id': `${siteUrl}/#organization` },
-      areaServed: { '@type': 'AdministrativeArea', name: 'Casablanca-Settat' },
-      serviceType: meta.primaryKeyword,
-    });
-    const serviceId =
-      path === '/marquage-au-sol-industriel/'
-        ? 'marquage'
-        : path === '/signaletique-industrielle/'
-          ? 'signaletique'
-          : 'plans';
-    graph.push({
-      '@type': 'FAQPage',
-      mainEntity: SERVICE_FAQS[serviceId].map((item) => ({
-        '@type': 'Question',
-        name: item.q,
-        acceptedAnswer: { '@type': 'Answer', text: item.a },
-      })),
-    });
-  }
-
-  if (path === '/faq/') {
-    graph.push({
-      '@type': 'FAQPage',
-      mainEntity: FAQ_GROUPS.flatMap((group) =>
-        group.items.map((item) => ({
-          '@type': 'Question',
-          name: item.q,
-          acceptedAnswer: { '@type': 'Answer', text: item.a },
-        }))
-      ),
-    });
-  }
-
-  const guide = GUIDES.find((item) => item.route === path);
-  if (guide) {
-    graph.push({
-      '@type': 'Article',
-      '@id': `${canonical}#article`,
-      headline: guide.title,
-      description: guide.excerpt,
-      image: [`${siteUrl}${meta.ogImage || '/images/organisation-industrielle-entrepot-maroc.webp'}`],
-      mainEntityOfPage: { '@id': `${canonical}#webpage` },
-      articleSection: guide.category,
-      inLanguage: 'fr-MA',
-      author: { '@id': `${siteUrl}/#organization` },
-      publisher: { '@id': `${siteUrl}/#organization` },
-    });
-  }
-
-  return graph;
-}
-
 function withRouteSeo(response: Response, pathname: string): Response {
   const path = pathname === '/' ? '/' : pathname.endsWith('/') ? pathname : `${pathname}/`;
   const meta = ROUTE_META[path as keyof typeof ROUTE_META];
@@ -201,7 +59,7 @@ function withRouteSeo(response: Response, pathname: string): Response {
   const image = `${DEFAULT_SITE_URL}${meta.ogImage || '/images/organisation-industrielle-entrepot-maroc.webp'}`;
   const jsonLd = JSON.stringify({
     '@context': 'https://schema.org',
-    '@graph': getRouteJsonLd(path, canonical, DEFAULT_SITE_URL),
+    '@graph': getRouteJsonLd(path as keyof typeof ROUTE_META, DEFAULT_SITE_URL),
   }).replace(/</g, '\\u003c');
   const setMeta = (attribute: string, value: string) => ({
     element(element: { setAttribute(name: string, value: string): void }) {
@@ -218,9 +76,14 @@ function withRouteSeo(response: Response, pathname: string): Response {
     .on('meta[property="og:description"]', setMeta('content', meta.description))
     .on('meta[property="og:url"]', setMeta('content', canonical))
     .on('meta[property="og:image"]', setMeta('content', image))
+    .on('meta[property="og:image:alt"]', setMeta('content', 'Illustration d’organisation des circulations et du marquage au sol industriel'))
+    .on('meta[property="og:image:type"]', setMeta('content', 'image/webp'))
+    .on('meta[property="og:image:width"]', setMeta('content', meta.ogImage?.includes('organisation-industrielle-entrepot-maroc') ? '1376' : '1200'))
+    .on('meta[property="og:image:height"]', setMeta('content', meta.ogImage?.includes('organisation-industrielle-entrepot-maroc') ? '768' : '670'))
     .on('meta[name="twitter:title"]', setMeta('content', meta.title))
     .on('meta[name="twitter:description"]', setMeta('content', meta.description))
     .on('meta[name="twitter:image"]', setMeta('content', image))
+    .on('meta[name="twitter:image:alt"]', setMeta('content', 'Illustration d’organisation des circulations et du marquage au sol industriel'))
     .on('link[rel="canonical"]', setMeta('href', canonical))
     .on('head', {
       element(element: { append(content: string, options?: { html?: boolean }): void }) {

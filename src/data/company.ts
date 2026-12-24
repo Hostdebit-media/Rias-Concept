@@ -1,11 +1,21 @@
 export const COMPANY = {
   brandName: 'RIAS Concept',
   legalForm: 'SARL',
+  descriptionFr:
+    'RIAS Concept est une entreprise marocaine spécialisée dans le marquage au sol industriel, la signalétique industrielle et l’organisation des flux dans les environnements professionnels.',
+  descriptionEn:
+    'RIAS Concept is a Moroccan industrial services business specializing in industrial floor marking, industrial signage and traffic-flow organization for professional environments.',
+  entityQualifier: 'Entreprise marocaine de marquage au sol, signalétique et organisation des flux industriels',
   foundedYear: 2014,
   shareCapital: '100 000 DH',
   rc: 'n° 307127 – Casablanca',
   ice: '000083604000076',
   address: 'Lotissement El Azhar, partie 1-4, rue 3, n°150, 2e étage, appartement n°3, Hay Sidi Moumen, 20400 Casablanca, Maroc',
+  streetAddress: 'Lotissement El Azhar, partie 1-4, rue 3, n°150, 2e étage, appartement n°3, Hay Sidi Moumen',
+  postalCode: '20400',
+  addressLocality: 'Casablanca',
+  addressRegion: 'Casablanca-Settat',
+  addressCountry: 'MA',
   publicationDirector: 'J.mellal',
   email: 'riasconceptmaroc@gmail.com',
   phoneDisplay: '06 68 80 20 96',
@@ -16,6 +26,15 @@ export const COMPANY = {
   hostingProvider: 'Cloudflare, Inc.',
   hostingAddress: '101 Townsend Street, San Francisco, CA 94107, États-Unis',
   hostingWebsite: 'https://www.cloudflare.com',
+  logoPath: '/images/rias-concept-logo.svg',
+  primaryImagePath: '/images/organisation-industrielle-entrepot-maroc.webp',
+  knowsAbout: [
+    'Marquage au sol industriel',
+    'Signalétique industrielle',
+    'Plans de circulation pour usines et entrepôts',
+    'Organisation des flux piétons et engins',
+    'Organisation visuelle des environnements professionnels',
+  ],
   signature: 'L’organisation industrielle rendue visible.',
   secondaryTagline: 'Des espaces plus clairs. Des flux mieux structurés.',
 };

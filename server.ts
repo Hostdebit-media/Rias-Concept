@@ -7,6 +7,7 @@ import express from 'express';
 import { createServer as createViteServer } from 'vite';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import { ROUTE_META } from './src/data/seo-meta';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -362,8 +363,13 @@ async function startServer() {
   } else {
     const distPath = path.resolve(__dirname, 'dist');
     app.use(express.static(distPath));
-    app.get('*', (_req, res) => {
-      res.sendFile(path.resolve(distPath, 'index.html'));
+    app.get('*', (req, res) => {
+      const normalizedPath = req.path === '/' ? '/' : req.path.endsWith('/') ? req.path : `${req.path}/`;
+      if (!Object.prototype.hasOwnProperty.call(ROUTE_META, normalizedPath)) {
+        res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+        return res.status(404).sendFile(path.resolve(distPath, 'index.html'));
+      }
+      return res.sendFile(path.resolve(distPath, 'index.html'));
     });
   }
 

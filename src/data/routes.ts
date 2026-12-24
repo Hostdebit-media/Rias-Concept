@@ -11,6 +11,7 @@ export type CanonicalRoute =
   | '/ressources/organiser-allees-entrepot/'
   | '/ressources/signaletique-site-industriel/'
   | '/ressources/separer-flux-pietons-engins/'
+  | '/ressources/prix-marquage-au-sol-industriel-maroc/'
   | '/faq/'
   | '/contact/'
   | '/mentions-legales/'

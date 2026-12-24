@@ -1,0 +1,61 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import process from 'node:process';
+
+const root = process.cwd();
+const read = (file) => fs.readFileSync(path.join(root, file), 'utf8');
+const failures = [];
+
+function check(condition, message) {
+  if (!condition) failures.push(message);
+}
+
+const routesSource = read('src/data/routes.ts');
+const metaSource = read('src/data/seo-meta.ts');
+const canonicalType = routesSource.match(/export type CanonicalRoute =([\s\S]*?);/u)?.[1] || '';
+const routes = [...canonicalType.matchAll(/\|\s*'([^']+)'/gu)].map((match) => match[1]);
+const metaRoutes = [...metaSource.matchAll(/^\s*'([^']+)':\s*\{/gmu)].map((match) => match[1]);
+const titles = [...metaSource.matchAll(/^\s*title:\s*'([^']+)'/gmu)].map((match) => match[1]);
+const sitemap = read('public/sitemap.xml');
+const sitemapUrls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/gu)].map((match) => new URL(match[1]));
+const knownRoutes = new Set(routes);
+
+check(routes.length > 0, 'CanonicalRoute must contain at least one route.');
+check(routes.length === metaRoutes.length, `Route metadata mismatch: ${routes.length} routes vs ${metaRoutes.length} metadata entries.`);
+for (const route of routes) check(metaRoutes.includes(route), `Missing route metadata for ${route}`);
+check(new Set(titles).size === titles.length, 'Duplicate SEO titles found in seo-meta.ts.');
+check(sitemapUrls.length === new Set(sitemapUrls.map((url) => url.href)).size, 'Duplicate sitemap URLs found.');
+
+for (const url of sitemapUrls) {
+  check(url.protocol === 'https:', `Sitemap URL is not HTTPS: ${url.href}`);
+  check(url.hostname === 'rias.hdmd.workers.dev', `Sitemap URL uses an unexpected host: ${url.href}`);
+  check(knownRoutes.has(url.pathname), `Sitemap contains a route missing from CanonicalRoute: ${url.pathname}`);
+}
+
+const robots = read('public/robots.txt');
+for (const agent of ['OAI-SearchBot', 'GPTBot', 'ChatGPT-User', 'Googlebot', 'Google-Extended', 'ClaudeBot', 'PerplexityBot', 'Bingbot']) {
+  check(robots.includes(`User-agent: ${agent}`), `robots.txt is missing an explicit ${agent} group.`);
+}
+check(robots.includes('Disallow: /api/'), 'robots.txt must keep the API path out of crawler discovery.');
+check(robots.includes('Sitemap: https://rias.hdmd.workers.dev/sitemap.xml'), 'robots.txt must reference the canonical sitemap.');
+
+const html = read('index.html');
+check(html.includes('<html lang="fr-MA">'), 'index.html must declare fr-MA.');
+check(html.includes('rel="canonical"'), 'index.html must include a canonical link.');
+check(html.includes('og:image:alt'), 'index.html must include accessible Open Graph image text.');
+
+const llms = read('public/llms.txt');
+const llmsUrls = [...llms.matchAll(/https:\/\/rias\.hdmd\.workers\.dev(\/[^\s)]+)/gu)].map((match) => match[1]);
+for (const route of llmsUrls) check(knownRoutes.has(route), `llms.txt links to an unknown route: ${route}`);
+
+check(read('src/lib/structured-data.ts').includes("'@id': `${base}/#organization`"), 'Structured data must expose a stable organization @id.');
+check(read('src/lib/structured-data.ts').includes("'@type': 'Service'"), 'Service structured data is missing.');
+check(read('src/lib/structured-data.ts').includes("'@type': 'BreadcrumbList'"), 'Breadcrumb structured data is missing.');
+
+if (failures.length) {
+  console.error(`SEO tests failed (${failures.length}):`);
+  for (const failure of failures) console.error(`- ${failure}`);
+  process.exitCode = 1;
+} else {
+  console.log(`SEO tests passed: ${routes.length} canonical routes, ${sitemapUrls.length} sitemap URLs, unique titles, crawler groups, llms.txt links and structured-data markers validated.`);
+}

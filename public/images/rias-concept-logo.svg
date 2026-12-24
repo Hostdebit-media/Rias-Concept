@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="RIAS Concept">
+  <rect width="512" height="512" rx="96" fill="#142737"/>
+  <path d="M144 384V128h132c55 0 92 31 92 82 0 36-19 62-53 74l61 100h-66l-53-90h-54v90h-59zm59-141h66c24 0 38-13 38-33s-14-33-38-33h-66v66z" fill="#F7F6F1"/>
+  <rect x="352" y="336" width="48" height="48" rx="12" fill="#D98148"/>
+</svg>

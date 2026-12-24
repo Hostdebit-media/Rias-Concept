@@ -107,4 +107,44 @@ export const GUIDES: GuideArticle[] = [
     ],
     relatedService: { label: 'Découvrir les plans de circulation', route: '/plans-circulation-industrielle/' },
   },
+  {
+    id: 'guide-prix-marquage-sol-maroc',
+    route: '/ressources/prix-marquage-au-sol-industriel-maroc/',
+    category: 'Budget & cadrage',
+    readTime: 'Méthode de devis',
+    title: 'Prix du marquage au sol industriel au Maroc : comment cadrer un devis ?',
+    excerpt:
+      'Il n’existe pas de tarif sérieux sans lire le site. Voici les variables à documenter pour comparer des devis de marquage au sol industriel sans inventer de prix au mètre carré.',
+    primaryKeyword: 'prix marquage au sol industriel Maroc',
+    sections: [
+      {
+        heading: 'Pourquoi un prix au mètre carré ne suffit pas',
+        paragraphs: [
+          'Un devis de marquage au sol industriel dépend de la surface réellement traitée, mais aussi du nombre de lignes, de zones, de pictogrammes et de repères à exécuter. Deux surfaces identiques peuvent donc demander des interventions très différentes.',
+          'Une estimation utile doit préciser le périmètre : allées, cheminements piétons, emplacements de stockage, quais, zones de sécurité et éventuelle signalétique associée.',
+        ],
+      },
+      {
+        heading: 'Les facteurs qui influencent le coût',
+        paragraphs: [
+          'Les principaux facteurs sont l’état du support, le nettoyage ou la préparation nécessaire, le type de marquage, le nombre de couleurs, la précision du tracé, l’accès au site et les contraintes d’exploitation pendant l’intervention.',
+          'Le choix technique doit aussi tenir compte de l’environnement intérieur ou extérieur, de l’intensité du trafic et de la maintenance attendue. Ces éléments doivent être décrits dans la proposition plutôt que masqués derrière un montant global.',
+        ],
+      },
+      {
+        heading: 'Comment préparer une demande de devis comparable',
+        paragraphs: [
+          'Partagez la ville, le type de site, un plan ou un croquis, une estimation des surfaces, des photos du support et la liste des zones prioritaires. Indiquez aussi les horaires ou restrictions d’accès qui pourraient conditionner le phasage.',
+          'RIAS Concept peut alors clarifier le périmètre d’étude et distinguer ce qui relève du marquage au sol, de la signalétique ou de l’organisation des flux. Aucun prix standard n’est publié ici sans données vérifiées de projet.',
+        ],
+      },
+      {
+        heading: 'Les questions à poser avant d’accepter un devis',
+        paragraphs: [
+          'Demandez ce qui est compris dans la préparation du support, les produits ou systèmes prévus, le nombre de couches ou passages lorsque cela s’applique, les limites de responsabilité, le phasage et les conditions de réception. Vérifiez également que le plan ou la logique de circulation est cohérent avec le tracé proposé.',
+        ],
+      },
+    ],
+    relatedService: { label: 'Découvrir le marquage au sol industriel', route: '/marquage-au-sol-industriel/' },
+  },
 ];

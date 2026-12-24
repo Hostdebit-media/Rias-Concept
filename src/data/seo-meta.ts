@@ -16,7 +16,7 @@ export interface RouteMeta {
 
 export const ROUTE_META: Record<CanonicalRoute, RouteMeta> = {
   '/': {
-    title: 'Marquage au sol industriel au Maroc | RIAS Concept',
+    title: 'RIAS Concept Maroc | Organisation industrielle des flux',
     description:
       'RIAS Concept structure vos sites au Maroc : marquage au sol industriel, signalétique et plans de circulation pour usines et entrepôts. Demandez une étude.',
     h1: 'Marquage au sol et signalétique industrielle au Maroc',
@@ -158,6 +158,18 @@ export const ROUTE_META: Record<CanonicalRoute, RouteMeta> = {
     indexable: true,
     pageType: 'editorial',
     ogImage: '/images/plan-circulation-entrepot-logistique.webp',
+  },
+  '/ressources/prix-marquage-au-sol-industriel-maroc/': {
+    title: 'Prix du marquage au sol industriel au Maroc | Guide RIAS',
+    description:
+      'Comprenez les facteurs qui déterminent le prix d’un marquage au sol industriel au Maroc : surface, support, préparation, complexité et contraintes du site.',
+    h1: 'Prix du marquage au sol industriel au Maroc : comment cadrer un devis ?',
+    primaryKeyword: 'prix marquage au sol industriel Maroc',
+    secondaryKeywords: ['devis marquage sol industriel', 'coût signalétique entrepôt', 'préparation support marquage'],
+    breadcrumbLabel: 'Prix du marquage au sol industriel',
+    indexable: true,
+    pageType: 'editorial',
+    ogImage: '/images/marquage-au-sol-industriel-entrepot-maroc.webp',
   },
   '/faq/': {
     title: 'FAQ marquage au sol industriel | RIAS Concept SARL',
