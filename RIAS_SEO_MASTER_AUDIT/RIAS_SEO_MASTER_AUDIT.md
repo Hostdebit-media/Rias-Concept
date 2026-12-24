@@ -45,5 +45,5 @@ Google indique que le rendu JavaScript est traité dans une file séparée et co
 ## Décisions
 
 - **SEO IMPLEMENTATION : PARTIAL** — les corrections de code sont faites localement; build et réponse Cloudflare non vérifiés.
-- **GITHUB DELIVERY : NOT PUSHED** — état à mettre à jour après tentative de livraison.
+- **GITHUB DELIVERY : PUSHED** — branche distante vérifiée sur le commit de livraison SEO (SHA communiqué dans le bilan).
 - **PRODUCTION READINESS : CONDITIONAL GO** — après build, validation HTTP, confirmation domaine et revue légale.
