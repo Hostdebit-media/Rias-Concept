@@ -48,6 +48,7 @@ export const Layout: React.FC<LayoutProps> = ({ currentRoute, onNavigate, childr
   const [servicesOpen, setServicesOpen] = useState(false);
   const [showConsentBanner, setShowConsentBanner] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
+  const mobileMenuButtonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     const gtmId = (import.meta.env.VITE_GTM_ID || '').trim();
@@ -65,8 +66,10 @@ export const Layout: React.FC<LayoutProps> = ({ currentRoute, onNavigate, childr
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
+        const wasMobileOpen = mobileOpen;
         setMobileOpen(false);
         setServicesOpen(false);
+        if (wasMobileOpen) mobileMenuButtonRef.current?.focus();
       }
     };
     const handleClickOutside = (e: MouseEvent) => {
@@ -80,7 +83,7 @@ export const Layout: React.FC<LayoutProps> = ({ currentRoute, onNavigate, childr
       window.removeEventListener('keydown', handleKeyDown);
       document.removeEventListener('mousedown', handleClickOutside);
     };
-  }, []);
+  }, [mobileOpen]);
 
   useEffect(() => {
     setMobileOpen(false);
@@ -137,7 +140,8 @@ export const Layout: React.FC<LayoutProps> = ({ currentRoute, onNavigate, childr
               <button
                 type="button"
                 aria-expanded={servicesOpen}
-                aria-haspopup="menu"
+                aria-controls="expertises-menu"
+                aria-current={isServicesActive ? 'page' : undefined}
                 onClick={() => setServicesOpen((prev) => !prev)}
                 className={`inline-flex shrink-0 items-center gap-1.5 text-sm font-medium whitespace-nowrap transition-colors ${
                   isServicesActive
@@ -154,12 +158,10 @@ export const Layout: React.FC<LayoutProps> = ({ currentRoute, onNavigate, childr
 
               {servicesOpen && (
                 <div
-                  role="menu"
-                  aria-label="Sous-menu Expertises"
+                  id="expertises-menu"
                   className="absolute top-full left-0 mt-4 w-[320px] rounded-xl border border-[#142737]/12 bg-[#FFFFFF] p-2 shadow-xl shadow-[#142737]/8"
                 >
                   <a
-                    role="menuitem"
                     href="/expertises/"
                     onClick={(e) => handleLinkClick(e, '/expertises/')}
                     className="flex items-center justify-between rounded-lg px-3.5 py-2.5 text-sm font-semibold text-[#142737] transition-colors hover:bg-[#EEECE5]"
@@ -171,7 +173,6 @@ export const Layout: React.FC<LayoutProps> = ({ currentRoute, onNavigate, childr
                   {SERVICES.map((service) => (
                     <a
                       key={service.id}
-                      role="menuitem"
                       href={service.route}
                       onClick={(e) => handleLinkClick(e, service.route)}
                       className={`block rounded-lg px-3.5 py-2.5 transition-colors hover:bg-[#EEECE5] ${
@@ -230,6 +231,7 @@ export const Layout: React.FC<LayoutProps> = ({ currentRoute, onNavigate, childr
             </a>
 
             <button
+              ref={mobileMenuButtonRef}
               type="button"
               onClick={() => setMobileOpen((prev) => !prev)}
               aria-expanded={mobileOpen}
@@ -255,6 +257,7 @@ export const Layout: React.FC<LayoutProps> = ({ currentRoute, onNavigate, childr
               <a
                 href="/expertises/"
                 onClick={(e) => handleLinkClick(e, '/expertises/')}
+                aria-current={isServicesActive ? 'page' : undefined}
                 className="rounded-lg px-3 py-2.5 text-base font-semibold text-[#142737] hover:bg-[#EEECE5]"
               >
                 Expertises
@@ -265,6 +268,7 @@ export const Layout: React.FC<LayoutProps> = ({ currentRoute, onNavigate, childr
                     key={service.id}
                     href={service.route}
                     onClick={(e) => handleLinkClick(e, service.route)}
+                    aria-current={currentRoute === service.route ? 'page' : undefined}
                     className="rounded-lg px-2 py-2 text-sm text-[#142737]/85 hover:bg-[#EEECE5] hover:text-[#142737]"
                   >
                     {service.number} — {service.shortTitle}
@@ -285,6 +289,7 @@ export const Layout: React.FC<LayoutProps> = ({ currentRoute, onNavigate, childr
                   key={item.route}
                   href={item.route}
                   onClick={(e) => handleLinkClick(e, item.route)}
+                  aria-current={currentRoute === item.route ? 'page' : undefined}
                   className={`rounded-lg px-3 py-2.5 text-base font-medium hover:bg-[#EEECE5] ${
                     currentRoute === item.route ? 'text-[#A64A1D]' : 'text-[#142737]'
                   }`}

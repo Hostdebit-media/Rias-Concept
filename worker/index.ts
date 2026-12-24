@@ -18,6 +18,21 @@ export interface WorkerEnv {
 const MAX_BODY_BYTES = 32 * 1024;
 const RATE_LIMIT_WINDOW_MS = 15 * 60 * 1000;
 const RATE_LIMIT_MAX_REQUESTS = 8;
+const KNOWN_PAGE_PATHS = new Set([
+  '/',
+  '/expertises/',
+  '/marquage-au-sol-industriel/',
+  '/signaletique-industrielle/',
+  '/plans-circulation-industrielle/',
+  '/secteurs/',
+  '/methodologie/',
+  '/a-propos/',
+  '/ressources/',
+  '/faq/',
+  '/contact/',
+  '/mentions-legales/',
+  '/confidentialite/',
+]);
 // Best-effort isolate-local rate limiter. Pair with Cloudflare Rate Limiting / Turnstile in production.
 const ipRequests = new Map<string, number[]>();
 
@@ -424,6 +439,19 @@ export default {
       );
     }
 
-    return env.ASSETS.fetch(request);
+    const assetResponse = await env.ASSETS.fetch(request);
+    const isHtmlFallback =
+      !KNOWN_PAGE_PATHS.has(url.pathname.toLowerCase()) &&
+      assetResponse.status === 200 &&
+      (assetResponse.headers.get('Content-Type') || '').toLowerCase().includes('text/html');
+
+    if (isHtmlFallback) {
+      const headers = new Headers(assetResponse.headers);
+      headers.set('Cache-Control', 'no-store');
+      headers.set('X-Robots-Tag', 'noindex, nofollow');
+      return new Response(assetResponse.body, { status: 404, statusText: 'Not Found', headers });
+    }
+
+    return assetResponse;
   },
 };

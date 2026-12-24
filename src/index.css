@@ -1,6 +1,7 @@
 @import "tailwindcss";
 
 :root {
+  color-scheme: light;
   --rias-midnight: #142737;
   --rias-terracotta: #A64A1D;
   --rias-copper: #D98148;
@@ -8,6 +9,17 @@
   --rias-mineral-grey: #EEECE5;
   --rias-paper-pure: #FFFEFA;
   --rias-dark: #111820;
+  --rias-muted: #58656E;
+  --rias-line: rgb(20 39 55 / 14%);
+  --rias-content: 80rem;
+  --rias-gutter: clamp(1.25rem, 4vw, 2.5rem);
+  --rias-section-space: clamp(4rem, 7vw, 7rem);
+  --rias-radius-sm: 0.25rem;
+  --rias-radius-md: 0.75rem;
+  --rias-radius-lg: 1rem;
+  --rias-shadow-menu: 0 20px 50px rgb(20 39 55 / 12%);
+  --rias-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --rias-duration: 280ms;
 }
 
 @layer base {
@@ -16,6 +28,12 @@
     font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
     background-color: var(--rias-warm-white);
     color: var(--rias-dark);
+    text-size-adjust: 100%;
+  }
+
+  body {
+    min-width: 320px;
+    margin: 0;
   }
 
   h1, h2, h3, h4, h5, h6 {
@@ -23,15 +41,88 @@
     text-wrap: balance;
   }
 
+  p, li {
+    text-wrap: pretty;
+  }
+
   :focus-visible {
     outline: 2px solid var(--rias-copper);
-    outline-offset: 2px;
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: rgb(166 74 29 / 20%);
+    color: var(--rias-midnight);
   }
 }
 
-.tabular-nums {
-  font-variant-numeric: tabular-nums;
+.rias-container {
+  width: min(100% - (var(--rias-gutter) * 2), var(--rias-content));
+  margin-inline: auto;
 }
+
+.rias-section {
+  padding-block: var(--rias-section-space);
+}
+
+.rias-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.rias-eyebrow::before {
+  content: "";
+  width: 1.6rem;
+  height: 1px;
+  flex: none;
+  background: currentColor;
+}
+
+.rias-page-hero {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--rias-midnight);
+  color: var(--rias-warm-white);
+}
+
+.rias-page-hero::after {
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 0 auto;
+  width: min(42vw, 38rem);
+  content: "";
+  opacity: 0.22;
+  background: repeating-linear-gradient(135deg, transparent 0 38px, rgb(247 246 241 / 8%) 39px 40px);
+  mask-image: linear-gradient(90deg, transparent, #000 85%);
+  pointer-events: none;
+}
+
+.rias-card {
+  border: 1px solid var(--rias-line);
+  border-radius: var(--rias-radius-lg);
+  background: var(--rias-paper-pure);
+  transition: border-color var(--rias-duration) var(--rias-ease), transform var(--rias-duration) var(--rias-ease), box-shadow var(--rias-duration) var(--rias-ease);
+}
+
+.rias-card:hover {
+  border-color: rgb(166 74 29 / 34%);
+  box-shadow: 0 16px 36px rgb(20 39 55 / 7%);
+  transform: translateY(-2px);
+}
+
+.rias-progress {
+  transform-origin: left center;
+  will-change: transform;
+}
+
+.tabular-nums { font-variant-numeric: tabular-nums; }
 
 .font-editorial-serif {
   font-family: Georgia, "Times New Roman", serif;
@@ -50,27 +141,26 @@
   content: "";
   width: 25px;
   height: 1px;
-  background-color: currentColor;
   flex-shrink: 0;
+  background-color: currentColor;
 }
 
 .editorial-hero-clip {
   clip-path: polygon(7% 0, 100% 0, 100% 93%, 0 100%, 0 9%);
 }
 
-.editorial-progress {
-  transform-origin: left center;
-  will-change: transform;
+.editorial-progress { transform-origin: left center; }
+
+@media (hover: none) {
+  .rias-card:hover { transform: none; box-shadow: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
+  html { scroll-behavior: auto; }
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;
   }
 }
