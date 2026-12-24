@@ -59,7 +59,7 @@ const Breadcrumb: React.FC<{
   const linkClass =
     tone === 'dark'
       ? 'text-[#EEECE5]/75 hover:text-[#F7F6F1]'
-      : 'text-[#142737]/65 hover:text-[#A64A1D]';
+      : 'text-[#142737]/72 hover:text-[#A64A1D]';
   const currentClass = tone === 'dark' ? 'text-[#F7F6F1]' : 'text-[#142737]';
   const sepClass = tone === 'dark' ? 'text-[#EEECE5]/40' : 'text-[#142737]/35';
 
@@ -341,7 +341,7 @@ const HomePage: React.FC<{
               </article>
             ))}
           </div>
-          <p className="mt-5 text-xs text-[#142737]/60">
+          <p className="mt-5 text-xs text-[#142737]/72">
             Note : les visuels présentés ci-dessus sont des illustrations visuelles de concepts
             d’organisation industrielle, et non des photographies de chantiers clients.
           </p>
@@ -443,7 +443,7 @@ const HomePage: React.FC<{
               </div>
             ))}
           </div>
-          <p className="mt-4 text-xs text-[#142737]/60">
+          <p className="mt-4 text-xs text-[#142737]/72">
             Ces environnements représentent les marchés ciblés par nos expertises d’organisation
             visuelle et ne constituent pas une liste de références clients publiées.
           </p>
@@ -797,7 +797,7 @@ const SectorsPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> = (
               <h2 className="mt-3 font-['Manrope'] text-xl font-bold text-[#142737]">
                 {sector.title}
               </h2>
-              <p className="mt-2 text-xs font-medium text-[#142737]/65">{sector.env}</p>
+              <p className="mt-2 text-xs font-medium text-[#142737]/72">{sector.env}</p>
               <p className="mt-4 flex-1 text-sm leading-relaxed text-[#142737]/82">
                 {sector.needs}
               </p>
@@ -864,7 +864,7 @@ const MethodologyPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }>
               <p className="mt-2 text-sm text-[#142737]/72">{item.summary}</p>
             </div>
             <div className="sm:col-span-8 sm:border-l sm:border-[#142737]/10 sm:pl-8">
-              <h3 className="text-xs font-semibold tracking-[0.12em] text-[#142737]/60 uppercase">
+              <h3 className="text-xs font-semibold tracking-[0.12em] text-[#142737]/72 uppercase">
                 Points clés de cette étape
               </h3>
               <ul className="mt-4 space-y-3 text-sm leading-relaxed text-[#142737]/85">
@@ -881,7 +881,7 @@ const MethodologyPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }>
             </div>
           </article>
         ))}
-        <p className="text-xs leading-relaxed text-[#142737]/65">
+        <p className="text-xs leading-relaxed text-[#142737]/72">
           Les livrables exacts (plans, schémas, prescriptions techniques et calendrier) sont
           convenus conjointement dans la proposition commerciale selon le périmètre retenu.
         </p>
@@ -941,29 +941,29 @@ const AboutPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> = ({ 
           </h2>
           <dl className="mt-5 divide-y divide-[#142737]/10 text-sm">
             <div className="flex justify-between gap-4 py-3">
-              <dt className="text-[#142737]/65">Dénomination</dt>
+              <dt className="text-[#142737]/72">Dénomination</dt>
               <dd className="font-semibold text-[#142737]">
                 {COMPANY.brandName} {COMPANY.legalForm}
               </dd>
             </div>
             <div className="flex justify-between gap-4 py-3">
-              <dt className="text-[#142737]/65">Création</dt>
+              <dt className="text-[#142737]/72">Création</dt>
               <dd className="tabular-nums font-semibold text-[#142737]">{COMPANY.foundedYear}</dd>
             </div>
             <div className="flex justify-between gap-4 py-3">
-              <dt className="text-[#142737]/65">Capital social</dt>
+              <dt className="text-[#142737]/72">Capital social</dt>
               <dd className="tabular-nums font-semibold text-[#142737]">{COMPANY.shareCapital}</dd>
             </div>
             <div className="flex justify-between gap-4 py-3">
-              <dt className="text-[#142737]/65">RC</dt>
+              <dt className="text-[#142737]/72">RC</dt>
               <dd className="font-semibold text-[#142737]">{COMPANY.rc}</dd>
             </div>
             <div className="flex justify-between gap-4 py-3">
-              <dt className="text-[#142737]/65">ICE</dt>
+              <dt className="text-[#142737]/72">ICE</dt>
               <dd className="tabular-nums font-semibold text-[#142737]">{COMPANY.ice}</dd>
             </div>
             <div className="py-3">
-              <dt className="text-[#142737]/65">Zone d’action prioritaire</dt>
+              <dt className="text-[#142737]/72">Zone d’action prioritaire</dt>
               <dd className="mt-1 font-medium text-[#142737]">{COMPANY.serviceArea}</dd>
             </div>
           </dl>
@@ -1018,7 +1018,7 @@ const ResourcesPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> =
               >
                 <div className="flex items-center justify-between gap-3 text-xs font-semibold tracking-[0.08em] text-[#A64A1D] uppercase">
                   <span>{guide.category}</span>
-                  <span className="text-[#142737]/50">{guide.readTime}</span>
+                  <span className="text-[#142737]/72">{guide.readTime}</span>
                 </div>
                 <h2 className="mt-4 font-['Manrope'] text-xl font-bold leading-snug text-[#142737]">
                   {guide.title}
@@ -1197,7 +1197,7 @@ const ContactPage: React.FC<{
                 >
                   <Phone className="mt-0.5 h-4 w-4 shrink-0 text-[#A64A1D]" aria-hidden="true" />
                   <span>
-                    <span className="block text-xs text-[#142737]/60">Téléphone</span>
+                    <span className="block text-xs text-[#142737]/72">Téléphone</span>
                     <span className="tabular-nums font-semibold">{COMPANY.phoneDisplay}</span>
                   </span>
                 </a>
@@ -1210,7 +1210,7 @@ const ContactPage: React.FC<{
                 >
                   <Mail className="mt-0.5 h-4 w-4 shrink-0 text-[#A64A1D]" aria-hidden="true" />
                   <span className="break-all">
-                    <span className="block text-xs text-[#142737]/60">E-mail</span>
+                    <span className="block text-xs text-[#142737]/72">E-mail</span>
                     <span className="font-semibold">{COMPANY.email}</span>
                   </span>
                 </a>
@@ -1228,7 +1228,7 @@ const ContactPage: React.FC<{
                     aria-hidden="true"
                   />
                   <span>
-                    <span className="block text-xs text-[#142737]/60">Messagerie directe</span>
+                    <span className="block text-xs text-[#142737]/72">Messagerie directe</span>
                     <span className="font-semibold">Ouvrir WhatsApp</span>
                   </span>
                 </a>
@@ -1236,7 +1236,7 @@ const ContactPage: React.FC<{
               <li className="flex items-start gap-3 text-[#142737]/85">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#A64A1D]" aria-hidden="true" />
                 <span>
-                  <span className="block text-xs text-[#142737]/60">Adresse</span>
+                  <span className="block text-xs text-[#142737]/72">Adresse</span>
                   <span className="leading-relaxed">{COMPANY.address}</span>
                 </span>
               </li>

@@ -126,7 +126,7 @@ export const Layout: React.FC<LayoutProps> = ({ currentRoute, onNavigate, childr
               <span className="font-['Manrope'] text-[16px] font-bold tracking-tight text-[#142737] whitespace-nowrap">
                 RIAS Concept
               </span>
-              <span className="mt-1 text-[11px] font-medium tracking-[0.06em] text-[#142737]/65 uppercase whitespace-nowrap">
+              <span className="mt-1 text-[11px] font-medium tracking-[0.06em] text-[#142737]/72 uppercase whitespace-nowrap">
                 Organisation industrielle
               </span>
             </span>
@@ -353,7 +353,7 @@ export const Layout: React.FC<LayoutProps> = ({ currentRoute, onNavigate, childr
                 {COMPANY.signature} Marquage au sol industriel, signalétique professionnelle et
                 plans de circulation pour les sites industriels et logistiques au Maroc.
               </p>
-              <p className="mt-4 text-xs text-[#EEECE5]/65">
+              <p className="mt-4 text-xs text-[#EEECE5]/75">
                 {COMPANY.brandName} {COMPANY.legalForm} — Casablanca, Maroc
               </p>
             </div>

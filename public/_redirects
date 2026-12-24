@@ -1,0 +1,56 @@
+# Redirections permanentes 301 depuis les 19 anciennes URLs Astro non exactes
+# Les 6 routes exactes (/, /a-propos/, /contact/, /mentions-legales/, /methodologie/, /secteurs/) ne sont pas redirigees.
+
+# Services
+/services/ /expertises/ 301
+/services /expertises/ 301
+/services/marquage-sol-industriel/ /marquage-au-sol-industriel/ 301
+/services/marquage-sol-industriel /marquage-au-sol-industriel/ 301
+/services/maintenance-marquage-sol/ /marquage-au-sol-industriel/ 301
+/services/maintenance-marquage-sol /marquage-au-sol-industriel/ 301
+/services/signalisation-industrielle/ /signaletique-industrielle/ 301
+/services/signalisation-industrielle /signaletique-industrielle/ 301
+/services/panneaux-securite-industrielle/ /signaletique-industrielle/ 301
+/services/panneaux-securite-industrielle /signaletique-industrielle/ 301
+/services/plan-circulation-usine-entrepot/ /plans-circulation-industrielle/ 301
+/services/plan-circulation-usine-entrepot /plans-circulation-industrielle/ 301
+/services/signalisation-entrepot-logistique/ /expertises/ 301
+/services/signalisation-entrepot-logistique /expertises/ 301
+/services/signalisation-parking/ /expertises/ 301
+/services/signalisation-parking /expertises/ 301
+
+# Alias historiques courts
+/signaletique-professionnelle/ /signaletique-industrielle/ 301
+/signaletique-professionnelle /signaletique-industrielle/ 301
+/plans-circulation/ /plans-circulation-industrielle/ 301
+/plans-circulation /plans-circulation-industrielle/ 301
+
+# Secteurs granulaires
+/secteurs/batiments-tertiaires/ /secteurs/ 301
+/secteurs/batiments-tertiaires /secteurs/ 301
+/secteurs/industrie/ /secteurs/ 301
+/secteurs/industrie /secteurs/ 301
+/secteurs/logistique-entrepots/ /secteurs/ 301
+/secteurs/logistique-entrepots /secteurs/ 301
+/secteurs/parkings-professionnels/ /secteurs/ 301
+/secteurs/parkings-professionnels /secteurs/ 301
+
+# Blog & Guides
+/blog/ /ressources/ 301
+/blog /ressources/ 301
+/blog/audit-signalisation-industrielle/ /ressources/ 301
+/blog/audit-signalisation-industrielle /ressources/ 301
+/blog/guide-marquage-sol-industriel/ /ressources/ 301
+/blog/guide-marquage-sol-industriel /ressources/ 301
+/blog/organiser-allees-entrepot/ /ressources/ 301
+/blog/organiser-allees-entrepot /ressources/ 301
+/blog/peinture-ou-adhesif-marquage/ /ressources/ 301
+/blog/peinture-ou-adhesif-marquage /ressources/ 301
+/blog/separer-flux-pietons-chariots/ /ressources/ 301
+/blog/separer-flux-pietons-chariots /ressources/ 301
+
+# Confidentialite & anciens sitemaps Astro
+/politique-confidentialite/ /confidentialite/ 301
+/politique-confidentialite /confidentialite/ 301
+/sitemap-index.xml /sitemap.xml 301
+/sitemap-0.xml /sitemap.xml 301

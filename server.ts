@@ -171,10 +171,45 @@ async function startServer() {
     res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
     res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=(), interest-cohort=()');
     res.setHeader('X-DNS-Prefetch-Options', 'off');
+    res.setHeader('X-Frame-Options', 'DENY');
+    res.setHeader(
+      'Content-Security-Policy-Report-Only',
+      "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
+    );
     next();
   });
 
   app.use(express.json({ limit: '32kb' }));
+
+  // Handle oversized JSON payloads and malformed JSON cleanly
+  app.use((err: { status?: number; type?: string }, _req: express.Request, res: express.Response, next: express.NextFunction) => {
+    if (err?.type === 'entity.too.large' || err?.status === 413) {
+      return res.status(413).json({
+        success: false,
+        code: 'PAYLOAD_TOO_LARGE',
+        error: 'Le message envoyé dépasse la taille maximale autorisée.',
+      });
+    }
+    if (err?.status === 400) {
+      return res.status(400).json({
+        success: false,
+        code: 'INVALID_BODY',
+        error: 'Requête JSON invalide.',
+      });
+    }
+    next(err);
+  });
+
+  // Non-POST methods on /api/contact return real 405 JSON instead of SPA HTML
+  app.all('/api/contact', (req, res, next) => {
+    if (req.method === 'POST') return next();
+    res.setHeader('Allow', 'POST');
+    return res.status(405).json({
+      success: false,
+      code: 'METHOD_NOT_ALLOWED',
+      error: 'Méthode non autorisée. Utilisez POST pour soumettre le formulaire.',
+    });
+  });
 
   app.post('/api/contact', async (req, res) => {
     const clientIp = req.ip || req.socket.remoteAddress || 'unknown';

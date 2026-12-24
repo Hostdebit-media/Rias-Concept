@@ -22,7 +22,7 @@ export const OptimizedImage: React.FC<OptimizedImageProps> = ({
 }) => {
   const [failed, setFailed] = useState(false);
 
-  const captionColor = captionTone === 'dark' ? 'text-[#EEECE5]/75' : 'text-[#142737]/65';
+  const captionColor = captionTone === 'dark' ? 'text-[#EEECE5]/80' : 'text-[#142737]/72';
 
   return (
     <figure className={`m-0 ${wrapperClassName}`}>

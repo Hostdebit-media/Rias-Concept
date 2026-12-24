@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { AlertCircle, CheckCircle2, Mail, MessageCircle, Phone, Send } from 'lucide-react';
 import { COMPANY, CanonicalRoute } from '../data/site';
 import { trackEvent } from '../lib/analytics';
@@ -44,6 +44,8 @@ export const ContactForm: React.FC<ContactFormProps> = ({ prefill, onNavigate })
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [submitState, setSubmitState] = useState<SubmitState>({ kind: 'idle' });
   const [started, setStarted] = useState(false);
+  const errorSummaryRef = useRef<HTMLDivElement>(null);
+  const statusRegionRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (prefill?.service) {
@@ -96,6 +98,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({ prefill, onNavigate })
     setSubmitState({ kind: 'idle' });
     if (!validate()) {
       trackEvent('form_error', { form_id: 'contact_b2b', error_type: 'client_validation' });
+      window.requestAnimationFrame(() => errorSummaryRef.current?.focus());
       return;
     }
 
@@ -103,7 +106,10 @@ export const ContactForm: React.FC<ContactFormProps> = ({ prefill, onNavigate })
     try {
       const response = await fetch('/api/contact', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
         body: JSON.stringify({
           name: name.trim(),
           company: company.trim(),
@@ -118,7 +124,34 @@ export const ContactForm: React.FC<ContactFormProps> = ({ prefill, onNavigate })
         }),
       });
 
-      const data = (await response.json().catch(() => ({}))) as {
+      const contentType = (response.headers.get('content-type') || '').toLowerCase();
+      const isJson = contentType.includes('application/json');
+
+      // Treat SPA HTML fallbacks (e.g., 200 text/html) or 405/503 as API unavailability
+      if (!isJson || response.status === 404 || response.status === 405) {
+        trackEvent('form_error', { form_id: 'contact_b2b', error_type: 'api_unavailable' });
+        setSubmitState({
+          kind: 'not_configured',
+          message:
+            'Le service d’envoi automatique est temporairement indisponible. Vos informations ont été conservées : utilisez l’un des canaux directs ci-dessous pour transmettre immédiatement votre demande préremplie.',
+        });
+        window.requestAnimationFrame(() => statusRegionRef.current?.focus());
+        return;
+      }
+
+      const raw: unknown = await response.json().catch(() => null);
+      if (!raw || typeof raw !== 'object' || Array.isArray(raw)) {
+        trackEvent('form_error', { form_id: 'contact_b2b', error_type: 'invalid_json_response' });
+        setSubmitState({
+          kind: 'not_configured',
+          message:
+            'La réponse du serveur d’envoi n’a pas pu être vérifiée. Vos informations ont été conservées : merci d’utiliser les contacts directs ci-dessous.',
+        });
+        window.requestAnimationFrame(() => statusRegionRef.current?.focus());
+        return;
+      }
+
+      const data = raw as {
         success?: boolean;
         accepted?: boolean;
         code?: string;
@@ -126,7 +159,8 @@ export const ContactForm: React.FC<ContactFormProps> = ({ prefill, onNavigate })
         error?: string;
       };
 
-      if (response.ok && data.success) {
+      // Never show success unless the backend explicitly confirms accepted: true
+      if (response.ok && data.success === true && data.accepted === true) {
         trackEvent('form_submit', { form_id: 'contact_b2b', service_interest: service });
         setSubmitState({
           kind: 'success',
@@ -144,18 +178,31 @@ export const ContactForm: React.FC<ContactFormProps> = ({ prefill, onNavigate })
         setConsent(false);
         setHoneypot('');
         setErrors({});
+        window.requestAnimationFrame(() => statusRegionRef.current?.focus());
         return;
       }
 
-      if (response.status === 503 && data.code === 'DELIVERY_NOT_CONFIGURED') {
+      // Honeypot or ambiguous 200 without accepted: true must never claim confirmed delivery
+      if (response.ok && data.success === true && data.accepted !== true) {
+        setSubmitState({
+          kind: 'error',
+          message:
+            'La demande n’a pas pu être confirmée automatiquement. Vos informations ont été conservées : vous pouvez réessayer ou utiliser un contact direct.',
+        });
+        window.requestAnimationFrame(() => statusRegionRef.current?.focus());
+        return;
+      }
+
+      if (response.status === 503 || data.code === 'DELIVERY_NOT_CONFIGURED') {
         trackEvent('form_error', { form_id: 'contact_b2b', error_type: 'delivery_not_configured' });
         setSubmitState({
           kind: 'not_configured',
           message:
             data.error ||
             data.message ||
-            'L’envoi automatique depuis ce formulaire n’est pas encore activé. Vous pouvez transmettre immédiatement votre message prérempli par e-mail, téléphone ou WhatsApp.',
+            'L’envoi automatique depuis ce formulaire n’est pas encore activé. Vos informations ont été conservées : transmettez immédiatement votre message prérempli par e-mail, téléphone ou WhatsApp.',
         });
+        window.requestAnimationFrame(() => statusRegionRef.current?.focus());
         return;
       }
 
@@ -168,15 +215,17 @@ export const ContactForm: React.FC<ContactFormProps> = ({ prefill, onNavigate })
         message:
           data.error ||
           data.message ||
-          'Une erreur est survenue lors de l’envoi. Merci de réessayer ou d’utiliser un contact direct.',
+          'Une erreur est survenue lors de l’envoi. Vos informations ont été conservées : merci de réessayer ou d’utiliser un contact direct.',
       });
+      window.requestAnimationFrame(() => statusRegionRef.current?.focus());
     } catch {
       trackEvent('form_error', { form_id: 'contact_b2b', error_type: 'network_error' });
       setSubmitState({
         kind: 'not_configured',
         message:
-          'Le service d’envoi n’est pas accessible depuis cet environnement. Utilisez les boutons directs ci-dessous pour transmettre votre demande préremplie.',
+          'Le service d’envoi n’est pas accessible depuis cet environnement. Vos informations ont été conservées : utilisez les boutons directs ci-dessous pour transmettre votre demande préremplie.',
       });
+      window.requestAnimationFrame(() => statusRegionRef.current?.focus());
     }
   };
 
@@ -195,6 +244,24 @@ export const ContactForm: React.FC<ContactFormProps> = ({ prefill, onNavigate })
           Les champs marqués d’un astérisque (*) sont obligatoires.
         </p>
       </div>
+
+      {Object.values(errors).some(Boolean) && (
+        <div
+          ref={errorSummaryRef}
+          tabIndex={-1}
+          role="alert"
+          className="mb-6 rounded-xl border border-[#A64A1D]/40 bg-[#A64A1D]/8 p-4 text-sm text-[#142737] outline-none"
+        >
+          <p className="font-semibold">Veuillez corriger les champs suivants :</p>
+          <ul className="mt-2 list-disc space-y-1 pl-5 text-xs">
+            {Object.entries(errors)
+              .filter(([, msg]) => Boolean(msg))
+              .map(([field, msg]) => (
+                <li key={field}>{msg}</li>
+              ))}
+          </ul>
+        </div>
+      )}
 
       {/* Honeypot anti-spam field */}
       <div aria-hidden="true" className="hidden">
@@ -282,7 +349,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({ prefill, onNavigate })
             value={role}
             onFocus={markFormStarted}
             onChange={(e) => setRole(e.target.value)}
-            className="mt-1.5 w-full rounded-lg border border-[#142737]/20 bg-[#F7F6F1]/50 px-3.5 py-2.5 text-sm text-[#142737] placeholder:text-[#142737]/45 focus:border-[#A64A1D] focus:outline-none"
+            className="mt-1.5 w-full rounded-lg border border-[#142737]/20 bg-[#F7F6F1]/50 px-3.5 py-2.5 text-sm text-[#142737] placeholder:text-[#142737]/60 focus:border-[#A64A1D] focus:outline-none"
           />
         </div>
 
@@ -343,7 +410,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({ prefill, onNavigate })
             value={city}
             onFocus={markFormStarted}
             onChange={(e) => setCity(e.target.value)}
-            className="mt-1.5 w-full rounded-lg border border-[#142737]/20 bg-[#F7F6F1]/50 px-3.5 py-2.5 text-sm text-[#142737] placeholder:text-[#142737]/45 focus:border-[#A64A1D] focus:outline-none"
+            className="mt-1.5 w-full rounded-lg border border-[#142737]/20 bg-[#F7F6F1]/50 px-3.5 py-2.5 text-sm text-[#142737] placeholder:text-[#142737]/60 focus:border-[#A64A1D] focus:outline-none"
           />
         </div>
       </div>
@@ -380,7 +447,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({ prefill, onNavigate })
           onFocus={markFormStarted}
           onChange={(e) => setMessage(e.target.value)}
           placeholder="Précisez la nature du site, les zones concernées ou vos objectifs de circulation..."
-          className="mt-1.5 w-full rounded-lg border border-[#142737]/20 bg-[#F7F6F1]/50 px-3.5 py-2.5 text-sm leading-relaxed text-[#142737] placeholder:text-[#142737]/45 focus:border-[#A64A1D] focus:outline-none"
+          className="mt-1.5 w-full rounded-lg border border-[#142737]/20 bg-[#F7F6F1]/50 px-3.5 py-2.5 text-sm leading-relaxed text-[#142737] placeholder:text-[#142737]/60 focus:border-[#A64A1D] focus:outline-none"
         />
       </div>
 
@@ -423,68 +490,97 @@ export const ContactForm: React.FC<ContactFormProps> = ({ prefill, onNavigate })
         )}
       </div>
 
-      {submitState.kind === 'success' && (
-        <div
-          role="status"
-          className="mt-6 flex items-start gap-3 rounded-xl border border-[#142737]/20 bg-[#EEECE5] p-4 text-sm text-[#142737]"
-        >
-          <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#142737]" aria-hidden="true" />
-          <p>{submitState.message}</p>
-        </div>
-      )}
+      <div ref={statusRegionRef} tabIndex={-1} aria-live="polite" className="outline-none">
+        {submitState.kind === 'success' && (
+          <div
+            role="status"
+            className="mt-6 flex items-start gap-3 rounded-xl border border-[#142737]/20 bg-[#EEECE5] p-4 text-sm text-[#142737]"
+          >
+            <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#142737]" aria-hidden="true" />
+            <p>{submitState.message}</p>
+          </div>
+        )}
 
-      {submitState.kind === 'not_configured' && (
-        <div
-          role="alert"
-          className="mt-6 rounded-xl border border-[#A64A1D]/35 bg-[#A64A1D]/8 p-5 text-sm text-[#142737]"
-        >
-          <div className="flex items-start gap-3">
-            <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-[#A64A1D]" aria-hidden="true" />
-            <div>
-              <p className="font-semibold text-[#142737]">Transmission directe requise</p>
-              <p className="mt-1 leading-relaxed text-[#142737]/85">{submitState.message}</p>
+        {submitState.kind === 'not_configured' && (
+          <div
+            role="alert"
+            className="mt-6 rounded-xl border border-[#A64A1D]/35 bg-[#A64A1D]/8 p-5 text-sm text-[#142737]"
+          >
+            <div className="flex items-start gap-3">
+              <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-[#A64A1D]" aria-hidden="true" />
+              <div>
+                <p className="font-semibold text-[#142737]">Transmission directe recommandée</p>
+                <p className="mt-1 leading-relaxed text-[#142737]/85">{submitState.message}</p>
+              </div>
+            </div>
+            <div className="mt-4 flex flex-wrap gap-2.5">
+              <a
+                href={buildMailtoHref()}
+                onClick={() => trackEvent('email_click', { placement: 'form_fallback' })}
+                className="inline-flex items-center gap-2 rounded-lg bg-[#142737] px-4 py-2 text-xs font-semibold text-[#F7F6F1] hover:bg-[#A64A1D]"
+              >
+                <Mail className="h-3.5 w-3.5" aria-hidden="true" />
+                Envoyer par e-mail prérempli
+              </a>
+              <a
+                href={COMPANY.phoneHref}
+                onClick={() => trackEvent('phone_click', { placement: 'form_fallback' })}
+                className="inline-flex items-center gap-2 rounded-lg border border-[#142737]/25 bg-[#FFFFFF] px-4 py-2 text-xs font-semibold text-[#142737] hover:bg-[#EEECE5]"
+              >
+                <Phone className="h-3.5 w-3.5 text-[#A64A1D]" aria-hidden="true" />
+                Appeler {COMPANY.phoneDisplay}
+              </a>
+              <a
+                href={COMPANY.whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => trackEvent('whatsapp_click', { placement: 'form_fallback' })}
+                className="inline-flex items-center gap-2 rounded-lg border border-[#142737]/25 bg-[#FFFFFF] px-4 py-2 text-xs font-semibold text-[#142737] hover:bg-[#EEECE5]"
+              >
+                <MessageCircle className="h-3.5 w-3.5 text-[#A64A1D]" aria-hidden="true" />
+                WhatsApp
+              </a>
             </div>
           </div>
-          <div className="mt-4 flex flex-wrap gap-2.5">
-            <a
-              href={buildMailtoHref()}
-              onClick={() => trackEvent('email_click', { placement: 'form_fallback' })}
-              className="inline-flex items-center gap-2 rounded-lg bg-[#142737] px-4 py-2 text-xs font-semibold text-[#F7F6F1] hover:bg-[#A64A1D]"
-            >
-              <Mail className="h-3.5 w-3.5" aria-hidden="true" />
-              Envoyer par e-mail prérempli
-            </a>
-            <a
-              href={COMPANY.phoneHref}
-              onClick={() => trackEvent('phone_click', { placement: 'form_fallback' })}
-              className="inline-flex items-center gap-2 rounded-lg border border-[#142737]/25 bg-[#FFFFFF] px-4 py-2 text-xs font-semibold text-[#142737] hover:bg-[#EEECE5]"
-            >
-              <Phone className="h-3.5 w-3.5 text-[#A64A1D]" aria-hidden="true" />
-              Appeler {COMPANY.phoneDisplay}
-            </a>
-            <a
-              href={COMPANY.whatsappHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => trackEvent('whatsapp_click', { placement: 'form_fallback' })}
-              className="inline-flex items-center gap-2 rounded-lg border border-[#142737]/25 bg-[#FFFFFF] px-4 py-2 text-xs font-semibold text-[#142737] hover:bg-[#EEECE5]"
-            >
-              <MessageCircle className="h-3.5 w-3.5 text-[#A64A1D]" aria-hidden="true" />
-              WhatsApp
-            </a>
-          </div>
-        </div>
-      )}
+        )}
 
-      {submitState.kind === 'error' && (
-        <div
-          role="alert"
-          className="mt-6 flex items-start gap-3 rounded-xl border border-[#A64A1D]/40 bg-[#A64A1D]/10 p-4 text-sm text-[#142737]"
-        >
-          <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-[#A64A1D]" aria-hidden="true" />
-          <p>{submitState.message}</p>
-        </div>
-      )}
+        {submitState.kind === 'error' && (
+          <div
+            role="alert"
+            className="mt-6 rounded-xl border border-[#A64A1D]/40 bg-[#A64A1D]/10 p-4 text-sm text-[#142737]"
+          >
+            <div className="flex items-start gap-3">
+              <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-[#A64A1D]" aria-hidden="true" />
+              <p>{submitState.message}</p>
+            </div>
+            <div className="mt-3 flex flex-wrap gap-3 text-xs font-semibold">
+              <a
+                href={buildMailtoHref()}
+                onClick={() => trackEvent('email_click', { placement: 'form_error_fallback' })}
+                className="text-[#142737] underline underline-offset-2 hover:text-[#A64A1D]"
+              >
+                Envoyer par e-mail prérempli
+              </a>
+              <a
+                href={COMPANY.phoneHref}
+                onClick={() => trackEvent('phone_click', { placement: 'form_error_fallback' })}
+                className="text-[#142737] underline underline-offset-2 hover:text-[#A64A1D]"
+              >
+                {COMPANY.phoneDisplay}
+              </a>
+              <a
+                href={COMPANY.whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => trackEvent('whatsapp_click', { placement: 'form_error_fallback' })}
+                className="text-[#142737] underline underline-offset-2 hover:text-[#A64A1D]"
+              >
+                WhatsApp
+              </a>
+            </div>
+          </div>
+        )}
+      </div>
 
       <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <button
@@ -495,7 +591,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({ prefill, onNavigate })
           <Send className="h-4 w-4" aria-hidden="true" />
           {submitState.kind === 'submitting' ? 'Envoi en cours…' : 'Envoyer ma demande'}
         </button>
-        <p className="text-xs text-[#142737]/65">
+        <p className="text-xs text-[#142737]/72">
           Ou directement :{' '}
           <a
             href={`mailto:${COMPANY.email}`}

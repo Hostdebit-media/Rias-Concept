@@ -174,7 +174,7 @@ export const Simulator: React.FC<SimulatorProps> = ({ onApplyToContact }) => {
               }}
               className="mt-3 h-2 w-full cursor-pointer appearance-none rounded-full bg-[#EEECE5] accent-[#A64A1D]"
             />
-            <div className="mt-1.5 flex justify-between text-xs text-[#142737]/60 tabular-nums">
+            <div className="mt-1.5 flex justify-between text-xs text-[#142737]/72 tabular-nums">
               <span>500 m²</span>
               <span>10 000 m²</span>
               <span>20 000 m²+</span>
@@ -259,7 +259,7 @@ export const Simulator: React.FC<SimulatorProps> = ({ onApplyToContact }) => {
               ))}
             </ul>
 
-            <p className="mt-6 text-xs leading-relaxed text-[#EEECE5]/65">
+            <p className="mt-6 text-xs leading-relaxed text-[#EEECE5]/75">
               Outil d’orientation uniquement : aucun tarif ni délai n’est calculé automatiquement.
               Toute proposition est établie après qualification du site et de ses contraintes.
             </p>
