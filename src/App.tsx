@@ -1,7 +1,10 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import {
+  ArrowDown,
   ArrowLeft,
   ArrowRight,
+  ArrowUp,
+  ArrowUpRight,
   ChevronDown,
   Mail,
   MapPin,
@@ -194,332 +197,983 @@ const ClosingCTA: React.FC<{
   </section>
 );
 
+const EditorialImg: React.FC<{
+  asset: (typeof IMAGES)[keyof typeof IMAGES];
+  priority?: boolean;
+  className?: string;
+}> = ({ asset, priority = false, className = '' }) => {
+  const [failed, setFailed] = useState(false);
+
+  if (failed) {
+    return (
+      <div
+        role="img"
+        aria-label={asset.alt}
+        className={`flex h-full w-full flex-col items-center justify-center bg-[#142737] p-6 text-center text-[#EEECE5] ${className}`}
+      >
+        <div className="mb-3 h-px w-12 bg-[#D98148]" />
+        <p className="max-w-xs text-sm font-medium text-[#F7F6F1]">{asset.alt}</p>
+        <p className="mt-1 text-xs text-[#EEECE5]/70">Visuel temporairement indisponible</p>
+      </div>
+    );
+  }
+
+  return (
+    <img
+      src={asset.src}
+      width={asset.width}
+      height={asset.height}
+      alt={asset.alt}
+      loading={priority ? 'eager' : 'lazy'}
+      decoding={priority ? 'sync' : 'async'}
+      fetchPriority={priority ? 'high' : 'auto'}
+      referrerPolicy="no-referrer"
+      onError={() => setFailed(true)}
+      className={className}
+    />
+  );
+};
+
+const HOME_SERVICES_META = [
+  {
+    eyebrow: '01 / Au sol',
+    label: '01 / Marquage au sol',
+    cta: 'Structurer les zones',
+  },
+  {
+    eyebrow: '02 / À hauteur de vue',
+    label: '02 / Signalétique',
+    cta: 'Clarifier les repères',
+  },
+  {
+    eyebrow: '03 / En plan',
+    label: '03 / Plans de circulation',
+    cta: 'Visualiser les flux',
+  },
+];
+
+const HOME_SECTOR_HIGHLIGHTS = [
+  {
+    number: '01 — Environnements de production',
+    tag: 'Production',
+    title: 'Usines & ateliers',
+    description: 'Zones de travail, passages, stockage et repères opérationnels.',
+    image: IMAGES.secteurs,
+    cardClass: 'bg-[#142737] text-[#F7F6F1]',
+    tagClass: 'bg-[#A64A1D] text-[#FFFFFF]',
+    descClass: 'text-[#EEECE5]/78',
+    numClass: 'text-[#EEECE5]/70',
+  },
+  {
+    number: '02 — Stockage & distribution',
+    tag: 'Stockage & logistique',
+    title: 'Entrepôts & logistique',
+    description: 'Allées, zones de préparation, circulation et identification des espaces.',
+    image: IMAGES.hero,
+    cardClass: 'bg-[#E6DFD3] text-[#142737]',
+    tagClass: 'bg-[#142737]/90 text-[#F7F6F1]',
+    descClass: 'text-[#142737]/78',
+    numClass: 'text-[#142737]/68',
+  },
+  {
+    number: '03 — Espaces professionnels',
+    tag: 'Sites professionnels',
+    title: 'Sites & infrastructures',
+    description: 'Orientation, informations utiles et lecture des accès pour les usagers.',
+    image: IMAGES.marquage,
+    cardClass: 'bg-[#EEECE5] text-[#142737]',
+    tagClass: 'bg-[#142737]/90 text-[#F7F6F1]',
+    descClass: 'text-[#142737]/78',
+    numClass: 'text-[#142737]/68',
+  },
+];
+
+const HOME_PRINCIPLES = [
+  {
+    num: '01',
+    title: 'La fonction guide la forme',
+    text: 'La hiérarchie visuelle, les couleurs et les signes doivent aider à comprendre l’espace, pas le surcharger.',
+  },
+  {
+    num: '02',
+    title: 'La cohérence fait système',
+    text: 'Marquage, signalétique et planification gagnent à suivre un langage visuel et une logique communs.',
+  },
+  {
+    num: '03',
+    title: 'Le terrain reste la référence',
+    text: 'Les solutions doivent tenir compte des conditions d’usage, de la circulation et de l’environnement réel.',
+  },
+  {
+    num: '04',
+    title: 'La simplicité est une exigence',
+    text: 'Un bon repère se remarque, se comprend et permet d’agir sans détour inutile.',
+  },
+];
+
 const HomePage: React.FC<{
   onNavigate: (route: CanonicalRoute) => void;
   onApplySimulator: (selection: SimulatorSelection) => void;
-}> = ({ onNavigate, onApplySimulator }) => {
+  contactPrefill: ContactPrefill | null;
+}> = ({ onNavigate, onApplySimulator, contactPrefill }) => {
+  const [scrollProgress, setScrollProgress] = useState(0);
+  const [showBackTop, setShowBackTop] = useState(false);
+
+  useEffect(() => {
+    let ticking = false;
+    const updateScroll = () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+      setScrollProgress(ratio);
+      setShowBackTop(window.scrollY > 600);
+      ticking = false;
+    };
+    const onScroll = () => {
+      if (!ticking) {
+        window.requestAnimationFrame(updateScroll);
+        ticking = true;
+      }
+    };
+    updateScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
   const linkTo = (route: CanonicalRoute) => (e: React.MouseEvent<HTMLAnchorElement>) => {
     e.preventDefault();
     onNavigate(route);
   };
 
+  const scrollToSection = (id: string) => (e: React.MouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault();
+    const target = document.getElementById(id);
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
+
+  const homeFaqItems = [
+    ...FAQ_GROUPS[0].items.slice(0, 3),
+    FAQ_GROUPS[1].items[0],
+    FAQ_GROUPS[1].items[1],
+  ];
+
   return (
     <>
-      {/* Hero */}
-      <section className="border-b border-[#142737]/10 bg-[#142737] text-[#F7F6F1]">
-        <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 py-16 sm:px-8 lg:grid-cols-12 lg:gap-14 lg:py-24">
-          <div className="lg:col-span-6">
-            <p className="text-xs font-semibold tracking-[0.14em] text-[#D98148] uppercase">
-              Marquage industriel · Signalétique · Plans de circulation
-            </p>
-            <h1 className="mt-4 font-['Manrope'] text-4xl font-extrabold leading-[1.08] tracking-tight text-[#F7F6F1] sm:text-5xl lg:text-[54px]">
-              {COMPANY.signature}
-            </h1>
-            <p className="mt-5 font-['Manrope'] text-lg font-medium text-[#EEECE5]/90 sm:text-xl">
-              {COMPANY.secondaryTagline}
-            </p>
-            <p className="mt-5 max-w-xl text-base leading-relaxed text-[#EEECE5]/78">
-              RIAS Concept accompagne les usines, entrepôts et plateformes logistiques au Maroc
-              dans la structuration de leurs espaces opérationnels — de l’étude des flux au
-              déploiement du marquage au sol et de la signalétique.
-            </p>
-            <div className="mt-9 flex flex-wrap items-center gap-4">
-              <a
-                href="/contact/"
-                onClick={(e) => {
-                  trackEvent('cta_click', { cta_name: 'hero_study', placement: 'hero' });
-                  linkTo('/contact/')(e);
-                }}
-                className="inline-flex items-center gap-2 rounded-lg bg-[#D98148] px-6 py-3.5 text-sm font-semibold text-[#111820] transition-colors hover:bg-[#F7F6F1]"
-              >
-                Demander une étude de site
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </a>
-              <a
-                href="/expertises/"
-                onClick={(e) => {
-                  trackEvent('cta_click', { cta_name: 'hero_services', placement: 'hero' });
-                  linkTo('/expertises/')(e);
-                }}
-                className="inline-flex items-center gap-2 rounded-lg border border-[#EEECE5]/30 px-6 py-3.5 text-sm font-semibold text-[#F7F6F1] transition-colors hover:bg-[#EEECE5]/10"
-              >
-                Découvrir nos expertises
-              </a>
-            </div>
-          </div>
+      {/* Fixed hairline scroll progress */}
+      <div
+        aria-hidden="true"
+        className="editorial-progress pointer-events-none fixed inset-x-0 top-0 z-50 h-[3px] bg-[#A64A1D]"
+        style={{ transform: `scaleX(${scrollProgress})` }}
+      />
 
-          <div className="lg:col-span-6">
-            <OptimizedImage
-              asset={IMAGES.hero}
-              priority
-              captionTone="dark"
-              aspectClass="aspect-[16/10]"
-            />
-          </div>
-        </div>
-      </section>
-
-      {/* Positioning band */}
-      <section className="border-b border-[#142737]/10 bg-[#EEECE5] py-14 sm:py-16">
-        <div className="mx-auto grid max-w-7xl gap-8 px-5 sm:px-8 lg:grid-cols-12 lg:items-center">
-          <div className="lg:col-span-5">
-            <p className="text-xs font-semibold tracking-[0.14em] text-[#A64A1D] uppercase">
-              Positionnement
-            </p>
-            <h2 className="mt-2 font-['Manrope'] text-2xl font-bold tracking-tight text-[#142737] sm:text-3xl">
-              Au-delà du traçage, une logique d’organisation visuelle.
-            </h2>
-          </div>
-          <div className="lg:col-span-7">
-            <p className="text-base leading-relaxed text-[#142737]/82">
-              Établie à Casablanca depuis {COMPANY.foundedYear}, {COMPANY.brandName} aborde chaque
-              site industriel ou logistique comme un système de déplacements à rendre immédiatement
-              lisible. L’objectif : clarifier les allées, distinguer les flux piétons et engins, et
-              relayer les consignes par une signalétique cohérente.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* 3 Core Services */}
-      <section className="py-20 sm:py-24">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-            <div className="max-w-2xl">
-              <p className="text-xs font-semibold tracking-[0.14em] text-[#A64A1D] uppercase">
-                Trois expertises complémentaires
+      {/* 1. Editorial Hero */}
+      <section
+        id="accueil"
+        aria-labelledby="home-hero-title"
+        className="relative overflow-hidden bg-[#F7F6F1] pb-14 pt-12 sm:pt-16 lg:pb-16 lg:pt-20"
+      >
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-56 -top-56 h-[560px] w-[560px] rounded-full border border-[#142737]/[0.08]"
+        />
+        <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8">
+          <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1.02fr)_minmax(380px,0.98fr)] lg:gap-14">
+            <div className="py-2 lg:py-6">
+              <p className="editorial-eyebrow text-xs font-semibold tracking-[0.12em] text-[#A64A1D]">
+                Organisation industrielle · Maroc
               </p>
-              <h2 className="mt-2 font-['Manrope'] text-3xl font-bold tracking-tight text-[#142737] sm:text-4xl">
-                Des solutions structurées pour rendre vos espaces lisibles
-              </h2>
+              <h1
+                id="home-hero-title"
+                className="mt-6 font-['Manrope'] text-[clamp(2.5rem,5.4vw,4.65rem)] font-bold leading-[1.03] tracking-[-0.04em] text-[#142737]"
+              >
+                Des espaces plus clairs.
+                <br />
+                <span className="font-editorial-serif text-[#A64A1D]">
+                  Des flux mieux structurés.
+                </span>
+              </h1>
+              <p className="mt-6 max-w-xl text-base leading-[1.72] text-[#58656E] sm:text-[17px]">
+                RIAS Concept conçoit des solutions de marquage au sol industriel, de signalétique
+                professionnelle et de plans de circulation pour clarifier les zones, les parcours et
+                les consignes des usines, ateliers et entrepôts au Maroc.
+              </p>
+              <div className="mt-8 flex flex-wrap items-center gap-3.5">
+                <a
+                  href="#expertises"
+                  onClick={(e) => {
+                    trackEvent('cta_click', { cta_name: 'hero_services', placement: 'hero' });
+                    scrollToSection('expertises')(e);
+                  }}
+                  className="inline-flex min-h-[52px] items-center justify-center gap-3 whitespace-nowrap rounded-[3px] bg-[#A64A1D] px-6 text-xs font-bold tracking-[0.06em] text-[#FFFFFF] transition-colors duration-200 hover:bg-[#873B18]"
+                >
+                  Voir nos expertises
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </a>
+                <a
+                  href="#contact-accueil"
+                  onClick={(e) => {
+                    trackEvent('cta_click', { cta_name: 'hero_study', placement: 'hero' });
+                    scrollToSection('contact-accueil')(e);
+                  }}
+                  className="inline-flex min-h-[52px] items-center justify-center gap-2.5 whitespace-nowrap rounded-[3px] border border-[#142737]/28 bg-transparent px-6 text-xs font-bold tracking-[0.06em] text-[#142737] transition-colors duration-200 hover:border-[#142737] hover:bg-[#142737] hover:text-[#F7F6F1]"
+                >
+                  Parler de votre site
+                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                </a>
+              </div>
+
+              <div
+                role="list"
+                aria-label="La structure de l’offre"
+                className="mt-10 grid max-w-xl grid-cols-2 gap-x-4 gap-y-5 border-t border-[#142737]/15 pt-6 sm:grid-cols-3"
+              >
+                <div role="listitem" className="flex items-center gap-3">
+                  <strong className="font-editorial-serif tabular-nums text-[1.9rem] leading-none text-[#A64A1D]">
+                    03
+                  </strong>
+                  <span className="text-[11px] font-semibold leading-snug text-[#58656E]">
+                    expertises
+                    <br />
+                    complémentaires
+                  </span>
+                </div>
+                <div role="listitem" className="flex items-center gap-3">
+                  <strong className="font-editorial-serif tabular-nums text-[1.9rem] leading-none text-[#A64A1D]">
+                    04
+                  </strong>
+                  <span className="text-[11px] font-semibold leading-snug text-[#58656E]">
+                    étapes
+                    <br />
+                    de méthode
+                  </span>
+                </div>
+                <div role="listitem" className="col-span-2 flex items-center gap-3 sm:col-span-1">
+                  <strong className="font-editorial-serif tabular-nums text-[1.9rem] leading-none text-[#A64A1D]">
+                    01
+                  </strong>
+                  <span className="text-[11px] font-semibold leading-snug text-[#58656E]">
+                    approche
+                    <br />
+                    intégrée
+                  </span>
+                </div>
+              </div>
             </div>
+
+            <figure className="editorial-hero-clip group relative isolate m-0 min-h-[400px] overflow-hidden bg-[#142737] sm:min-h-[500px] lg:min-h-[590px]">
+              <EditorialImg
+                asset={IMAGES.hero}
+                priority
+                className="absolute inset-0 h-full w-full scale-[1.015] object-cover object-center contrast-[1.04] saturate-[0.8] transition-transform duration-700 ease-out group-hover:scale-[1.05]"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0A1721]/80 via-[#0A1721]/30 to-[#0A1721]/5"
+              />
+              <div
+                aria-hidden="true"
+                className="absolute right-6 top-6 bg-[#A64A1D] px-3.5 py-2.5 text-[10px] font-bold tracking-[0.14em] text-[#FFFFFF] sm:right-8 sm:top-8"
+              >
+                RIAS / CONCEPT
+              </div>
+              <div
+                aria-hidden="true"
+                className="absolute bottom-12 left-6 right-6 max-w-md text-[#FFFFFF] sm:bottom-14 sm:left-10"
+              >
+                <span className="mb-3 block text-[11px] font-semibold tracking-[0.14em] text-[#F0B182]">
+                  Observer · Structurer · Orienter
+                </span>
+                <strong className="font-editorial-serif block text-[clamp(2rem,3.6vw,3.15rem)] leading-[1.04] text-[#FFFFFF]">
+                  Chaque flux
+                  <br />
+                  commence par
+                  <br />
+                  une lecture claire.
+                </strong>
+              </div>
+              <figcaption className="absolute bottom-4 right-5 text-[10px] tracking-[0.06em] text-[#F7F6F1]/75 sm:right-6">
+                Visuel d’illustration · entrepôt et logistique
+              </figcaption>
+            </figure>
+          </div>
+
+          <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-[#142737]/15 pt-5 text-xs font-medium tracking-[0.06em] text-[#58656E]">
+            <span>{COMPANY.signature}</span>
             <a
-              href="/expertises/"
-              onClick={linkTo('/expertises/')}
-              className="inline-flex shrink-0 items-center gap-2 text-sm font-semibold text-[#A64A1D] transition-colors hover:text-[#142737]"
+              href="#expertises"
+              onClick={scrollToSection('expertises')}
+              className="inline-flex items-center gap-2 transition-colors hover:text-[#142737]"
             >
-              Voir toutes les expertises
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              Explorer la page
+              <ArrowDown className="h-3.5 w-3.5 text-[#A64A1D]" aria-hidden="true" />
             </a>
           </div>
+        </div>
+      </section>
 
-          <div className="mt-12 grid gap-8 lg:grid-cols-3">
-            {SERVICES.map((service) => (
-              <article
-                key={service.id}
-                className="group flex flex-col overflow-hidden rounded-2xl border border-[#142737]/12 bg-[#FFFFFF]"
+      {/* 2. Navy Ticker Band */}
+      <div
+        role="region"
+        aria-label="Les composantes de l’approche RIAS"
+        className="border-b border-[#F7F6F1]/10 bg-[#142737] py-5 text-[#F7F6F1]"
+      >
+        <div className="mx-auto grid max-w-7xl grid-cols-2 gap-x-6 gap-y-3 px-5 sm:px-8 lg:grid-cols-4">
+          {[
+            'Marquage au sol industriel',
+            'Signalétique professionnelle',
+            'Plans de circulation',
+            'Organisation des espaces',
+          ].map((item) => (
+            <span
+              key={item}
+              className="flex items-center gap-3 text-xs font-semibold tracking-[0.06em] text-[#E7E5DE]"
+            >
+              <span
+                aria-hidden="true"
+                className="h-[6px] w-[6px] shrink-0 rotate-45 bg-[#D98148]"
+              />
+              {item}
+            </span>
+          ))}
+        </div>
+      </div>
+
+      {/* 3. Manifesto Band */}
+      <section
+        aria-labelledby="manifesto-title"
+        className="bg-[#142737] py-20 text-[#F7F6F1] sm:py-28"
+      >
+        <div className="mx-auto grid max-w-7xl gap-8 px-5 sm:px-8 lg:grid-cols-[0.38fr_1fr] lg:gap-14">
+          <div className="pt-2">
+            <p className="editorial-eyebrow text-xs font-semibold tracking-[0.12em] text-[#E8A477]">
+              Notre conviction
+            </p>
+          </div>
+          <div>
+            <h2
+              id="manifesto-title"
+              className="max-w-4xl font-['Manrope'] text-[clamp(2.1rem,4.6vw,4.1rem)] font-semibold leading-[1.07] tracking-[-0.035em] text-[#F7F6F1]"
+            >
+              Un espace bien pensé se comprend{' '}
+              <em className="font-editorial-serif text-[#F0B182]">
+                sans avoir à l’expliquer.
+              </em>
+            </h2>
+            <div className="mt-10 flex flex-col gap-5 border-t border-[#F7F6F1]/20 pt-7 sm:flex-row sm:items-end sm:justify-between">
+              <p className="max-w-xl text-base leading-relaxed text-[#CBD4D9]">
+                Quand les zones, les cheminements et les informations sont lisibles, chacun dispose
+                de meilleurs repères pour comprendre son environnement de travail.
+              </p>
+              <span className="shrink-0 text-xs font-semibold tracking-[0.1em] text-[#E8A477]">
+                La fonction avant le décor.
+              </span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 4. Three Core Services — Editorial Hairline Grid */}
+      <section
+        id="expertises"
+        aria-labelledby="services-title"
+        className="bg-[#F7F6F1] py-20 sm:py-28"
+      >
+        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+          <div className="mb-12 grid gap-6 lg:grid-cols-[1.2fr_0.65fr] lg:items-end lg:gap-12">
+            <div>
+              <p className="editorial-eyebrow text-xs font-semibold tracking-[0.12em] text-[#A64A1D]">
+                Nos expertises
+              </p>
+              <h2
+                id="services-title"
+                className="mt-4 font-['Manrope'] text-[clamp(2.1rem,4.2vw,3.6rem)] font-semibold leading-[1.05] tracking-[-0.035em] text-[#142737]"
               >
-                <div className="p-4 pb-0">
-                  <OptimizedImage
-                    asset={service.image}
-                    showCaption={false}
-                    aspectClass="aspect-[16/10]"
-                    className="transition-transform duration-500 group-hover:scale-[1.03]"
-                  />
-                </div>
-                <div className="flex flex-1 flex-col p-6">
-                  <span className="tabular-nums text-xs font-bold tracking-[0.12em] text-[#A64A1D]">
-                    {service.number}
+                Trois expertises.
+                <br />
+                <span className="font-editorial-serif text-[#142737]">
+                  Un langage cohérent.
+                </span>
+              </h2>
+            </div>
+            <div className="lg:pb-1">
+              <p className="max-w-md text-base leading-relaxed text-[#58656E]">
+                Marquage au sol industriel, signalétique d’entrepôt et plans de circulation : trois
+                leviers complémentaires pour organiser les espaces professionnels.
+              </p>
+              <a
+                href="/expertises/"
+                onClick={linkTo('/expertises/')}
+                className="mt-4 inline-flex items-center gap-2 text-xs font-bold tracking-[0.06em] text-[#A64A1D] transition-colors hover:text-[#142737]"
+              >
+                Toutes nos expertises
+                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </a>
+            </div>
+          </div>
+
+          <div className="grid border-y border-[#142737]/15 lg:grid-cols-3">
+            {SERVICES.map((service, idx) => {
+              const meta = HOME_SERVICES_META[idx] || HOME_SERVICES_META[0];
+              return (
+                <article
+                  key={service.id}
+                  className={`group flex flex-col border-t-2 border-t-transparent py-8 transition-colors duration-200 hover:border-t-[#A64A1D] hover:bg-[#EEECE5]/45 lg:py-9 ${
+                    idx > 0
+                      ? 'border-t border-[#142737]/15 lg:border-l lg:border-t-2 lg:pl-8'
+                      : ''
+                  } ${idx < SERVICES.length - 1 ? 'lg:pr-8' : ''}`}
+                >
+                  <span className="font-editorial-serif tabular-nums text-base text-[#A64A1D]">
+                    {meta.eyebrow}
                   </span>
-                  <h3 className="mt-2 font-['Manrope'] text-xl font-bold text-[#142737]">
+                  <figure className="relative m-0 my-6 aspect-[1.48] overflow-hidden bg-[#D9D7D0]">
+                    <EditorialImg
+                      asset={service.image}
+                      className="h-full w-full object-cover contrast-[1.03] saturate-[0.8] transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+                    />
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-[#0C1C28]/60 to-transparent"
+                    />
+                    <span
+                      aria-hidden="true"
+                      className="absolute bottom-3 left-3.5 text-[10px] font-bold tracking-[0.12em] text-[#FFFFFF]"
+                    >
+                      {meta.label}
+                    </span>
+                  </figure>
+                  <h3 className="max-w-xs font-['Manrope'] text-[1.45rem] font-semibold leading-tight tracking-[-0.025em] text-[#142737]">
                     {service.shortTitle}
                   </h3>
-                  <p className="mt-3 flex-1 text-sm leading-relaxed text-[#142737]/78">
+                  <p className="mt-3 max-w-sm flex-1 text-sm leading-relaxed text-[#58656E]">
                     {service.summary}
                   </p>
-                  <div className="mt-6 border-t border-[#142737]/10 pt-4">
+                  <div className="mt-6">
                     <a
                       href={service.route}
-                      onClick={linkTo(service.route)}
-                      className="inline-flex items-center gap-2 text-sm font-semibold text-[#142737] transition-colors hover:text-[#A64A1D]"
+                      onClick={(e) => {
+                        trackEvent('cta_click', {
+                          cta_name: `service_${service.id}`,
+                          placement: 'home_services',
+                        });
+                        linkTo(service.route)(e);
+                      }}
+                      className="inline-flex items-center gap-2 text-xs font-bold tracking-[0.06em] text-[#A64A1D] transition-colors hover:text-[#142737]"
                     >
-                      Explorer l’expertise
-                      <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                      {meta.cta}
+                      <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                     </a>
                   </div>
-                </div>
-              </article>
-            ))}
+                </article>
+              );
+            })}
           </div>
-          <p className="mt-5 text-xs text-[#142737]/72">
-            Note : les visuels présentés ci-dessus sont des illustrations visuelles de concepts
-            d’organisation industrielle, et non des photographies de chantiers clients.
+          <p className="mt-5 text-xs text-[#58656E]">
+            Les visuels présentés sont des illustrations de concepts d’organisation industrielle,
+            et non des photographies de chantiers clients.
           </p>
         </div>
       </section>
 
-      {/* Methodology preview */}
-      <section className="border-y border-[#142737]/10 bg-[#EEECE5] py-20 sm:py-24">
+      {/* 5. Field Clarity Split */}
+      <section aria-labelledby="field-title" className="bg-[#EEECE5] py-20 sm:py-28">
+        <div className="mx-auto grid max-w-7xl items-stretch gap-12 px-5 sm:px-8 lg:grid-cols-2 lg:gap-20">
+          <figure className="relative isolate m-0 min-h-[380px] overflow-hidden bg-[#142737] sm:min-h-[460px] lg:h-full">
+            <EditorialImg
+              asset={IMAGES.methodo}
+              className="absolute inset-0 h-full w-full object-cover object-center contrast-[1.04] saturate-[0.78]"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0A1721]/82 via-[#0A1721]/25 to-[#0A1721]/5"
+            />
+            <span className="absolute left-5 top-5 bg-[#D98148] px-3.5 py-2.5 text-[10px] font-bold tracking-[0.12em] text-[#111820] sm:left-6 sm:top-6">
+              Observer les usages · comprendre le site
+            </span>
+            <figcaption className="font-editorial-serif absolute bottom-6 left-6 right-6 max-w-md text-[clamp(1.55rem,2.5vw,2.15rem)] leading-[1.1] text-[#FFFFFF]">
+              La réalité du terrain guide la logique d’organisation.
+            </figcaption>
+          </figure>
+
+          <div className="flex flex-col justify-center">
+            <p className="editorial-eyebrow text-xs font-semibold tracking-[0.12em] text-[#A64A1D]">
+              L’intelligence du terrain
+            </p>
+            <h2
+              id="field-title"
+              className="mt-4 font-['Manrope'] text-[clamp(2.1rem,3.9vw,3.4rem)] font-semibold leading-[1.06] tracking-[-0.035em] text-[#142737]"
+            >
+              La lisibilité se construit{' '}
+              <span className="font-editorial-serif text-[#142737]">à chaque niveau.</span>
+            </h2>
+            <p className="mt-5 max-w-lg text-base leading-relaxed text-[#58656E]">
+              Un marquage, un panneau ou un plan ne fonctionne pas isolément. Leur cohérence permet
+              de faire correspondre l’espace réel, les informations affichées et les parcours
+              attendus.
+            </p>
+
+            <div className="my-8 border-b border-[#142737]/15">
+              {[
+                {
+                  num: '01',
+                  title: 'Voir les zones',
+                  desc: 'Des espaces identifiables et des limites compréhensibles.',
+                },
+                {
+                  num: '02',
+                  title: 'Lire les parcours',
+                  desc: 'Des cheminements représentés avec une logique claire.',
+                },
+                {
+                  num: '03',
+                  title: 'Comprendre les consignes',
+                  desc: 'Des repères visuels qui donnent la bonne information au bon endroit.',
+                },
+              ].map((point) => (
+                <div
+                  key={point.num}
+                  className="grid grid-cols-[36px_1fr] gap-3 border-t border-[#142737]/15 py-4"
+                >
+                  <b className="font-editorial-serif tabular-nums text-lg text-[#A64A1D]">
+                    {point.num}
+                  </b>
+                  <div>
+                    <span className="block text-sm font-semibold text-[#142737]">
+                      {point.title}
+                    </span>
+                    <small className="mt-0.5 block text-sm text-[#58656E]">{point.desc}</small>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <div>
+              <a
+                href="/methodologie/"
+                onClick={linkTo('/methodologie/')}
+                className="inline-flex items-center gap-2 text-xs font-bold tracking-[0.06em] text-[#A64A1D] transition-colors hover:text-[#142737]"
+              >
+                Découvrir notre méthode
+                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 6. Sectors Asymmetric Grid */}
+      <section
+        id="secteurs"
+        aria-labelledby="sectors-title"
+        className="bg-[#FFFEFA] py-20 sm:py-28"
+      >
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-            <div className="max-w-2xl">
-              <p className="text-xs font-semibold tracking-[0.14em] text-[#A64A1D] uppercase">
-                Méthodologie
+          <div className="mb-12 grid gap-6 lg:grid-cols-[1.2fr_0.65fr] lg:items-end lg:gap-12">
+            <div>
+              <p className="editorial-eyebrow text-xs font-semibold tracking-[0.12em] text-[#A64A1D]">
+                Terrains d’application
               </p>
-              <h2 className="mt-2 font-['Manrope'] text-3xl font-bold tracking-tight text-[#142737] sm:text-4xl">
-                Une démarche claire en quatre étapes
+              <h2
+                id="sectors-title"
+                className="mt-4 font-['Manrope'] text-[clamp(2.1rem,4.2vw,3.6rem)] font-semibold leading-[1.05] tracking-[-0.035em] text-[#142737]"
+              >
+                Pensé pour les lieux
+                <br />
+                où{' '}
+                <span className="font-editorial-serif text-[#142737]">
+                  tout doit être clair.
+                </span>
               </h2>
+            </div>
+            <div className="lg:pb-1">
+              <p className="max-w-md text-base leading-relaxed text-[#58656E]">
+                Les besoins varient selon les activités, les contraintes et les usages d’un site. La
+                réponse part de son fonctionnement réel, pas d’un modèle générique.
+              </p>
+              <a
+                href="/secteurs/"
+                onClick={linkTo('/secteurs/')}
+                className="mt-4 inline-flex items-center gap-2 text-xs font-bold tracking-[0.06em] text-[#A64A1D] transition-colors hover:text-[#142737]"
+              >
+                Voir les {SECTORS.length} secteurs ciblés
+                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </a>
+            </div>
+          </div>
+
+          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-[1.2fr_1fr_1fr]">
+            {HOME_SECTOR_HIGHLIGHTS.map((sector, idx) => (
+              <article
+                key={sector.title}
+                className={`group flex min-h-[360px] flex-col justify-between gap-5 p-6 transition-transform duration-200 hover:-translate-y-1 ${sector.cardClass} ${
+                  idx === 0 ? 'md:col-span-2 lg:col-span-1' : ''
+                }`}
+              >
+                <span className={`tabular-nums text-[11px] font-semibold tracking-[0.1em] ${sector.numClass}`}>
+                  {sector.number}
+                </span>
+                <figure className="relative m-0 h-44 w-full overflow-hidden bg-[#142737]/15">
+                  <EditorialImg
+                    asset={sector.image}
+                    className="h-full w-full object-cover contrast-[1.04] saturate-[0.76] transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+                  />
+                  <span
+                    aria-hidden="true"
+                    className={`absolute bottom-2.5 left-2.5 px-2.5 py-1.5 text-[10px] font-bold tracking-[0.1em] ${sector.tagClass}`}
+                  >
+                    {sector.tag}
+                  </span>
+                </figure>
+                <div>
+                  <h3 className="font-['Manrope'] text-[1.45rem] font-semibold leading-tight tracking-[-0.025em]">
+                    {sector.title}
+                  </h3>
+                  <p className={`mt-2 max-w-xs text-sm leading-relaxed ${sector.descClass}`}>
+                    {sector.description}
+                  </p>
+                </div>
+              </article>
+            ))}
+          </div>
+          <p className="mt-5 text-xs text-[#58656E]">
+            Ces environnements représentent des domaines d’application possibles, et non une liste
+            de références clients publiées.
+          </p>
+        </div>
+      </section>
+
+      {/* 7. Method Band — 4-Column Navy Timeline */}
+      <section
+        id="methode"
+        aria-labelledby="method-title"
+        className="bg-[#142737] py-20 text-[#F7F6F1] sm:py-28"
+      >
+        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+          <div className="mb-12 grid gap-6 lg:grid-cols-[1.2fr_0.65fr] lg:items-start lg:gap-12">
+            <div>
+              <p className="editorial-eyebrow text-xs font-semibold tracking-[0.12em] text-[#E8A477]">
+                Une méthode structurée
+              </p>
+              <h2
+                id="method-title"
+                className="mt-4 max-w-2xl font-['Manrope'] text-[clamp(2.1rem,4.2vw,3.6rem)] font-semibold leading-[1.05] tracking-[-0.035em] text-[#F7F6F1]"
+              >
+                Du terrain à une lecture{' '}
+                <span className="font-editorial-serif text-[#F0B182]">qui tient la route.</span>
+              </h2>
+            </div>
+            <p className="max-w-md text-base leading-relaxed text-[#CBD4D9] lg:pt-8">
+              Une démarche progressive pour comprendre les usages, construire une réponse cohérente
+              et garder le sens pratique au centre de chaque étape.
+            </p>
+          </div>
+
+          <div className="grid border-y border-[#F7F6F1]/20 sm:grid-cols-2 lg:grid-cols-4">
+            {METHODOLOGY_STEPS.map((item, idx) => (
+              <article
+                key={item.step}
+                className={`py-8 lg:min-h-[250px] ${
+                  idx > 0
+                    ? 'border-t border-[#F7F6F1]/20 sm:border-t-0 lg:border-l lg:pl-6'
+                    : ''
+                } ${idx === 1 ? 'sm:border-l sm:border-[#F7F6F1]/20 sm:pl-6 lg:pl-6' : ''} ${
+                  idx === 2 ? 'sm:border-t sm:border-[#F7F6F1]/20 lg:border-t-0' : ''
+                } ${
+                  idx === 3
+                    ? 'sm:border-l sm:border-t sm:border-[#F7F6F1]/20 sm:pl-6 lg:border-t-0'
+                    : ''
+                } ${idx < 3 ? 'sm:pr-6' : ''}`}
+              >
+                <span className="font-editorial-serif tabular-nums text-[1.35rem] text-[#F0B182]">
+                  {item.step}
+                </span>
+                <div className="relative my-6 h-px bg-[#F7F6F1]/25">
+                  <span
+                    aria-hidden="true"
+                    className="absolute left-0 top-[-3px] h-[7px] w-[7px] rounded-full bg-[#D98148]"
+                  />
+                </div>
+                <h3 className="font-['Manrope'] text-[1.25rem] font-semibold leading-snug text-[#F7F6F1]">
+                  {item.title}
+                </h3>
+                <p className="mt-3 max-w-[260px] text-sm leading-relaxed text-[#CBD4D9]">
+                  {item.summary}
+                </p>
+              </article>
+            ))}
+          </div>
+
+          <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-[#CBD4D9]">
+              <span>Chaque site possède sa propre logique.</span>
+              <strong className="font-semibold tracking-[0.08em] text-[#E8A477]">
+                Observer · Concevoir · Déployer · Vérifier
+              </strong>
             </div>
             <a
               href="/methodologie/"
               onClick={linkTo('/methodologie/')}
-              className="inline-flex shrink-0 items-center gap-2 text-sm font-semibold text-[#A64A1D] hover:text-[#142737]"
+              className="inline-flex shrink-0 items-center gap-2 text-xs font-bold tracking-[0.06em] text-[#F0B182] transition-colors hover:text-[#F7F6F1]"
             >
               Découvrir le déroulé complet
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
             </a>
           </div>
+        </div>
+      </section>
 
-          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {METHODOLOGY_STEPS.map((item) => (
-              <div
-                key={item.step}
-                className="flex flex-col border-t-2 border-[#142737] bg-[#F7F6F1] p-6"
+      {/* 8. Principles / Approach Split */}
+      <section
+        id="approche"
+        aria-labelledby="principles-title"
+        className="bg-[#F7F6F1] py-20 sm:py-28"
+      >
+        <div className="mx-auto grid max-w-7xl items-start gap-12 px-5 sm:px-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
+          <div className="lg:sticky lg:top-28">
+            <p className="editorial-eyebrow text-xs font-semibold tracking-[0.12em] text-[#A64A1D]">
+              Notre approche
+            </p>
+            <h2
+              id="principles-title"
+              className="mt-4 font-['Manrope'] text-[clamp(2.1rem,4.2vw,3.6rem)] font-semibold leading-[1.05] tracking-[-0.035em] text-[#142737]"
+            >
+              Moins de bruit.
+              <br />
+              <span className="font-editorial-serif text-[#142737]">Plus de repères.</span>
+            </h2>
+            <p className="mt-5 max-w-sm text-base leading-relaxed text-[#58656E]">
+              Établie à Casablanca depuis {COMPANY.foundedYear}, {COMPANY.brandName} met le design
+              au service de l’usage réel : choix lisibles, systèmes cohérents et informations utiles.
+            </p>
+            <div className="mt-6 flex flex-wrap items-center gap-6">
+              <a
+                href="#contact-accueil"
+                onClick={scrollToSection('contact-accueil')}
+                className="inline-flex items-center gap-2 text-xs font-bold tracking-[0.06em] text-[#A64A1D] transition-colors hover:text-[#142737]"
               >
-                <span className="tabular-nums font-['Manrope'] text-2xl font-extrabold text-[#A64A1D]">
-                  {item.step}
+                Échanger sur votre projet
+                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </a>
+              <a
+                href="/a-propos/"
+                onClick={linkTo('/a-propos/')}
+                className="inline-flex items-center gap-2 text-xs font-semibold text-[#58656E] transition-colors hover:text-[#142737]"
+              >
+                À propos de RIAS Concept
+              </a>
+            </div>
+          </div>
+
+          <div className="border-t border-[#142737]/15">
+            {HOME_PRINCIPLES.map((item) => (
+              <article
+                key={item.num}
+                className="grid grid-cols-[48px_1fr] gap-4 border-b border-[#142737]/15 py-6 sm:grid-cols-[58px_1fr]"
+              >
+                <span className="font-editorial-serif tabular-nums text-[1.4rem] text-[#A64A1D]">
+                  {item.num}
                 </span>
-                <h3 className="mt-3 font-['Manrope'] text-lg font-bold text-[#142737]">
-                  {item.title}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#142737]/78">{item.summary}</p>
-              </div>
+                <div>
+                  <h3 className="font-['Manrope'] text-[1.15rem] font-semibold text-[#142737]">
+                    {item.title}
+                  </h3>
+                  <p className="mt-1.5 max-w-lg text-sm leading-relaxed text-[#58656E]">
+                    {item.text}
+                  </p>
+                </div>
+              </article>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Simulator */}
-      <section className="py-20 sm:py-24">
+      {/* 9. Interactive Simulator */}
+      <section
+        id="simulateur"
+        aria-labelledby="simulator-title"
+        className="border-y border-[#142737]/10 bg-[#EEECE5] py-20 sm:py-24"
+      >
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <div className="mb-10 max-w-2xl">
-            <p className="text-xs font-semibold tracking-[0.14em] text-[#A64A1D] uppercase">
+            <p className="editorial-eyebrow text-xs font-semibold tracking-[0.12em] text-[#A64A1D]">
               Outil d’orientation
             </p>
-            <h2 className="mt-2 font-['Manrope'] text-3xl font-bold tracking-tight text-[#142737] sm:text-4xl">
-              Cadrer votre besoin avant le premier échange
+            <h2
+              id="simulator-title"
+              className="mt-4 font-['Manrope'] text-[clamp(1.9rem,3.4vw,2.75rem)] font-semibold leading-[1.08] tracking-[-0.03em] text-[#142737]"
+            >
+              Cadrer votre besoin{' '}
+              <span className="font-editorial-serif text-[#142737]">avant le premier échange.</span>
             </h2>
-            <p className="mt-3 text-base leading-relaxed text-[#142737]/78">
-              Sélectionnez votre contexte pour préparer les points clés à aborder lors de l’étude
-              et préremplir votre demande de contact.
+            <p className="mt-3 text-base leading-relaxed text-[#58656E]">
+              Sélectionnez votre contexte pour préparer les points clés à examiner et préremplir
+              directement le formulaire ci-dessous.
             </p>
           </div>
           <Simulator onApplyToContact={onApplySimulator} />
         </div>
       </section>
 
-      {/* Target sectors */}
-      <section className="border-t border-[#142737]/10 bg-[#EEECE5]/70 py-20 sm:py-24">
+      {/* 10. Editorial Contact Panel with REAL ContactForm */}
+      <section
+        id="contact-accueil"
+        aria-labelledby="contact-home-title"
+        className="bg-[#F7F6F1] py-20 sm:py-24"
+      >
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-            <div className="max-w-2xl">
-              <p className="text-xs font-semibold tracking-[0.14em] text-[#A64A1D] uppercase">
-                Secteurs ciblés
-              </p>
-              <h2 className="mt-2 font-['Manrope'] text-3xl font-bold tracking-tight text-[#142737] sm:text-4xl">
-                Des réponses pensées pour les environnements exigeants
-              </h2>
-            </div>
-            <a
-              href="/secteurs/"
-              onClick={linkTo('/secteurs/')}
-              className="inline-flex shrink-0 items-center gap-2 text-sm font-semibold text-[#A64A1D] hover:text-[#142737]"
-            >
-              Explorer les secteurs
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </a>
-          </div>
+          <div className="border-t-2 border-[#D98148] bg-[#142737] p-6 text-[#F7F6F1] sm:p-10 lg:p-14">
+            <div className="grid items-start gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14">
+              <div className="lg:sticky lg:top-28">
+                <p className="editorial-eyebrow text-xs font-semibold tracking-[0.12em] text-[#E8A477]">
+                  Parlons de votre espace
+                </p>
+                <h2
+                  id="contact-home-title"
+                  className="mt-5 max-w-lg font-['Manrope'] text-[clamp(2.1rem,4vw,3.5rem)] font-semibold leading-[1.05] tracking-[-0.035em] text-[#F7F6F1]"
+                >
+                  Un site à structurer ?{' '}
+                  <span className="font-editorial-serif text-[#F0B182]">
+                    Commençons par le comprendre.
+                  </span>
+                </h2>
+                <p className="mt-5 max-w-md text-base leading-relaxed text-[#CBD4D9]">
+                  Décrivez votre environnement et votre besoin. Le premier échange permet de poser
+                  le contexte et d’identifier les points à examiner sur site.
+                </p>
 
-          <div className="mt-12 grid gap-px overflow-hidden rounded-2xl border border-[#142737]/12 bg-[#142737]/12 sm:grid-cols-2 lg:grid-cols-3">
-            {SECTORS.map((sector) => (
-              <div key={sector.number} className="bg-[#FFFFFF] p-7">
-                <span className="tabular-nums text-xs font-bold tracking-[0.12em] text-[#A64A1D]">
-                  {sector.number}
-                </span>
-                <h3 className="mt-2 font-['Manrope'] text-lg font-bold text-[#142737]">
-                  {sector.title}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#142737]/75">{sector.needs}</p>
+                <div className="mt-8 space-y-3 border-t border-[#F7F6F1]/20 pt-6 text-sm text-[#EEECE5]">
+                  <a
+                    href={COMPANY.phoneHref}
+                    onClick={() => trackEvent('phone_click', { placement: 'home_contact_panel' })}
+                    className="flex items-center gap-3 transition-colors hover:text-[#F0B182]"
+                  >
+                    <Phone className="h-4 w-4 shrink-0 text-[#D98148]" aria-hidden="true" />
+                    <span className="tabular-nums">{COMPANY.phoneDisplay}</span>
+                  </a>
+                  <a
+                    href={`mailto:${COMPANY.email}`}
+                    onClick={() => trackEvent('email_click', { placement: 'home_contact_panel' })}
+                    className="flex items-center gap-3 transition-colors hover:text-[#F0B182]"
+                  >
+                    <Mail className="h-4 w-4 shrink-0 text-[#D98148]" aria-hidden="true" />
+                    <span className="break-all">{COMPANY.email}</span>
+                  </a>
+                  <a
+                    href={COMPANY.whatsappHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => trackEvent('whatsapp_click', { placement: 'home_contact_panel' })}
+                    className="flex items-center gap-3 transition-colors hover:text-[#F0B182]"
+                  >
+                    <MessageCircle className="h-4 w-4 shrink-0 text-[#D98148]" aria-hidden="true" />
+                    <span>Échanger via WhatsApp</span>
+                  </a>
+                </div>
+
+                <p className="editorial-eyebrow mt-10 text-xs font-semibold tracking-[0.12em] text-[#E8A477]">
+                  Marquage · Signalétique · Circulation
+                </p>
               </div>
-            ))}
+
+              <div>
+                <ContactForm prefill={contactPrefill} onNavigate={onNavigate} />
+              </div>
+            </div>
           </div>
-          <p className="mt-4 text-xs text-[#142737]/72">
-            Ces environnements représentent les marchés ciblés par nos expertises d’organisation
-            visuelle et ne constituent pas une liste de références clients publiées.
-          </p>
         </div>
       </section>
 
-      {/* Resources & FAQ preview */}
-      <section className="py-20 sm:py-24">
-        <div className="mx-auto grid max-w-7xl gap-16 px-5 sm:px-8 lg:grid-cols-12">
-          <div className="lg:col-span-6">
-            <p className="text-xs font-semibold tracking-[0.14em] text-[#A64A1D] uppercase">
-              Ressources pratiques
-            </p>
-            <h2 className="mt-2 font-['Manrope'] text-3xl font-bold tracking-tight text-[#142737]">
-              Repères utiles pour vos projets
-            </h2>
-            <div className="mt-8 divide-y divide-[#142737]/12 border-y border-[#142737]/12">
+      {/* 11. FAQ Split & Practical Guides */}
+      <section
+        id="questions"
+        aria-labelledby="faq-title"
+        className="bg-[#FFFEFA] py-20 sm:py-28"
+      >
+        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+          <div className="grid items-start gap-12 lg:grid-cols-[0.72fr_1.28fr] lg:gap-20">
+            <div className="lg:sticky lg:top-28">
+              <p className="editorial-eyebrow text-xs font-semibold tracking-[0.12em] text-[#A64A1D]">
+                Questions fréquentes
+              </p>
+              <h2
+                id="faq-title"
+                className="mt-4 font-['Manrope'] text-[clamp(2rem,3.6vw,3.1rem)] font-semibold leading-[1.06] tracking-[-0.035em] text-[#142737]"
+              >
+                Les bons repères, dès le départ.
+              </h2>
+              <p className="mt-4 max-w-sm text-base leading-relaxed text-[#58656E]">
+                Quelques réponses pour comprendre le périmètre des interventions et la manière
+                d’aborder un projet.
+              </p>
+              <a
+                href="/faq/"
+                onClick={linkTo('/faq/')}
+                className="mt-6 inline-flex items-center gap-2 text-xs font-bold tracking-[0.06em] text-[#A64A1D] transition-colors hover:text-[#142737]"
+              >
+                Consulter toute la FAQ
+                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </a>
+            </div>
+
+            <AccordionList idPrefix="home-faq" items={homeFaqItems} />
+          </div>
+
+          {/* Resources discovery strip */}
+          <div className="mt-20 border-t border-[#142737]/15 pt-14">
+            <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+              <div>
+                <p className="editorial-eyebrow text-xs font-semibold tracking-[0.12em] text-[#A64A1D]">
+                  Ressources pratiques
+                </p>
+                <h2 className="mt-3 font-['Manrope'] text-2xl font-semibold tracking-tight text-[#142737] sm:text-3xl">
+                  Repères utiles pour vos projets
+                </h2>
+              </div>
+              <a
+                href="/ressources/"
+                onClick={linkTo('/ressources/')}
+                className="inline-flex shrink-0 items-center gap-2 text-xs font-bold tracking-[0.06em] text-[#A64A1D] transition-colors hover:text-[#142737]"
+              >
+                Lire les guides complets
+                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </a>
+            </div>
+            <div className="grid gap-6 border-t border-[#142737]/15 pt-8 md:grid-cols-3">
               {GUIDES.map((guide) => (
                 <a
                   key={guide.id}
                   href="/ressources/"
                   onClick={linkTo('/ressources/')}
-                  className="group block py-5 transition-colors"
+                  className="group flex flex-col border-b border-[#142737]/15 pb-6 transition-colors hover:border-[#A64A1D]"
                 >
-                  <p className="text-xs font-semibold tracking-[0.08em] text-[#A64A1D] uppercase">
-                    {guide.category}
-                  </p>
-                  <h3 className="mt-1.5 font-['Manrope'] text-lg font-bold text-[#142737] transition-colors group-hover:text-[#A64A1D]">
+                  <p className="text-xs font-semibold text-[#A64A1D]">{guide.category}</p>
+                  <h3 className="mt-2 font-['Manrope'] text-lg font-semibold leading-snug text-[#142737] transition-colors group-hover:text-[#A64A1D]">
                     {guide.title}
                   </h3>
-                  <p className="mt-1.5 text-sm leading-relaxed text-[#142737]/75">
+                  <p className="mt-2 flex-1 text-sm leading-relaxed text-[#58656E]">
                     {guide.excerpt}
                   </p>
                 </a>
               ))}
             </div>
-            <a
-              href="/ressources/"
-              onClick={linkTo('/ressources/')}
-              className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-[#142737] hover:text-[#A64A1D]"
-            >
-              Lire les guides complets
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </a>
-          </div>
-
-          <div className="lg:col-span-6">
-            <p className="text-xs font-semibold tracking-[0.14em] text-[#A64A1D] uppercase">
-              Questions fréquentes
-            </p>
-            <h2 className="mt-2 font-['Manrope'] text-3xl font-bold tracking-tight text-[#142737]">
-              L’essentiel avant de nous contacter
-            </h2>
-            <div className="mt-8">
-              <AccordionList
-                idPrefix="home-faq"
-                items={[
-                  ...FAQ_GROUPS[0].items.slice(0, 2),
-                  FAQ_GROUPS[1].items[0],
-                  FAQ_GROUPS[1].items[1],
-                ]}
-              />
-            </div>
-            <a
-              href="/faq/"
-              onClick={linkTo('/faq/')}
-              className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-[#142737] hover:text-[#A64A1D]"
-            >
-              Consulter toute la FAQ
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </a>
           </div>
         </div>
       </section>
 
-      <ClosingCTA onNavigate={onNavigate} ctaName="home_closing" />
+      {/* Back to top button */}
+      <button
+        type="button"
+        onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+        aria-label="Retour en haut de page"
+        className={`fixed bottom-5 right-5 z-40 grid h-11 w-11 place-items-center border border-[#F7F6F1]/15 bg-[#142737] text-[#F7F6F1] transition-all duration-200 hover:bg-[#A64A1D] ${
+          showBackTop
+            ? 'translate-y-0 opacity-100'
+            : 'pointer-events-none translate-y-2 opacity-0'
+        }`}
+      >
+        <ArrowUp className="h-4 w-4" aria-hidden="true" />
+      </button>
     </>
   );
 };
@@ -1492,15 +2146,28 @@ export default function App() {
         service: selection.service,
         message: selection.summary,
       });
+      if (currentRoute === '/') {
+        const contactEl = document.getElementById('contact-accueil');
+        if (contactEl) {
+          contactEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          return;
+        }
+      }
       navigate('/contact/');
     },
-    [navigate]
+    [currentRoute, navigate]
   );
 
   const renderPage = () => {
     switch (currentRoute) {
       case '/':
-        return <HomePage onNavigate={navigate} onApplySimulator={handleApplySimulator} />;
+        return (
+          <HomePage
+            onNavigate={navigate}
+            onApplySimulator={handleApplySimulator}
+            contactPrefill={contactPrefill}
+          />
+        );
       case '/expertises/':
         return <ExpertisesPage onNavigate={navigate} />;
       case '/marquage-au-sol-industriel/':

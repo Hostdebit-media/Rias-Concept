@@ -6,6 +6,7 @@
   --rias-copper: #D98148;
   --rias-warm-white: #F7F6F1;
   --rias-mineral-grey: #EEECE5;
+  --rias-paper-pure: #FFFEFA;
   --rias-dark: #111820;
 }
 
@@ -30,6 +31,36 @@
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
+}
+
+.font-editorial-serif {
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.04em;
+}
+
+.editorial-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.editorial-eyebrow::before {
+  content: "";
+  width: 25px;
+  height: 1px;
+  background-color: currentColor;
+  flex-shrink: 0;
+}
+
+.editorial-hero-clip {
+  clip-path: polygon(7% 0, 100% 0, 100% 93%, 0 100%, 0 9%);
+}
+
+.editorial-progress {
+  transform-origin: left center;
+  will-change: transform;
 }
 
 @media (prefers-reduced-motion: reduce) {
