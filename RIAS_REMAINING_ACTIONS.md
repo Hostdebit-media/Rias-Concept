@@ -3,7 +3,7 @@
 | Priority | Task | Impact | Status |
 |---|---|---:|---|
 | P0 | Confirm legal identity, RC, ICE and address against authoritative records | High | Owner input required |
-| P0 | Install dependencies and run TypeScript/build checks | High | Environment blocked |
+| P0 | Re-run Cloudflare deployment after Worker import-graph fix | High | Ready for CI retry |
 | P0 | Verify deployed canonical URLs, HTTP codes and Worker release | High | External access required |
 | P0 | Configure and test contact delivery secrets | High | Owner/operations authorization required |
 | P1 | Submit sitemap and inspect URLs in Google Search Console and Bing Webmaster Tools | High | Account access required |

@@ -1,8 +1,7 @@
 import { COMPANY } from '../data/company';
-import { FAQ_GROUPS } from '../data/faq';
+import { FAQ_GROUPS, SERVICE_FAQS } from '../data/faq';
 import { GUIDES } from '../data/guides';
 import { ROUTE_META, type RouteMeta } from '../data/seo-meta';
-import { SERVICES } from '../data/site';
 import type { CanonicalRoute } from '../data/routes';
 
 export type JsonLdNode = Record<string, unknown>;
@@ -12,6 +11,12 @@ const SERVICE_ROUTES = new Set<CanonicalRoute>([
   '/signaletique-industrielle/',
   '/plans-circulation-industrielle/',
 ]);
+
+const SERVICE_FAQS_BY_ROUTE: Partial<Record<CanonicalRoute, (typeof SERVICE_FAQS)[keyof typeof SERVICE_FAQS]>> = {
+  '/marquage-au-sol-industriel/': SERVICE_FAQS.marquage,
+  '/signaletique-industrielle/': SERVICE_FAQS.signaletique,
+  '/plans-circulation-industrielle/': SERVICE_FAQS.plans,
+};
 
 function siteBase(siteUrl: string): string {
   return siteUrl.replace(/\/+$/, '');
@@ -101,7 +106,7 @@ export function getRouteJsonLd(route: CanonicalRoute, siteUrl: string): JsonLdNo
   const canonical = `${base}${route}`;
   const imagePath = meta.ogImage || COMPANY.primaryImagePath;
   const guide = GUIDES.find((item) => item.route === route);
-  const matchedService = SERVICES.find((service) => service.route === route);
+  const serviceFaqs = SERVICE_FAQS_BY_ROUTE[route];
   const graph: JsonLdNode[] = [
     organizationSchema(base),
     {
@@ -146,24 +151,24 @@ export function getRouteJsonLd(route: CanonicalRoute, siteUrl: string): JsonLdNo
     });
   }
 
-  if (matchedService) {
+  if (SERVICE_ROUTES.has(route) && serviceFaqs) {
     graph.push({
       '@type': 'Service',
       '@id': `${canonical}#service`,
-      name: matchedService.title,
-      description: matchedService.summary,
+      name: meta.h1,
+      description: meta.description,
       url: canonical,
       provider: { '@id': `${base}/#organization` },
       areaServed: [
         { '@type': 'AdministrativeArea', name: 'Casablanca-Settat' },
         { '@type': 'Country', name: 'Maroc' },
       ],
-      serviceType: matchedService.shortTitle,
+      serviceType: meta.primaryKeyword,
     });
     graph.push({
       '@type': 'FAQPage',
       '@id': `${canonical}#faq`,
-      mainEntity: matchedService.faqs.map((item) => ({
+      mainEntity: serviceFaqs.map((item) => ({
         '@type': 'Question',
         name: item.q,
         acceptedAnswer: { '@type': 'Answer', text: item.a },

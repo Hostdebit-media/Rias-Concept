@@ -28,14 +28,17 @@ The existing website architecture was preserved and its SEO/AI-discovery foundat
 - Local production HTTP 404 behavior
 - Logo and social image metadata
 - 12 requested project reports
+- Cloudflare Worker import graph fixed to avoid browser-only Vite environment access; Worker name aligned with the CI target.
 
 ## Tests
 
 - `npm run test:seo`: passed
 - `node --check scripts/test-seo.mjs`: passed
 - `git diff --check`: passed
-- `npm run lint`: not run successfully; `tsc` unavailable because dependencies are not installed
-- `npm run build`: not run successfully; `vite` unavailable because dependencies are not installed
+- Local `npm run lint`: not run successfully; `tsc` unavailable because dependencies are not installed
+- Local `npm run build`: not run successfully; `vite` unavailable because dependencies are not installed
+- CI `npm run build`: passed according to the supplied Cloudflare log; Vite transformed 1,673 modules and produced the production bundle
+- CI deployment: failed at Worker validation because the Worker imported browser-only `import.meta.env`; the import graph and Worker name have now been corrected locally
 - Live URL/crawler checks: not available from this environment
 - AI visibility: `NOT SCORED — NO LIVE AI RESPONSES COLLECTED`
 

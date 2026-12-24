@@ -24,3 +24,8 @@ Date: 2026-12-24
 - No `sameAs`, RC/ICE/tax identifier or Person schema was added without verification.
 - No custom MCP server, agent card, `/.well-known/search`, Markdown negotiation or Content-Signal directive was invented.
 - No external profile, Search Console property or Cloudflare rule was created without authorization/access.
+
+## Deployment follow-up
+
+- Removed the browser-only `import.meta.env` dependency from the Worker’s structured-data import graph after Cloudflare validation reported `VITE_SITE_URL` as undefined.
+- Aligned `wrangler.jsonc` Worker name with the connected CI deployment target: `rias`.
