@@ -172,6 +172,8 @@ export const SERVICES: ServiceDetail[] = [
       { label: 'Signalétique professionnelle', route: '/signaletique-industrielle/' },
       { label: 'Plans de circulation & flux', route: '/plans-circulation-industrielle/' },
       { label: 'Notre méthodologie', route: '/methodologie/' },
+      { label: 'Guide pour organiser les allées d’un entrepôt', route: '/ressources/organiser-allees-entrepot/' },
+      { label: 'Guide pour cadrer le prix d’un marquage au sol', route: '/ressources/prix-marquage-au-sol-industriel-maroc/' },
     ],
   },
   {
@@ -230,6 +232,7 @@ export const SERVICES: ServiceDetail[] = [
       { label: 'Marquage au sol industriel', route: '/marquage-au-sol-industriel/' },
       { label: 'Plans de circulation & flux', route: '/plans-circulation-industrielle/' },
       { label: 'Secteurs ciblés', route: '/secteurs/' },
+      { label: 'Guide de signalétique pour site industriel', route: '/ressources/signaletique-site-industriel/' },
     ],
   },
   {
@@ -288,6 +291,7 @@ export const SERVICES: ServiceDetail[] = [
       { label: 'Marquage au sol industriel', route: '/marquage-au-sol-industriel/' },
       { label: 'Signalétique professionnelle', route: '/signaletique-industrielle/' },
       { label: 'Notre méthodologie', route: '/methodologie/' },
+      { label: 'Guide pour séparer les flux piétons et engins', route: '/ressources/separer-flux-pietons-engins/' },
     ],
   },
 ];

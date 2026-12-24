@@ -196,6 +196,33 @@ const ClosingCTA: React.FC<{
   </section>
 );
 
+const RelatedServices: React.FC<{
+  onNavigate: (route: CanonicalRoute) => void;
+  heading: string;
+}> = ({ onNavigate, heading }) => (
+  <section className="border-t border-[#142737]/10 bg-[#EEECE5]/45 py-14 sm:py-16">
+    <div className="mx-auto max-w-7xl px-5 sm:px-8">
+      <h2 className="font-['Manrope'] text-2xl font-bold text-[#142737] sm:text-3xl">{heading}</h2>
+      <div className="mt-6 grid gap-4 md:grid-cols-3">
+        {SERVICES.map((service) => (
+          <a
+            key={service.route}
+            href={service.route}
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate(service.route);
+            }}
+            className="flex items-center justify-between gap-4 rounded-xl border border-[#142737]/12 bg-[#FFFFFF] p-5 text-sm font-semibold leading-relaxed text-[#142737] transition-colors hover:border-[#A64A1D] hover:text-[#A64A1D]"
+          >
+            <span>{service.title}</span>
+            <ArrowRight className="h-4 w-4 shrink-0 text-[#A64A1D]" aria-hidden="true" />
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+);
+
 const EditorialImg: React.FC<{
   asset: (typeof IMAGES)[keyof typeof IMAGES];
   priority?: boolean;
@@ -917,7 +944,7 @@ const HomePage: React.FC<{
               onClick={linkTo('/methodologie/')}
               className="inline-flex shrink-0 items-center gap-2 text-xs font-bold tracking-[0.06em] text-[#F0B182] transition-colors hover:text-[#F7F6F1]"
             >
-              Découvrir le déroulé complet
+              Voir les étapes de notre méthode
               <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
             </a>
           </div>
@@ -1237,7 +1264,7 @@ const ExpertisesPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> 
                 }}
                 className="mt-8 inline-flex items-center gap-2 rounded-lg bg-[#142737] px-5 py-3 text-sm font-semibold text-[#F7F6F1] transition-colors hover:bg-[#A64A1D]"
               >
-                Consulter le détail
+                Découvrir l’expertise « {service.shortTitle} »
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </a>
             </div>
@@ -1467,6 +1494,10 @@ const SectorsPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> = (
       </div>
     </section>
 
+    <RelatedServices
+      onNavigate={onNavigate}
+      heading="Des expertises adaptées à vos environnements"
+    />
     <ClosingCTA onNavigate={onNavigate} ctaName="secteurs_closing" />
   </>
 );
@@ -1543,6 +1574,10 @@ const MethodologyPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }>
       </div>
     </section>
 
+    <RelatedServices
+      onNavigate={onNavigate}
+      heading="Les expertises mises en œuvre par cette méthode"
+    />
     <ClosingCTA onNavigate={onNavigate} ctaName="methodo_closing" />
   </>
 );
@@ -1574,8 +1609,40 @@ const AboutPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> = ({ 
           </h2>
           <p>
             {COMPANY.descriptionFr} Basée à Casablanca, {COMPANY.brandName} intervient autour de
-            trois leviers complémentaires : le marquage au sol industriel, la signalétique
-            professionnelle et la conception de plans de circulation.
+            trois leviers complémentaires : le{' '}
+            <a
+              href="/marquage-au-sol-industriel/"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('/marquage-au-sol-industriel/');
+              }}
+              className="font-medium text-[#A64A1D] underline underline-offset-4"
+            >
+              marquage au sol industriel
+            </a>
+            , la{' '}
+            <a
+              href="/signaletique-industrielle/"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('/signaletique-industrielle/');
+              }}
+              className="font-medium text-[#A64A1D] underline underline-offset-4"
+            >
+              signalétique professionnelle
+            </a>{' '}
+            et la conception de{' '}
+            <a
+              href="/plans-circulation-industrielle/"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('/plans-circulation-industrielle/');
+              }}
+              className="font-medium text-[#A64A1D] underline underline-offset-4"
+            >
+              plans de circulation
+            </a>
+            .
           </p>
           <p>
             Notre conviction est simple : un espace bien identifié facilite le travail quotidien,
@@ -1676,7 +1743,7 @@ const ResourcesPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> =
                 }}
                 className="mt-6 inline-flex items-center gap-2 border-t border-[#142737]/10 pt-4 text-sm font-semibold text-[#142737] transition-colors hover:text-[#A64A1D]"
               >
-                Lire le guide complet
+                Lire « {guide.title} »
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </a>
             </article>
@@ -1760,6 +1827,29 @@ const ResourceArticlePage: React.FC<{
             Toutes les ressources
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </a>
+          {guide.relatedGuides.length > 0 && (
+            <div className="mt-6 border-t border-[#142737]/12 pt-5">
+              <p className="text-xs font-semibold tracking-[0.12em] text-[#A64A1D] uppercase">
+                Guides associés
+              </p>
+              <ul className="mt-3 space-y-3">
+                {guide.relatedGuides.map((relatedGuide) => (
+                  <li key={relatedGuide.route}>
+                    <a
+                      href={relatedGuide.route}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        onNavigate(relatedGuide.route);
+                      }}
+                      className="text-sm font-semibold leading-relaxed text-[#142737] underline decoration-[#142737]/25 underline-offset-4 hover:text-[#A64A1D]"
+                    >
+                      {relatedGuide.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
         </aside>
       </div>
     </section>
@@ -1800,6 +1890,10 @@ const FaqPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> = ({ on
       </div>
     </section>
 
+    <RelatedServices
+      onNavigate={onNavigate}
+      heading="Explorer les expertises évoquées dans ces réponses"
+    />
     <ClosingCTA onNavigate={onNavigate} ctaName="faq_closing" />
   </>
 );
@@ -2044,6 +2138,17 @@ const PrivacyPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> = (
             droit d’accès, de rectification et d’opposition en écrivant à{' '}
             <a href={`mailto:${COMPANY.email}`} className="font-medium text-[#A64A1D] underline">
               {COMPANY.email}
+            </a>
+            . Vous pouvez aussi utiliser le{' '}
+            <a
+              href="/contact/"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('/contact/');
+              }}
+              className="font-medium text-[#A64A1D] underline underline-offset-4"
+            >
+              formulaire de contact
             </a>
             . Les formalités déclaratives éventuelles auprès de la CNDP doivent être confirmées par
             le responsable du traitement : [À confirmer].

@@ -10,6 +10,7 @@ export interface GuideArticle {
   primaryKeyword: string;
   sections: { heading: string; paragraphs: string[] }[];
   relatedService: { label: string; route: CanonicalRoute };
+  relatedGuides: { label: string; route: CanonicalRoute }[];
 }
 
 export const GUIDES: GuideArticle[] = [
@@ -44,6 +45,10 @@ export const GUIDES: GuideArticle[] = [
       },
     ],
     relatedService: { label: 'Découvrir le marquage au sol industriel', route: '/marquage-au-sol-industriel/' },
+    relatedGuides: [
+      { label: 'Séparer les flux piétons et les engins de manutention', route: '/ressources/separer-flux-pietons-engins/' },
+      { label: 'Cadrer le prix d’un marquage au sol industriel', route: '/ressources/prix-marquage-au-sol-industriel-maroc/' },
+    ],
   },
   {
     id: 'guide-signaletique-atelier',
@@ -75,6 +80,9 @@ export const GUIDES: GuideArticle[] = [
       },
     ],
     relatedService: { label: 'Découvrir la signalétique industrielle', route: '/signaletique-industrielle/' },
+    relatedGuides: [
+      { label: 'Séparer les flux piétons et engins', route: '/ressources/separer-flux-pietons-engins/' },
+    ],
   },
   {
     id: 'guide-separation-flux',
@@ -106,6 +114,10 @@ export const GUIDES: GuideArticle[] = [
       },
     ],
     relatedService: { label: 'Découvrir les plans de circulation', route: '/plans-circulation-industrielle/' },
+    relatedGuides: [
+      { label: 'Organiser les allées et zones d’un entrepôt', route: '/ressources/organiser-allees-entrepot/' },
+      { label: 'Concevoir une signalétique claire pour un site industriel', route: '/ressources/signaletique-site-industriel/' },
+    ],
   },
   {
     id: 'guide-prix-marquage-sol-maroc',
@@ -146,5 +158,8 @@ export const GUIDES: GuideArticle[] = [
       },
     ],
     relatedService: { label: 'Découvrir le marquage au sol industriel', route: '/marquage-au-sol-industriel/' },
+    relatedGuides: [
+      { label: 'Organiser les allées et zones d’un entrepôt', route: '/ressources/organiser-allees-entrepot/' },
+    ],
   },
 ];
