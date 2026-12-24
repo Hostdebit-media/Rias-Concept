@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
   ArrowDown,
   ArrowLeft,
@@ -160,7 +160,7 @@ const ClosingCTA: React.FC<{
   description = 'Décrivez votre environnement industriel ou logistique afin de cadrer les besoins de marquage au sol, de signalétique ou de plan de circulation.',
   ctaName = 'closing_cta',
 }) => (
-  <section className="bg-[#142737] py-16 text-[#F7F6F1] sm:py-20">
+  <section className="rias-page-hero py-16 text-[#F7F6F1] sm:py-20">
     <div className="mx-auto flex max-w-7xl flex-col gap-8 px-5 sm:px-8 lg:flex-row lg:items-end lg:justify-between">
       <div className="max-w-2xl">
         <p className="text-xs font-semibold tracking-[0.14em] text-[#D98148] uppercase">
@@ -316,15 +316,17 @@ const HomePage: React.FC<{
   onApplySimulator: (selection: SimulatorSelection) => void;
   contactPrefill: ContactPrefill | null;
 }> = ({ onNavigate, onApplySimulator, contactPrefill }) => {
-  const [scrollProgress, setScrollProgress] = useState(0);
   const [showBackTop, setShowBackTop] = useState(false);
+  const progressRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     let ticking = false;
     const updateScroll = () => {
       const max = document.documentElement.scrollHeight - window.innerHeight;
       const ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
-      setScrollProgress(ratio);
+      if (progressRef.current) {
+        progressRef.current.style.transform = `scaleX(${ratio})`;
+      }
       setShowBackTop(window.scrollY > 600);
       ticking = false;
     };
@@ -362,9 +364,9 @@ const HomePage: React.FC<{
     <>
       {/* Fixed hairline scroll progress */}
       <div
+        ref={progressRef}
         aria-hidden="true"
-        className="editorial-progress pointer-events-none fixed inset-x-0 top-0 z-50 h-[3px] bg-[#A64A1D]"
-        style={{ transform: `scaleX(${scrollProgress})` }}
+        className="rias-progress pointer-events-none fixed inset-x-0 top-0 z-50 h-[3px] bg-[#A64A1D]"
       />
 
       {/* 1. Editorial Hero */}
@@ -381,7 +383,7 @@ const HomePage: React.FC<{
           <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1.02fr)_minmax(380px,0.98fr)] lg:gap-14">
             <div className="py-2 lg:py-6">
               <p className="editorial-eyebrow text-xs font-semibold tracking-[0.12em] text-[#A64A1D]">
-                Organisation industrielle · Maroc
+                RIAS Concept · Organisation industrielle
               </p>
               <h1
                 id="home-hero-title"
@@ -394,31 +396,31 @@ const HomePage: React.FC<{
                 </span>
               </h1>
               <p className="mt-6 max-w-xl text-base leading-[1.72] text-[#58656E] sm:text-[17px]">
-                RIAS Concept conçoit des solutions de marquage au sol industriel, de signalétique
-                professionnelle et de plans de circulation pour clarifier les zones, les parcours et
-                les consignes des usines, ateliers et entrepôts au Maroc.
+                RIAS Concept accompagne les entreprises dans l’organisation visuelle de leurs
+                espaces professionnels grâce au marquage industriel au sol, à la signalétique et à
+                la structuration des flux.
               </p>
               <div className="mt-8 flex flex-wrap items-center gap-3.5">
+                <a
+                  href="#contact-accueil"
+                  onClick={(e) => {
+                    trackEvent('cta_click', { cta_name: 'hero_project', placement: 'hero' });
+                    scrollToSection('contact-accueil')(e);
+                  }}
+                  className="inline-flex min-h-[52px] items-center justify-center gap-3 whitespace-nowrap rounded-[3px] bg-[#A64A1D] px-6 text-xs font-bold tracking-[0.06em] text-[#FFFFFF] transition-colors duration-200 hover:bg-[#873B18]"
+                >
+                  Présenter mon projet
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </a>
                 <a
                   href="#expertises"
                   onClick={(e) => {
                     trackEvent('cta_click', { cta_name: 'hero_services', placement: 'hero' });
                     scrollToSection('expertises')(e);
                   }}
-                  className="inline-flex min-h-[52px] items-center justify-center gap-3 whitespace-nowrap rounded-[3px] bg-[#A64A1D] px-6 text-xs font-bold tracking-[0.06em] text-[#FFFFFF] transition-colors duration-200 hover:bg-[#873B18]"
-                >
-                  Voir nos expertises
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </a>
-                <a
-                  href="#contact-accueil"
-                  onClick={(e) => {
-                    trackEvent('cta_click', { cta_name: 'hero_study', placement: 'hero' });
-                    scrollToSection('contact-accueil')(e);
-                  }}
                   className="inline-flex min-h-[52px] items-center justify-center gap-2.5 whitespace-nowrap rounded-[3px] border border-[#142737]/28 bg-transparent px-6 text-xs font-bold tracking-[0.06em] text-[#142737] transition-colors duration-200 hover:border-[#142737] hover:bg-[#142737] hover:text-[#F7F6F1]"
                 >
-                  Parler de votre site
+                  Découvrir nos expertises
                   <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                 </a>
               </div>
@@ -1182,7 +1184,7 @@ const ExpertisesPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> 
   onNavigate,
 }) => (
   <>
-    <section className="bg-[#142737] py-16 text-[#F7F6F1] sm:py-20">
+    <section className="rias-page-hero py-16 text-[#F7F6F1] sm:py-20">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <Breadcrumb
           tone="dark"
@@ -1254,7 +1256,7 @@ const ServicePage: React.FC<{
   onNavigate: (route: CanonicalRoute) => void;
 }> = ({ service, onNavigate }) => (
   <>
-    <section className="bg-[#142737] py-16 text-[#F7F6F1] sm:py-20">
+    <section className="rias-page-hero py-16 text-[#F7F6F1] sm:py-20">
       <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 sm:px-8 lg:grid-cols-12">
         <div className="lg:col-span-6">
           <Breadcrumb
@@ -1409,7 +1411,7 @@ const ServicePage: React.FC<{
 
 const SectorsPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> = ({ onNavigate }) => (
   <>
-    <section className="bg-[#142737] py-16 text-[#F7F6F1] sm:py-20">
+    <section className="rias-page-hero py-16 text-[#F7F6F1] sm:py-20">
       <div className="mx-auto grid max-w-7xl items-center gap-10 px-5 sm:px-8 lg:grid-cols-12">
         <div className="lg:col-span-6">
           <Breadcrumb
@@ -1474,7 +1476,7 @@ const MethodologyPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }>
   onNavigate,
 }) => (
   <>
-    <section className="bg-[#142737] py-16 text-[#F7F6F1] sm:py-20">
+    <section className="rias-page-hero py-16 text-[#F7F6F1] sm:py-20">
       <div className="mx-auto grid max-w-7xl items-center gap-10 px-5 sm:px-8 lg:grid-cols-12">
         <div className="lg:col-span-6">
           <Breadcrumb
@@ -1548,7 +1550,7 @@ const MethodologyPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }>
 
 const AboutPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> = ({ onNavigate }) => (
   <>
-    <section className="bg-[#142737] py-16 text-[#F7F6F1] sm:py-20">
+    <section className="rias-page-hero py-16 text-[#F7F6F1] sm:py-20">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <Breadcrumb
           tone="dark"
@@ -1633,19 +1635,50 @@ const ResourcesPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> =
   onNavigate,
 }) => {
   const [activeGuide, setActiveGuide] = useState<GuideArticle | null>(null);
+  const guideDialogRef = useRef<HTMLDivElement>(null);
+  const guideCloseRef = useRef<HTMLButtonElement>(null);
+  const guideTriggerRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
     if (!activeGuide) return;
+    const trigger = guideTriggerRef.current;
+    guideCloseRef.current?.focus();
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setActiveGuide(null);
+      if (e.key === 'Escape') {
+        setActiveGuide(null);
+        return;
+      }
+      if (e.key !== 'Tab') return;
+
+      const focusable = guideDialogRef.current?.querySelectorAll<HTMLElement>(
+        'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+      );
+      if (!focusable?.length) {
+        e.preventDefault();
+        guideDialogRef.current?.focus();
+        return;
+      }
+
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
     };
     window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      trigger?.focus();
+    };
   }, [activeGuide]);
 
   return (
     <>
-      <section className="bg-[#142737] py-16 text-[#F7F6F1] sm:py-20">
+      <section className="rias-page-hero py-16 text-[#F7F6F1] sm:py-20">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <Breadcrumb
             tone="dark"
@@ -1682,7 +1715,10 @@ const ResourcesPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> =
                 </p>
                 <button
                   type="button"
-                  onClick={() => setActiveGuide(guide)}
+                  onClick={(e) => {
+                    guideTriggerRef.current = e.currentTarget;
+                    setActiveGuide(guide);
+                  }}
                   className="mt-6 inline-flex items-center gap-2 border-t border-[#142737]/10 pt-4 text-sm font-semibold text-[#142737] transition-colors hover:text-[#A64A1D]"
                 >
                   Lire le guide complet
@@ -1699,6 +1735,8 @@ const ResourcesPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> =
           role="dialog"
           aria-modal="true"
           aria-labelledby="guide-modal-title"
+          ref={guideDialogRef}
+          tabIndex={-1}
           className="fixed inset-0 z-[80] flex items-center justify-center bg-[#111820]/70 p-4 backdrop-blur-xs"
           onClick={() => setActiveGuide(null)}
         >
@@ -1719,6 +1757,7 @@ const ResourcesPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> =
                 </h2>
               </div>
               <button
+                ref={guideCloseRef}
                 type="button"
                 aria-label="Fermer le guide"
                 onClick={() => setActiveGuide(null)}
@@ -1752,6 +1791,7 @@ const ResourcesPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> =
                 onClick={(e) => {
                   e.preventDefault();
                   const route = activeGuide.relatedService.route;
+                  guideTriggerRef.current = null;
                   setActiveGuide(null);
                   onNavigate(route);
                 }}
@@ -1779,7 +1819,7 @@ const ResourcesPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> =
 
 const FaqPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> = ({ onNavigate }) => (
   <>
-    <section className="bg-[#142737] py-16 text-[#F7F6F1] sm:py-20">
+    <section className="rias-page-hero py-16 text-[#F7F6F1] sm:py-20">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <Breadcrumb
           tone="dark"
@@ -1818,7 +1858,7 @@ const ContactPage: React.FC<{
   onNavigate: (route: CanonicalRoute) => void;
 }> = ({ prefill, onNavigate }) => (
   <>
-    <section className="bg-[#142737] py-16 text-[#F7F6F1] sm:py-20">
+    <section className="rias-page-hero py-16 text-[#F7F6F1] sm:py-20">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <Breadcrumb
           tone="dark"
