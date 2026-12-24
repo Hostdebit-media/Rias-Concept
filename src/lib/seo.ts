@@ -1,0 +1,140 @@
+import { COMPANY, CanonicalRoute, ROUTE_META, SERVICES, SITE_URL } from '../data/site';
+
+function upsertMeta(selector: string, attrs: Record<string, string>): void {
+  let el = document.head.querySelector(selector);
+  if (!el) {
+    el = document.createElement('meta');
+    document.head.appendChild(el);
+  }
+  for (const [k, v] of Object.entries(attrs)) {
+    el.setAttribute(k, v);
+  }
+}
+
+function upsertLink(rel: string, href: string): void {
+  let el = document.head.querySelector(`link[rel="${rel}"]`);
+  if (!el) {
+    el = document.createElement('link');
+    el.setAttribute('rel', rel);
+    document.head.appendChild(el);
+  }
+  el.setAttribute('href', href);
+}
+
+function setJsonLd(data: Record<string, unknown>[]): void {
+  const existing = document.head.querySelector('#rias-jsonld');
+  if (existing) existing.remove();
+  const script = document.createElement('script');
+  script.id = 'rias-jsonld';
+  script.type = 'application/ld+json';
+  script.text = JSON.stringify({
+    '@context': 'https://schema.org',
+    '@graph': data,
+  });
+  document.head.appendChild(script);
+}
+
+export function applySEO(route: CanonicalRoute | null): void {
+  const isNotFound = route === null;
+  const meta = route
+    ? ROUTE_META[route]
+    : {
+        title: 'Page introuvable | RIAS Concept',
+        description: 'Cette page RIAS Concept est introuvable. Revenez à l’accueil pour explorer nos expertises.',
+        h1: 'Page introuvable',
+        breadcrumbLabel: '404',
+        indexable: false,
+        pageType: 'error' as const,
+        ogImage: '/images/organisation-industrielle-entrepot-maroc.webp',
+      };
+
+  const canonicalUrl = route ? `${SITE_URL}${route}` : `${SITE_URL}/404`;
+  const ogImageUrl = `${SITE_URL}${meta.ogImage || '/images/organisation-industrielle-entrepot-maroc.webp'}`;
+
+  document.title = meta.title;
+  upsertMeta('meta[name="description"]', { name: 'description', content: meta.description });
+  upsertMeta('meta[name="robots"]', {
+    name: 'robots',
+    content: isNotFound ? 'noindex,nofollow' : 'index,follow',
+  });
+  upsertLink('canonical', canonicalUrl);
+
+  upsertMeta('meta[property="og:title"]', { property: 'og:title', content: meta.title });
+  upsertMeta('meta[property="og:description"]', { property: 'og:description', content: meta.description });
+  upsertMeta('meta[property="og:url"]', { property: 'og:url', content: canonicalUrl });
+  upsertMeta('meta[property="og:image"]', { property: 'og:image', content: ogImageUrl });
+  upsertMeta('meta[name="twitter:title"]', { name: 'twitter:title', content: meta.title });
+  upsertMeta('meta[name="twitter:description"]', { name: 'twitter:description', content: meta.description });
+  upsertMeta('meta[name="twitter:image"]', { name: 'twitter:image', content: ogImageUrl });
+
+  if (isNotFound) {
+    setJsonLd([]);
+    return;
+  }
+
+  const graph: Record<string, unknown>[] = [
+    {
+      '@type': 'Organization',
+      '@id': `${SITE_URL}/#organization`,
+      name: COMPANY.brandName,
+      legalName: `${COMPANY.brandName} ${COMPANY.legalForm}`,
+      url: `${SITE_URL}/`,
+      foundingDate: String(COMPANY.foundedYear),
+      email: COMPANY.email,
+      telephone: COMPANY.phoneE164,
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: 'Lotissement El Azhar, partie 1-4, rue 3, n°150, 2e étage, appartement n°3, Hay Sidi Moumen',
+        postalCode: '20400',
+        addressLocality: 'Casablanca',
+        addressCountry: 'MA',
+      },
+      areaServed: {
+        '@type': 'Country',
+        name: 'Maroc',
+      },
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${SITE_URL}/#website`,
+      url: `${SITE_URL}/`,
+      name: COMPANY.brandName,
+      inLanguage: 'fr-MA',
+      publisher: { '@id': `${SITE_URL}/#organization` },
+    },
+  ];
+
+  // Breadcrumbs for non-home pages
+  if (route !== '/') {
+    const items: { '@type': string; position: number; name: string; item: string }[] = [
+      { '@type': 'ListItem', position: 1, name: 'Accueil', item: `${SITE_URL}/` },
+    ];
+    const isService =
+      route === '/marquage-au-sol-industriel/' ||
+      route === '/signaletique-industrielle/' ||
+      route === '/plans-circulation-industrielle/';
+    if (isService) {
+      items.push({ '@type': 'ListItem', position: 2, name: 'Expertises', item: `${SITE_URL}/expertises/` });
+      items.push({ '@type': 'ListItem', position: 3, name: meta.breadcrumbLabel, item: canonicalUrl });
+    } else {
+      items.push({ '@type': 'ListItem', position: 2, name: meta.breadcrumbLabel, item: canonicalUrl });
+    }
+    graph.push({ '@type': 'BreadcrumbList', itemListElement: items });
+  }
+
+  // Service schema strictly on service pages
+  const matchedService = SERVICES.find((s) => s.route === route);
+  if (matchedService) {
+    graph.push({
+      '@type': 'Service',
+      name: matchedService.title,
+      description: matchedService.summary,
+      url: canonicalUrl,
+      provider: { '@id': `${SITE_URL}/#organization` },
+      areaServed: { '@type': 'Country', name: 'Maroc' },
+      serviceType: matchedService.shortTitle,
+    });
+  }
+
+  setJsonLd(graph);
+}

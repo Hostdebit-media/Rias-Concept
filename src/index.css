@@ -1,0 +1,45 @@
+@import "tailwindcss";
+
+:root {
+  --rias-midnight: #142737;
+  --rias-terracotta: #A64A1D;
+  --rias-copper: #D98148;
+  --rias-warm-white: #F7F6F1;
+  --rias-mineral-grey: #EEECE5;
+  --rias-dark: #111820;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+    background-color: var(--rias-warm-white);
+    color: var(--rias-dark);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Manrope', 'DM Sans', system-ui, sans-serif;
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--rias-copper);
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
