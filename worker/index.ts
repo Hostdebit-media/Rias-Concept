@@ -7,6 +7,12 @@
  *   RESEND_API_KEY, CONTACT_TO_EMAIL, CONTACT_FROM_EMAIL (or LEAD_WEBHOOK_URL).
  */
 
+import { COMPANY } from '../src/data/company';
+import { FAQ_GROUPS, SERVICE_FAQS } from '../src/data/faq';
+import { GUIDES } from '../src/data/guides';
+import { ROUTE_ALIASES } from '../src/data/routes';
+import { DEFAULT_SITE_URL, ROUTE_META } from '../src/data/seo-meta';
+
 export interface WorkerEnv {
   ASSETS: { fetch(request: Request): Promise<Response> };
   RESEND_API_KEY?: string;
@@ -16,108 +22,187 @@ export interface WorkerEnv {
 }
 
 declare class HTMLRewriter {
-  on(selector: string, handlers: { element?: (element: { setAttribute(name: string, value: string): void; setInnerContent(value: string): void }) => void }): HTMLRewriter;
+  on(
+    selector: string,
+    handlers: {
+      element?: (element: {
+        setAttribute(name: string, value: string): void;
+        setInnerContent(value: string): void;
+        append(content: string, options?: { html?: boolean }): void;
+      }) => void;
+    }
+  ): HTMLRewriter;
   transform(response: Response): Response;
 }
 
 const MAX_BODY_BYTES = 32 * 1024;
 const RATE_LIMIT_WINDOW_MS = 15 * 60 * 1000;
 const RATE_LIMIT_MAX_REQUESTS = 8;
-const KNOWN_PAGE_PATHS = new Set([
-  '/',
-  '/expertises/',
-  '/marquage-au-sol-industriel/',
-  '/signaletique-industrielle/',
-  '/plans-circulation-industrielle/',
-  '/secteurs/',
-  '/methodologie/',
-  '/a-propos/',
-  '/ressources/',
-  '/faq/',
-  '/contact/',
-  '/mentions-legales/',
-  '/confidentialite/',
-]);
+const KNOWN_PAGE_PATHS = new Set(Object.keys(ROUTE_META));
 
-// Keep the route head metadata available in the first HTML response. The React
-// app still updates it during client-side navigation; this map also covers bots
-// and link unfurlers that do not execute the SPA bundle.
-const SEO_BASE_URL = 'https://rias.hdmd.workers.dev';
-const SEO_META: Record<string, { title: string; description: string; image: string }> = {
-  '/': {
-    title: 'RIAS Concept | Signalisation industrielle et marquage au sol au Maroc',
-    description: 'RIAS Concept accompagne les usines et entrepôts au Maroc : marquage au sol industriel, signalétique professionnelle et plans de circulation.',
-    image: '/images/organisation-industrielle-entrepot-maroc.webp',
-  },
-  '/expertises/': {
-    title: 'Nos expertises en organisation industrielle | RIAS Concept',
-    description: 'Découvrez les trois expertises RIAS Concept : marquage au sol industriel, signalétique professionnelle et plans de circulation pour sites industriels et logistiques.',
-    image: '/images/organisation-industrielle-entrepot-maroc.webp',
-  },
-  '/marquage-au-sol-industriel/': {
-    title: 'Marquage au sol industriel au Maroc | RIAS Concept',
-    description: 'Délimitez allées, zones piétonnes, voies engins, stockages et quais avec une approche adaptée aux contraintes de votre usine ou entrepôt au Maroc.',
-    image: '/images/marquage-au-sol-industriel-entrepot-maroc.webp',
-  },
-  '/signaletique-industrielle/': {
-    title: 'Signalétique industrielle et professionnelle au Maroc | RIAS Concept',
-    description: 'Identifiez vos zones, guidez les déplacements et rendez vos consignes lisibles grâce à une signalétique industrielle cohérente.',
-    image: '/images/signaletique-industrielle-usine-maroc.webp',
-  },
-  '/plans-circulation-industrielle/': {
-    title: 'Plan de circulation usine et entrepôt au Maroc | RIAS Concept',
-    description: 'Analysez les déplacements et structurez les flux piétons et véhicules avec un plan de circulation adapté à votre site industriel ou logistique.',
-    image: '/images/plan-circulation-entrepot-logistique.webp',
-  },
-  '/secteurs/': {
-    title: 'Secteurs ciblés pour l’organisation industrielle | RIAS Concept',
-    description: 'Découvrez les besoins d’organisation visuelle par type d’environnement : industrie, logistique, automobile, agroalimentaire, pharmaceutique et bâtiments professionnels.',
-    image: '/images/cheminement-pieton-zone-industrielle.webp',
-  },
-  '/methodologie/': {
-    title: 'Notre méthode d’organisation industrielle | RIAS Concept',
-    description: 'Une démarche structurée en quatre étapes : comprendre le site, structurer la réponse, déployer avec précision et vérifier la lisibilité.',
-    image: '/images/etude-organisation-flux-industriels.webp',
-  },
-  '/a-propos/': {
-    title: 'À propos de RIAS Concept | Organisation industrielle à Casablanca',
-    description: 'RIAS Concept, SARL créée en 2014 à Casablanca, accompagne les entreprises dans le marquage au sol industriel, la signalétique et l’organisation des flux.',
-    image: '/images/etude-organisation-flux-industriels.webp',
-  },
-  '/ressources/': {
-    title: 'Ressources et guides en organisation industrielle | RIAS Concept',
-    description: 'Guides pratiques pour structurer vos allées d’entrepôt, concevoir une signalétique lisible et organiser la séparation des flux piétons et engins.',
-    image: '/images/plan-circulation-entrepot-logistique.webp',
-  },
-  '/faq/': {
-    title: 'Questions fréquentes (FAQ) | RIAS Concept',
-    description: 'Réponses claires aux questions fréquentes sur le marquage au sol industriel, la signalétique professionnelle, les plans de circulation et la demande de devis.',
-    image: '/images/organisation-industrielle-entrepot-maroc.webp',
-  },
-  '/contact/': {
-    title: 'Contact et demande d’étude de site | RIAS Concept',
-    description: 'Contactez RIAS Concept à Casablanca par téléphone, e-mail, WhatsApp ou via le formulaire pour étudier votre projet de marquage au sol ou signalétique.',
-    image: '/images/organisation-industrielle-entrepot-maroc.webp',
-  },
-  '/mentions-legales/': {
-    title: 'Mentions légales | RIAS Concept',
-    description: 'Mentions légales relatives à l’éditeur RIAS Concept SARL et à l’hébergement du site.',
-    image: '/images/organisation-industrielle-entrepot-maroc.webp',
-  },
-  '/confidentialite/': {
-    title: 'Politique de confidentialité | RIAS Concept',
-    description: 'Informations sur le traitement des données personnelles lors de la consultation du site ou d’une prise de contact avec RIAS Concept.',
-    image: '/images/organisation-industrielle-entrepot-maroc.webp',
-  },
+const STATIC_REDIRECTS: Record<string, string> = {
+  '/sitemap-index.xml': '/sitemap.xml',
+  '/sitemap-0.xml': '/sitemap.xml',
 };
+
+function getLegacyRedirect(pathname: string): string | null {
+  const lower = pathname.toLowerCase();
+  const withTrailing = lower === '/' ? '/' : lower.endsWith('/') ? lower : `${lower}/`;
+  return ROUTE_ALIASES[lower] || ROUTE_ALIASES[withTrailing] || STATIC_REDIRECTS[lower] || STATIC_REDIRECTS[withTrailing] || null;
+}
+
+function organizationSchema(siteUrl: string): Record<string, unknown> {
+  return {
+    '@type': 'Organization',
+    '@id': `${siteUrl}/#organization`,
+    name: COMPANY.brandName,
+    legalName: `${COMPANY.brandName} ${COMPANY.legalForm}`,
+    url: `${siteUrl}/`,
+    foundingDate: String(COMPANY.foundedYear),
+    email: COMPANY.email,
+    telephone: COMPANY.phoneE164,
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: 'Lotissement El Azhar, partie 1-4, rue 3, n°150, 2e étage, appartement n°3, Hay Sidi Moumen',
+      postalCode: '20400',
+      addressLocality: 'Casablanca',
+      addressCountry: 'MA',
+    },
+    areaServed: { '@type': 'AdministrativeArea', name: 'Casablanca-Settat' },
+  };
+}
+
+function getRouteJsonLd(path: string, canonical: string, siteUrl: string): Record<string, unknown>[] {
+  const meta = ROUTE_META[path as keyof typeof ROUTE_META];
+  if (!meta) return [];
+
+  const organization = organizationSchema(siteUrl);
+  const graph: Record<string, unknown>[] = [
+    organization,
+    {
+      '@type': 'WebSite',
+      '@id': `${siteUrl}/#website`,
+      url: `${siteUrl}/`,
+      name: COMPANY.brandName,
+      inLanguage: 'fr-MA',
+      publisher: { '@id': `${siteUrl}/#organization` },
+    },
+    {
+      '@type': 'WebPage',
+      '@id': `${canonical}#webpage`,
+      url: canonical,
+      name: meta.title,
+      description: meta.description,
+      inLanguage: 'fr-MA',
+      isPartOf: { '@id': `${siteUrl}/#website` },
+    },
+  ];
+
+  if (path !== '/') {
+    const isService =
+      path === '/marquage-au-sol-industriel/' ||
+      path === '/signaletique-industrielle/' ||
+      path === '/plans-circulation-industrielle/';
+    const isResourceArticle = path.startsWith('/ressources/') && path !== '/ressources/';
+    const items = [
+      { '@type': 'ListItem', position: 1, name: 'Accueil', item: `${siteUrl}/` },
+      ...(isService
+        ? [
+            { '@type': 'ListItem', position: 2, name: 'Expertises', item: `${siteUrl}/expertises/` },
+            { '@type': 'ListItem', position: 3, name: meta.breadcrumbLabel, item: canonical },
+          ]
+        : isResourceArticle
+          ? [
+              { '@type': 'ListItem', position: 2, name: 'Ressources', item: `${siteUrl}/ressources/` },
+              { '@type': 'ListItem', position: 3, name: meta.breadcrumbLabel, item: canonical },
+            ]
+        : [{ '@type': 'ListItem', position: 2, name: meta.breadcrumbLabel, item: canonical }]),
+    ];
+    graph.push({ '@type': 'BreadcrumbList', itemListElement: items });
+  }
+
+  if (path === '/contact/') {
+    graph.push({
+      '@type': 'ContactPage',
+      name: meta.title,
+      url: canonical,
+      mainEntity: { '@id': `${siteUrl}/#organization` },
+    });
+  }
+
+  if (
+    path === '/marquage-au-sol-industriel/' ||
+    path === '/signaletique-industrielle/' ||
+    path === '/plans-circulation-industrielle/'
+  ) {
+    graph.push({
+      '@type': 'Service',
+      name: meta.h1,
+      description: meta.description,
+      url: canonical,
+      provider: { '@id': `${siteUrl}/#organization` },
+      areaServed: { '@type': 'AdministrativeArea', name: 'Casablanca-Settat' },
+      serviceType: meta.primaryKeyword,
+    });
+    const serviceId =
+      path === '/marquage-au-sol-industriel/'
+        ? 'marquage'
+        : path === '/signaletique-industrielle/'
+          ? 'signaletique'
+          : 'plans';
+    graph.push({
+      '@type': 'FAQPage',
+      mainEntity: SERVICE_FAQS[serviceId].map((item) => ({
+        '@type': 'Question',
+        name: item.q,
+        acceptedAnswer: { '@type': 'Answer', text: item.a },
+      })),
+    });
+  }
+
+  if (path === '/faq/') {
+    graph.push({
+      '@type': 'FAQPage',
+      mainEntity: FAQ_GROUPS.flatMap((group) =>
+        group.items.map((item) => ({
+          '@type': 'Question',
+          name: item.q,
+          acceptedAnswer: { '@type': 'Answer', text: item.a },
+        }))
+      ),
+    });
+  }
+
+  const guide = GUIDES.find((item) => item.route === path);
+  if (guide) {
+    graph.push({
+      '@type': 'Article',
+      '@id': `${canonical}#article`,
+      headline: guide.title,
+      description: guide.excerpt,
+      image: [`${siteUrl}${meta.ogImage || '/images/organisation-industrielle-entrepot-maroc.webp'}`],
+      mainEntityOfPage: { '@id': `${canonical}#webpage` },
+      articleSection: guide.category,
+      inLanguage: 'fr-MA',
+      author: { '@id': `${siteUrl}/#organization` },
+      publisher: { '@id': `${siteUrl}/#organization` },
+    });
+  }
+
+  return graph;
+}
 
 function withRouteSeo(response: Response, pathname: string): Response {
   const path = pathname === '/' ? '/' : pathname.endsWith('/') ? pathname : `${pathname}/`;
-  const meta = SEO_META[path];
+  const meta = ROUTE_META[path as keyof typeof ROUTE_META];
   if (!meta || !(response.headers.get('Content-Type') || '').toLowerCase().includes('text/html')) return response;
 
-  const canonical = `${SEO_BASE_URL}${path}`;
-  const image = `${SEO_BASE_URL}${meta.image}`;
+  const canonical = `${DEFAULT_SITE_URL}${path}`;
+  const image = `${DEFAULT_SITE_URL}${meta.ogImage || '/images/organisation-industrielle-entrepot-maroc.webp'}`;
+  const jsonLd = JSON.stringify({
+    '@context': 'https://schema.org',
+    '@graph': getRouteJsonLd(path, canonical, DEFAULT_SITE_URL),
+  }).replace(/</g, '\\u003c');
   const setMeta = (attribute: string, value: string) => ({
     element(element: { setAttribute(name: string, value: string): void }) {
       element.setAttribute(attribute, value);
@@ -137,6 +222,14 @@ function withRouteSeo(response: Response, pathname: string): Response {
     .on('meta[name="twitter:description"]', setMeta('content', meta.description))
     .on('meta[name="twitter:image"]', setMeta('content', image))
     .on('link[rel="canonical"]', setMeta('href', canonical))
+    .on('head', {
+      element(element: { append(content: string, options?: { html?: boolean }): void }) {
+        element.append(
+          `<script id="rias-jsonld" type="application/ld+json">${jsonLd}</script>`,
+          { html: true }
+        );
+      },
+    })
     .transform(response);
 }
 // Best-effort isolate-local rate limiter. Pair with Cloudflare Rate Limiting / Turnstile in production.
@@ -144,6 +237,7 @@ const ipRequests = new Map<string, number[]>();
 
 const ALLOWED_SERVICES = new Set(['marquage', 'signaletique', 'plans', 'global', 'autre']);
 const EMAIL_REGEX = /^[^\s@]{1,64}@[^\s@]{1,190}\.[^\s@]{2,}$/;
+type ContactProvider = 'resend' | 'webhook';
 
 const SECURITY_HEADERS: Record<string, string> = {
   'X-Content-Type-Options': 'nosniff',
@@ -229,6 +323,17 @@ function isSafeWebhookUrl(raw: string): boolean {
   }
 }
 
+function getConfiguredProvider(env: WorkerEnv): ContactProvider | null {
+  const resendKey = (env.RESEND_API_KEY || '').trim();
+  const toEmail = (env.CONTACT_TO_EMAIL || '').trim();
+  const fromEmail = (env.CONTACT_FROM_EMAIL || '').trim();
+  if (resendKey && EMAIL_REGEX.test(toEmail) && EMAIL_REGEX.test(fromEmail)) return 'resend';
+
+  const webhookUrl = (env.LEAD_WEBHOOK_URL || '').trim();
+  if (webhookUrl && isSafeWebhookUrl(webhookUrl)) return 'webhook';
+  return null;
+}
+
 async function deliverLead(
   env: WorkerEnv,
   payload: {
@@ -242,11 +347,14 @@ async function deliverLead(
     message: string;
   }
 ): Promise<{ delivered: boolean; provider?: string; notConfigured?: boolean }> {
+  const provider = getConfiguredProvider(env);
+  if (!provider) return { delivered: false, notConfigured: true };
+
   const resendKey = (env.RESEND_API_KEY || '').trim();
   const toEmail = (env.CONTACT_TO_EMAIL || '').trim();
   const fromEmail = (env.CONTACT_FROM_EMAIL || '').trim();
 
-  if (resendKey && toEmail && fromEmail && EMAIL_REGEX.test(toEmail) && EMAIL_REGEX.test(fromEmail)) {
+  if (provider === 'resend') {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 8000);
     try {
@@ -287,7 +395,7 @@ async function deliverLead(
   }
 
   const webhookUrl = (env.LEAD_WEBHOOK_URL || '').trim();
-  if (webhookUrl && isSafeWebhookUrl(webhookUrl)) {
+  if (provider === 'webhook' && webhookUrl && isSafeWebhookUrl(webhookUrl)) {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 8000);
     try {
@@ -307,7 +415,7 @@ async function deliverLead(
     }
   }
 
-  return { delivered: false, notConfigured: true };
+  return { delivered: false, provider };
 }
 
 export async function handleContactRequest(request: Request, env: WorkerEnv): Promise<Response> {
@@ -530,6 +638,11 @@ export default {
       return Response.redirect(url.toString(), 301);
     }
 
+    if (url.pathname === '/api/contact/health' && request.method === 'GET') {
+      const provider = getConfiguredProvider(env);
+      return jsonResponse({ success: true, configured: Boolean(provider), provider: provider || 'none' }, 200);
+    }
+
     if (url.pathname === '/api/contact' || url.pathname === '/api/contact/') {
       return handleContactRequest(request, env);
     }
@@ -543,6 +656,13 @@ export default {
         },
         404
       );
+    }
+
+    const legacyRedirect = getLegacyRedirect(url.pathname);
+    if (legacyRedirect) {
+      const redirectUrl = new URL(legacyRedirect, url.origin);
+      redirectUrl.search = url.search;
+      return Response.redirect(redirectUrl.toString(), 301);
     }
 
     const assetResponse = await env.ASSETS.fetch(request);

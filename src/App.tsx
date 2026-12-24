@@ -10,7 +10,6 @@ import {
   MapPin,
   MessageCircle,
   Phone,
-  X,
 } from 'lucide-react';
 import {
   COMPANY,
@@ -1145,8 +1144,8 @@ const HomePage: React.FC<{
               {GUIDES.map((guide) => (
                 <a
                   key={guide.id}
-                  href="/ressources/"
-                  onClick={linkTo('/ressources/')}
+                  href={guide.route}
+                  onClick={linkTo(guide.route)}
                   className="group flex flex-col border-b border-[#142737]/15 pb-6 transition-colors hover:border-[#A64A1D]"
                 >
                   <p className="text-xs font-semibold text-[#A64A1D]">{guide.category}</p>
@@ -1633,189 +1632,142 @@ const AboutPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> = ({ 
 
 const ResourcesPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> = ({
   onNavigate,
-}) => {
-  const [activeGuide, setActiveGuide] = useState<GuideArticle | null>(null);
-  const guideDialogRef = useRef<HTMLDivElement>(null);
-  const guideCloseRef = useRef<HTMLButtonElement>(null);
-  const guideTriggerRef = useRef<HTMLElement | null>(null);
+}) => (
+  <>
+    <section className="rias-page-hero py-16 text-[#F7F6F1] sm:py-20">
+      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+        <Breadcrumb
+          tone="dark"
+          onNavigate={onNavigate}
+          items={[{ label: 'Accueil', route: '/' }, { label: 'Ressources' }]}
+        />
+        <h1 className="max-w-3xl font-['Manrope'] text-4xl font-extrabold tracking-tight sm:text-5xl">
+          {ROUTE_META['/ressources/'].h1}
+        </h1>
+        <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#EEECE5]/82">
+          Notes pratiques et grilles de lecture pour préparer la structuration des circulations,
+          du marquage au sol et de la signalétique sur votre site.
+        </p>
+      </div>
+    </section>
 
-  useEffect(() => {
-    if (!activeGuide) return;
-    const trigger = guideTriggerRef.current;
-    guideCloseRef.current?.focus();
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        setActiveGuide(null);
-        return;
-      }
-      if (e.key !== 'Tab') return;
-
-      const focusable = guideDialogRef.current?.querySelectorAll<HTMLElement>(
-        'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
-      );
-      if (!focusable?.length) {
-        e.preventDefault();
-        guideDialogRef.current?.focus();
-        return;
-      }
-
-      const first = focusable[0];
-      const last = focusable[focusable.length - 1];
-      if (e.shiftKey && document.activeElement === first) {
-        e.preventDefault();
-        last.focus();
-      } else if (!e.shiftKey && document.activeElement === last) {
-        e.preventDefault();
-        first.focus();
-      }
-    };
-    window.addEventListener('keydown', onKey);
-    return () => {
-      window.removeEventListener('keydown', onKey);
-      trigger?.focus();
-    };
-  }, [activeGuide]);
-
-  return (
-    <>
-      <section className="rias-page-hero py-16 text-[#F7F6F1] sm:py-20">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          <Breadcrumb
-            tone="dark"
-            onNavigate={onNavigate}
-            items={[{ label: 'Accueil', route: '/' }, { label: 'Ressources' }]}
-          />
-          <h1 className="max-w-3xl font-['Manrope'] text-4xl font-extrabold tracking-tight sm:text-5xl">
-            {ROUTE_META['/ressources/'].h1}
-          </h1>
-          <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#EEECE5]/82">
-            Notes pratiques et grilles de lecture pour préparer la structuration des circulations,
-            du marquage au sol et de la signalétique sur votre site.
-          </p>
-        </div>
-      </section>
-
-      <section className="py-16 sm:py-24">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          <div className="grid gap-8 lg:grid-cols-3">
-            {GUIDES.map((guide) => (
-              <article
-                key={guide.id}
-                className="flex flex-col rounded-2xl border border-[#142737]/12 bg-[#FFFFFF] p-7"
-              >
-                <div className="flex items-center justify-between gap-3 text-xs font-semibold tracking-[0.08em] text-[#A64A1D] uppercase">
-                  <span>{guide.category}</span>
-                  <span className="text-[#142737]/72">{guide.readTime}</span>
-                </div>
-                <h2 className="mt-4 font-['Manrope'] text-xl font-bold leading-snug text-[#142737]">
-                  {guide.title}
-                </h2>
-                <p className="mt-3 flex-1 text-sm leading-relaxed text-[#142737]/78">
-                  {guide.excerpt}
-                </p>
-                <button
-                  type="button"
-                  onClick={(e) => {
-                    guideTriggerRef.current = e.currentTarget;
-                    setActiveGuide(guide);
-                  }}
-                  className="mt-6 inline-flex items-center gap-2 border-t border-[#142737]/10 pt-4 text-sm font-semibold text-[#142737] transition-colors hover:text-[#A64A1D]"
-                >
-                  Lire le guide complet
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </button>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {activeGuide && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="guide-modal-title"
-          ref={guideDialogRef}
-          tabIndex={-1}
-          className="fixed inset-0 z-[80] flex items-center justify-center bg-[#111820]/70 p-4 backdrop-blur-xs"
-          onClick={() => setActiveGuide(null)}
-        >
-          <div
-            className="max-h-[88vh] w-full max-w-2xl overflow-y-auto rounded-2xl bg-[#F7F6F1] p-7 shadow-2xl sm:p-10"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="flex items-start justify-between gap-4">
-              <div>
-                <p className="text-xs font-semibold tracking-[0.12em] text-[#A64A1D] uppercase">
-                  {activeGuide.category}
-                </p>
-                <h2
-                  id="guide-modal-title"
-                  className="mt-2 font-['Manrope'] text-2xl font-bold text-[#142737] sm:text-3xl"
-                >
-                  {activeGuide.title}
-                </h2>
+    <section className="py-16 sm:py-24">
+      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+        <div className="grid gap-8 lg:grid-cols-3">
+          {GUIDES.map((guide) => (
+            <article
+              key={guide.id}
+              className="flex flex-col rounded-2xl border border-[#142737]/12 bg-[#FFFFFF] p-7"
+            >
+              <div className="flex items-center justify-between gap-3 text-xs font-semibold tracking-[0.08em] text-[#A64A1D] uppercase">
+                <span>{guide.category}</span>
+                <span className="text-[#142737]/72">{guide.readTime}</span>
               </div>
-              <button
-                ref={guideCloseRef}
-                type="button"
-                aria-label="Fermer le guide"
-                onClick={() => setActiveGuide(null)}
-                className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#142737]/15 text-[#142737] hover:bg-[#EEECE5]"
-              >
-                <X className="h-5 w-5" aria-hidden="true" />
-              </button>
-            </div>
-
-            <div className="mt-8 space-y-6">
-              {activeGuide.sections.map((section) => (
-                <div key={section.heading}>
-                  <h3 className="font-['Manrope'] text-lg font-bold text-[#142737]">
-                    {section.heading}
-                  </h3>
-                  {section.paragraphs.map((paragraph) => (
-                    <p
-                      key={paragraph}
-                      className="mt-2 text-sm leading-relaxed text-[#142737]/85"
-                    >
-                      {paragraph}
-                    </p>
-                  ))}
-                </div>
-              ))}
-            </div>
-
-            <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-[#142737]/12 pt-6">
+              <h2 className="mt-4 font-['Manrope'] text-xl font-bold leading-snug text-[#142737]">
+                {guide.title}
+              </h2>
+              <p className="mt-3 flex-1 text-sm leading-relaxed text-[#142737]/78">
+                {guide.excerpt}
+              </p>
               <a
-                href={activeGuide.relatedService.route}
+                href={guide.route}
                 onClick={(e) => {
                   e.preventDefault();
-                  const route = activeGuide.relatedService.route;
-                  guideTriggerRef.current = null;
-                  setActiveGuide(null);
-                  onNavigate(route);
+                  onNavigate(guide.route);
                 }}
-                className="inline-flex items-center gap-2 rounded-lg bg-[#142737] px-5 py-2.5 text-sm font-semibold text-[#F7F6F1] hover:bg-[#A64A1D]"
+                className="mt-6 inline-flex items-center gap-2 border-t border-[#142737]/10 pt-4 text-sm font-semibold text-[#142737] transition-colors hover:text-[#A64A1D]"
               >
-                {activeGuide.relatedService.label}
+                Lire le guide complet
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </a>
-              <button
-                type="button"
-                onClick={() => setActiveGuide(null)}
-                className="text-sm font-medium text-[#142737]/75 hover:text-[#142737]"
-              >
-                Fermer
-              </button>
-            </div>
-          </div>
+            </article>
+          ))}
         </div>
-      )}
+      </div>
+    </section>
 
-      <ClosingCTA onNavigate={onNavigate} ctaName="ressources_closing" />
-    </>
-  );
-};
+    <ClosingCTA onNavigate={onNavigate} ctaName="ressources_closing" />
+  </>
+);
+
+const ResourceArticlePage: React.FC<{
+  guide: GuideArticle;
+  onNavigate: (route: CanonicalRoute) => void;
+}> = ({ guide, onNavigate }) => (
+  <>
+    <section className="rias-page-hero py-16 text-[#F7F6F1] sm:py-20">
+      <div className="mx-auto max-w-5xl px-5 sm:px-8">
+        <Breadcrumb
+          tone="dark"
+          onNavigate={onNavigate}
+          items={[
+            { label: 'Accueil', route: '/' },
+            { label: 'Ressources', route: '/ressources/' },
+            { label: guide.title },
+          ]}
+        />
+        <p className="text-xs font-semibold tracking-[0.14em] text-[#D98148] uppercase">
+          {guide.category} · {guide.readTime}
+        </p>
+        <h1 className="mt-4 max-w-4xl font-['Manrope'] text-4xl font-extrabold tracking-tight sm:text-5xl">
+          {guide.title}
+        </h1>
+        <p className="mt-5 max-w-3xl text-base leading-relaxed text-[#EEECE5]/82">
+          {guide.excerpt}
+        </p>
+        <p className="mt-6 text-xs text-[#EEECE5]/65">Par RIAS Concept · Guide éditorial</p>
+      </div>
+    </section>
+
+    <section className="py-16 sm:py-24">
+      <div className="mx-auto grid max-w-5xl gap-12 px-5 sm:px-8 lg:grid-cols-[1fr_280px]">
+        <article className="space-y-10 text-base leading-relaxed text-[#142737]/85">
+          {guide.sections.map((section) => (
+            <section key={section.heading}>
+              <h2 className="font-['Manrope'] text-2xl font-bold text-[#142737]">
+                {section.heading}
+              </h2>
+              {section.paragraphs.map((paragraph) => (
+                <p key={paragraph} className="mt-4">
+                  {paragraph}
+                </p>
+              ))}
+            </section>
+          ))}
+        </article>
+        <aside className="h-fit rounded-2xl border border-[#142737]/12 bg-[#EEECE5]/60 p-6">
+          <p className="text-xs font-semibold tracking-[0.12em] text-[#A64A1D] uppercase">
+            À approfondir
+          </p>
+          <a
+            href={guide.relatedService.route}
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate(guide.relatedService.route);
+            }}
+            className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-[#142737] hover:text-[#A64A1D]"
+          >
+            {guide.relatedService.label}
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </a>
+          <a
+            href="/ressources/"
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate('/ressources/');
+            }}
+            className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-[#142737]/75 hover:text-[#A64A1D]"
+          >
+            Toutes les ressources
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </a>
+        </aside>
+      </div>
+    </section>
+
+    <ClosingCTA onNavigate={onNavigate} ctaName={`resource_${guide.id}_closing`} />
+  </>
+);
 
 const FaqPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> = ({ onNavigate }) => (
   <>
@@ -2224,6 +2176,12 @@ export default function App() {
         return <AboutPage onNavigate={navigate} />;
       case '/ressources/':
         return <ResourcesPage onNavigate={navigate} />;
+      case '/ressources/organiser-allees-entrepot/':
+        return <ResourceArticlePage guide={GUIDES[0]} onNavigate={navigate} />;
+      case '/ressources/signaletique-site-industriel/':
+        return <ResourceArticlePage guide={GUIDES[1]} onNavigate={navigate} />;
+      case '/ressources/separer-flux-pietons-engins/':
+        return <ResourceArticlePage guide={GUIDES[2]} onNavigate={navigate} />;
       case '/faq/':
         return <FaqPage onNavigate={navigate} />;
       case '/contact/':

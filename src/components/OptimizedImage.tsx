@@ -9,6 +9,7 @@ interface OptimizedImageProps {
   showCaption?: boolean;
   aspectClass?: string;
   captionTone?: 'light' | 'dark';
+  sizes?: string;
 }
 
 export const OptimizedImage: React.FC<OptimizedImageProps> = ({
@@ -19,6 +20,7 @@ export const OptimizedImage: React.FC<OptimizedImageProps> = ({
   showCaption = true,
   aspectClass = 'aspect-[16/9]',
   captionTone = 'light',
+  sizes = '(min-width: 1024px) 50vw, 100vw',
 }) => {
   const [failed, setFailed] = useState(false);
 
@@ -30,6 +32,8 @@ export const OptimizedImage: React.FC<OptimizedImageProps> = ({
         {!failed ? (
           <img
             src={asset.src}
+            srcSet={asset.srcSet}
+            sizes={sizes}
             width={asset.width}
             height={asset.height}
             alt={asset.alt}

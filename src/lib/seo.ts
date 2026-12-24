@@ -1,4 +1,4 @@
-import { COMPANY, CanonicalRoute, ROUTE_META, SERVICES, SITE_URL } from '../data/site';
+import { COMPANY, CanonicalRoute, FAQ_GROUPS, GUIDES, ROUTE_META, SERVICES, SERVICE_FAQS, SITE_URL } from '../data/site';
 
 function upsertMeta(selector: string, attrs: Record<string, string>): void {
   let el = document.head.querySelector(selector);
@@ -106,6 +106,15 @@ export function applySEO(route: CanonicalRoute | null): void {
       inLanguage: 'fr-MA',
       publisher: { '@id': `${SITE_URL}/#organization` },
     },
+    {
+      '@type': 'WebPage',
+      '@id': `${canonicalUrl}#webpage`,
+      url: canonicalUrl,
+      name: meta.title,
+      description: meta.description,
+      inLanguage: 'fr-MA',
+      isPartOf: { '@id': `${SITE_URL}/#website` },
+    },
   ];
 
   // Breadcrumbs for non-home pages
@@ -119,6 +128,9 @@ export function applySEO(route: CanonicalRoute | null): void {
       route === '/plans-circulation-industrielle/';
     if (isService) {
       items.push({ '@type': 'ListItem', position: 2, name: 'Expertises', item: `${SITE_URL}/expertises/` });
+      items.push({ '@type': 'ListItem', position: 3, name: meta.breadcrumbLabel, item: canonicalUrl });
+    } else if (route.startsWith('/ressources/') && route !== '/ressources/') {
+      items.push({ '@type': 'ListItem', position: 2, name: 'Ressources', item: `${SITE_URL}/ressources/` });
       items.push({ '@type': 'ListItem', position: 3, name: meta.breadcrumbLabel, item: canonicalUrl });
     } else {
       items.push({ '@type': 'ListItem', position: 2, name: meta.breadcrumbLabel, item: canonicalUrl });
@@ -146,6 +158,43 @@ export function applySEO(route: CanonicalRoute | null): void {
       provider: { '@id': `${SITE_URL}/#organization` },
       areaServed: { '@type': 'AdministrativeArea', name: 'Casablanca-Settat' },
       serviceType: matchedService.shortTitle,
+    });
+    graph.push({
+      '@type': 'FAQPage',
+      mainEntity: SERVICE_FAQS[matchedService.id].map((item) => ({
+        '@type': 'Question',
+        name: item.q,
+        acceptedAnswer: { '@type': 'Answer', text: item.a },
+      })),
+    });
+  }
+
+  if (route === '/faq/') {
+    graph.push({
+      '@type': 'FAQPage',
+      mainEntity: FAQ_GROUPS.flatMap((group) =>
+        group.items.map((item) => ({
+          '@type': 'Question',
+          name: item.q,
+          acceptedAnswer: { '@type': 'Answer', text: item.a },
+        }))
+      ),
+    });
+  }
+
+  const guide = GUIDES.find((item) => item.route === route);
+  if (guide) {
+    graph.push({
+      '@type': 'Article',
+      '@id': `${canonicalUrl}#article`,
+      headline: guide.title,
+      description: guide.excerpt,
+      image: [`${SITE_URL}${meta.ogImage || '/images/organisation-industrielle-entrepot-maroc.webp'}`],
+      mainEntityOfPage: { '@id': `${canonicalUrl}#webpage` },
+      articleSection: guide.category,
+      inLanguage: 'fr-MA',
+      author: { '@id': `${SITE_URL}/#organization` },
+      publisher: { '@id': `${SITE_URL}/#organization` },
     });
   }
 

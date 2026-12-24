@@ -1,49 +1,18 @@
-export type CanonicalRoute =
-  | '/'
-  | '/expertises/'
-  | '/marquage-au-sol-industriel/'
-  | '/signaletique-industrielle/'
-  | '/plans-circulation-industrielle/'
-  | '/secteurs/'
-  | '/methodologie/'
-  | '/a-propos/'
-  | '/ressources/'
-  | '/faq/'
-  | '/contact/'
-  | '/mentions-legales/'
-  | '/confidentialite/';
+import { ROUTE_ALIASES, type CanonicalRoute } from './routes';
+import { SERVICE_FAQS } from './faq';
+import { DEFAULT_SITE_URL, ROUTE_META } from './seo-meta';
 
-export const SITE_URL = (import.meta.env.VITE_SITE_URL || 'https://rias.hdmd.workers.dev').replace(/\/+$/, '');
+export { ROUTE_ALIASES, type CanonicalRoute } from './routes';
+export { COMPANY } from './company';
+export { FAQ_GROUPS, SERVICE_FAQS } from './faq';
+export { GUIDES, type GuideArticle } from './guides';
+export { DEFAULT_SITE_URL, ROUTE_META, type RouteMeta } from './seo-meta';
 
-/**
- * Verified company information extracted from the live production site
- * https://rias.hdmd.workers.dev/ (/mentions-legales/, /politique-confidentialite/, /a-propos/, /contact/)
- * Fields marked as pending must be confirmed by the owner before final commercial launch.
- */
-export const COMPANY = {
-  brandName: 'RIAS Concept',
-  legalForm: 'SARL',
-  foundedYear: 2014,
-  shareCapital: '100 000 DH',
-  rc: 'n° 307127 – Casablanca',
-  ice: '000083604000076',
-  address: 'Lotissement El Azhar, partie 1-4, rue 3, n°150, 2e étage, appartement n°3, Hay Sidi Moumen, 20400 Casablanca, Maroc',
-  publicationDirector: 'J.mellal',
-  email: 'riasconceptmaroc@gmail.com',
-  phoneDisplay: '06 68 80 20 96',
-  phoneHref: 'tel:+212668802096',
-  phoneE164: '+212668802096',
-  whatsappHref: 'https://wa.me/212668802096',
-  serviceArea: 'Casablanca-Settat et régions voisines, Maroc',
-  hostingProvider: 'Cloudflare, Inc.',
-  hostingAddress: '101 Townsend Street, San Francisco, CA 94107, États-Unis',
-  hostingWebsite: 'https://www.cloudflare.com',
-  signature: 'L’organisation industrielle rendue visible.',
-  secondaryTagline: 'Des espaces plus clairs. Des flux mieux structurés.',
-};
+export const SITE_URL = (import.meta.env.VITE_SITE_URL || DEFAULT_SITE_URL).replace(/\/+$/, '');
 
 export interface ImageAsset {
   src: string;
+  srcSet: string;
   width: number;
   height: number;
   alt: string;
@@ -51,9 +20,13 @@ export interface ImageAsset {
   isIllustration: true;
 }
 
+const responsiveSrcSet = (src: string, width: number): string =>
+  `${src.replace(/\.webp$/, '-640.webp')} 640w, ${src.replace(/\.webp$/, '-960.webp')} 960w, ${src} ${width}w`;
+
 export const IMAGES: Record<'hero' | 'marquage' | 'signaletique' | 'plans' | 'secteurs' | 'methodo', ImageAsset> = {
   hero: {
     src: '/images/organisation-industrielle-entrepot-maroc.webp',
+    srcSet: responsiveSrcSet('/images/organisation-industrielle-entrepot-maroc.webp', 1376),
     width: 1376,
     height: 768,
     alt: 'Illustration d’un entrepôt logistique moderne avec allées de circulation et marquage au sol jaune structuré',
@@ -62,6 +35,7 @@ export const IMAGES: Record<'hero' | 'marquage' | 'signaletique' | 'plans' | 'se
   },
   marquage: {
     src: '/images/marquage-au-sol-industriel-entrepot-maroc.webp',
+    srcSet: responsiveSrcSet('/images/marquage-au-sol-industriel-entrepot-maroc.webp', 1200),
     width: 1200,
     height: 670,
     alt: 'Illustration de marquage au sol industriel jaune délimitant une zone de sécurité sur sol en béton',
@@ -70,6 +44,7 @@ export const IMAGES: Record<'hero' | 'marquage' | 'signaletique' | 'plans' | 'se
   },
   signaletique: {
     src: '/images/signaletique-industrielle-usine-maroc.webp',
+    srcSet: responsiveSrcSet('/images/signaletique-industrielle-usine-maroc.webp', 1200),
     width: 1200,
     height: 670,
     alt: 'Illustration de panneaux de signalétique industrielle et pictogrammes de sécurité dans un entrepôt',
@@ -78,6 +53,7 @@ export const IMAGES: Record<'hero' | 'marquage' | 'signaletique' | 'plans' | 'se
   },
   plans: {
     src: '/images/plan-circulation-entrepot-logistique.webp',
+    srcSet: responsiveSrcSet('/images/plan-circulation-entrepot-logistique.webp', 1200),
     width: 1200,
     height: 670,
     alt: 'Illustration d’un plan de circulation industriel annoté sur un bureau d’ingénierie',
@@ -86,6 +62,7 @@ export const IMAGES: Record<'hero' | 'marquage' | 'signaletique' | 'plans' | 'se
   },
   secteurs: {
     src: '/images/cheminement-pieton-zone-industrielle.webp',
+    srcSet: responsiveSrcSet('/images/cheminement-pieton-zone-industrielle.webp', 1200),
     width: 1200,
     height: 670,
     alt: 'Illustration d’une unité de production industrielle avec cheminements piétons et allées identifiées',
@@ -94,222 +71,13 @@ export const IMAGES: Record<'hero' | 'marquage' | 'signaletique' | 'plans' | 'se
   },
   methodo: {
     src: '/images/etude-organisation-flux-industriels.webp',
+    srcSet: responsiveSrcSet('/images/etude-organisation-flux-industriels.webp', 1200),
     width: 1200,
     height: 670,
     alt: 'Illustration d’une revue de plan d’implantation industriel en entrepôt',
     caption: 'Illustration visuelle — Analyse des flux et validation du zonage sur site',
     isIllustration: true,
   },
-};
-
-export interface RouteMeta {
-  title: string;
-  description: string;
-  h1: string;
-  primaryKeyword: string;
-  secondaryKeywords: string[];
-  breadcrumbLabel: string;
-  indexable: boolean;
-  pageType: 'home' | 'hub' | 'service' | 'editorial' | 'conversion' | 'legal' | 'error';
-  ogImage?: string;
-}
-
-export const ROUTE_META: Record<CanonicalRoute, RouteMeta> = {
-  '/': {
-    title: 'RIAS Concept | Signalisation industrielle et marquage au sol au Maroc',
-    description:
-      'RIAS Concept accompagne les usines et entrepôts au Maroc : marquage au sol industriel, signalétique professionnelle et plans de circulation.',
-    h1: 'Des espaces plus clairs. Des flux mieux structurés.',
-    primaryKeyword: 'organisation visuelle industrielle Maroc',
-    secondaryKeywords: ['signalétique industrielle Maroc', 'plan de circulation usine', 'organisation des flux industriels'],
-    breadcrumbLabel: 'Accueil',
-    indexable: true,
-    pageType: 'home',
-    ogImage: IMAGES.hero.src,
-  },
-  '/expertises/': {
-    title: 'Nos expertises en organisation industrielle | RIAS Concept',
-    description:
-      'Découvrez les trois expertises RIAS Concept : marquage au sol industriel, signalétique professionnelle et plans de circulation pour sites industriels et logistiques.',
-    h1: 'Nos expertises en organisation industrielle',
-    primaryKeyword: 'organisation industrielle Maroc',
-    secondaryKeywords: ['marquage au sol industriel', 'signalétique professionnelle', 'plans de circulation'],
-    breadcrumbLabel: 'Expertises',
-    indexable: true,
-    pageType: 'hub',
-    ogImage: IMAGES.hero.src,
-  },
-  '/marquage-au-sol-industriel/': {
-    title: 'Marquage au sol industriel au Maroc | RIAS Concept',
-    description:
-      'Délimitez allées, zones piétonnes, voies engins, stockages et quais avec une approche adaptée aux contraintes de votre usine ou entrepôt au Maroc.',
-    h1: 'Marquage au sol industriel et entrepôt au Maroc',
-    primaryKeyword: 'marquage au sol industriel Maroc',
-    secondaryKeywords: ['marquage au sol entrepôt', 'marquage zones piétonnes', 'marquage zones de stockage', 'marquage entrepôt Casablanca'],
-    breadcrumbLabel: 'Marquage au sol industriel',
-    indexable: true,
-    pageType: 'service',
-    ogImage: IMAGES.marquage.src,
-  },
-  '/signaletique-industrielle/': {
-    title: 'Signalétique industrielle et professionnelle au Maroc | RIAS Concept',
-    description:
-      'Identifiez vos zones, guidez les déplacements et rendez vos consignes lisibles grâce à une signalétique industrielle cohérente.',
-    h1: 'Signalétique industrielle et professionnelle',
-    primaryKeyword: 'signalétique industrielle Maroc',
-    secondaryKeywords: ['signalisation sécurité usine', 'panneaux directionnels entrepôt', 'pictogrammes industriels'],
-    breadcrumbLabel: 'Signalétique industrielle',
-    indexable: true,
-    pageType: 'service',
-    ogImage: IMAGES.signaletique.src,
-  },
-  '/plans-circulation-industrielle/': {
-    title: 'Plan de circulation usine et entrepôt au Maroc | RIAS Concept',
-    description:
-      'Analysez les déplacements et structurez les flux piétons et véhicules avec un plan de circulation adapté à votre site industriel ou logistique.',
-    h1: 'Plans de circulation et organisation des flux',
-    primaryKeyword: 'plan de circulation usine',
-    secondaryKeywords: ['plan de circulation entrepôt', 'organisation des flux industriels', 'séparation flux piétons engins'],
-    breadcrumbLabel: 'Plans de circulation',
-    indexable: true,
-    pageType: 'service',
-    ogImage: IMAGES.plans.src,
-  },
-  '/secteurs/': {
-    title: 'Secteurs ciblés pour l’organisation industrielle | RIAS Concept',
-    description:
-      'Découvrez les besoins d’organisation visuelle par type d’environnement : industrie, logistique, automobile, agroalimentaire, pharmaceutique et bâtiments professionnels.',
-    h1: 'Environnements et secteurs ciblés',
-    primaryKeyword: 'signalisation pour sites industriels Maroc',
-    secondaryKeywords: ['organisation entrepôt logistique', 'marquage sol usine', 'signalétique plateforme distribution'],
-    breadcrumbLabel: 'Secteurs',
-    indexable: true,
-    pageType: 'hub',
-    ogImage: IMAGES.secteurs.src,
-  },
-  '/methodologie/': {
-    title: 'Notre méthode d’organisation industrielle | RIAS Concept',
-    description:
-      'Une démarche structurée en quatre étapes : comprendre le site, structurer la réponse, déployer avec précision et vérifier la lisibilité.',
-    h1: 'Notre méthode d’organisation industrielle',
-    primaryKeyword: 'méthode organisation visuelle industrielle',
-    secondaryKeywords: ['diagnostic circulation usine', 'déploiement marquage industriel'],
-    breadcrumbLabel: 'Méthodologie',
-    indexable: true,
-    pageType: 'hub',
-    ogImage: IMAGES.methodo.src,
-  },
-  '/a-propos/': {
-    title: 'À propos de RIAS Concept | Organisation industrielle à Casablanca',
-    description:
-      'RIAS Concept, SARL créée en 2014 à Casablanca, accompagne les entreprises dans le marquage au sol industriel, la signalétique et l’organisation des flux.',
-    h1: 'À propos de RIAS Concept',
-    primaryKeyword: 'RIAS Concept Casablanca',
-    secondaryKeywords: ['signalisation industrielle Casablanca', 'organisation visuelle entreprise Maroc'],
-    breadcrumbLabel: 'À propos',
-    indexable: true,
-    pageType: 'editorial',
-    ogImage: IMAGES.methodo.src,
-  },
-  '/ressources/': {
-    title: 'Ressources et guides en organisation industrielle | RIAS Concept',
-    description:
-      'Guides pratiques pour structurer vos allées d’entrepôt, concevoir une signalétique lisible et organiser la séparation des flux piétons et engins.',
-    h1: 'Guides et ressources techniques',
-    primaryKeyword: 'guide marquage au sol industriel',
-    secondaryKeywords: ['organiser allées entrepôt', 'séparation piétons chariots', 'signalétique sécurité atelier'],
-    breadcrumbLabel: 'Ressources',
-    indexable: true,
-    pageType: 'editorial',
-    ogImage: IMAGES.plans.src,
-  },
-  '/faq/': {
-    title: 'Questions fréquentes (FAQ) | RIAS Concept',
-    description:
-      'Réponses claires aux questions fréquentes sur le marquage au sol industriel, la signalétique professionnelle, les plans de circulation et la demande de devis.',
-    h1: 'Questions fréquentes',
-    primaryKeyword: 'FAQ marquage au sol industriel',
-    secondaryKeywords: ['devis signalétique Maroc', 'zone intervention RIAS Concept'],
-    breadcrumbLabel: 'FAQ',
-    indexable: true,
-    pageType: 'editorial',
-  },
-  '/contact/': {
-    title: 'Contact et demande d’étude de site | RIAS Concept',
-    description:
-      'Contactez RIAS Concept à Casablanca par téléphone, e-mail, WhatsApp ou via le formulaire pour étudier votre projet de marquage au sol ou signalétique.',
-    h1: 'Présentez-nous votre besoin industriel',
-    primaryKeyword: 'devis marquage au sol industriel Maroc',
-    secondaryKeywords: ['contact RIAS Concept Casablanca', 'étude plan de circulation'],
-    breadcrumbLabel: 'Contact',
-    indexable: true,
-    pageType: 'conversion',
-  },
-  '/mentions-legales/': {
-    title: 'Mentions légales | RIAS Concept',
-    description: 'Mentions légales relatives à l’éditeur RIAS Concept SARL et à l’hébergement du site.',
-    h1: 'Mentions légales',
-    primaryKeyword: 'mentions légales RIAS Concept',
-    secondaryKeywords: [],
-    breadcrumbLabel: 'Mentions légales',
-    indexable: true,
-    pageType: 'legal',
-  },
-  '/confidentialite/': {
-    title: 'Politique de confidentialité | RIAS Concept',
-    description: 'Informations sur le traitement des données personnelles lors de la consultation du site ou d’une prise de contact avec RIAS Concept.',
-    h1: 'Politique de confidentialité',
-    primaryKeyword: 'politique de confidentialité RIAS Concept',
-    secondaryKeywords: [],
-    breadcrumbLabel: 'Confidentialité',
-    indexable: true,
-    pageType: 'legal',
-  },
-};
-
-export const ROUTE_ALIASES: Record<string, CanonicalRoute> = {
-  '/signaletique-professionnelle': '/signaletique-industrielle/',
-  '/signaletique-professionnelle/': '/signaletique-industrielle/',
-  '/plans-circulation': '/plans-circulation-industrielle/',
-  '/plans-circulation/': '/plans-circulation-industrielle/',
-  '/politique-confidentialite': '/confidentialite/',
-  '/politique-confidentialite/': '/confidentialite/',
-  '/services': '/expertises/',
-  '/services/': '/expertises/',
-  '/services/marquage-sol-industriel': '/marquage-au-sol-industriel/',
-  '/services/marquage-sol-industriel/': '/marquage-au-sol-industriel/',
-  '/services/signalisation-industrielle': '/signaletique-industrielle/',
-  '/services/signalisation-industrielle/': '/signaletique-industrielle/',
-  '/services/panneaux-securite-industrielle': '/signaletique-industrielle/',
-  '/services/panneaux-securite-industrielle/': '/signaletique-industrielle/',
-  '/services/plan-circulation-usine-entrepot': '/plans-circulation-industrielle/',
-  '/services/plan-circulation-usine-entrepot/': '/plans-circulation-industrielle/',
-  '/services/signalisation-entrepot-logistique': '/expertises/',
-  '/services/signalisation-entrepot-logistique/': '/expertises/',
-  '/services/signalisation-parking': '/expertises/',
-  '/services/signalisation-parking/': '/expertises/',
-  '/services/maintenance-marquage-sol': '/marquage-au-sol-industriel/',
-  '/services/maintenance-marquage-sol/': '/marquage-au-sol-industriel/',
-  '/secteurs/batiments-tertiaires': '/secteurs/',
-  '/secteurs/batiments-tertiaires/': '/secteurs/',
-  '/secteurs/industrie': '/secteurs/',
-  '/secteurs/industrie/': '/secteurs/',
-  '/secteurs/logistique-entrepots': '/secteurs/',
-  '/secteurs/logistique-entrepots/': '/secteurs/',
-  '/secteurs/parkings-professionnels': '/secteurs/',
-  '/secteurs/parkings-professionnels/': '/secteurs/',
-  '/blog': '/ressources/',
-  '/blog/': '/ressources/',
-  '/blog/audit-signalisation-industrielle': '/ressources/',
-  '/blog/audit-signalisation-industrielle/': '/ressources/',
-  '/blog/guide-marquage-sol-industriel': '/ressources/',
-  '/blog/guide-marquage-sol-industriel/': '/ressources/',
-  '/blog/organiser-allees-entrepot': '/ressources/',
-  '/blog/organiser-allees-entrepot/': '/ressources/',
-  '/blog/peinture-ou-adhesif-marquage': '/ressources/',
-  '/blog/peinture-ou-adhesif-marquage/': '/ressources/',
-  '/blog/separer-flux-pietons-chariots': '/ressources/',
-  '/blog/separer-flux-pietons-chariots/': '/ressources/',
 };
 
 export function normalizeRoutePath(rawPath: string): { route: CanonicalRoute | null; redirectedFrom?: string } {
@@ -399,16 +167,7 @@ export const SERVICES: ServiceDetail[] = [
       'Identification claire des zones de travail et de stockage.',
       'Appui visuel concret pour la sensibilisation HSE et QHSE.',
     ],
-    faqs: [
-      {
-        q: 'Comment définir le bon type de marquage pour mon entrepôt ?',
-        a: 'Le choix repose sur l’analyse du support existant, de l’intensité du trafic, de l’environnement (intérieur ou extérieur) et des éventuelles évolutions d’implantation prévues. Une visite ou un échange sur plan permet d’orienter la solution.',
-      },
-      {
-        q: 'Le marquage au sol suffit-il pour sécuriser la circulation ?',
-        a: 'Il constitue un pilier essentiel mais gagne à être associé à un plan de circulation cohérent et à une signalétique verticale adaptée aux points de croisement et d’accès.',
-      },
-    ],
+    faqs: SERVICE_FAQS.marquage,
     relatedRoutes: [
       { label: 'Signalétique professionnelle', route: '/signaletique-industrielle/' },
       { label: 'Plans de circulation & flux', route: '/plans-circulation-industrielle/' },
@@ -466,16 +225,7 @@ export const SERVICES: ServiceDetail[] = [
       'Cohérence esthétique et organisationnelle sur l’ensemble des installations.',
       'Complémentarité directe avec le marquage au sol.',
     ],
-    faqs: [
-      {
-        q: 'Faut-il revoir la signalétique en même temps que le marquage au sol ?',
-        a: 'Traiter les deux conjointement garantit la cohérence des repères (couleurs, fléchages, dénominations de zones) et évite les messages contradictoires.',
-      },
-      {
-        q: 'Pouvez-vous intégrer nos codes internes et nos consignes spécifiques ?',
-        a: 'Oui, le contenu des panneaux d’identification et de consignes est structuré à partir des informations et règles validées par vos équipes.',
-      },
-    ],
+    faqs: SERVICE_FAQS.signaletique,
     relatedRoutes: [
       { label: 'Marquage au sol industriel', route: '/marquage-au-sol-industriel/' },
       { label: 'Plans de circulation & flux', route: '/plans-circulation-industrielle/' },
@@ -533,16 +283,7 @@ export const SERVICES: ServiceDetail[] = [
       'Support de travail clair pour les comités HSE, maintenance et logistique.',
       'Base fiable pour déployer un marquage et une signalétique cohérents.',
     ],
-    faqs: [
-      {
-        q: 'Quels éléments faut-il préparer pour initier une étude de circulation ?',
-        a: 'Un plan existant du site (même simple), des photos des zones clés, une indication de la superficie et la liste des flux principaux (piétons, chariots, camions) suffisent pour un premier échange.',
-      },
-      {
-        q: 'Peut-on faire évoluer un plan de circulation existant sans tout refaire ?',
-        a: 'Oui, l’étude permet justement d’identifier les corrections prioritaires à intégrer de manière cohérente avec l’existant et les contraintes de production.',
-      },
-    ],
+    faqs: SERVICE_FAQS.plans,
     relatedRoutes: [
       { label: 'Marquage au sol industriel', route: '/marquage-au-sol-industriel/' },
       { label: 'Signalétique professionnelle', route: '/signaletique-industrielle/' },
@@ -550,7 +291,6 @@ export const SERVICES: ServiceDetail[] = [
     ],
   },
 ];
-
 export const SECTORS = [
   {
     number: '01',
@@ -595,7 +335,6 @@ export const SECTORS = [
       'Orientation des visiteurs et prestataires, organisation des accès et délimitation claire des cheminements piétons et espaces de stationnement.',
   },
 ];
-
 export const METHODOLOGY_STEPS = [
   {
     step: '01',
@@ -635,157 +374,6 @@ export const METHODOLOGY_STEPS = [
       'Vérification de la clarté des parcours et du repérage des zones.',
       'Contrôle de la conformité de l’implantation par rapport au plan validé.',
       'Échanges de réception et recommandations d’entretien adaptées à l’usage.',
-    ],
-  },
-];
-
-export interface GuideArticle {
-  id: string;
-  category: string;
-  readTime: string;
-  title: string;
-  excerpt: string;
-  sections: { heading: string; paragraphs: string[] }[];
-  relatedService: { label: string; route: CanonicalRoute };
-}
-
-export const GUIDES: GuideArticle[] = [
-  {
-    id: 'guide-marquage-entrepot',
-    category: 'Marquage industriel',
-    readTime: 'Guide pratique',
-    title: 'Comment structurer les allées et zones d’un entrepôt ?',
-    excerpt:
-      'Les principes essentiels pour rendre vos circulations, zones de stockage et quais immédiatement lisibles avant de lancer un marquage au sol.',
-    sections: [
-      {
-        heading: 'Partir des usages réels avant de tracer',
-        paragraphs: [
-          'Un marquage au sol efficace traduit une organisation déjà pensée. Avant toute intervention, il convient de cartographier les flux entrants et sortants, les emplacements à forte rotation et les déplacements piétons quotidiens.',
-          'Cette étape évite de figer au sol des habitudes non optimales ou des zones de croisement évitables.',
-        ],
-      },
-      {
-        heading: 'Hiérarchiser les types de zones',
-        paragraphs: [
-          'Une logique visuelle constante facilite la compréhension : allées principales pour les engins, cheminements piétons clairement distincts, zones de stockage délimitées et périmètres sensibles (équipements de secours, zones d’attente) identifiés sans ambiguïté.',
-        ],
-      },
-      {
-        heading: 'Assurer la cohérence avec la signalétique verticale',
-        paragraphs: [
-          'Le marquage horizontal trouve sa pleine efficacité lorsqu’il est relayé par des panneaux visibles à hauteur de regard, notamment aux entrées d’allées, aux intersections et aux quais.',
-        ],
-      },
-    ],
-    relatedService: { label: 'Découvrir le marquage au sol industriel', route: '/marquage-au-sol-industriel/' },
-  },
-  {
-    id: 'guide-signaletique-atelier',
-    category: 'Signalétique',
-    readTime: 'Bonnes pratiques',
-    title: 'Concevoir une signalétique claire pour un site industriel',
-    excerpt:
-      'Comment organiser la hiérarchie de l’information, les pictogrammes et l’orientation pour les équipes internes comme pour les visiteurs.',
-    sections: [
-      {
-        heading: 'Privilégier l’essentiel à chaque point de décision',
-        paragraphs: [
-          'Une signalétique trop dense perd en lisibilité. Chaque panneau doit répondre à une question précise : où aller, quelle zone se trouve devant moi, ou quelle consigne appliquer immédiatement.',
-        ],
-      },
-      {
-        heading: 'Maintenir une charte visuelle homogène',
-        paragraphs: [
-          'Conserver la même logique de couleurs, de pictogrammes et de dénominations entre les bâtiments renforce la compréhension rapide, y compris pour les intervenants occasionnels et les transporteurs.',
-        ],
-      },
-      {
-        heading: 'Valider la visibilité en situation réelle',
-        paragraphs: [
-          'L’emplacement et la hauteur des panneaux doivent tenir compte de l’éclairage, des obstacles éventuels (rayonnages, portes sectionnelles, engins) et des distances de lecture utiles.',
-        ],
-      },
-    ],
-    relatedService: { label: 'Découvrir la signalétique industrielle', route: '/signaletique-industrielle/' },
-  },
-  {
-    id: 'guide-separation-flux',
-    category: 'Organisation des flux',
-    readTime: 'Étude d’organisation',
-    title: 'Séparer les flux piétons et engins de manutention : méthode',
-    excerpt:
-      'Repérer les zones de coactivité, définir des parcours lisibles et construire un plan de circulation exploitable par les équipes.',
-    sections: [
-      {
-        heading: 'Identifier les points de conflit prioritaires',
-        paragraphs: [
-          'Les intersections d’allées, sorties de portes, abords de quais et zones de préparation regroupent la majorité des coactivités. Une observation directe permet de hiérarchiser les zones à traiter en priorité.',
-        ],
-      },
-      {
-        heading: 'Réduire les croisements non indispensables',
-        paragraphs: [
-          'Lorsque la configuration du site le permet, il est préférable de dissocier physiquement ou visuellement les accès piétons des voies dédiées aux chariots et poids lourds, en réservant des traversées clairement identifiées.',
-        ],
-      },
-      {
-        heading: 'Documenter et partager le plan',
-        paragraphs: [
-          'Un plan de circulation à jour devient un support de référence pour l’accueil sécurité, la coordination des travaux et les évolutions futures de l’entrepôt ou de l’usine.',
-        ],
-      },
-    ],
-    relatedService: { label: 'Découvrir les plans de circulation', route: '/plans-circulation-industrielle/' },
-  },
-];
-
-export const FAQ_GROUPS = [
-  {
-    group: 'Services et périmètre',
-    items: [
-      {
-        q: 'Quels sont les services principaux proposés par RIAS Concept ?',
-        a: 'RIAS Concept intervient autour de trois expertises complémentaires : le marquage au sol industriel, la signalétique professionnelle et industrielle, et la conception de plans de circulation et d’organisation des flux.',
-      },
-      {
-        q: 'Intervenez-vous à la fois sur la réflexion en amont et sur la mise en place ?',
-        a: 'Oui. La démarche associe la compréhension des espaces et des flux, la structuration de la réponse visuelle, le déploiement des solutions retenues et la vérification de la lisibilité sur site.',
-      },
-      {
-        q: 'Quels types de sites sont concernés par vos solutions ?',
-        a: 'Nos solutions s’adressent aux environnements professionnels exigeants : usines et ateliers de production, entrepôts logistiques, plateformes de distribution, sites industriels spécialisés et infrastructures techniques.',
-      },
-    ],
-  },
-  {
-    group: 'Territoire et déroulement',
-    items: [
-      {
-        q: 'Quelle est la zone d’intervention de RIAS Concept ?',
-        a: 'RIAS Concept est établie à Casablanca (Hay Sidi Moumen). La zone d’intervention prioritaire couvre Casablanca-Settat et les régions voisines, avec étude au cas par cas pour les projets situés dans d’autres pôles industriels au Maroc.',
-      },
-      {
-        q: 'Quels éléments partager pour préparer un premier échange ou un devis ?',
-        a: 'Indiquez idéalement le type de site (usine, entrepôt, bâtiment professionnel), la ville, le besoin principal, une estimation de surface et, si vous en disposez, un plan d’implantation ou des photos des zones concernées.',
-      },
-      {
-        q: 'Comment se déroule l’étude d’un plan de circulation ?',
-        a: 'L’étude s’appuie sur vos plans et observations terrain afin de recenser les déplacements piétons et véhicules, repérer les zones de croisement et proposer une organisation visuelle cohérente et exploitable.',
-      },
-    ],
-  },
-  {
-    group: 'Contact et suite de projet',
-    items: [
-      {
-        q: 'Quels sont les moyens de contact directs avec RIAS Concept ?',
-        a: `Vous pouvez joindre RIAS Concept par e-mail (${COMPANY.email}), par téléphone (${COMPANY.phoneDisplay}), sur WhatsApp, ou préparer votre demande détaillée depuis la page Contact.`,
-      },
-      {
-        q: 'Les spécifications techniques et délais sont-ils définis à l’avance ?',
-        a: 'Les choix techniques, le phasage et le calendrier dépendent de l’état du support, des surfaces, des contraintes d’exploitation et de la localisation du site. Ils sont précisés dans la proposition commerciale après cadrage.',
-      },
     ],
   },
 ];

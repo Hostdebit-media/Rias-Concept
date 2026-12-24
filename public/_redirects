@@ -1,4 +1,4 @@
-# Redirections permanentes 301 depuis les 19 anciennes URLs Astro non exactes
+# Redirections permanentes 301 depuis les anciennes URLs Astro et blog
 # Les 6 routes exactes (/, /a-propos/, /contact/, /mentions-legales/, /methodologie/, /secteurs/) ne sont pas redirigees.
 
 # Services
@@ -38,16 +38,16 @@
 # Blog & Guides
 /blog/ /ressources/ 301
 /blog /ressources/ 301
-/blog/audit-signalisation-industrielle/ /ressources/ 301
-/blog/audit-signalisation-industrielle /ressources/ 301
-/blog/guide-marquage-sol-industriel/ /ressources/ 301
-/blog/guide-marquage-sol-industriel /ressources/ 301
-/blog/organiser-allees-entrepot/ /ressources/ 301
-/blog/organiser-allees-entrepot /ressources/ 301
-/blog/peinture-ou-adhesif-marquage/ /ressources/ 301
-/blog/peinture-ou-adhesif-marquage /ressources/ 301
-/blog/separer-flux-pietons-chariots/ /ressources/ 301
-/blog/separer-flux-pietons-chariots /ressources/ 301
+/blog/audit-signalisation-industrielle/ /ressources/signaletique-site-industriel/ 301
+/blog/audit-signalisation-industrielle /ressources/signaletique-site-industriel/ 301
+/blog/guide-marquage-sol-industriel/ /ressources/organiser-allees-entrepot/ 301
+/blog/guide-marquage-sol-industriel /ressources/organiser-allees-entrepot/ 301
+/blog/organiser-allees-entrepot/ /ressources/organiser-allees-entrepot/ 301
+/blog/organiser-allees-entrepot /ressources/organiser-allees-entrepot/ 301
+/blog/peinture-ou-adhesif-marquage/ /ressources/organiser-allees-entrepot/ 301
+/blog/peinture-ou-adhesif-marquage /ressources/organiser-allees-entrepot/ 301
+/blog/separer-flux-pietons-chariots/ /ressources/separer-flux-pietons-engins/ 301
+/blog/separer-flux-pietons-chariots /ressources/separer-flux-pietons-engins/ 301
 
 # Confidentialite & anciens sitemaps Astro
 /politique-confidentialite/ /confidentialite/ 301

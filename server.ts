@@ -16,6 +16,7 @@ const ipRequests = new Map<string, number[]>();
 
 const ALLOWED_SERVICES = new Set(['marquage', 'signaletique', 'plans', 'global', 'autre']);
 const EMAIL_REGEX = /^[^\s@]{1,64}@[^\s@]{1,190}\.[^\s@]{2,}$/;
+type ContactProvider = 'resend' | 'webhook';
 
 function normalizeService(raw: string): string {
   const lower = raw.toLowerCase();
@@ -80,6 +81,17 @@ function isSafeWebhookUrl(raw: string): boolean {
   }
 }
 
+function getConfiguredProvider(): ContactProvider | null {
+  const resendKey = (process.env.RESEND_API_KEY || '').trim();
+  const toEmail = (process.env.CONTACT_TO_EMAIL || '').trim();
+  const fromEmail = (process.env.CONTACT_FROM_EMAIL || '').trim();
+  if (resendKey && EMAIL_REGEX.test(toEmail) && EMAIL_REGEX.test(fromEmail)) return 'resend';
+
+  const webhookUrl = (process.env.LEAD_WEBHOOK_URL || '').trim();
+  if (webhookUrl && isSafeWebhookUrl(webhookUrl)) return 'webhook';
+  return null;
+}
+
 async function deliverLead(payload: {
   name: string;
   company: string;
@@ -90,11 +102,14 @@ async function deliverLead(payload: {
   service: string;
   message: string;
 }): Promise<{ delivered: boolean; provider?: string; notConfigured?: boolean }> {
+  const provider = getConfiguredProvider();
+  if (!provider) return { delivered: false, notConfigured: true };
+
   const resendKey = (process.env.RESEND_API_KEY || '').trim();
   const toEmail = (process.env.CONTACT_TO_EMAIL || '').trim();
-  const fromEmail = (process.env.CONTACT_FROM_EMAIL || '').trim() || 'onboarding@resend.dev';
+  const fromEmail = (process.env.CONTACT_FROM_EMAIL || '').trim();
 
-  if (resendKey && toEmail && EMAIL_REGEX.test(toEmail)) {
+  if (provider === 'resend') {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 8000);
     try {
@@ -135,7 +150,7 @@ async function deliverLead(payload: {
   }
 
   const webhookUrl = (process.env.LEAD_WEBHOOK_URL || '').trim();
-  if (webhookUrl && isSafeWebhookUrl(webhookUrl)) {
+  if (provider === 'webhook' && webhookUrl && isSafeWebhookUrl(webhookUrl)) {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 8000);
     try {
@@ -155,7 +170,7 @@ async function deliverLead(payload: {
     }
   }
 
-  return { delivered: false, notConfigured: true };
+  return { delivered: false, provider };
 }
 
 async function startServer() {
@@ -198,6 +213,11 @@ async function startServer() {
       });
     }
     next(err);
+  });
+
+  app.get('/api/contact/health', (_req, res) => {
+    const provider = getConfiguredProvider();
+    return res.status(200).json({ success: true, configured: Boolean(provider), provider: provider || 'none' });
   });
 
   // Non-POST methods on /api/contact return real 405 JSON instead of SPA HTML
