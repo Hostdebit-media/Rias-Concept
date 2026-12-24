@@ -94,8 +94,8 @@ export function applySEO(route: CanonicalRoute | null): void {
         addressCountry: 'MA',
       },
       areaServed: {
-        '@type': 'Country',
-        name: 'Maroc',
+        '@type': 'AdministrativeArea',
+        name: 'Casablanca-Settat',
       },
     },
     {
@@ -126,6 +126,15 @@ export function applySEO(route: CanonicalRoute | null): void {
     graph.push({ '@type': 'BreadcrumbList', itemListElement: items });
   }
 
+  if (route === '/contact/') {
+    graph.push({
+      '@type': 'ContactPage',
+      name: meta.title,
+      url: canonicalUrl,
+      mainEntity: { '@id': `${SITE_URL}/#organization` },
+    });
+  }
+
   // Service schema strictly on service pages
   const matchedService = SERVICES.find((s) => s.route === route);
   if (matchedService) {
@@ -135,7 +144,7 @@ export function applySEO(route: CanonicalRoute | null): void {
       description: matchedService.summary,
       url: canonicalUrl,
       provider: { '@id': `${SITE_URL}/#organization` },
-      areaServed: { '@type': 'Country', name: 'Maroc' },
+      areaServed: { '@type': 'AdministrativeArea', name: 'Casablanca-Settat' },
       serviceType: matchedService.shortTitle,
     });
   }

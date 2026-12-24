@@ -120,7 +120,7 @@ export const ROUTE_META: Record<CanonicalRoute, RouteMeta> = {
     description:
       'RIAS Concept accompagne les usines et entrepôts au Maroc : marquage au sol industriel, signalétique professionnelle et plans de circulation.',
     h1: 'Des espaces plus clairs. Des flux mieux structurés.',
-    primaryKeyword: 'marquage au sol industriel Maroc',
+    primaryKeyword: 'organisation visuelle industrielle Maroc',
     secondaryKeywords: ['signalétique industrielle Maroc', 'plan de circulation usine', 'organisation des flux industriels'],
     breadcrumbLabel: 'Accueil',
     indexable: true,
