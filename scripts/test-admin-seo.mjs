@@ -121,6 +121,6 @@ try {
 } finally {
   globalThis.fetch = originalFetch;
 }
-assert.equal(writes, 5, 'scheduled monitoring should write a run, three checks, and a completion update');
+assert.equal(writes, 6, 'AI failure logging plus scheduled monitoring should write one AI record, one run, three checks, and a completion update');
 
 console.log('Integrated RIAS admin, SEO API, redirects and scheduled monitoring tests passed.');
