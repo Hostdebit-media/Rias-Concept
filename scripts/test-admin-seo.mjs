@@ -37,7 +37,7 @@ assert.doesNotMatch(html, /AI API spend|\$0\.00/);
 assert.match(html, /Prompt Library/);
 assert.match(html, /Integrations/);
 assert.match(html, /Cloudflare Workers AI/);
-assert.doesNotMatch(html, /Google Gemini API|OpenAI API|Anthropic API|Perplexity API|awaiting_api_key/);
+assert.doesNotMatch(html, /Google Gemini API|OpenAI API|Anthropic API|Perplexity API|awaiting_api_key|AI providers|Credentials pending/);
 assert.match(html, /Historical connection changes are not yet stored/);
 assert.match(html, /SEO Intelligence navigation/);
 assert.match(html, /Workspace Settings/);
