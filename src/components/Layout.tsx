@@ -10,7 +10,7 @@ import {
   X,
 } from 'lucide-react';
 import { COMPANY, CanonicalRoute, ROUTE_META, SERVICES } from '../data/site';
-import { isGTMConfigured, setAnalyticsConsent, trackEvent } from '../lib/analytics';
+import { getAnalyticsConsent, initGTMIfConfigured, isGTMConfigured, setAnalyticsConsent, trackEvent } from '../lib/analytics';
 
 interface LayoutProps {
   currentRoute: CanonicalRoute | null;
@@ -87,6 +87,17 @@ export const Layout: React.FC<LayoutProps> = ({ currentRoute, onNavigate, childr
   useEffect(() => {
     setMobileOpen(false);
     setServicesOpen(false);
+
+    // Reinitialize GTM for returning visitors who previously granted consent.
+    // This also records one page_view on initial load and each client-side route change.
+    if (getAnalyticsConsent()) {
+      initGTMIfConfigured();
+      trackEvent('page_view', {
+        page_type: currentRoute ? ROUTE_META[currentRoute].pageType : 'error',
+        page_path: currentRoute || window.location.pathname,
+        lang: 'fr-MA',
+      });
+    }
   }, [currentRoute]);
 
   const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, route: CanonicalRoute) => {

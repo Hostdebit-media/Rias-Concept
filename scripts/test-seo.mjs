@@ -28,7 +28,7 @@ check(sitemapUrls.length === new Set(sitemapUrls.map((url) => url.href)).size, '
 
 for (const url of sitemapUrls) {
   check(url.protocol === 'https:', `Sitemap URL is not HTTPS: ${url.href}`);
-  check(url.hostname === 'rias.hdmd.workers.dev', `Sitemap URL uses an unexpected host: ${url.href}`);
+  check(url.hostname === 'riasconcept.sarl', `Sitemap URL uses an unexpected host: ${url.href}`);
   check(knownRoutes.has(url.pathname), `Sitemap contains a route missing from CanonicalRoute: ${url.pathname}`);
 }
 
@@ -37,15 +37,25 @@ for (const agent of ['OAI-SearchBot', 'GPTBot', 'ChatGPT-User', 'Googlebot', 'Go
   check(robots.includes(`User-agent: ${agent}`), `robots.txt is missing an explicit ${agent} group.`);
 }
 check(robots.includes('Disallow: /api/'), 'robots.txt must keep the API path out of crawler discovery.');
-check(robots.includes('Sitemap: https://rias.hdmd.workers.dev/sitemap.xml'), 'robots.txt must reference the canonical sitemap.');
+check(robots.includes('Sitemap: https://riasconcept.sarl/sitemap.xml'), 'robots.txt must reference the canonical sitemap.');
 
 const html = read('index.html');
 check(html.includes('<html lang="fr-MA">'), 'index.html must declare fr-MA.');
 check(html.includes('rel="canonical"'), 'index.html must include a canonical link.');
 check(html.includes('og:image:alt'), 'index.html must include accessible Open Graph image text.');
+const analytics = read('src/lib/analytics.ts');
+const layout = read('src/components/Layout.tsx');
+check(analytics.includes("GTM-PCM8F7NJ"), 'Analytics module must use the approved GTM container.');
+check(analytics.includes("if (!getAnalyticsConsent()) return;"), 'GTM loader must remain consent-gated.');
+check(analytics.includes("https://www.googletagmanager.com/gtm.js"), 'Analytics module must load the GTM JavaScript loader.');
+check(layout.includes('setAnalyticsConsent(granted)'), 'Shared layout must persist the visitor analytics choice.');
+check(layout.includes('getAnalyticsConsent()'), 'Shared layout must respect saved analytics consent.');
+check(layout.includes('initGTMIfConfigured()'), 'Shared layout must initialize GTM for returning consented visitors.');
+check(layout.includes("trackEvent('page_view'"), 'Shared layout must track page views on initial load and route changes.');
+check(!read('worker/seo-intelligence.ts').includes('GTM-PCM8F7NJ'), 'Admin SEO dashboard must not load the public GTM container.');
 
 const llms = read('public/llms.txt');
-const llmsUrls = [...llms.matchAll(/https:\/\/rias\.hdmd\.workers\.dev(\/[^\s)]+)/gu)].map((match) => match[1]);
+const llmsUrls = [...llms.matchAll(/https:\/\/riasconcept\.sarl(\/[^\s)]+)/gu)].map((match) => match[1]);
 for (const route of llmsUrls) check(knownRoutes.has(route), `llms.txt links to an unknown route: ${route}`);
 
 check(read('src/lib/structured-data.ts').includes("'@id': `${base}/#organization`"), 'Structured data must expose a stable organization @id.');
