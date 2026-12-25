@@ -3,6 +3,12 @@
   "name": "rias",
   "compatibility_date": "2026-12-24",
   "main": "worker/index.ts",
+  "services": [
+    {
+      "binding": "SEO_INTELLIGENCE",
+      "service": "rias-seo-monitor"
+    }
+  ],
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
