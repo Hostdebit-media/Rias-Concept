@@ -32,7 +32,7 @@ for (const route of ['search', 'technical', 'visibility', 'ai-analyst', 'activit
   const response = await worker.fetch(new Request('https://riasconcept.sarl/admin/' + route + '/'), env);
   assert.equal(response.status, 200, 'feature route must render: ' + route);
   const routeHtml = await response.text();
-  assert.match(routeHtml, /data-admin-page/);
+  assert.match(routeHtml, /dataset\.adminPage/);
   assert.match(routeHtml, new RegExp("'\\/admin\\/" + route + "\\/'"));
 }
 const noSlashRoute = await worker.fetch(new Request('https://riasconcept.sarl/admin/search'), env);
