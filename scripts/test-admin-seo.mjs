@@ -35,7 +35,9 @@ assert.match(html, /AI SEO Analyst/);
 assert.match(html, /id="ai-kpi"/);
 assert.doesNotMatch(html, /AI API spend|\$0\.00/);
 assert.match(html, /Prompt Library/);
-assert.match(html, /Integrations/);\nassert.match(html, /Cloudflare Workers AI/);\nassert.doesNotMatch(html, /Google Gemini API|OpenAI API|Anthropic API|Perplexity API|awaiting_api_key/);
+assert.match(html, /Integrations/);
+assert.match(html, /Cloudflare Workers AI/);
+assert.doesNotMatch(html, /Google Gemini API|OpenAI API|Anthropic API|Perplexity API|awaiting_api_key/);
 assert.match(html, /Historical connection changes are not yet stored/);
 assert.match(html, /SEO Intelligence navigation/);
 assert.match(html, /Workspace Settings/);
@@ -76,7 +78,10 @@ const statusBody = await status.json();
 assert.equal(statusBody.service, 'rias-concept-seo-intelligence');
 assert.ok(Array.isArray(statusBody.latest_runs));
 
-const removedProviders = await worker.fetch(new Request('https://riasconcept.sarl/api/admin/seo/geo/providers'), env);\nassert.equal(removedProviders.status, 404);\n\nconst prompts = await worker.fetch(new Request('https://riasconcept.sarl/api/admin/seo/geo/prompts?locale=fr-MA'), env);
+const removedProviders = await worker.fetch(new Request('https://riasconcept.sarl/api/admin/seo/geo/providers'), env);
+assert.equal(removedProviders.status, 404);
+
+const prompts = await worker.fetch(new Request('https://riasconcept.sarl/api/admin/seo/geo/prompts?locale=fr-MA'), env);
 assert.equal(prompts.status, 200);
 assert.equal((await prompts.json()).prompts.length, 1);
 
