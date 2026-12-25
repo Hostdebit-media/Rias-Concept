@@ -20,6 +20,17 @@ const CONSENT_STORAGE_KEY = 'rias_analytics_consent';
 const firedOnceKeys = new Set<string>();
 let gtmInjected = false;
 
+// Public GTM container ID; Vite env can override it per environment.
+const DEFAULT_GTM_ID = 'GTM-PCM8F7NJ';
+
+function getGTMId(): string {
+  return (import.meta.env.VITE_GTM_ID || DEFAULT_GTM_ID).trim();
+}
+
+export function isGTMConfigured(): boolean {
+  return /^GTM-[A-Z0-9]+$/.test(getGTMId());
+}
+
 export function getAnalyticsConsent(): boolean {
   try {
     return window.localStorage.getItem(CONSENT_STORAGE_KEY) === 'granted';
@@ -40,8 +51,8 @@ export function setAnalyticsConsent(granted: boolean): void {
 }
 
 export function initGTMIfConfigured(): void {
-  const gtmId = (import.meta.env.VITE_GTM_ID || '').trim();
-  if (!gtmId || !/^GTM-[A-Z0-9]+$/.test(gtmId) || gtmInjected) return;
+  const gtmId = getGTMId();
+  if (!isGTMConfigured() || gtmInjected) return;
   if (!getAnalyticsConsent()) return;
 
   window.dataLayer = window.dataLayer || [];
