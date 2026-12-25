@@ -28,6 +28,16 @@ assert.equal(home.status, 200);
 assert.match(home.headers.get('cache-control'), /no-store/);
 assert.match(home.headers.get('x-robots-tag'), /noindex/);
 const html = await home.text();
+for (const route of ['search', 'technical', 'visibility', 'ai-analyst', 'activity', 'integrations', 'prompts']) {
+  const response = await worker.fetch(new Request('https://riasconcept.sarl/admin/' + route + '/'), env);
+  assert.equal(response.status, 200, 'feature route must render: ' + route);
+  const routeHtml = await response.text();
+  assert.match(routeHtml, /data-admin-page/);
+  assert.match(routeHtml, new RegExp("'\\/admin\\/" + route + "\\/'"));
+}
+const noSlashRoute = await worker.fetch(new Request('https://riasconcept.sarl/admin/search'), env);
+assert.equal(noSlashRoute.status, 301);
+assert.equal(new URL(noSlashRoute.headers.get('location')).pathname, '/admin/search/');
 assert.match(html, /SEO Intelligence/);
 assert.match(html, /id="ai-analyst"/);
 assert.match(html, /href="\/admin\/ai-analyst\//);
