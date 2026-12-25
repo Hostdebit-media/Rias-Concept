@@ -33,7 +33,7 @@ assert.doesNotMatch(html, /href=["']\/admin\/seo-intelligence/);
 const status = await worker.fetch(new Request('https://rias.hdmd.workers.dev/api/admin/seo/status'), env);
 assert.equal(status.status, 200);
 const statusBody = await status.json();
-assert.equal(statusBody.service, 'rias-seo-monitor');
+assert.equal(statusBody.service, 'rias-concept-seo-intelligence');
 assert.ok(Array.isArray(statusBody.latest_runs));
 
 const prompts = await worker.fetch(new Request('https://rias.hdmd.workers.dev/api/admin/seo/geo/prompts?locale=fr-MA'), env);
