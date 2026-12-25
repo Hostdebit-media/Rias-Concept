@@ -505,12 +505,13 @@ const ADMIN_HEADERS: Record<string, string> = {
   'Content-Security-Policy': "default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
 };
 
-async function adminDashboardResponse(env: WorkerEnv): Promise<Response> {
+async function adminDashboardResponse(env: WorkerEnv, pathname = '/admin/'): Promise<Response> {
   if (!env.SEO_DB) {
     return jsonResponse({ success: false, code: 'SEO_DATABASE_UNAVAILABLE', error: 'Le stockage SEO Intelligence est indisponible.' }, 503);
   }
   const seoEnv = { ...env, DB: env.SEO_DB, SITE_URL: env.SEO_SITE_URL || 'https://riasconcept.sarl' };
-  const upstream = await handleSeoRequest(new Request('https://seo.internal/'), seoEnv);
+  const internalPath = pathname.slice('/admin'.length).replace(/\/$/, '') || '/';
+  const upstream = await handleSeoRequest(new Request(new URL(internalPath, 'https://seo.internal')), seoEnv);
   if (!upstream.ok) return jsonResponse({ success: false, code: 'SEO_DASHBOARD_UNAVAILABLE', error: 'Le tableau de bord SEO est temporairement indisponible.' }, 502);
   let html = await upstream.text();
   html = html.replace(/(['"])\/api\//g, '$1/api/admin/seo/');
@@ -549,9 +550,15 @@ export default {
 
     if (url.pathname === '/admin/ai' || url.pathname === '/admin/ai/') return Response.redirect(new URL('/admin/#ai-analyst', url.origin).toString(), 301);
     if (url.pathname === '/admin') return Response.redirect(new URL('/admin/', url.origin).toString(), 301);
-    if (url.pathname === '/admin/' || url.pathname === '/admin/seo-intelligence' || url.pathname === '/admin/seo-intelligence/') {
-      if (url.pathname !== '/admin/') return Response.redirect(new URL('/admin/', url.origin).toString(), 301);
-      return adminDashboardResponse(env);
+    const adminFeatureMatch = url.pathname.match(/^\/admin\/(search|technical|visibility|ai-analyst|activity|integrations|prompts)(\/)?$/);
+    if (url.pathname === '/admin/' || url.pathname === '/admin/seo-intelligence' || url.pathname === '/admin/seo-intelligence/' || adminFeatureMatch) {
+      if (url.pathname === '/admin/seo-intelligence' || url.pathname === '/admin/seo-intelligence/') {
+        return Response.redirect(new URL('/admin/', url.origin).toString(), 301);
+      }
+      if (adminFeatureMatch && !adminFeatureMatch[2]) {
+        return Response.redirect(new URL(url.pathname + '/', url.origin).toString(), 301);
+      }
+      return adminDashboardResponse(env, url.pathname);
     }
     if (url.pathname.startsWith('/api/admin/seo/ai/')) return handleAiSeoRequest(request, url, env);
     if (url.pathname.startsWith('/api/admin/seo/')) return handleAdminSeoApi(request, url, env);
