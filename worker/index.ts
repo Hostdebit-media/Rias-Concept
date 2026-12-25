@@ -601,7 +601,7 @@ export default {
     return withRouteSeo(assetResponse, url.pathname.toLowerCase());
   },
 
-  async scheduled(controller: ScheduledController, env: WorkerEnv): Promise<void> {
+  async scheduled(controller: { cron?: string }, env: WorkerEnv): Promise<void> {
     if (!env.SEO_DB) {
       console.error('SEO Intelligence scheduled run skipped: SEO_DB binding is unavailable.');
       return;

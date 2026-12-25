@@ -3,7 +3,6 @@
   "name": "rias",
   "compatibility_date": "2026-12-24",
   "main": "worker/index.ts",
-  "services": [],
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
