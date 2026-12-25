@@ -548,7 +548,7 @@ export default {
       return Response.redirect(url.toString(), 301);
     }
 
-    if (url.pathname === '/admin/ai' || url.pathname === '/admin/ai/') return Response.redirect(new URL('/admin/#ai-analyst', url.origin).toString(), 301);
+    if (url.pathname === '/admin/ai' || url.pathname === '/admin/ai/') return Response.redirect(new URL('/admin/ai-analyst/', url.origin).toString(), 301);
     if (url.pathname === '/admin') return Response.redirect(new URL('/admin/', url.origin).toString(), 301);
     const adminFeatureMatch = url.pathname.match(/^\/admin\/(search|technical|visibility|ai-analyst|activity|integrations|prompts)(\/)?$/);
     if (url.pathname === '/admin/' || url.pathname === '/admin/seo-intelligence' || url.pathname === '/admin/seo-intelligence/' || adminFeatureMatch) {
