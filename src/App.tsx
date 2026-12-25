@@ -407,7 +407,7 @@ const HomePage: React.FC<{
       <section
         id="accueil"
         aria-labelledby="home-hero-title"
-        className="relative overflow-hidden bg-[#F7F6F1] pb-14 pt-12 sm:pt-16 lg:pb-16 lg:pt-20"
+        className="home-hero relative overflow-hidden bg-[#F7F6F1] pb-14 pt-12 sm:pt-16 lg:pb-16 lg:pt-20"
       >
         <div
           aria-hidden="true"
@@ -1216,7 +1216,7 @@ const ExpertisesPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> 
   onNavigate,
 }) => (
   <>
-    <section className="rias-page-hero py-16 text-[#F7F6F1] sm:py-20">
+    <section className="rias-page-hero page-hero-expertise py-16 text-[#F7F6F1] sm:py-20">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <Breadcrumb
           tone="dark"
@@ -1285,7 +1285,7 @@ const ServicePage: React.FC<{
   onNavigate: (route: CanonicalRoute) => void;
 }> = ({ service, onNavigate }) => (
   <>
-    <section className="rias-page-hero py-16 text-[#F7F6F1] sm:py-20">
+    <section className="rias-page-hero page-hero-service py-16 text-[#F7F6F1] sm:py-20">
       <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 sm:px-8 lg:grid-cols-12">
         <div className="lg:col-span-6">
           <Breadcrumb
@@ -1440,7 +1440,7 @@ const ServicePage: React.FC<{
 
 const SectorsPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> = ({ onNavigate }) => (
   <>
-    <section className="rias-page-hero py-16 text-[#F7F6F1] sm:py-20">
+    <section className="rias-page-hero page-hero-sectors py-16 text-[#F7F6F1] sm:py-20">
       <div className="mx-auto grid max-w-7xl items-center gap-10 px-5 sm:px-8 lg:grid-cols-12">
         <div className="lg:col-span-6">
           <Breadcrumb
@@ -1509,7 +1509,7 @@ const MethodologyPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }>
   onNavigate,
 }) => (
   <>
-    <section className="rias-page-hero py-16 text-[#F7F6F1] sm:py-20">
+    <section className="rias-page-hero page-hero-methodology py-16 text-[#F7F6F1] sm:py-20">
       <div className="mx-auto grid max-w-7xl items-center gap-10 px-5 sm:px-8 lg:grid-cols-12">
         <div className="lg:col-span-6">
           <Breadcrumb
@@ -1587,7 +1587,7 @@ const MethodologyPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }>
 
 const AboutPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> = ({ onNavigate }) => (
   <>
-    <section className="rias-page-hero py-16 text-[#F7F6F1] sm:py-20">
+    <section className="rias-page-hero page-hero-about py-16 text-[#F7F6F1] sm:py-20">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <Breadcrumb
           tone="dark"
@@ -1693,7 +1693,7 @@ const ResourcesPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> =
   onNavigate,
 }) => (
   <>
-    <section className="rias-page-hero py-16 text-[#F7F6F1] sm:py-20">
+    <section className="rias-page-hero page-hero-resources py-16 text-[#F7F6F1] sm:py-20">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <Breadcrumb
           tone="dark"
@@ -1716,8 +1716,11 @@ const ResourcesPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> =
           {GUIDES.map((guide) => (
             <article
               key={guide.id}
-              className="flex flex-col rounded-2xl border border-[#142737]/12 bg-[#FFFFFF] p-7"
+              className="resource-index-card flex flex-col rounded-2xl border border-[#142737]/12 bg-[#FFFFFF] p-7"
             >
+              <div className="resource-index-image mb-6 overflow-hidden rounded-sm">
+                <OptimizedImage asset={IMAGES[guide.imageKey]} aspectClass="aspect-[16/9]" />
+              </div>
               <div className="flex items-center justify-between gap-3 text-xs font-semibold tracking-[0.08em] text-[#A64A1D] uppercase">
                 <span>{guide.category}</span>
                 <span className="text-[#142737]/72">{guide.formatLabel}</span>
@@ -1760,8 +1763,8 @@ const ResourceArticlePage: React.FC<{
 
   return (
     <>
-      <section className="rias-page-hero py-16 text-[#F7F6F1] sm:py-20">
-        <div className="mx-auto max-w-5xl px-5 sm:px-8">
+      <section className="rias-page-hero resource-article-hero text-[#F7F6F1]">
+        <div className="resource-article-hero-inner mx-auto max-w-5xl px-5 sm:px-8">
           <Breadcrumb
             tone="dark"
             onNavigate={onNavigate}
@@ -1771,29 +1774,31 @@ const ResourceArticlePage: React.FC<{
               { label: guide.title },
             ]}
           />
-          <p className="text-xs font-semibold tracking-[0.14em] text-[#D98148] uppercase">
-            {guide.category} · {guide.formatLabel}
+          <p className="resource-article-kicker">
+            {guide.category} <span aria-hidden="true">/</span> {guide.formatLabel}
           </p>
-          <h1 className="mt-4 max-w-4xl font-['Manrope'] text-4xl font-extrabold tracking-tight sm:text-5xl">
+          <h1 className="resource-article-title mt-5">
             {guide.title}
           </h1>
-          <p className="mt-5 max-w-3xl text-base leading-relaxed text-[#EEECE5]/82">
+          <p className="resource-article-deck mt-5">
             {guide.excerpt}
           </p>
-          <p className="mt-6 text-xs text-[#EEECE5]/65">
+          <p className="resource-article-byline mt-7">
             Par RIAS Concept · Mis à jour le {modifiedDate}
           </p>
         </div>
       </section>
 
-      <section className="py-16 sm:py-24">
-        <div className="mx-auto grid max-w-5xl gap-12 px-5 sm:px-8 lg:grid-cols-[1fr_280px]">
-          <article className="space-y-10 text-base leading-relaxed text-[#142737]/85">
-            <OptimizedImage asset={featuredImage} priority aspectClass="aspect-[16/9]" />
+      <section className="resource-article-shell">
+        <div className="resource-article-layout mx-auto grid max-w-5xl gap-12 px-5 sm:px-8 lg:grid-cols-[1fr_280px]">
+          <article className="resource-article-content space-y-10 text-base leading-relaxed text-[#142737]/85">
+            <div className="resource-article-featured">
+              <OptimizedImage asset={featuredImage} priority aspectClass="aspect-[16/9]" />
+            </div>
 
             <section
               aria-labelledby={`${guide.id}-direct-answer`}
-              className="rounded-xl border-l-4 border-[#A64A1D] bg-[#EEECE5]/70 p-5 sm:p-6"
+              className="resource-article-answer rounded-xl border-l-4 border-[#A64A1D] bg-[#EEECE5]/70 p-5 sm:p-6"
             >
               <h2
                 id={`${guide.id}-direct-answer`}
@@ -1804,7 +1809,7 @@ const ResourceArticlePage: React.FC<{
               <p className="mt-3">{guide.directAnswer}</p>
             </section>
 
-            <section aria-labelledby={`${guide.id}-takeaways`}>
+            <section aria-labelledby={`${guide.id}-takeaways`} className="resource-article-takeaways">
               <h2
                 id={`${guide.id}-takeaways`}
                 className="font-['Manrope'] text-2xl font-bold text-[#142737]"
@@ -1820,7 +1825,7 @@ const ResourceArticlePage: React.FC<{
 
             <nav
               aria-labelledby={`${guide.id}-contents`}
-              className="rounded-xl border border-[#142737]/12 bg-[#FFFFFF] p-5"
+              className="resource-article-toc rounded-xl border border-[#142737]/12 bg-[#FFFFFF] p-5"
             >
               <h2
                 id={`${guide.id}-contents`}
@@ -1851,7 +1856,7 @@ const ResourceArticlePage: React.FC<{
             </nav>
 
             {guide.sections.map((section) => (
-              <section id={section.id} key={section.id} className="scroll-mt-28">
+              <section id={section.id} key={section.id} className="resource-article-section scroll-mt-28">
                 <h2 className="font-['Manrope'] text-2xl font-bold text-[#142737]">
                   {section.heading}
                 </h2>
@@ -1920,7 +1925,7 @@ const ResourceArticlePage: React.FC<{
               </section>
             ))}
 
-            <section id={`${guide.id}-faq`} className="scroll-mt-28">
+            <section id={`${guide.id}-faq`} className="resource-article-faq scroll-mt-28">
               <h2 className="font-['Manrope'] text-2xl font-bold text-[#142737]">
                 Quelles questions se posent souvent sur ce sujet ?
               </h2>
@@ -1936,7 +1941,7 @@ const ResourceArticlePage: React.FC<{
               </div>
             </section>
 
-            <section className="border-t-2 border-[#D98148] pt-6">
+            <section className="resource-article-cta border-t-2 border-[#D98148] pt-6">
               <h2 className="font-['Manrope'] text-2xl font-bold text-[#142737]">
                 Quelle est la prochaine étape ?
               </h2>
@@ -1961,7 +1966,7 @@ const ResourceArticlePage: React.FC<{
               </a>
             </section>
           </article>
-          <aside className="h-fit rounded-2xl border border-[#142737]/12 bg-[#EEECE5]/60 p-6">
+          <aside className="resource-article-sidebar h-fit rounded-2xl border border-[#142737]/12 bg-[#EEECE5]/60 p-6">
             <h2 className="text-xs font-semibold tracking-[0.12em] text-[#A64A1D] uppercase">
               Quelles ressources complètent ce guide ?
             </h2>
@@ -2010,7 +2015,7 @@ const ResourceArticlePage: React.FC<{
 
 const FaqPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> = ({ onNavigate }) => (
   <>
-    <section className="rias-page-hero py-16 text-[#F7F6F1] sm:py-20">
+    <section className="rias-page-hero page-hero-faq py-16 text-[#F7F6F1] sm:py-20">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <Breadcrumb
           tone="dark"
@@ -2053,7 +2058,7 @@ const ContactPage: React.FC<{
   onNavigate: (route: CanonicalRoute) => void;
 }> = ({ prefill, onNavigate }) => (
   <>
-    <section className="rias-page-hero py-16 text-[#F7F6F1] sm:py-20">
+    <section className="rias-page-hero page-hero-contact py-16 text-[#F7F6F1] sm:py-20">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <Breadcrumb
           tone="dark"
