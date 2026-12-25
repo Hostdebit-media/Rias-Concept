@@ -3,17 +3,29 @@
   "name": "rias",
   "compatibility_date": "2026-12-24",
   "main": "worker/index.ts",
-  "services": [
-    {
-      "binding": "SEO_INTELLIGENCE",
-      "service": "rias-seo-monitor"
-    }
-  ],
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
     "not_found_handling": "single-page-application",
     "html_handling": "auto-trailing-slash",
-    "run_worker_first": ["/*"]
+    "run_worker_first": [
+      "/*"
+    ]
+  },
+  "d1_databases": [
+    {
+      "binding": "SEO_DB",
+      "database_name": "rias-concept-seo",
+      "database_id": "7d5ba220-1bee-4760-bd46-877067319618",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "vars": {
+    "SEO_SITE_URL": "https://rias.hdmd.workers.dev"
+  },
+  "triggers": {
+    "crons": [
+      "0 8 * * *"
+    ]
   }
 }
