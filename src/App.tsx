@@ -407,7 +407,7 @@ const HomePage: React.FC<{
       <section
         id="accueil"
         aria-labelledby="home-hero-title"
-        className="relative overflow-hidden bg-[#F7F6F1] pb-14 pt-12 sm:pt-16 lg:pb-16 lg:pt-20"
+        className="home-hero relative overflow-hidden bg-[#F7F6F1] pb-14 pt-12 sm:pt-16 lg:pb-16 lg:pt-20"
       >
         <div
           aria-hidden="true"
@@ -1216,7 +1216,7 @@ const ExpertisesPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> 
   onNavigate,
 }) => (
   <>
-    <section className="rias-page-hero py-16 text-[#F7F6F1] sm:py-20">
+    <section className="rias-page-hero page-hero-expertise py-16 text-[#F7F6F1] sm:py-20">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <Breadcrumb
           tone="dark"
@@ -1285,7 +1285,7 @@ const ServicePage: React.FC<{
   onNavigate: (route: CanonicalRoute) => void;
 }> = ({ service, onNavigate }) => (
   <>
-    <section className="rias-page-hero py-16 text-[#F7F6F1] sm:py-20">
+    <section className="rias-page-hero page-hero-service py-16 text-[#F7F6F1] sm:py-20">
       <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 sm:px-8 lg:grid-cols-12">
         <div className="lg:col-span-6">
           <Breadcrumb
@@ -1440,7 +1440,7 @@ const ServicePage: React.FC<{
 
 const SectorsPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> = ({ onNavigate }) => (
   <>
-    <section className="rias-page-hero py-16 text-[#F7F6F1] sm:py-20">
+    <section className="rias-page-hero page-hero-sectors py-16 text-[#F7F6F1] sm:py-20">
       <div className="mx-auto grid max-w-7xl items-center gap-10 px-5 sm:px-8 lg:grid-cols-12">
         <div className="lg:col-span-6">
           <Breadcrumb
@@ -1509,7 +1509,7 @@ const MethodologyPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }>
   onNavigate,
 }) => (
   <>
-    <section className="rias-page-hero py-16 text-[#F7F6F1] sm:py-20">
+    <section className="rias-page-hero page-hero-methodology py-16 text-[#F7F6F1] sm:py-20">
       <div className="mx-auto grid max-w-7xl items-center gap-10 px-5 sm:px-8 lg:grid-cols-12">
         <div className="lg:col-span-6">
           <Breadcrumb
@@ -1587,7 +1587,7 @@ const MethodologyPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }>
 
 const AboutPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> = ({ onNavigate }) => (
   <>
-    <section className="rias-page-hero py-16 text-[#F7F6F1] sm:py-20">
+    <section className="rias-page-hero page-hero-about py-16 text-[#F7F6F1] sm:py-20">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <Breadcrumb
           tone="dark"
@@ -1693,7 +1693,7 @@ const ResourcesPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> =
   onNavigate,
 }) => (
   <>
-    <section className="rias-page-hero py-16 text-[#F7F6F1] sm:py-20">
+    <section className="rias-page-hero page-hero-resources py-16 text-[#F7F6F1] sm:py-20">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <Breadcrumb
           tone="dark"
@@ -2015,7 +2015,7 @@ const ResourceArticlePage: React.FC<{
 
 const FaqPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> = ({ onNavigate }) => (
   <>
-    <section className="rias-page-hero py-16 text-[#F7F6F1] sm:py-20">
+    <section className="rias-page-hero page-hero-faq py-16 text-[#F7F6F1] sm:py-20">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <Breadcrumb
           tone="dark"
@@ -2058,7 +2058,7 @@ const ContactPage: React.FC<{
   onNavigate: (route: CanonicalRoute) => void;
 }> = ({ prefill, onNavigate }) => (
   <>
-    <section className="rias-page-hero py-16 text-[#F7F6F1] sm:py-20">
+    <section className="rias-page-hero page-hero-contact py-16 text-[#F7F6F1] sm:py-20">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <Breadcrumb
           tone="dark"
