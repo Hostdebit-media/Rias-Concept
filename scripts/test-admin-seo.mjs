@@ -29,7 +29,7 @@ const html = await home.text();
 assert.match(html, /SEO Intelligence/);
 assert.match(html, /id="ai-analyst"/);
 assert.match(html, /href="#ai-analyst"/);
-assert.match(html, /AI SEO Analyst/);
+assert.match(html, /AI SEO Analyst/);\nassert.match(html, /id=\\\"ai-kpi\\\"/);\nassert.doesNotMatch(html, /AI API spend|\\$0\\.00/);\nassert.match(html, /Prompt Library/);\nassert.match(html, /Integrations/);\nassert.match(html, /Historical connection changes are not yet stored/);
 assert.match(html, /SEO Intelligence navigation/);
 assert.match(html, /Workspace Settings/);
 const navOrder = ['#overview', '#search', '#technical', '#visibility', '#ai-analyst', '#activity', '#integrations', '#prompts'];
@@ -46,6 +46,12 @@ assert.ok(html.includes('/api/admin/seo/ai/analyze'));
 const aiPage = await worker.fetch(new Request('https://riasconcept.sarl/admin/ai/'), env);
 assert.equal(aiPage.status, 301);
 assert.equal(new URL(aiPage.headers.get('location')).hash, '#ai-analyst');
+
+const activity = await worker.fetch(new Request('https://riasconcept.sarl/api/admin/seo/activity'), env);
+assert.equal(activity.status, 200);
+const activityBody = await activity.json();
+assert.ok(Array.isArray(activityBody.events));
+assert.equal(activityBody.coverage.integration_history, false);
 
 const aiStatus = await worker.fetch(new Request('https://riasconcept.sarl/api/admin/seo/ai/status'), env);
 assert.equal(aiStatus.status, 200);
