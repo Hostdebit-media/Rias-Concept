@@ -9,7 +9,6 @@ const db = {
       bind() { return statement; },
       async all() {
         if (sql.includes('FROM geo_prompts')) return { results: promptRows };
-        if (sql.includes('FROM ai_provider_registry')) return { results: [{ provider: 'gemini', display_name: 'Google Gemini API', status: 'awaiting_api_key' }] };
         if (sql.includes('FROM integration_registry')) return { results: [] };
         if (sql.includes('FROM monitor_runs')) return { results: [{ id: 'run-1', started_at: '2026-12-25T10:00:00.000Z', occurred_at: '2026-12-25T10:00:00.000Z', status: 'success', trigger_source: 'scheduled', source: 'scheduled', error_summary: null, summary: 'Monitoring run completed' }] };
         if (sql.includes('FROM ai_seo_analyses')) return { results: [{ id: 'analysis-1', request_id: 'analysis-1', created_at: '2026-12-25T11:00:00.000Z', occurred_at: '2026-12-25T11:00:00.000Z', status: 'success', model: 'test-model', source: 'test-model', question: 'Review technical SEO', summary: 'Review technical SEO', answer: 'Test analysis', estimated_neurons: 10 }] };
@@ -37,6 +36,8 @@ assert.match(html, /id="ai-kpi"/);
 assert.doesNotMatch(html, /AI API spend|\$0\.00/);
 assert.match(html, /Prompt Library/);
 assert.match(html, /Integrations/);
+assert.match(html, /Cloudflare Workers AI/);
+assert.doesNotMatch(html, /Google Gemini API|OpenAI API|Anthropic API|Perplexity API|awaiting_api_key|AI providers|Credentials pending/);
 assert.match(html, /Historical connection changes are not yet stored/);
 assert.match(html, /SEO Intelligence navigation/);
 assert.match(html, /Workspace Settings/);
@@ -76,6 +77,9 @@ assert.equal(status.status, 200);
 const statusBody = await status.json();
 assert.equal(statusBody.service, 'rias-concept-seo-intelligence');
 assert.ok(Array.isArray(statusBody.latest_runs));
+
+const removedProviders = await worker.fetch(new Request('https://riasconcept.sarl/api/admin/seo/geo/providers'), env);
+assert.equal(removedProviders.status, 404);
 
 const prompts = await worker.fetch(new Request('https://riasconcept.sarl/api/admin/seo/geo/prompts?locale=fr-MA'), env);
 assert.equal(prompts.status, 200);
