@@ -507,7 +507,7 @@ function adminHomeResponse(): Response {
 <meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#142737">
 <title>RIAS Concept · Administration</title>
 <style>
-:root{color-scheme:light;--navy:#142737;--rust:#A64A1D;--copper:#D98148;--warm:#F7F6F1;--paper:#FFFEFA;--muted:#68757c;--line:rgba(20,39,55,.14}
+:root{color-scheme:light;--navy:#142737;--rust:#A64A1D;--copper:#D98148;--warm:#F7F6F1;--paper:#FFFEFA;--muted:#68757c;--line:rgba(20,39,55,.14)
 *{box-sizing:border-box}body{margin:0;min-height:100vh;background:var(--warm);color:#111820;font:15px/1.65 Inter,system-ui,sans-serif}
 header{height:68px;background:var(--navy);color:var(--warm);display:flex;align-items:center;padding:0 clamp(20px,5vw,64px);gap:13px}
 .mark{width:34px;height:34px;border-radius:7px;background:var(--copper);color:var(--navy);display:grid;place-items:center;font-weight:900}
@@ -543,7 +543,7 @@ async function proxySeoDashboard(env: WorkerEnv): Promise<Response> {
   if (!html.includes(originalFetch)) {
     return jsonResponse({ success: false, code: 'SEO_DASHBOARD_PROXY_MISMATCH', error: 'La version du tableau de bord SEO ne correspond pas au proxy attendu.' }, 502);
   }
-  html = html.replace(originalFetch, "async function get(path){const response=await fetch('/api/admin/seo'+path,");
+  html = html.replace(originalFetch, "async function get(path){const response=await fetch('/api/admin/seo'+path.replace('/api',''),");
   html = html.replace(
     '<div class="topbar">',
     '<div class="topbar"><a href="/admin/" aria-label="Retour à l’administration" style="color:#A64A1D;font-size:13px;font-weight:800;text-decoration:none">← RIAS Admin</a>'
