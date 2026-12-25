@@ -55,7 +55,7 @@ check(layout.includes("trackEvent('page_view'"), 'Shared layout must track page 
 check(!read('worker/seo-intelligence.ts').includes('GTM-PCM8F7NJ'), 'Admin SEO dashboard must not load the public GTM container.');
 
 const llms = read('public/llms.txt');
-const llmsUrls = [...llms.matchAll(/https:\/\/rias\.hdmd\.workers\.dev(\/[^\s)]+)/gu)].map((match) => match[1]);
+const llmsUrls = [...llms.matchAll(/https:\/\/riasconcept\\.sarl(\/[^\s)]+)/gu)].map((match) => match[1]);
 for (const route of llmsUrls) check(knownRoutes.has(route), `llms.txt links to an unknown route: ${route}`);
 
 check(read('src/lib/structured-data.ts').includes("'@id': `${base}/#organization`"), 'Structured data must expose a stable organization @id.');
