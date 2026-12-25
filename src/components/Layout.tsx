@@ -10,7 +10,7 @@ import {
   X,
 } from 'lucide-react';
 import { COMPANY, CanonicalRoute, ROUTE_META, SERVICES } from '../data/site';
-import { setAnalyticsConsent, trackEvent } from '../lib/analytics';
+import { isGTMConfigured, setAnalyticsConsent, trackEvent } from '../lib/analytics';
 
 interface LayoutProps {
   currentRoute: CanonicalRoute | null;
@@ -51,8 +51,7 @@ export const Layout: React.FC<LayoutProps> = ({ currentRoute, onNavigate, childr
   const mobileMenuButtonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    const gtmId = (import.meta.env.VITE_GTM_ID || '').trim();
-    if (!gtmId || !/^GTM-[A-Z0-9]+$/.test(gtmId)) return;
+    if (!isGTMConfigured()) return;
     try {
       const saved = window.localStorage.getItem(CONSENT_STORAGE_KEY);
       if (saved !== 'granted' && saved !== 'denied') {
