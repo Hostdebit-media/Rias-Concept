@@ -30,8 +30,8 @@ assert.match(html, /SEO Intelligence/);
 assert.match(html, /id="ai-analyst"/);
 assert.match(html, /href="#ai-analyst"/);
 assert.match(html, /AI SEO Analyst/);
-assert.match(html, /\\/api\\/admin\\/seo\\/ai\\/status/);
-assert.match(html, /\\/api\\/admin\\/seo\\/ai\\/analyze/);
+assert.ok(html.includes('/api/admin/seo/ai/status'));
+assert.ok(html.includes('/api/admin/seo/ai/analyze'));
 
 const aiPage = await worker.fetch(new Request('https://riasconcept.sarl/admin/ai/'), env);
 assert.equal(aiPage.status, 301);
