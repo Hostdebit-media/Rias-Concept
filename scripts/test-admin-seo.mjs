@@ -70,7 +70,6 @@ assert.equal(aiStatus.status, 200);
 const aiStatusBody = await aiStatus.json();
 assert.equal(aiStatusBody.available, false);
 assert.equal(aiStatusBody.model, '@cf/zai-org/glm-4.7-flash');
-assert.equal(aiStatusBody.available, false);
 assert.equal(aiStatusBody.success, true);
 
 const legacyProviders = await worker.fetch(new Request('https://riasconcept.sarl/api/admin/seo/geo/providers'), env);
@@ -115,6 +114,6 @@ try {
 } finally {
   globalThis.fetch = originalFetch;
 }
-assert.equal(writes, 5, 'scheduled monitoring should write a run, three checks, and a completion update');
+assert.equal(writes, 6, 'AI connection test plus scheduled monitoring should write one analysis, a run, three checks, and a completion update');
 
 console.log('Integrated RIAS admin, SEO API, redirects and scheduled monitoring tests passed.');
