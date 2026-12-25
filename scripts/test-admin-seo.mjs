@@ -27,12 +27,15 @@ assert.match(home.headers.get('cache-control'), /no-store/);
 assert.match(home.headers.get('x-robots-tag'), /noindex/);
 const html = await home.text();
 assert.match(html, /SEO Intelligence/);
-assert.match(html, /\/admin\/ai\//);
+assert.match(html, /id="ai-analyst"/);
+assert.match(html, /href="#ai-analyst"/);
+assert.match(html, /AI SEO Analyst/);
+assert.ok(html.includes('/api/admin/seo/ai/status'));
+assert.ok(html.includes('/api/admin/seo/ai/analyze'));
 
 const aiPage = await worker.fetch(new Request('https://riasconcept.sarl/admin/ai/'), env);
-assert.equal(aiPage.status, 200);
-assert.match(aiPage.headers.get('x-robots-tag'), /noindex/);
-assert.match(await aiPage.text(), /AI SEO Analyst/);
+assert.equal(aiPage.status, 301);
+assert.equal(new URL(aiPage.headers.get('location')).hash, '#ai-analyst');
 
 const aiStatus = await worker.fetch(new Request('https://riasconcept.sarl/api/admin/seo/ai/status'), env);
 assert.equal(aiStatus.status, 200);
