@@ -624,3 +624,121 @@
     font-size: 0.84rem;
   }
 }
+
+
+/* Page-family art direction: one brand system, distinct editorial roles. */
+.home-hero {
+  background:
+    radial-gradient(ellipse at 84% 34%, rgb(217 129 72 / 10%), transparent 32%),
+    linear-gradient(180deg, #F7F6F1 0%, #F7F6F1 72%, #F1EFE8 100%);
+}
+
+.home-hero::after {
+  position: absolute;
+  top: 2rem;
+  right: -3rem;
+  width: min(46vw, 42rem);
+  aspect-ratio: 1;
+  border: 1px solid rgb(20 39 55 / 8%);
+  border-radius: 50%;
+  content: "";
+  pointer-events: none;
+}
+
+.rias-page-hero h1 {
+  max-width: 18ch;
+  font-size: clamp(2.35rem, 4.8vw, 3.9rem);
+  line-height: 1.08;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+
+.rias-page-hero p {
+  text-wrap: pretty;
+}
+
+.page-hero-expertise {
+  background:
+    radial-gradient(ellipse at 12% 80%, rgb(217 129 72 / 15%), transparent 35%),
+    linear-gradient(120deg, #142737 0%, #1A3445 100%);
+}
+
+.page-hero-service {
+  background:
+    radial-gradient(ellipse at 88% 18%, rgb(217 129 72 / 18%), transparent 34%),
+    linear-gradient(120deg, #142737 0%, #193345 62%, #213D4D 100%);
+}
+
+.page-hero-sectors {
+  background:
+    radial-gradient(ellipse at 82% 78%, rgb(232 164 119 / 13%), transparent 38%),
+    linear-gradient(110deg, #142737 0%, #1B3443 100%);
+}
+
+.page-hero-methodology {
+  background:
+    radial-gradient(ellipse at 18% 18%, rgb(217 129 72 / 14%), transparent 35%),
+    linear-gradient(125deg, #142737 0%, #203746 100%);
+}
+
+.page-hero-about {
+  background:
+    radial-gradient(ellipse at 78% 10%, rgb(217 129 72 / 12%), transparent 32%),
+    linear-gradient(110deg, #142737 0%, #1A3040 100%);
+}
+
+.page-hero-resources,
+.page-hero-faq {
+  background:
+    radial-gradient(ellipse at 82% 18%, rgb(217 129 72 / 11%), transparent 34%),
+    linear-gradient(120deg, #142737 0%, #1B3342 100%);
+}
+
+.page-hero-contact {
+  background:
+    radial-gradient(ellipse at 84% 70%, rgb(217 129 72 / 17%), transparent 36%),
+    linear-gradient(120deg, #142737 0%, #1A3445 100%);
+}
+
+.home-hero h1 {
+  max-width: 15ch;
+  text-wrap: balance;
+}
+
+.resource-index-image {
+  background: var(--rias-surface-muted);
+}
+
+.resource-index-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 450ms var(--rias-ease);
+}
+
+.resource-index-card:hover .resource-index-image img {
+  transform: scale(1.025);
+}
+
+@media (max-width: 639px) {
+  .home-hero::after {
+    top: 1rem;
+    right: -11rem;
+    width: 22rem;
+  }
+
+  .rias-page-hero h1 {
+    max-width: 22ch;
+    font-size: clamp(2.1rem, 8.8vw, 3.1rem);
+  }
+
+  .home-hero h1 {
+    max-width: 18ch;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .resource-index-image img {
+    transition: none;
+  }
+}
