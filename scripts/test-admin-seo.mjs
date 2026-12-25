@@ -43,6 +43,11 @@ assert.match(html, /id="ai-analyst"/);
 assert.match(html, /href="\/admin\/ai-analyst\//);
 assert.match(html, /AI SEO Analyst/);
 assert.match(html, /id="ai-kpi"/);
+assert.match(html, /id="ai-monitoring-count"/);
+assert.match(html, /id="ai-technical-count"/);
+assert.match(html, /id="ai-search-count"/);
+assert.match(html, /id="ai-visibility-count"/);
+assert.match(html, /id="ai-failure-count"/);
 assert.doesNotMatch(html, /AI API spend|\$0\.00/);
 assert.match(html, /Prompt Library/);
 assert.match(html, /Integrations/);
@@ -78,7 +83,14 @@ const aiStatus = await worker.fetch(new Request('https://riasconcept.sarl/api/ad
 assert.equal(aiStatus.status, 200);
 const aiStatusBody = await aiStatus.json();
 assert.equal(aiStatusBody.available, false);
+const failedAttempt = await worker.fetch(new Request('https://riasconcept.sarl/api/admin/seo/ai/analyze', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ question: 'Diagnose current technical SEO status' }) }), { ...env, AI: { run: async () => { throw new Error('model unavailable'); } } });
+assert.equal(failedAttempt.status, 502);
+assert.equal((await failedAttempt.json()).diagnosticCode, 'AI_MODEL_CONFIGURATION');
 assert.equal(aiStatusBody.model, '@cf/zai-org/glm-4.7-flash');
+assert.ok(aiStatusBody.dataHealth);
+assert.equal(aiStatusBody.dataHealth.activePrompts, 1);
+assert.ok(aiStatusBody.totals);
+assert.ok(Array.isArray(aiStatusBody.recent));
 assert.match(html, /\/api\/admin\/seo\/status/);
 assert.doesNotMatch(html, /href=["']\/admin\/seo-intelligence/);
 
