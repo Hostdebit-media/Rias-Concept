@@ -1,87 +1,87 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://rias.hdmd.workers.dev/</loc>
+    <loc>https://riasconcept.sarl/</loc>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://rias.hdmd.workers.dev/expertises/</loc>
+    <loc>https://riasconcept.sarl/expertises/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://rias.hdmd.workers.dev/marquage-au-sol-industriel/</loc>
+    <loc>https://riasconcept.sarl/marquage-au-sol-industriel/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://rias.hdmd.workers.dev/signaletique-industrielle/</loc>
+    <loc>https://riasconcept.sarl/signaletique-industrielle/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://rias.hdmd.workers.dev/plans-circulation-industrielle/</loc>
+    <loc>https://riasconcept.sarl/plans-circulation-industrielle/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://rias.hdmd.workers.dev/secteurs/</loc>
+    <loc>https://riasconcept.sarl/secteurs/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://rias.hdmd.workers.dev/methodologie/</loc>
+    <loc>https://riasconcept.sarl/methodologie/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://rias.hdmd.workers.dev/a-propos/</loc>
+    <loc>https://riasconcept.sarl/a-propos/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://rias.hdmd.workers.dev/ressources/</loc>
+    <loc>https://riasconcept.sarl/ressources/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://rias.hdmd.workers.dev/ressources/organiser-allees-entrepot/</loc>
+    <loc>https://riasconcept.sarl/ressources/organiser-allees-entrepot/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://rias.hdmd.workers.dev/ressources/signaletique-site-industriel/</loc>
+    <loc>https://riasconcept.sarl/ressources/signaletique-site-industriel/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://rias.hdmd.workers.dev/ressources/separer-flux-pietons-engins/</loc>
+    <loc>https://riasconcept.sarl/ressources/separer-flux-pietons-engins/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://rias.hdmd.workers.dev/ressources/prix-marquage-au-sol-industriel-maroc/</loc>
+    <loc>https://riasconcept.sarl/ressources/prix-marquage-au-sol-industriel-maroc/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://rias.hdmd.workers.dev/faq/</loc>
+    <loc>https://riasconcept.sarl/faq/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://rias.hdmd.workers.dev/contact/</loc>
+    <loc>https://riasconcept.sarl/contact/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://rias.hdmd.workers.dev/mentions-legales/</loc>
+    <loc>https://riasconcept.sarl/mentions-legales/</loc>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://rias.hdmd.workers.dev/confidentialite/</loc>
+    <loc>https://riasconcept.sarl/confidentialite/</loc>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
