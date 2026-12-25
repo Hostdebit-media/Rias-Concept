@@ -510,7 +510,7 @@ async function adminDashboardResponse(env: WorkerEnv, pathname = '/admin/'): Pro
     return jsonResponse({ success: false, code: 'SEO_DATABASE_UNAVAILABLE', error: 'Le stockage SEO Intelligence est indisponible.' }, 503);
   }
   const seoEnv = { ...env, DB: env.SEO_DB, SITE_URL: env.SEO_SITE_URL || 'https://riasconcept.sarl' };
-  const internalPath = pathname.slice('/admin'.length) || '/';
+  const internalPath = pathname.slice('/admin'.length).replace(/\/$/, '') || '/';
   const upstream = await handleSeoRequest(new Request(new URL(internalPath, 'https://seo.internal')), seoEnv);
   if (!upstream.ok) return jsonResponse({ success: false, code: 'SEO_DASHBOARD_UNAVAILABLE', error: 'Le tableau de bord SEO est temporairement indisponible.' }, 502);
   let html = await upstream.text();
