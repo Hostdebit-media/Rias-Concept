@@ -11,6 +11,7 @@ import { COMPANY } from '../src/data/company';
 import { ROUTE_ALIASES } from '../src/data/routes';
 import { DEFAULT_SITE_URL, ROUTE_META } from '../src/data/seo-meta';
 import { getRouteJsonLd } from '../src/lib/structured-data';
+import { handleSeoRequest, handleSeoScheduled } from './seo-intelligence';
 
 export interface WorkerEnv {
   ASSETS: { fetch(request: Request): Promise<Response> };
@@ -18,7 +19,8 @@ export interface WorkerEnv {
   CONTACT_TO_EMAIL?: string;
   CONTACT_FROM_EMAIL?: string;
   LEAD_WEBHOOK_URL?: string;
-  SEO_INTELLIGENCE?: { fetch(request: Request): Promise<Response> };
+  SEO_DB?: { prepare(query: string): any };
+  SEO_SITE_URL?: string;
 }
 
 declare class HTMLRewriter {
@@ -501,76 +503,29 @@ const ADMIN_HEADERS: Record<string, string> = {
   'Content-Security-Policy': "default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
 };
 
-function adminHomeResponse(): Response {
-  const html = `<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#142737">
-<title>RIAS Concept · Administration</title>
-<style>
-:root{color-scheme:light;--navy:#142737;--rust:#A64A1D;--copper:#D98148;--warm:#F7F6F1;--paper:#FFFEFA;--muted:#68757c;--line:rgba(20,39,55,.14)}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;background:var(--warm);color:#111820;font:15px/1.65 Inter,system-ui,sans-serif}
-header{height:68px;background:var(--navy);color:var(--warm);display:flex;align-items:center;padding:0 clamp(20px,5vw,64px);gap:13px}
-.mark{width:34px;height:34px;border-radius:7px;background:var(--copper);color:var(--navy);display:grid;place-items:center;font-weight:900}
-.brand{font-size:16px;font-weight:800;letter-spacing:.02em}.sub{font-size:11px;color:#c6c9c6;letter-spacing:.12em;text-transform:uppercase}
-main{max-width:1080px;margin:0 auto;padding:64px 24px}.eyebrow{font-size:12px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--rust)}
-h1{margin:10px 0 8px;color:var(--navy);font-size:clamp(30px,5vw,44px);line-height:1.12;letter-spacing:-.04em}
-.lead{max-width:650px;color:var(--muted);font-size:16px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:34px}
-.card{display:block;padding:25px;background:var(--paper);border:1px solid var(--line);border-radius:8px;text-decoration:none;color:inherit;transition:transform .18s,border-color .18s,box-shadow .18s}
-.card:hover{transform:translateY(-2px);border-color:rgba(166,74,29,.4);box-shadow:0 14px 34px rgba(20,39,55,.07)}
-.icon{width:42px;height:42px;border-radius:7px;background:#f1e7de;color:var(--rust);display:grid;place-items:center;font-size:21px}
-h2{margin:18px 0 5px;color:var(--navy);font-size:20px}.card p{margin:0;color:var(--muted)}.link{display:inline-block;margin-top:18px;color:var(--rust);font-size:13px;font-weight:800}
-footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);color:#899197;font-size:12px}
-@media(max-width:640px){main{padding:42px 20px}.grid{grid-template-columns:1fr;gap:12px}.card{padding:21px}}
-</style></head><body><header><div class="mark">R</div><div><div class="brand">RIAS CONCEPT</div><div class="sub">Administration</div></div></header>
-<main><div class="eyebrow">Private workspace</div><h1>Administration</h1>
-<p class="lead">Accès centralisé aux outils internes de pilotage et de suivi de RIAS Concept.</p>
-<div class="grid"><a class="card" href="/admin/seo-intelligence/"><div class="icon" aria-hidden="true">↗</div>
-<h2>SEO Intelligence</h2><p>Suivi technique du site, visibilité organique, AI visibility et état des intégrations.</p><span class="link">Ouvrir le tableau de bord →</span></a>
-</div><footer>RIAS CONCEPT · Espace privé · Données non indexables</footer></main></body></html>`;
-  return new Response(html, { status: 200, headers: ADMIN_HEADERS });
-}
-
-async function proxySeoDashboard(env: WorkerEnv): Promise<Response> {
-  if (!env.SEO_INTELLIGENCE) {
-    return jsonResponse({ success: false, code: 'SEO_SERVICE_UNAVAILABLE', error: 'Le service SEO Intelligence n’est pas encore relié.' }, 503);
+async function adminDashboardResponse(env: WorkerEnv): Promise<Response> {
+  if (!env.SEO_DB) {
+    return jsonResponse({ success: false, code: 'SEO_DATABASE_UNAVAILABLE', error: 'Le stockage SEO Intelligence est indisponible.' }, 503);
   }
-  const upstream = await env.SEO_INTELLIGENCE.fetch(new Request('https://seo-intelligence.internal/'));
-  if (!upstream.ok) {
-    return jsonResponse({ success: false, code: 'SEO_DASHBOARD_UNAVAILABLE', error: 'Le tableau de bord SEO est temporairement indisponible.' }, 502);
-  }
+  const seoEnv = { ...env, DB: env.SEO_DB, SITE_URL: env.SEO_SITE_URL || 'https://rias.hdmd.workers.dev' };
+  const upstream = await handleSeoRequest(new Request('https://seo.internal/'), seoEnv);
+  if (!upstream.ok) return jsonResponse({ success: false, code: 'SEO_DASHBOARD_UNAVAILABLE', error: 'Le tableau de bord SEO est temporairement indisponible.' }, 502);
   let html = await upstream.text();
-  const originalFetch = "async function get(path){const response=await fetch(path,";
-  if (!html.includes(originalFetch)) {
-    return jsonResponse({ success: false, code: 'SEO_DASHBOARD_PROXY_MISMATCH', error: 'La version du tableau de bord SEO ne correspond pas au proxy attendu.' }, 502);
-  }
-  html = html.replace(originalFetch, "async function get(path){const response=await fetch('/api/admin/seo'+path.replace('/api',''),");
-  html = html.replace(
-    '<div class="topbar">',
-    '<div class="topbar"><a href="/admin/" aria-label="Retour à l’administration" style="color:#A64A1D;font-size:13px;font-weight:800;text-decoration:none">← RIAS Admin</a>'
-  );
-  html = html.replace('<title>RIAS Concept — SEO Intelligence</title>', '<title>RIAS Concept · Admin · SEO Intelligence</title>');
-  const headers = new Headers(ADMIN_HEADERS);
-  headers.set('Content-Length', String(new TextEncoder().encode(html).byteLength));
-  return new Response(html, { status: 200, headers });
+  html = html.replace(/(['"])\/api\//g, '$1/api/admin/seo/');
+  return new Response(html, { status: 200, headers: new Headers(ADMIN_HEADERS) });
 }
 
-async function proxySeoApi(request: Request, url: URL, env: WorkerEnv): Promise<Response> {
-  if (request.method !== 'GET' && request.method !== 'HEAD') {
-    return jsonResponse({ success: false, code: 'METHOD_NOT_ALLOWED', error: 'Méthode non autorisée.' }, 405, { Allow: 'GET, HEAD' });
-  }
-  if (!env.SEO_INTELLIGENCE) {
-    return jsonResponse({ success: false, code: 'SEO_SERVICE_UNAVAILABLE', error: 'Le service SEO Intelligence n’est pas encore relié.' }, 503);
-  }
+async function handleAdminSeoApi(request: Request, url: URL, env: WorkerEnv): Promise<Response> {
+  if (!env.SEO_DB) return jsonResponse({ success: false, code: 'SEO_DATABASE_UNAVAILABLE', error: 'Le stockage SEO Intelligence est indisponible.' }, 503);
   const suffix = url.pathname.slice('/api/admin/seo'.length);
-  const target = new URL(`/api${suffix}${url.search}`, 'https://seo-intelligence.internal');
-  const upstream = await env.SEO_INTELLIGENCE.fetch(new Request(target.toString(), {
-    method: request.method,
-    headers: { Accept: 'application/json' },
-  }));
+  const target = new URL(`/api${suffix}${url.search}`, 'https://seo.internal');
+  const seoEnv = { ...env, DB: env.SEO_DB, SITE_URL: env.SEO_SITE_URL || 'https://rias.hdmd.workers.dev' };
+  const upstream = await handleSeoRequest(new Request(target.toString(), { method: request.method, headers: { Accept: 'application/json' } }), seoEnv);
   const headers = new Headers(upstream.headers);
   headers.set('Cache-Control', 'private, no-store, max-age=0');
   headers.set('X-Robots-Tag', 'noindex, nofollow');
   headers.set('X-Content-Type-Options', 'nosniff');
+  headers.set('Referrer-Policy', 'no-referrer');
   return new Response(upstream.body, { status: upstream.status, statusText: upstream.statusText, headers });
 }
 
@@ -584,17 +539,12 @@ export default {
       return Response.redirect(url.toString(), 301);
     }
 
-    if (url.pathname === '/admin' || url.pathname === '/admin/') {
-      return adminHomeResponse();
+    if (url.pathname === '/admin') return Response.redirect(new URL('/admin/', url.origin).toString(), 301);
+    if (url.pathname === '/admin/' || url.pathname === '/admin/seo-intelligence' || url.pathname === '/admin/seo-intelligence/') {
+      if (url.pathname !== '/admin/') return Response.redirect(new URL('/admin/', url.origin).toString(), 301);
+      return adminDashboardResponse(env);
     }
-
-    if (url.pathname === '/admin/seo-intelligence' || url.pathname === '/admin/seo-intelligence/') {
-      return proxySeoDashboard(env);
-    }
-
-    if (url.pathname.startsWith('/api/admin/seo/')) {
-      return proxySeoApi(request, url, env);
-    }
+    if (url.pathname.startsWith('/api/admin/seo/')) return handleAdminSeoApi(request, url, env);
 
     if (url.pathname === '/api/contact/health' && request.method === 'GET') {
       const provider = getConfiguredProvider(env);
@@ -649,5 +599,17 @@ export default {
     }
 
     return withRouteSeo(assetResponse, url.pathname.toLowerCase());
+  },
+
+  async scheduled(controller: ScheduledController, env: WorkerEnv): Promise<void> {
+    if (!env.SEO_DB) {
+      console.error('SEO Intelligence scheduled run skipped: SEO_DB binding is unavailable.');
+      return;
+    }
+    await handleSeoScheduled(controller, {
+      ...env,
+      DB: env.SEO_DB,
+      SITE_URL: env.SEO_SITE_URL || 'https://rias.hdmd.workers.dev',
+    });
   },
 };
