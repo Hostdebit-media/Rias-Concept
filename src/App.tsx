@@ -1474,7 +1474,7 @@ const SectorsPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> = (
           {SECTORS.map((sector) => (
             <article
               key={sector.number}
-              className="resource-index-card flex flex-col rounded-2xl border border-[#142737]/12 bg-[#FFFFFF] p-7"
+              className="flex flex-col rounded-2xl border border-[#142737]/12 bg-[#FFFFFF] p-7"
             >
               <span className="tabular-nums text-xs font-bold tracking-[0.12em] text-[#A64A1D]">
                 SECTEUR {sector.number}
@@ -1716,8 +1716,11 @@ const ResourcesPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> =
           {GUIDES.map((guide) => (
             <article
               key={guide.id}
-              className="flex flex-col rounded-2xl border border-[#142737]/12 bg-[#FFFFFF] p-7"
+              className="resource-index-card flex flex-col rounded-2xl border border-[#142737]/12 bg-[#FFFFFF] p-7"
             >
+              <div className="resource-index-image mb-6 overflow-hidden rounded-sm">
+                <OptimizedImage asset={IMAGES[guide.imageKey]} aspectClass="aspect-[16/9]" />
+              </div>
               <div className="flex items-center justify-between gap-3 text-xs font-semibold tracking-[0.08em] text-[#A64A1D] uppercase">
                 <span>{guide.category}</span>
                 <span className="text-[#142737]/72">{guide.formatLabel}</span>
@@ -1922,7 +1925,7 @@ const ResourceArticlePage: React.FC<{
               </section>
             ))}
 
-            <section id={`${guide.id}-faq`} className="scroll-mt-28">
+            <section id={`${guide.id}-faq`} className="resource-article-faq scroll-mt-28">
               <h2 className="font-['Manrope'] text-2xl font-bold text-[#142737]">
                 Quelles questions se posent souvent sur ce sujet ?
               </h2>
@@ -1938,7 +1941,7 @@ const ResourceArticlePage: React.FC<{
               </div>
             </section>
 
-            <section className="border-t-2 border-[#D98148] pt-6">
+            <section className="resource-article-cta border-t-2 border-[#D98148] pt-6">
               <h2 className="font-['Manrope'] text-2xl font-bold text-[#142737]">
                 Quelle est la prochaine étape ?
               </h2>
