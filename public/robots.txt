@@ -92,4 +92,4 @@ Disallow: /api/
 Disallow: /admin/
 Disallow: /private/
 
-Sitemap: https://rias.hdmd.workers.dev/sitemap.xml
+Sitemap: https://riasconcept.sarl/sitemap.xml
