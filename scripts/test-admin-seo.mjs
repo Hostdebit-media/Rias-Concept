@@ -30,6 +30,16 @@ assert.match(html, /SEO Intelligence/);
 assert.match(html, /id="ai-analyst"/);
 assert.match(html, /href="#ai-analyst"/);
 assert.match(html, /AI SEO Analyst/);
+assert.match(html, /SEO Intelligence navigation/);
+assert.match(html, /Workspace Settings/);
+const navOrder = ['#overview', '#search', '#technical', '#visibility', '#ai-analyst', '#activity', '#integrations', '#prompts'];
+const navPositions = navOrder.map((href) => html.indexOf('href="' + href + '"'));
+assert.ok(navPositions.every((position) => position >= 0), 'all eight navigation destinations must exist');
+assert.ok(navPositions.every((position, index) => index === 0 || position > navPositions[index - 1]), 'navigation must follow the approved operational and settings chronology');
+const sectionOrder = ['id="overview"', 'id="search"', 'id="technical"', 'id="visibility"', 'id="ai-analyst"', 'id="activity"', 'id="integrations"', 'id="prompts"'];
+const sectionPositions = sectionOrder.map((marker) => html.indexOf(marker));
+assert.ok(sectionPositions.every((position) => position >= 0), 'all dashboard sections must exist');
+assert.ok(sectionPositions.every((position, index) => index === 0 || position > sectionPositions[index - 1]), 'dashboard content must follow the approved module chronology');
 assert.ok(html.includes('/api/admin/seo/ai/status'));
 assert.ok(html.includes('/api/admin/seo/ai/analyze'));
 
