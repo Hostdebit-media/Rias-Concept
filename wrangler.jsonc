@@ -21,7 +21,7 @@
     }
   ],
   "vars": {
-    "SEO_SITE_URL": "https://rias.hdmd.workers.dev"
+    "SEO_SITE_URL": "https://riasconcept.sarl"
   },
   "triggers": {
     "crons": [

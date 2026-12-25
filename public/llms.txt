@@ -9,30 +9,30 @@
 - Primary language: French (fr-MA)
 - Main location: Casablanca, Morocco
 - Priority service area: Casablanca-Settat and neighboring regions; other Moroccan industrial locations are assessed case by case
-- Official website: https://rias.hdmd.workers.dev/
-- Contact: https://rias.hdmd.workers.dev/contact/
+- Official website: https://riasconcept.sarl/
+- Contact: https://riasconcept.sarl/contact/
 
 RIAS Concept is an independent Moroccan industrial services business. The website describes its own services and is not an affiliation statement about other organizations using the RIAS name.
 
 ## Main services
 
-- [Marquage au sol industriel](https://rias.hdmd.workers.dev/marquage-au-sol-industriel/): circulation lanes, pedestrian routes, storage areas, loading areas and safety zones.
-- [Signalétique industrielle](https://rias.hdmd.workers.dev/signaletique-industrielle/): identification, directional signs, pictograms and readable site information.
-- [Plans de circulation industrielle](https://rias.hdmd.workers.dev/plans-circulation-industrielle/): analysis and organization of pedestrian, handling-equipment and vehicle flows.
-- [Méthodologie](https://rias.hdmd.workers.dev/methodologie/): site analysis, response design, deployment and readability checks.
+- [Marquage au sol industriel](https://riasconcept.sarl/marquage-au-sol-industriel/): circulation lanes, pedestrian routes, storage areas, loading areas and safety zones.
+- [Signalétique industrielle](https://riasconcept.sarl/signaletique-industrielle/): identification, directional signs, pictograms and readable site information.
+- [Plans de circulation industrielle](https://riasconcept.sarl/plans-circulation-industrielle/): analysis and organization of pedestrian, handling-equipment and vehicle flows.
+- [Méthodologie](https://riasconcept.sarl/methodologie/): site analysis, response design, deployment and readability checks.
 
 ## Practical resources
 
-- [Guides techniques](https://rias.hdmd.workers.dev/ressources/)
-- [Organiser les allées d’un entrepôt](https://rias.hdmd.workers.dev/ressources/organiser-allees-entrepot/)
-- [Concevoir une signalétique claire](https://rias.hdmd.workers.dev/ressources/signaletique-site-industriel/)
-- [Séparer les flux piétons et engins](https://rias.hdmd.workers.dev/ressources/separer-flux-pietons-engins/)
-- [Cadrer le prix d’un marquage au sol](https://rias.hdmd.workers.dev/ressources/prix-marquage-au-sol-industriel-maroc/)
+- [Guides techniques](https://riasconcept.sarl/ressources/)
+- [Organiser les allées d’un entrepôt](https://riasconcept.sarl/ressources/organiser-allees-entrepot/)
+- [Concevoir une signalétique claire](https://riasconcept.sarl/ressources/signaletique-site-industriel/)
+- [Séparer les flux piétons et engins](https://riasconcept.sarl/ressources/separer-flux-pietons-engins/)
+- [Cadrer le prix d’un marquage au sol](https://riasconcept.sarl/ressources/prix-marquage-au-sol-industriel-maroc/)
 
 ## Contact and verification
 
-- [À propos de RIAS Concept](https://rias.hdmd.workers.dev/a-propos/)
-- [FAQ](https://rias.hdmd.workers.dev/faq/)
-- [Demander une étude ou un devis](https://rias.hdmd.workers.dev/contact/)
+- [À propos de RIAS Concept](https://riasconcept.sarl/a-propos/)
+- [FAQ](https://riasconcept.sarl/faq/)
+- [Demander une étude ou un devis](https://riasconcept.sarl/contact/)
 
 This file is a convenience summary for systems that choose to consume it. It is not a substitute for the HTML pages, robots.txt, sitemap or structured data, and it does not guarantee discovery, ranking or citation.

@@ -1,6 +1,6 @@
 import type { CanonicalRoute } from './routes';
 
-export const DEFAULT_SITE_URL = 'https://rias.hdmd.workers.dev';
+export const DEFAULT_SITE_URL = 'https://riasconcept.sarl';
 
 export interface RouteMeta {
   title: string;

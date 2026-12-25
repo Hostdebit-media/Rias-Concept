@@ -19,9 +19,9 @@ const db = {
     return statement;
   },
 };
-const env = { ASSETS: { fetch: async () => new Response('asset') }, SEO_DB: db, SEO_SITE_URL: 'https://rias.hdmd.workers.dev' };
+const env = { ASSETS: { fetch: async () => new Response('asset') }, SEO_DB: db, SEO_SITE_URL: 'https://riasconcept.sarl' };
 
-const home = await worker.fetch(new Request('https://rias.hdmd.workers.dev/admin/'), env);
+const home = await worker.fetch(new Request('https://riasconcept.sarl/admin/'), env);
 assert.equal(home.status, 200);
 assert.match(home.headers.get('cache-control'), /no-store/);
 assert.match(home.headers.get('x-robots-tag'), /noindex/);
@@ -30,21 +30,21 @@ assert.match(html, /SEO Intelligence/);
 assert.match(html, /\/api\/admin\/seo\/status/);
 assert.doesNotMatch(html, /href=["']\/admin\/seo-intelligence/);
 
-const status = await worker.fetch(new Request('https://rias.hdmd.workers.dev/api/admin/seo/status'), env);
+const status = await worker.fetch(new Request('https://riasconcept.sarl/api/admin/seo/status'), env);
 assert.equal(status.status, 200);
 const statusBody = await status.json();
-assert.equal(statusBody.service, 'rias-seo-monitor');
+assert.equal(statusBody.service, 'rias-concept-seo-intelligence');
 assert.ok(Array.isArray(statusBody.latest_runs));
 
-const prompts = await worker.fetch(new Request('https://rias.hdmd.workers.dev/api/admin/seo/geo/prompts?locale=fr-MA'), env);
+const prompts = await worker.fetch(new Request('https://riasconcept.sarl/api/admin/seo/geo/prompts?locale=fr-MA'), env);
 assert.equal(prompts.status, 200);
 assert.equal((await prompts.json()).prompts.length, 1);
 
-const oldRoute = await worker.fetch(new Request('https://rias.hdmd.workers.dev/admin/seo-intelligence/'), env);
+const oldRoute = await worker.fetch(new Request('https://riasconcept.sarl/admin/seo-intelligence/'), env);
 assert.equal(oldRoute.status, 301);
 assert.equal(new URL(oldRoute.headers.get('location')).pathname, '/admin/');
 
-const missingDb = await worker.fetch(new Request('https://rias.hdmd.workers.dev/admin/'), { ASSETS: env.ASSETS });
+const missingDb = await worker.fetch(new Request('https://riasconcept.sarl/admin/'), { ASSETS: env.ASSETS });
 assert.equal(missingDb.status, 503);
 
 const originalFetch = globalThis.fetch;

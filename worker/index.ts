@@ -507,7 +507,7 @@ async function adminDashboardResponse(env: WorkerEnv): Promise<Response> {
   if (!env.SEO_DB) {
     return jsonResponse({ success: false, code: 'SEO_DATABASE_UNAVAILABLE', error: 'Le stockage SEO Intelligence est indisponible.' }, 503);
   }
-  const seoEnv = { ...env, DB: env.SEO_DB, SITE_URL: env.SEO_SITE_URL || 'https://rias.hdmd.workers.dev' };
+  const seoEnv = { ...env, DB: env.SEO_DB, SITE_URL: env.SEO_SITE_URL || 'https://riasconcept.sarl' };
   const upstream = await handleSeoRequest(new Request('https://seo.internal/'), seoEnv);
   if (!upstream.ok) return jsonResponse({ success: false, code: 'SEO_DASHBOARD_UNAVAILABLE', error: 'Le tableau de bord SEO est temporairement indisponible.' }, 502);
   let html = await upstream.text();
@@ -519,7 +519,7 @@ async function handleAdminSeoApi(request: Request, url: URL, env: WorkerEnv): Pr
   if (!env.SEO_DB) return jsonResponse({ success: false, code: 'SEO_DATABASE_UNAVAILABLE', error: 'Le stockage SEO Intelligence est indisponible.' }, 503);
   const suffix = url.pathname.slice('/api/admin/seo'.length);
   const target = new URL(`/api${suffix}${url.search}`, 'https://seo.internal');
-  const seoEnv = { ...env, DB: env.SEO_DB, SITE_URL: env.SEO_SITE_URL || 'https://rias.hdmd.workers.dev' };
+  const seoEnv = { ...env, DB: env.SEO_DB, SITE_URL: env.SEO_SITE_URL || 'https://riasconcept.sarl' };
   const upstream = await handleSeoRequest(new Request(target.toString(), { method: request.method, headers: { Accept: 'application/json' } }), seoEnv);
   const headers = new Headers(upstream.headers);
   headers.set('Cache-Control', 'private, no-store, max-age=0');
@@ -609,7 +609,7 @@ export default {
     await handleSeoScheduled(controller, {
       ...env,
       DB: env.SEO_DB,
-      SITE_URL: env.SEO_SITE_URL || 'https://rias.hdmd.workers.dev',
+      SITE_URL: env.SEO_SITE_URL || 'https://riasconcept.sarl',
     });
   },
 };
