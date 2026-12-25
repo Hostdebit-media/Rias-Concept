@@ -11,6 +11,9 @@ const db = {
         if (sql.includes('FROM geo_prompts')) return { results: promptRows };
         if (sql.includes('FROM ai_provider_registry')) return { results: [{ provider: 'gemini', display_name: 'Google Gemini API', status: 'awaiting_api_key' }] };
         if (sql.includes('FROM integration_registry')) return { results: [] };
+        if (sql.includes('FROM monitor_runs')) return { results: [{ id: 'run-1', started_at: '2026-12-25T10:00:00.000Z', occurred_at: '2026-12-25T10:00:00.000Z', status: 'success', trigger_source: 'scheduled', source: 'scheduled', error_summary: null, summary: 'Monitoring run completed' }] };
+        if (sql.includes('FROM ai_seo_analyses')) return { results: [{ id: 'analysis-1', request_id: 'analysis-1', created_at: '2026-12-25T11:00:00.000Z', occurred_at: '2026-12-25T11:00:00.000Z', status: 'success', model: 'test-model', source: 'test-model', question: 'Review technical SEO', summary: 'Review technical SEO', answer: 'Test analysis', estimated_neurons: 10 }] };
+        if (sql.includes('FROM geo_observations')) return { results: [{ id: 1, occurred_at: '2026-12-25T12:00:00.000Z', observed_at: '2026-12-25T12:00:00.000Z', status: 'observed', provider: 'gemini', source: 'gemini', summary: 'Brand mentioned in observation', brand_mentioned: 1, observations: 1, latest_observation: '2026-12-25T12:00:00.000Z' }] };
         return { results: [] };
       },
       async first() { return { total: 1, active: 1 }; },
@@ -56,6 +59,8 @@ const activity = await worker.fetch(new Request('https://riasconcept.sarl/api/ad
 assert.equal(activity.status, 200);
 const activityBody = await activity.json();
 assert.ok(Array.isArray(activityBody.events));
+assert.equal(activityBody.events.length, 3);
+assert.deepEqual(activityBody.events.map((event) => event.category), ['AI visibility', 'AI analysis', 'Monitoring']);
 assert.equal(activityBody.coverage.integration_history, false);
 
 const aiStatus = await worker.fetch(new Request('https://riasconcept.sarl/api/admin/seo/ai/status'), env);
