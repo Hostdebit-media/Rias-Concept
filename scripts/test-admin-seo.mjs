@@ -9,7 +9,6 @@ const db = {
       bind() { return statement; },
       async all() {
         if (sql.includes('FROM geo_prompts')) return { results: promptRows };
-        if (sql.includes('FROM ai_provider_registry')) return { results: [{ provider: 'gemini', display_name: 'Google Gemini API', status: 'awaiting_api_key' }] };
         if (sql.includes('FROM integration_registry')) return { results: [] };
         if (sql.includes('FROM monitor_runs')) return { results: [{ id: 'run-1', started_at: '2026-12-25T10:00:00.000Z', occurred_at: '2026-12-25T10:00:00.000Z', status: 'success', trigger_source: 'scheduled', source: 'scheduled', error_summary: null, summary: 'Monitoring run completed' }] };
         if (sql.includes('FROM ai_seo_analyses')) return { results: [{ id: 'analysis-1', request_id: 'analysis-1', created_at: '2026-12-25T11:00:00.000Z', occurred_at: '2026-12-25T11:00:00.000Z', status: 'success', model: 'test-model', source: 'test-model', question: 'Review technical SEO', summary: 'Review technical SEO', answer: 'Test analysis', estimated_neurons: 10 }] };
@@ -34,7 +33,7 @@ assert.match(html, /id="ai-analyst"/);
 assert.match(html, /href="#ai-analyst"/);
 assert.match(html, /AI SEO Analyst/);
 assert.match(html, /id="ai-kpi"/);
-assert.doesNotMatch(html, /AI API spend|\$0\.00/);
+assert.doesNotMatch(html, /AI API spend|\$0\.00|Google Gemini API|OpenAI API|Anthropic API|Perplexity API/);
 assert.match(html, /Prompt Library/);
 assert.match(html, /Integrations/);
 assert.match(html, /Historical connection changes are not yet stored/);
@@ -50,6 +49,9 @@ assert.ok(sectionPositions.every((position) => position >= 0), 'all dashboard se
 assert.ok(sectionPositions.every((position, index) => index === 0 || position > sectionPositions[index - 1]), 'dashboard content must follow the approved module chronology');
 assert.ok(html.includes('/api/admin/seo/ai/status'));
 assert.ok(html.includes('/api/admin/seo/ai/analyze'));
+assert.ok(html.includes('/api/admin/seo/ai/test'));
+assert.match(html, /Test Cloudflare AI/);
+assert.doesNotMatch(html, /ai_provider_registry|Google Gemini API|OpenAI API|Anthropic API|Perplexity API/);
 
 const aiPage = await worker.fetch(new Request('https://riasconcept.sarl/admin/ai/'), env);
 assert.equal(aiPage.status, 301);
@@ -68,13 +70,31 @@ assert.equal(aiStatus.status, 200);
 const aiStatusBody = await aiStatus.json();
 assert.equal(aiStatusBody.available, false);
 assert.equal(aiStatusBody.model, '@cf/zai-org/glm-4.7-flash');
+assert.equal(aiStatusBody.available, false);
+assert.equal(aiStatusBody.success, true);
+
+const legacyProviders = await worker.fetch(new Request('https://riasconcept.sarl/api/admin/seo/geo/providers'), env);
+assert.equal(legacyProviders.status, 410);
 assert.match(html, /\/api\/admin\/seo\/status/);
 assert.doesNotMatch(html, /href=["']\/admin\/seo-intelligence/);
+
+
+const aiEnv = { ...env, AI: { run: async (model, input) => ({ response: 'READY', usage: { prompt_tokens: 10, completion_tokens: 1 } }) } };
+const aiTestResponse = await worker.fetch(new Request('https://riasconcept.sarl/api/admin/seo/ai/test', { method: 'POST', headers: { 'content-type': 'application/json' }, body: '{}' }), aiEnv);
+assert.equal(aiTestResponse.status, 200);
+const aiTestBody = await aiTestResponse.json();
+assert.equal(aiTestBody.success, true);
+assert.equal(aiTestBody.test, 'passed');
+assert.equal(aiTestBody.provider, 'Cloudflare Workers AI');
+assert.equal(aiTestBody.model, '@cf/zai-org/glm-4.7-flash');
 
 const status = await worker.fetch(new Request('https://riasconcept.sarl/api/admin/seo/status'), env);
 assert.equal(status.status, 200);
 const statusBody = await status.json();
 assert.equal(statusBody.service, 'rias-concept-seo-intelligence');
+assert.equal(statusBody.cloudflare_ai.binding_available, false);
+const statusWithAi = await worker.fetch(new Request('https://riasconcept.sarl/api/admin/seo/status'), aiEnv);
+assert.equal((await statusWithAi.json()).cloudflare_ai.binding_available, true);
 assert.ok(Array.isArray(statusBody.latest_runs));
 
 const prompts = await worker.fetch(new Request('https://riasconcept.sarl/api/admin/seo/geo/prompts?locale=fr-MA'), env);
