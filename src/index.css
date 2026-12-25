@@ -250,3 +250,36 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Resource article layout: prevent intrinsic grid content from widening the
+   article column on narrow screens. Tables remain independently scrollable. */
+@media (max-width: 1023px) {
+  .mx-auto.grid.max-w-5xl {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .mx-auto.grid.max-w-5xl > article,
+  .mx-auto.grid.max-w-5xl > aside {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .mx-auto.grid.max-w-5xl > article :is(h1, h2, h3, p, li, a, summary, figcaption) {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .mx-auto.grid.max-w-5xl > article > section,
+  .mx-auto.grid.max-w-5xl > article > nav {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .mx-auto.grid.max-w-5xl > article figure,
+  .mx-auto.grid.max-w-5xl > article picture,
+  .mx-auto.grid.max-w-5xl > article img {
+    max-width: 100%;
+  }
+}
+
