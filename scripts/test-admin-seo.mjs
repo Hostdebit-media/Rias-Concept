@@ -37,7 +37,7 @@ assert.equal(api.status, 200);
 assert.deepEqual(await api.json(), { ok: true, path: '/api/geo/prompts', search: '?locale=fr-MA' });
 assert.deepEqual(calls[1], { pathname: '/api/geo/prompts', search: '?locale=fr-MA' });
 
-const unavailable = await worker.fetch(new Request('https://rias.hdmd.workers.dev/admin/seo/'), {
+const unavailable = await worker.fetch(new Request('https://rias.hdmd.workers.dev/admin/seo-intelligence/'), {
   ASSETS: env.ASSETS,
 });
 assert.equal(unavailable.status, 503);
