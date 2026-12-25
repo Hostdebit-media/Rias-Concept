@@ -26,7 +26,7 @@ declare class HTMLRewriter {
     handlers: {
       element?: (element: {
         setAttribute(name: string, value: string): void;
-        setInnerContent(value: string): void;
+        setInnerContent(value: string, options?: { html?: boolean }): void;
         append(content: string, options?: { html?: boolean }): void;
       }) => void;
     }
@@ -72,6 +72,7 @@ function withRouteSeo(response: Response, pathname: string): Response {
       element(element: { setInnerContent(value: string): void }) { element.setInnerContent(meta.title); },
     })
     .on('meta[name="description"]', setMeta('content', meta.description))
+    .on('meta[name="robots"]', setMeta('content', meta.indexable ? 'index,follow' : 'noindex,nofollow'))
     .on('meta[property="og:title"]', setMeta('content', meta.title))
     .on('meta[property="og:description"]', setMeta('content', meta.description))
     .on('meta[property="og:url"]', setMeta('content', canonical))
@@ -85,12 +86,9 @@ function withRouteSeo(response: Response, pathname: string): Response {
     .on('meta[name="twitter:image"]', setMeta('content', image))
     .on('meta[name="twitter:image:alt"]', setMeta('content', 'Illustration d’organisation des circulations et du marquage au sol industriel'))
     .on('link[rel="canonical"]', setMeta('href', canonical))
-    .on('head', {
-      element(element: { append(content: string, options?: { html?: boolean }): void }) {
-        element.append(
-          `<script id="rias-jsonld" type="application/ld+json">${jsonLd}</script>`,
-          { html: true }
-        );
+    .on('script#rias-jsonld', {
+      element(element: { setInnerContent(value: string, options?: { html?: boolean }): void }) {
+        element.setInnerContent(jsonLd, { html: true });
       },
     })
     .transform(response);
@@ -528,6 +526,14 @@ export default {
       return Response.redirect(redirectUrl.toString(), 301);
     }
 
+    const lowerPath = url.pathname.toLowerCase();
+    const canonicalPagePath = lowerPath === '/' ? '/' : lowerPath.endsWith('/') ? lowerPath : `${lowerPath}/`;
+    if (KNOWN_PAGE_PATHS.has(canonicalPagePath) && url.pathname !== canonicalPagePath) {
+      const redirectUrl = new URL(url);
+      redirectUrl.pathname = canonicalPagePath;
+      return Response.redirect(redirectUrl.toString(), 301);
+    }
+
     const assetResponse = await env.ASSETS.fetch(request);
     const isHtmlFallback =
       !KNOWN_PAGE_PATHS.has(url.pathname.toLowerCase()) &&
@@ -535,10 +541,14 @@ export default {
       (assetResponse.headers.get('Content-Type') || '').toLowerCase().includes('text/html');
 
     if (isHtmlFallback) {
-      const headers = new Headers(assetResponse.headers);
+      const notFoundAsset = await env.ASSETS.fetch(
+        new Request(new URL('/404.html', url.origin), { method: 'GET' })
+      );
+      const notFoundResponse = notFoundAsset.status === 200 ? notFoundAsset : assetResponse;
+      const headers = new Headers(notFoundResponse.headers);
       headers.set('Cache-Control', 'no-store');
       headers.set('X-Robots-Tag', 'noindex, nofollow');
-      return new Response(assetResponse.body, { status: 404, statusText: 'Not Found', headers });
+      return new Response(notFoundResponse.body, { status: 404, statusText: 'Not Found', headers });
     }
 
     return withRouteSeo(assetResponse, url.pathname.toLowerCase());

@@ -192,7 +192,7 @@ export function getRouteJsonLd(route: CanonicalRoute, siteUrl: string): JsonLdNo
 
   if (guide) {
     graph.push({
-      '@type': 'Article',
+      '@type': 'BlogPosting',
       '@id': `${canonical}#article`,
       headline: guide.title,
       description: guide.excerpt,
@@ -201,8 +201,18 @@ export function getRouteJsonLd(route: CanonicalRoute, siteUrl: string): JsonLdNo
       articleSection: guide.category,
       inLanguage: 'fr-MA',
       isAccessibleForFree: true,
+      dateModified: guide.dateModified,
       author: { '@id': `${base}/#organization` },
       publisher: { '@id': `${base}/#organization` },
+    });
+    graph.push({
+      '@type': 'FAQPage',
+      '@id': `${canonical}#faq`,
+      mainEntity: guide.faqs.map((item) => ({
+        '@type': 'Question',
+        name: item.q,
+        acceptedAnswer: { '@type': 'Answer', text: item.a },
+      })),
     });
   }
 

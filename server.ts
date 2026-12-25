@@ -362,14 +362,21 @@ async function startServer() {
     app.use(vite.middlewares);
   } else {
     const distPath = path.resolve(__dirname, 'dist');
+    app.get('/404.html', (_req, res) => {
+      res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+      return res.status(404).sendFile(path.resolve(distPath, '404.html'));
+    });
     app.use(express.static(distPath));
     app.get('*', (req, res) => {
       const normalizedPath = req.path === '/' ? '/' : req.path.endsWith('/') ? req.path : `${req.path}/`;
       if (!Object.prototype.hasOwnProperty.call(ROUTE_META, normalizedPath)) {
         res.setHeader('X-Robots-Tag', 'noindex, nofollow');
-        return res.status(404).sendFile(path.resolve(distPath, 'index.html'));
+        return res.status(404).sendFile(path.resolve(distPath, '404.html'));
       }
-      return res.sendFile(path.resolve(distPath, 'index.html'));
+      if (req.path !== normalizedPath) {
+        return res.redirect(301, `${normalizedPath}${req.url.slice(req.path.length)}`);
+      }
+      return res.sendFile(path.join(distPath, normalizedPath.slice(1), 'index.html'));
     });
   }
 

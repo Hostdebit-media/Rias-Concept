@@ -277,7 +277,7 @@ export const Simulator: React.FC<SimulatorProps> = ({ onApplyToContact }) => {
             <button
               type="button"
               onClick={handleReset}
-              className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg border border-[#EEECE5]/20 px-4 py-2 text-xs font-medium text-[#EEECE5]/80 transition-colors hover:bg-[#EEECE5]/10 hover:text-[#F7F6F1]"
+              className="inline-flex min-h-11 w-full items-center justify-center gap-1.5 rounded-lg border border-[#EEECE5]/20 px-4 py-3 text-xs font-medium text-[#EEECE5]/80 transition-colors hover:bg-[#EEECE5]/10 hover:text-[#F7F6F1]"
             >
               <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
               Réinitialiser la sélection

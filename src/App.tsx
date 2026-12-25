@@ -53,6 +53,18 @@ function resolveInitialRoute(): CanonicalRoute | null {
   return null;
 }
 
+function navigateFromLink(
+  event: React.MouseEvent<HTMLAnchorElement>,
+  route: CanonicalRoute,
+  onNavigate: (route: CanonicalRoute) => void,
+  beforeNavigate?: () => void
+): void {
+  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+  event.preventDefault();
+  beforeNavigate?.();
+  onNavigate(route);
+}
+
 const Breadcrumb: React.FC<{
   items: { label: string; route?: CanonicalRoute }[];
   onNavigate: (route: CanonicalRoute) => void;
@@ -78,10 +90,7 @@ const Breadcrumb: React.FC<{
             {item.route ? (
               <a
                 href={item.route}
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNavigate(item.route!);
-                }}
+                onClick={(e) => navigateFromLink(e, item.route!, onNavigate)}
                 className={`transition-colors ${linkClass}`}
               >
                 {item.label}
@@ -173,11 +182,11 @@ const ClosingCTA: React.FC<{
       <div className="flex flex-wrap gap-3">
         <a
           href="/contact/"
-          onClick={(e) => {
-            e.preventDefault();
-            trackEvent('cta_click', { cta_name: ctaName, placement: 'closing_band' });
-            onNavigate('/contact/');
-          }}
+          onClick={(e) =>
+            navigateFromLink(e, '/contact/', onNavigate, () =>
+              trackEvent('cta_click', { cta_name: ctaName, placement: 'closing_band' })
+            )
+          }
           className="inline-flex items-center gap-2 rounded-lg bg-[#D98148] px-6 py-3.5 text-sm font-semibold text-[#111820] transition-colors hover:bg-[#F7F6F1]"
         >
           Demander une étude de site
@@ -208,10 +217,7 @@ const RelatedServices: React.FC<{
           <a
             key={service.route}
             href={service.route}
-            onClick={(e) => {
-              e.preventDefault();
-              onNavigate(service.route);
-            }}
+            onClick={(e) => navigateFromLink(e, service.route, onNavigate)}
             className="flex items-center justify-between gap-4 rounded-xl border border-[#142737]/12 bg-[#FFFFFF] p-5 text-sm font-semibold leading-relaxed text-[#142737] transition-colors hover:border-[#A64A1D] hover:text-[#A64A1D]"
           >
             <span>{service.title}</span>
@@ -247,6 +253,8 @@ const EditorialImg: React.FC<{
   return (
     <img
       src={asset.src}
+      srcSet={asset.srcSet}
+      sizes="(min-width: 1024px) 50vw, 100vw"
       width={asset.width}
       height={asset.height}
       alt={asset.alt}
@@ -368,11 +376,11 @@ const HomePage: React.FC<{
   }, []);
 
   const linkTo = (route: CanonicalRoute) => (e: React.MouseEvent<HTMLAnchorElement>) => {
-    e.preventDefault();
-    onNavigate(route);
+    navigateFromLink(e, route, onNavigate);
   };
 
   const scrollToSection = (id: string) => (e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
     e.preventDefault();
     const target = document.getElementById(id);
     if (target) {
@@ -1105,7 +1113,7 @@ const HomePage: React.FC<{
               </div>
 
               <div>
-                <ContactForm prefill={contactPrefill} onNavigate={onNavigate} />
+                <ContactForm prefill={contactPrefill} />
               </div>
             </div>
           </div>
@@ -1190,18 +1198,16 @@ const HomePage: React.FC<{
       </section>
 
       {/* Back to top button */}
-      <button
-        type="button"
-        onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-        aria-label="Retour en haut de page"
-        className={`fixed bottom-5 right-5 z-40 grid h-11 w-11 place-items-center border border-[#F7F6F1]/15 bg-[#142737] text-[#F7F6F1] transition-all duration-200 hover:bg-[#A64A1D] ${
-          showBackTop
-            ? 'translate-y-0 opacity-100'
-            : 'pointer-events-none translate-y-2 opacity-0'
-        }`}
-      >
-        <ArrowUp className="h-4 w-4" aria-hidden="true" />
-      </button>
+      {showBackTop && (
+        <button
+          type="button"
+          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+          aria-label="Retour en haut de page"
+          className="fixed right-5 bottom-5 z-40 grid h-11 w-11 place-items-center border border-[#F7F6F1]/15 bg-[#142737] text-[#F7F6F1] transition-colors duration-200 hover:bg-[#A64A1D]"
+        >
+          <ArrowUp className="h-4 w-4" aria-hidden="true" />
+        </button>
+      )}
     </>
   );
 };
@@ -1258,10 +1264,7 @@ const ExpertisesPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> 
               </ul>
               <a
                 href={service.route}
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNavigate(service.route);
-                }}
+                onClick={(e) => navigateFromLink(e, service.route, onNavigate)}
                 className="mt-8 inline-flex items-center gap-2 rounded-lg bg-[#142737] px-5 py-3 text-sm font-semibold text-[#F7F6F1] transition-colors hover:bg-[#A64A1D]"
               >
                 Découvrir l’expertise « {service.shortTitle} »
@@ -1303,11 +1306,14 @@ const ServicePage: React.FC<{
           <p className="mt-5 text-base leading-relaxed text-[#EEECE5]/82">{service.summary}</p>
           <a
             href="/contact/"
-            onClick={(e) => {
-              e.preventDefault();
-              trackEvent('cta_click', { cta_name: `service_${service.id}`, placement: 'service_hero' });
-              onNavigate('/contact/');
-            }}
+            onClick={(e) =>
+              navigateFromLink(e, '/contact/', onNavigate, () =>
+                trackEvent('cta_click', {
+                  cta_name: `service_${service.id}`,
+                  placement: 'service_hero',
+                })
+              )
+            }
             className="mt-8 inline-flex items-center gap-2 rounded-lg bg-[#D98148] px-6 py-3.5 text-sm font-semibold text-[#111820] transition-colors hover:bg-[#F7F6F1]"
           >
             {service.ctaLabel}
@@ -1415,10 +1421,7 @@ const ServicePage: React.FC<{
               <li key={rel.route}>
                 <a
                   href={rel.route}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    onNavigate(rel.route);
-                  }}
+                  onClick={(e) => navigateFromLink(e, rel.route, onNavigate)}
                   className="flex items-center justify-between rounded-xl border border-[#142737]/12 bg-[#FFFFFF] px-5 py-4 text-sm font-semibold text-[#142737] transition-colors hover:border-[#A64A1D] hover:text-[#A64A1D]"
                 >
                   <span>{rel.label}</span>
@@ -1594,9 +1597,9 @@ const AboutPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> = ({ 
         <h1 className="max-w-3xl font-['Manrope'] text-4xl font-extrabold tracking-tight sm:text-5xl">
           {ROUTE_META['/a-propos/'].h1}
         </h1>
-            <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#EEECE5]/82">
-              Une entreprise marocaine indépendante dédiée à la clarté des circulations et à
-              l’organisation visuelle des environnements industriels et logistiques.
+        <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#EEECE5]/82">
+          Une entreprise marocaine indépendante dédiée à la clarté des circulations et à
+          l’organisation visuelle des environnements industriels et logistiques.
         </p>
       </div>
     </section>
@@ -1612,10 +1615,7 @@ const AboutPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> = ({ 
             trois leviers complémentaires : le{' '}
             <a
               href="/marquage-au-sol-industriel/"
-              onClick={(e) => {
-                e.preventDefault();
-                onNavigate('/marquage-au-sol-industriel/');
-              }}
+              onClick={(e) => navigateFromLink(e, '/marquage-au-sol-industriel/', onNavigate)}
               className="font-medium text-[#A64A1D] underline underline-offset-4"
             >
               marquage au sol industriel
@@ -1623,10 +1623,7 @@ const AboutPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> = ({ 
             , la{' '}
             <a
               href="/signaletique-industrielle/"
-              onClick={(e) => {
-                e.preventDefault();
-                onNavigate('/signaletique-industrielle/');
-              }}
+              onClick={(e) => navigateFromLink(e, '/signaletique-industrielle/', onNavigate)}
               className="font-medium text-[#A64A1D] underline underline-offset-4"
             >
               signalétique professionnelle
@@ -1634,15 +1631,11 @@ const AboutPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> = ({ 
             et la conception de{' '}
             <a
               href="/plans-circulation-industrielle/"
-              onClick={(e) => {
-                e.preventDefault();
-                onNavigate('/plans-circulation-industrielle/');
-              }}
+              onClick={(e) => navigateFromLink(e, '/plans-circulation-industrielle/', onNavigate)}
               className="font-medium text-[#A64A1D] underline underline-offset-4"
             >
               plans de circulation
-            </a>
-            .
+            </a>.
           </p>
           <p>
             Notre conviction est simple : un espace bien identifié facilite le travail quotidien,
@@ -1727,7 +1720,7 @@ const ResourcesPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> =
             >
               <div className="flex items-center justify-between gap-3 text-xs font-semibold tracking-[0.08em] text-[#A64A1D] uppercase">
                 <span>{guide.category}</span>
-                <span className="text-[#142737]/72">{guide.readTime}</span>
+                <span className="text-[#142737]/72">{guide.formatLabel}</span>
               </div>
               <h2 className="mt-4 font-['Manrope'] text-xl font-bold leading-snug text-[#142737]">
                 {guide.title}
@@ -1737,10 +1730,7 @@ const ResourcesPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> =
               </p>
               <a
                 href={guide.route}
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNavigate(guide.route);
-                }}
+                onClick={(e) => navigateFromLink(e, guide.route, onNavigate)}
                 className="mt-6 inline-flex items-center gap-2 border-t border-[#142737]/10 pt-4 text-sm font-semibold text-[#142737] transition-colors hover:text-[#A64A1D]"
               >
                 Lire « {guide.title} »
@@ -1759,104 +1749,264 @@ const ResourcesPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> =
 const ResourceArticlePage: React.FC<{
   guide: GuideArticle;
   onNavigate: (route: CanonicalRoute) => void;
-}> = ({ guide, onNavigate }) => (
-  <>
-    <section className="rias-page-hero py-16 text-[#F7F6F1] sm:py-20">
-      <div className="mx-auto max-w-5xl px-5 sm:px-8">
-        <Breadcrumb
-          tone="dark"
-          onNavigate={onNavigate}
-          items={[
-            { label: 'Accueil', route: '/' },
-            { label: 'Ressources', route: '/ressources/' },
-            { label: guide.title },
-          ]}
-        />
-        <p className="text-xs font-semibold tracking-[0.14em] text-[#D98148] uppercase">
-          {guide.category} · {guide.readTime}
-        </p>
-        <h1 className="mt-4 max-w-4xl font-['Manrope'] text-4xl font-extrabold tracking-tight sm:text-5xl">
-          {guide.title}
-        </h1>
-        <p className="mt-5 max-w-3xl text-base leading-relaxed text-[#EEECE5]/82">
-          {guide.excerpt}
-        </p>
-        <p className="mt-6 text-xs text-[#EEECE5]/65">Par RIAS Concept · Guide éditorial</p>
-      </div>
-    </section>
+}> = ({ guide, onNavigate }) => {
+  const featuredImage = IMAGES[guide.imageKey];
+  const modifiedDate = new Intl.DateTimeFormat('fr-MA', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'UTC',
+  }).format(new Date(`${guide.dateModified}T12:00:00Z`));
 
-    <section className="py-16 sm:py-24">
-      <div className="mx-auto grid max-w-5xl gap-12 px-5 sm:px-8 lg:grid-cols-[1fr_280px]">
-        <article className="space-y-10 text-base leading-relaxed text-[#142737]/85">
-          {guide.sections.map((section) => (
-            <section key={section.heading}>
-              <h2 className="font-['Manrope'] text-2xl font-bold text-[#142737]">
-                {section.heading}
-              </h2>
-              {section.paragraphs.map((paragraph) => (
-                <p key={paragraph} className="mt-4">
-                  {paragraph}
-                </p>
-              ))}
-            </section>
-          ))}
-        </article>
-        <aside className="h-fit rounded-2xl border border-[#142737]/12 bg-[#EEECE5]/60 p-6">
-          <p className="text-xs font-semibold tracking-[0.12em] text-[#A64A1D] uppercase">
-            À approfondir
+  return (
+    <>
+      <section className="rias-page-hero py-16 text-[#F7F6F1] sm:py-20">
+        <div className="mx-auto max-w-5xl px-5 sm:px-8">
+          <Breadcrumb
+            tone="dark"
+            onNavigate={onNavigate}
+            items={[
+              { label: 'Accueil', route: '/' },
+              { label: 'Ressources', route: '/ressources/' },
+              { label: guide.title },
+            ]}
+          />
+          <p className="text-xs font-semibold tracking-[0.14em] text-[#D98148] uppercase">
+            {guide.category} · {guide.formatLabel}
           </p>
-          <a
-            href={guide.relatedService.route}
-            onClick={(e) => {
-              e.preventDefault();
-              onNavigate(guide.relatedService.route);
-            }}
-            className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-[#142737] hover:text-[#A64A1D]"
-          >
-            {guide.relatedService.label}
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </a>
-          <a
-            href="/ressources/"
-            onClick={(e) => {
-              e.preventDefault();
-              onNavigate('/ressources/');
-            }}
-            className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-[#142737]/75 hover:text-[#A64A1D]"
-          >
-            Toutes les ressources
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </a>
-          {guide.relatedGuides.length > 0 && (
-            <div className="mt-6 border-t border-[#142737]/12 pt-5">
-              <p className="text-xs font-semibold tracking-[0.12em] text-[#A64A1D] uppercase">
-                Guides associés
-              </p>
-              <ul className="mt-3 space-y-3">
-                {guide.relatedGuides.map((relatedGuide) => (
-                  <li key={relatedGuide.route}>
+          <h1 className="mt-4 max-w-4xl font-['Manrope'] text-4xl font-extrabold tracking-tight sm:text-5xl">
+            {guide.title}
+          </h1>
+          <p className="mt-5 max-w-3xl text-base leading-relaxed text-[#EEECE5]/82">
+            {guide.excerpt}
+          </p>
+          <p className="mt-6 text-xs text-[#EEECE5]/65">
+            Par RIAS Concept · Mis à jour le {modifiedDate}
+          </p>
+        </div>
+      </section>
+
+      <section className="py-16 sm:py-24">
+        <div className="mx-auto grid max-w-5xl gap-12 px-5 sm:px-8 lg:grid-cols-[1fr_280px]">
+          <article className="space-y-10 text-base leading-relaxed text-[#142737]/85">
+            <OptimizedImage asset={featuredImage} priority aspectClass="aspect-[16/9]" />
+
+            <section
+              aria-labelledby={`${guide.id}-direct-answer`}
+              className="rounded-xl border-l-4 border-[#A64A1D] bg-[#EEECE5]/70 p-5 sm:p-6"
+            >
+              <h2
+                id={`${guide.id}-direct-answer`}
+                className="font-['Manrope'] text-xl font-bold text-[#142737]"
+              >
+                Quelle réponse retenir ?
+              </h2>
+              <p className="mt-3">{guide.directAnswer}</p>
+            </section>
+
+            <section aria-labelledby={`${guide.id}-takeaways`}>
+              <h2
+                id={`${guide.id}-takeaways`}
+                className="font-['Manrope'] text-2xl font-bold text-[#142737]"
+              >
+                Que faut-il retenir avant de commencer ?
+              </h2>
+              <ul className="mt-4 list-disc space-y-2 pl-5">
+                {guide.takeaways.map((takeaway) => (
+                  <li key={takeaway}>{takeaway}</li>
+                ))}
+              </ul>
+            </section>
+
+            <nav
+              aria-labelledby={`${guide.id}-contents`}
+              className="rounded-xl border border-[#142737]/12 bg-[#FFFFFF] p-5"
+            >
+              <h2
+                id={`${guide.id}-contents`}
+                className="font-['Manrope'] text-lg font-bold text-[#142737]"
+              >
+                Quelles étapes suivre dans ce guide ?
+              </h2>
+              <ol className="mt-3 list-decimal space-y-2 pl-5 text-sm">
+                {guide.sections.map((section) => (
+                  <li key={section.id}>
                     <a
-                      href={relatedGuide.route}
-                      onClick={(e) => {
-                        e.preventDefault();
-                        onNavigate(relatedGuide.route);
-                      }}
-                      className="text-sm font-semibold leading-relaxed text-[#142737] underline decoration-[#142737]/25 underline-offset-4 hover:text-[#A64A1D]"
+                      className="underline decoration-[#142737]/25 underline-offset-4 hover:text-[#A64A1D]"
+                      href={`#${section.id}`}
                     >
-                      {relatedGuide.label}
+                      {section.heading}
                     </a>
                   </li>
                 ))}
-              </ul>
-            </div>
-          )}
-        </aside>
-      </div>
-    </section>
+                <li>
+                  <a
+                    className="underline decoration-[#142737]/25 underline-offset-4 hover:text-[#A64A1D]"
+                    href={`#${guide.id}-faq`}
+                  >
+                    Questions fréquentes
+                  </a>
+                </li>
+              </ol>
+            </nav>
 
-    <ClosingCTA onNavigate={onNavigate} ctaName={`resource_${guide.id}_closing`} />
-  </>
-);
+            {guide.sections.map((section) => (
+              <section id={section.id} key={section.id} className="scroll-mt-28">
+                <h2 className="font-['Manrope'] text-2xl font-bold text-[#142737]">
+                  {section.heading}
+                </h2>
+                <p className="mt-4 font-medium text-[#142737]">{section.answer}</p>
+                {section.paragraphs.map((paragraph) => (
+                  <p key={paragraph} className="mt-4">
+                    {paragraph}
+                  </p>
+                ))}
+                {section.bullets && (
+                  <ul className="mt-4 list-disc space-y-2 pl-5">
+                    {section.bullets.map((bullet) => (
+                      <li key={bullet}>{bullet}</li>
+                    ))}
+                  </ul>
+                )}
+                {section.table && (
+                  <div className="mt-5 overflow-x-auto rounded-xl border border-[#142737]/12 bg-[#FFFFFF]">
+                    <table className="w-full min-w-[560px] border-collapse text-left text-sm">
+                      <caption className="px-4 py-3 text-left font-semibold text-[#142737]">
+                        {section.table.caption}
+                      </caption>
+                      <thead className="bg-[#EEECE5] text-[#142737]">
+                        <tr>
+                          {section.table.columns.map((column) => (
+                            <th
+                              key={column}
+                              scope="col"
+                              className="border-y border-[#142737]/12 px-4 py-3 font-semibold"
+                            >
+                              {column}
+                            </th>
+                          ))}
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {section.table.rows.map((row, rowIndex) => (
+                          <tr
+                            key={`${section.id}-row-${rowIndex}`}
+                            className="align-top even:bg-[#F7F6F1]/70"
+                          >
+                            {row.map((cell, cellIndex) =>
+                              cellIndex === 0 ? (
+                                <th
+                                  key={`${cellIndex}-${cell}`}
+                                  scope="row"
+                                  className="border-b border-[#142737]/10 px-4 py-3 font-semibold text-[#142737]"
+                                >
+                                  {cell}
+                                </th>
+                              ) : (
+                                <td
+                                  key={`${cellIndex}-${cell}`}
+                                  className="border-b border-[#142737]/10 px-4 py-3"
+                                >
+                                  {cell}
+                                </td>
+                              )
+                            )}
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                )}
+              </section>
+            ))}
+
+            <section id={`${guide.id}-faq`} className="scroll-mt-28">
+              <h2 className="font-['Manrope'] text-2xl font-bold text-[#142737]">
+                Quelles questions se posent souvent sur ce sujet ?
+              </h2>
+              <div className="mt-4 divide-y divide-[#142737]/12 border-y border-[#142737]/12">
+                {guide.faqs.map((item) => (
+                  <details key={item.q} className="py-4">
+                    <summary className="cursor-pointer font-semibold text-[#142737]">
+                      {item.q}
+                    </summary>
+                    <p className="mt-3 text-sm">{item.a}</p>
+                  </details>
+                ))}
+              </div>
+            </section>
+
+            <section className="border-t-2 border-[#D98148] pt-6">
+              <h2 className="font-['Manrope'] text-2xl font-bold text-[#142737]">
+                Quelle est la prochaine étape ?
+              </h2>
+              <p className="mt-3">
+                Rassemblez le plan disponible, les photos et les questions des équipes concernées.
+                RIAS Concept peut ensuite cadrer le besoin avec les responsables du site.
+              </p>
+              <a
+                href="/contact/"
+                onClick={(event) =>
+                  navigateFromLink(event, '/contact/', onNavigate, () =>
+                    trackEvent('cta_click', {
+                      cta_name: `resource_${guide.id}_contact`,
+                      placement: 'resource_article',
+                    })
+                  )
+                }
+                className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-lg bg-[#142737] px-5 py-3 text-sm font-semibold text-[#F7F6F1] hover:bg-[#A64A1D]"
+              >
+                Préparer une demande d’étude
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </a>
+            </section>
+          </article>
+          <aside className="h-fit rounded-2xl border border-[#142737]/12 bg-[#EEECE5]/60 p-6">
+            <h2 className="text-xs font-semibold tracking-[0.12em] text-[#A64A1D] uppercase">
+              Quelles ressources complètent ce guide ?
+            </h2>
+            <a
+              href={guide.relatedService.route}
+              onClick={(e) => navigateFromLink(e, guide.relatedService.route, onNavigate)}
+              className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-[#142737] hover:text-[#A64A1D]"
+            >
+              {guide.relatedService.label}
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </a>
+            <a
+              href="/ressources/"
+              onClick={(e) => navigateFromLink(e, '/ressources/', onNavigate)}
+              className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-[#142737]/75 hover:text-[#A64A1D]"
+            >
+              Toutes les ressources
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </a>
+            {guide.relatedGuides.length > 0 && (
+              <div className="mt-6 border-t border-[#142737]/12 pt-5">
+                <p className="text-xs font-semibold tracking-[0.12em] text-[#A64A1D] uppercase">
+                  Guides associés
+                </p>
+                <ul className="mt-3 space-y-3">
+                  {guide.relatedGuides.map((relatedGuide) => (
+                    <li key={relatedGuide.route}>
+                      <a
+                        href={relatedGuide.route}
+                        onClick={(e) => navigateFromLink(e, relatedGuide.route, onNavigate)}
+                        className="text-sm font-semibold leading-relaxed text-[#142737] underline decoration-[#142737]/25 underline-offset-4 hover:text-[#A64A1D]"
+                      >
+                        {relatedGuide.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </aside>
+        </div>
+      </section>
+    </>
+  );
+};
 
 const FaqPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> = ({ onNavigate }) => (
   <>
@@ -1996,7 +2146,7 @@ const ContactPage: React.FC<{
         </div>
 
         <div className="lg:col-span-8">
-          <ContactForm prefill={prefill} onNavigate={onNavigate} />
+          <ContactForm prefill={prefill} />
         </div>
       </div>
     </section>
@@ -2025,7 +2175,6 @@ const LegalPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> = ({ 
             <li>Identifiant Commun de l’Entreprise (ICE) : {COMPANY.ice}</li>
             <li>Siège social : {COMPANY.address}</li>
             <li>Directeur de la publication : {COMPANY.publicationDirector}</li>
-            <li>Identifiant fiscal (IF) / Taxe professionnelle (TP) : [À confirmer par le propriétaire]</li>
           </ul>
         </div>
 
@@ -2120,11 +2269,12 @@ const PrivacyPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> = (
             3. Conservation et sous-traitance
           </h2>
           <p className="mt-2">
-            Durée de conservation exacte : [À confirmer par le propriétaire selon sa politique
-            interne et ses obligations légales].
+            Le site ne conserve pas de copie des formulaires dans une base de demandes. Lorsque
+            l’envoi automatique est activé, les messages sont transmis au destinataire et au service
+            d’acheminement configurés par {COMPANY.brandName}. La conservation dans ces outils
+            dépend de leurs paramètres et de la politique appliquée par {COMPANY.brandName}.
             <br />
-            Prestataire d’hébergement : {COMPANY.hostingProvider}. Prestataire d’acheminement des
-            e-mails du formulaire : [À confirmer lors de l’activation du service d’envoi].
+            Prestataire d’hébergement : {COMPANY.hostingProvider}.
           </p>
         </div>
 
@@ -2142,16 +2292,12 @@ const PrivacyPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> = (
             . Vous pouvez aussi utiliser le{' '}
             <a
               href="/contact/"
-              onClick={(e) => {
-                e.preventDefault();
-                onNavigate('/contact/');
-              }}
+              onClick={(e) => navigateFromLink(e, '/contact/', onNavigate)}
               className="font-medium text-[#A64A1D] underline underline-offset-4"
             >
               formulaire de contact
             </a>
-            . Les formalités déclaratives éventuelles auprès de la CNDP doivent être confirmées par
-            le responsable du traitement : [À confirmer].
+            .
           </p>
         </div>
       </div>
@@ -2177,10 +2323,7 @@ const NotFoundPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> = 
       <div className="mt-8 flex flex-wrap justify-center gap-3">
         <a
           href="/"
-          onClick={(e) => {
-            e.preventDefault();
-            onNavigate('/');
-          }}
+          onClick={(e) => navigateFromLink(e, '/', onNavigate)}
           className="inline-flex items-center gap-2 rounded-lg bg-[#142737] px-5 py-3 text-sm font-semibold text-[#F7F6F1] hover:bg-[#A64A1D]"
         >
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
@@ -2188,10 +2331,7 @@ const NotFoundPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> = 
         </a>
         <a
           href="/expertises/"
-          onClick={(e) => {
-            e.preventDefault();
-            onNavigate('/expertises/');
-          }}
+          onClick={(e) => navigateFromLink(e, '/expertises/', onNavigate)}
           className="inline-flex items-center gap-2 rounded-lg border border-[#142737]/20 px-5 py-3 text-sm font-semibold text-[#142737] hover:bg-[#EEECE5]"
         >
           Voir nos expertises
@@ -2201,9 +2341,9 @@ const NotFoundPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> = 
   </section>
 );
 
-export default function App() {
+export default function App({ initialRoute }: { initialRoute?: CanonicalRoute | null } = {}) {
   const [currentRoute, setCurrentRoute] = useState<CanonicalRoute | null>(() =>
-    resolveInitialRoute()
+    initialRoute === undefined ? resolveInitialRoute() : initialRoute
   );
   const [contactPrefill, setContactPrefill] = useState<ContactPrefill | null>(null);
 

@@ -9,7 +9,7 @@ import {
   Phone,
   X,
 } from 'lucide-react';
-import { COMPANY, CanonicalRoute, SERVICES } from '../data/site';
+import { COMPANY, CanonicalRoute, ROUTE_META, SERVICES } from '../data/site';
 import { setAnalyticsConsent, trackEvent } from '../lib/analytics';
 
 interface LayoutProps {
@@ -104,6 +104,13 @@ export const Layout: React.FC<LayoutProps> = ({ currentRoute, onNavigate, childr
 
   const handleConsent = (granted: boolean) => {
     setAnalyticsConsent(granted);
+    if (granted) {
+      trackEvent('page_view', {
+        page_type: currentRoute ? ROUTE_META[currentRoute].pageType : 'error',
+        page_path: currentRoute || window.location.pathname,
+        lang: 'fr-MA',
+      });
+    }
     setShowConsentBanner(false);
   };
 
@@ -237,7 +244,7 @@ export const Layout: React.FC<LayoutProps> = ({ currentRoute, onNavigate, childr
               aria-expanded={mobileOpen}
               aria-controls="mobile-navigation"
               aria-label={mobileOpen ? 'Fermer le menu' : 'Ouvrir le menu'}
-              className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[#142737]/15 text-[#142737] transition-colors hover:bg-[#EEECE5] lg:hidden"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-[#142737]/15 text-[#142737] transition-colors hover:bg-[#EEECE5] lg:hidden"
             >
               {mobileOpen ? (
                 <X className="h-5 w-5" aria-hidden="true" />
@@ -269,7 +276,7 @@ export const Layout: React.FC<LayoutProps> = ({ currentRoute, onNavigate, childr
                     href={service.route}
                     onClick={(e) => handleLinkClick(e, service.route)}
                     aria-current={currentRoute === service.route ? 'page' : undefined}
-                    className="rounded-lg px-2 py-2 text-sm text-[#142737]/85 hover:bg-[#EEECE5] hover:text-[#142737]"
+                    className="flex min-h-11 items-center rounded-lg px-2 py-2 text-sm text-[#142737]/85 hover:bg-[#EEECE5] hover:text-[#142737]"
                   >
                     {service.number} — {service.shortTitle}
                   </a>
@@ -315,7 +322,7 @@ export const Layout: React.FC<LayoutProps> = ({ currentRoute, onNavigate, childr
                 <a
                   href={COMPANY.phoneHref}
                   onClick={() => trackEvent('phone_click', { placement: 'mobile_menu' })}
-                  className="inline-flex items-center gap-1.5 text-[#142737] hover:text-[#A64A1D]"
+                  className="inline-flex min-h-11 items-center gap-1.5 px-2 text-[#142737] hover:text-[#A64A1D]"
                 >
                   <Phone className="h-4 w-4 text-[#A64A1D]" aria-hidden="true" />
                   {COMPANY.phoneDisplay}
@@ -325,7 +332,7 @@ export const Layout: React.FC<LayoutProps> = ({ currentRoute, onNavigate, childr
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => trackEvent('whatsapp_click', { placement: 'mobile_menu' })}
-                  className="inline-flex items-center gap-1.5 text-[#142737] hover:text-[#A64A1D]"
+                  className="inline-flex min-h-11 items-center gap-1.5 px-2 text-[#142737] hover:text-[#A64A1D]"
                 >
                   <MessageCircle className="h-4 w-4 text-[#A64A1D]" aria-hidden="true" />
                   WhatsApp
@@ -372,7 +379,7 @@ export const Layout: React.FC<LayoutProps> = ({ currentRoute, onNavigate, childr
                   <a
                     href="/expertises/"
                     onClick={(e) => handleLinkClick(e, '/expertises/')}
-                    className="text-[#EEECE5]/85 transition-colors hover:text-[#F7F6F1]"
+                    className="inline-flex min-h-11 items-center text-[#EEECE5]/85 transition-colors hover:text-[#F7F6F1]"
                   >
                     Toutes nos expertises
                   </a>
@@ -462,7 +469,7 @@ export const Layout: React.FC<LayoutProps> = ({ currentRoute, onNavigate, childr
                   <a
                     href={COMPANY.phoneHref}
                     onClick={() => trackEvent('phone_click', { placement: 'footer' })}
-                    className="inline-flex items-center gap-2.5 transition-colors hover:text-[#F7F6F1]"
+                    className="inline-flex min-h-11 items-center gap-2.5 transition-colors hover:text-[#F7F6F1]"
                   >
                     <Phone className="h-4 w-4 shrink-0 text-[#D98148]" aria-hidden="true" />
                     <span className="tabular-nums">{COMPANY.phoneDisplay}</span>
@@ -472,7 +479,7 @@ export const Layout: React.FC<LayoutProps> = ({ currentRoute, onNavigate, childr
                   <a
                     href={`mailto:${COMPANY.email}`}
                     onClick={() => trackEvent('email_click', { placement: 'footer' })}
-                    className="inline-flex items-center gap-2.5 break-all transition-colors hover:text-[#F7F6F1]"
+                    className="inline-flex min-h-11 items-center gap-2.5 break-all transition-colors hover:text-[#F7F6F1]"
                   >
                     <Mail className="h-4 w-4 shrink-0 text-[#D98148]" aria-hidden="true" />
                     <span>{COMPANY.email}</span>
@@ -484,7 +491,7 @@ export const Layout: React.FC<LayoutProps> = ({ currentRoute, onNavigate, childr
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={() => trackEvent('whatsapp_click', { placement: 'footer' })}
-                    className="inline-flex items-center gap-2.5 transition-colors hover:text-[#F7F6F1]"
+                    className="inline-flex min-h-11 items-center gap-2.5 transition-colors hover:text-[#F7F6F1]"
                   >
                     <MessageCircle className="h-4 w-4 shrink-0 text-[#D98148]" aria-hidden="true" />
                     <span>Échanger sur WhatsApp</span>
@@ -507,14 +514,14 @@ export const Layout: React.FC<LayoutProps> = ({ currentRoute, onNavigate, childr
               <a
                 href="/mentions-legales/"
                 onClick={(e) => handleLinkClick(e, '/mentions-legales/')}
-                className="transition-colors hover:text-[#F7F6F1]"
+                className="inline-flex min-h-11 items-center transition-colors hover:text-[#F7F6F1]"
               >
                 Mentions légales
               </a>
               <a
                 href="/confidentialite/"
                 onClick={(e) => handleLinkClick(e, '/confidentialite/')}
-                className="transition-colors hover:text-[#F7F6F1]"
+                className="inline-flex min-h-11 items-center transition-colors hover:text-[#F7F6F1]"
               >
                 Politique de confidentialité
               </a>
@@ -537,14 +544,14 @@ export const Layout: React.FC<LayoutProps> = ({ currentRoute, onNavigate, childr
             <button
               type="button"
               onClick={() => handleConsent(true)}
-              className="rounded-lg bg-[#D98148] px-4 py-2 text-xs font-semibold text-[#111820] hover:bg-[#F7F6F1]"
+              className="min-h-11 rounded-lg bg-[#D98148] px-4 py-3 text-xs font-semibold text-[#111820] hover:bg-[#F7F6F1]"
             >
               Accepter
             </button>
             <button
               type="button"
               onClick={() => handleConsent(false)}
-              className="rounded-lg border border-[#EEECE5]/30 px-4 py-2 text-xs font-semibold text-[#F7F6F1] hover:bg-[#EEECE5]/10"
+              className="min-h-11 rounded-lg border border-[#EEECE5]/30 px-4 py-3 text-xs font-semibold text-[#F7F6F1] hover:bg-[#EEECE5]/10"
             >
               Refuser
             </button>

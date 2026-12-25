@@ -124,9 +124,9 @@ export const ROUTE_META: Record<CanonicalRoute, RouteMeta> = {
     ogImage: '/images/plan-circulation-entrepot-logistique.webp',
   },
   '/ressources/organiser-allees-entrepot/': {
-    title: 'Organiser les allées d’un entrepôt | RIAS Concept SARL',
+    title: 'Organiser les allées d’un entrepôt | Guide RIAS',
     description:
-      'Apprenez à structurer les allées, zones de stockage et quais d’un entrepôt avant un marquage au sol industriel. Guide pratique RIAS Concept, étape par étape.',
+      'Méthode pour organiser les allées d’un entrepôt : relever les flux, distinguer les zones et valider le plan avant le marquage au sol et les panneaux.',
     h1: 'Comment structurer les allées et zones d’un entrepôt ?',
     primaryKeyword: 'organiser allées entrepôt',
     secondaryKeywords: ['marquage au sol entrepôt', 'zones de stockage', 'circulation logistique'],
@@ -136,9 +136,9 @@ export const ROUTE_META: Record<CanonicalRoute, RouteMeta> = {
     ogImage: '/images/plan-circulation-entrepot-logistique.webp',
   },
   '/ressources/signaletique-site-industriel/': {
-    title: 'Signalétique claire pour site industriel | RIAS Concept',
+    title: 'Signalétique industrielle : concevoir les panneaux',
     description:
-      'Découvrez comment hiérarchiser les panneaux, pictogrammes et repères d’un site industriel pour guider équipes, visiteurs et transporteurs au Maroc. Guide pratique.',
+      'Concevez la signalétique d’un site industriel : hiérarchisez les messages, placez les panneaux et faites valider textes et pictogrammes sur votre site.',
     h1: 'Concevoir une signalétique claire pour un site industriel',
     primaryKeyword: 'signalétique site industriel',
     secondaryKeywords: ['signalétique industrielle', 'panneaux sécurité entreprise', 'orientation site industriel'],
@@ -148,9 +148,9 @@ export const ROUTE_META: Record<CanonicalRoute, RouteMeta> = {
     ogImage: '/images/signaletique-industrielle-usine-maroc.webp',
   },
   '/ressources/separer-flux-pietons-engins/': {
-    title: 'Séparer piétons et engins en entrepôt | RIAS Concept',
+    title: 'Séparer piétons et engins en entrepôt : méthode',
     description:
-      'Méthode pour repérer les zones de coactivité, clarifier les parcours et préparer un plan de circulation séparant les flux piétons et engins au Maroc, pas à pas.',
+      'Méthode pour repérer les croisements piétons-engins, préparer un plan de circulation et faire valider les parcours avant de modifier les repères du site.',
     h1: 'Séparer les flux piétons et engins de manutention',
     primaryKeyword: 'circulation piétons chariots',
     secondaryKeywords: ['séparation flux piétons engins', 'plan circulation entrepôt', 'organisation flux logistiques'],
@@ -160,9 +160,9 @@ export const ROUTE_META: Record<CanonicalRoute, RouteMeta> = {
     ogImage: '/images/plan-circulation-entrepot-logistique.webp',
   },
   '/ressources/prix-marquage-au-sol-industriel-maroc/': {
-    title: 'Prix du marquage au sol industriel au Maroc | Guide RIAS',
+    title: 'Prix du marquage au sol industriel : cadrer un devis',
     description:
-      'Comprenez les facteurs qui déterminent le prix d’un marquage au sol industriel au Maroc : surface, support, préparation, complexité et contraintes du site.',
+      'Prix du marquage au sol industriel au Maroc : comparez des devis à périmètre égal et vérifiez les postes de préparation, d’intervention et de réception.',
     h1: 'Prix du marquage au sol industriel au Maroc : comment cadrer un devis ?',
     primaryKeyword: 'prix marquage au sol industriel Maroc',
     secondaryKeywords: ['devis marquage sol industriel', 'coût signalétique entrepôt', 'préparation support marquage'],

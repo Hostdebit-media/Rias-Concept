@@ -63,7 +63,7 @@ export function trackEvent(
   params: Record<string, string | number | boolean> = {},
   dedupeKey?: string
 ): void {
-  if (typeof window === 'undefined') return;
+  if (typeof window === 'undefined' || !getAnalyticsConsent()) return;
   if (dedupeKey) {
     if (firedOnceKeys.has(dedupeKey)) return;
     firedOnceKeys.add(dedupeKey);

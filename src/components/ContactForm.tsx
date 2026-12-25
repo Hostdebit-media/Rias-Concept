@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { AlertCircle, CheckCircle2, Mail, MessageCircle, Phone, Send } from 'lucide-react';
-import { COMPANY, CanonicalRoute } from '../data/site';
+import { COMPANY } from '../data/site';
 import { trackEvent } from '../lib/analytics';
 
 export interface ContactPrefill {
@@ -10,7 +10,6 @@ export interface ContactPrefill {
 
 interface ContactFormProps {
   prefill?: ContactPrefill | null;
-  onNavigate: (route: CanonicalRoute) => void;
 }
 
 type SubmitState =
@@ -30,7 +29,7 @@ const SERVICE_CHOICES = [
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
-export const ContactForm: React.FC<ContactFormProps> = ({ prefill, onNavigate }) => {
+export const ContactForm: React.FC<ContactFormProps> = ({ prefill }) => {
   const [name, setName] = useState('');
   const [company, setCompany] = useState('');
   const [role, setRole] = useState('');
@@ -472,10 +471,8 @@ export const ContactForm: React.FC<ContactFormProps> = ({ prefill, onNavigate })
             traiter ma demande de contact. Consultez notre{' '}
             <a
               href="/confidentialite/"
-              onClick={(e) => {
-                e.preventDefault();
-                onNavigate('/confidentialite/');
-              }}
+              target="_blank"
+              rel="noopener noreferrer"
               className="font-medium text-[#A64A1D] underline underline-offset-2 hover:text-[#142737]"
             >
               politique de confidentialité
@@ -517,7 +514,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({ prefill, onNavigate })
               <a
                 href={buildMailtoHref()}
                 onClick={() => trackEvent('email_click', { placement: 'form_fallback' })}
-                className="inline-flex items-center gap-2 rounded-lg bg-[#142737] px-4 py-2 text-xs font-semibold text-[#F7F6F1] hover:bg-[#A64A1D]"
+                className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-[#142737] px-4 py-3 text-xs font-semibold text-[#F7F6F1] hover:bg-[#A64A1D]"
               >
                 <Mail className="h-3.5 w-3.5" aria-hidden="true" />
                 Envoyer par e-mail prérempli
@@ -525,7 +522,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({ prefill, onNavigate })
               <a
                 href={COMPANY.phoneHref}
                 onClick={() => trackEvent('phone_click', { placement: 'form_fallback' })}
-                className="inline-flex items-center gap-2 rounded-lg border border-[#142737]/25 bg-[#FFFFFF] px-4 py-2 text-xs font-semibold text-[#142737] hover:bg-[#EEECE5]"
+                className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-[#142737]/25 bg-[#FFFFFF] px-4 py-3 text-xs font-semibold text-[#142737] hover:bg-[#EEECE5]"
               >
                 <Phone className="h-3.5 w-3.5 text-[#A64A1D]" aria-hidden="true" />
                 Appeler {COMPANY.phoneDisplay}
@@ -535,7 +532,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({ prefill, onNavigate })
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => trackEvent('whatsapp_click', { placement: 'form_fallback' })}
-                className="inline-flex items-center gap-2 rounded-lg border border-[#142737]/25 bg-[#FFFFFF] px-4 py-2 text-xs font-semibold text-[#142737] hover:bg-[#EEECE5]"
+                className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-[#142737]/25 bg-[#FFFFFF] px-4 py-3 text-xs font-semibold text-[#142737] hover:bg-[#EEECE5]"
               >
                 <MessageCircle className="h-3.5 w-3.5 text-[#A64A1D]" aria-hidden="true" />
                 WhatsApp
@@ -557,14 +554,14 @@ export const ContactForm: React.FC<ContactFormProps> = ({ prefill, onNavigate })
               <a
                 href={buildMailtoHref()}
                 onClick={() => trackEvent('email_click', { placement: 'form_error_fallback' })}
-                className="text-[#142737] underline underline-offset-2 hover:text-[#A64A1D]"
+                className="inline-flex min-h-11 items-center px-2 text-[#142737] underline underline-offset-2 hover:text-[#A64A1D]"
               >
                 Envoyer par e-mail prérempli
               </a>
               <a
                 href={COMPANY.phoneHref}
                 onClick={() => trackEvent('phone_click', { placement: 'form_error_fallback' })}
-                className="text-[#142737] underline underline-offset-2 hover:text-[#A64A1D]"
+                className="inline-flex min-h-11 items-center px-2 text-[#142737] underline underline-offset-2 hover:text-[#A64A1D]"
               >
                 {COMPANY.phoneDisplay}
               </a>
@@ -573,7 +570,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({ prefill, onNavigate })
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => trackEvent('whatsapp_click', { placement: 'form_error_fallback' })}
-                className="text-[#142737] underline underline-offset-2 hover:text-[#A64A1D]"
+                className="inline-flex min-h-11 items-center px-2 text-[#142737] underline underline-offset-2 hover:text-[#A64A1D]"
               >
                 WhatsApp
               </a>
