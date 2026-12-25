@@ -43,6 +43,16 @@ const html = read('index.html');
 check(html.includes('<html lang="fr-MA">'), 'index.html must declare fr-MA.');
 check(html.includes('rel="canonical"'), 'index.html must include a canonical link.');
 check(html.includes('og:image:alt'), 'index.html must include accessible Open Graph image text.');
+const analytics = read('src/lib/analytics.ts');
+const layout = read('src/components/Layout.tsx');
+check(analytics.includes("GTM-PCM8F7NJ"), 'Analytics module must use the approved GTM container.');
+check(analytics.includes("if (!getAnalyticsConsent()) return;"), 'GTM loader must remain consent-gated.');
+check(analytics.includes("https://www.googletagmanager.com/gtm.js"), 'Analytics module must load the GTM JavaScript loader.');
+check(layout.includes('setAnalyticsConsent(granted)'), 'Shared layout must persist the visitor analytics choice.');
+check(layout.includes('getAnalyticsConsent()'), 'Shared layout must respect saved analytics consent.');
+check(layout.includes('initGTMIfConfigured()'), 'Shared layout must initialize GTM for returning consented visitors.');
+check(layout.includes("trackEvent('page_view'"), 'Shared layout must track page views on initial load and route changes.');
+check(!read('worker/seo-intelligence.ts').includes('GTM-PCM8F7NJ'), 'Admin SEO dashboard must not load the public GTM container.');
 
 const llms = read('public/llms.txt');
 const llmsUrls = [...llms.matchAll(/https:\/\/rias\.hdmd\.workers\.dev(\/[^\s)]+)/gu)].map((match) => match[1]);
