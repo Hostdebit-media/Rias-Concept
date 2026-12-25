@@ -8,7 +8,7 @@ const integer=(v:unknown,f=0)=>Number.isFinite(Number(v))&&Number(v)>=0?Math.flo
 const tokenEstimate=(s:string)=>Math.max(1,Math.ceil(s.length/4));
 const neuronEstimate=(i:number,o:number)=>Math.max(1,Math.ceil((i*5500+o*36400)/1e6));
 const textOf=(v:unknown)=>{if(typeof v==="string")return v.trim();if(!v||typeof v!=="object")return "";const x=v as Record<string,unknown>;for(const k of ["response","output_text","text"])if(typeof x[k]==="string")return (x[k] as string).trim();return ""};
-async function usage(env:AiSeoEnv){const r=await env.SEO_DB!.prepare("SELECT COUNT(*) AS calls,COALESCE(SUM(estimated_neurons),0) AS neurons FROM ai_seo_analyses WHERE usage_date=? AND status='success'").bind(today()).first<Record<string,unknown>>();return{calls:integer(r?.calls),neurons:integer(r?.neurons)}}
+async function usage(env:AiSeoEnv){const r=await env.SEO_DB!.prepare("SELECT COUNT(*) AS calls,COALESCE(SUM(estimated_neurons),0) AS neurons FROM ai_seo_analyses WHERE usage_date=?").bind(today()).first<Record<string,unknown>>();return{calls:integer(r?.calls),neurons:integer(r?.neurons)}}
 async function evidence(env:AiSeoEnv){const d=env.SEO_DB!;const [runs,checks,integrations,metrics,geo,prompts]=await Promise.all([
 d.prepare("SELECT started_at,finished_at,status,trigger_source,error_summary FROM monitor_runs ORDER BY started_at DESC LIMIT 5").all(),
 d.prepare("SELECT check_type,status_code,ok,duration_ms,checked_at,detail FROM site_checks ORDER BY id DESC LIMIT 9").all(),
