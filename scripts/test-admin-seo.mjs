@@ -64,7 +64,7 @@ assert.ok(html.includes('/api/admin/seo/ai/analyze'));
 
 const aiPage = await worker.fetch(new Request('https://riasconcept.sarl/admin/ai/'), env);
 assert.equal(aiPage.status, 301);
-assert.equal(new URL(aiPage.headers.get('location')).hash, '#ai-analyst');
+assert.equal(new URL(aiPage.headers.get('location')).pathname, '/admin/ai-analyst/');
 
 const activity = await worker.fetch(new Request('https://riasconcept.sarl/api/admin/seo/activity'), env);
 assert.equal(activity.status, 200);
