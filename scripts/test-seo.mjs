@@ -28,7 +28,7 @@ check(sitemapUrls.length === new Set(sitemapUrls.map((url) => url.href)).size, '
 
 for (const url of sitemapUrls) {
   check(url.protocol === 'https:', `Sitemap URL is not HTTPS: ${url.href}`);
-  check(url.hostname === 'rias.hdmd.workers.dev', `Sitemap URL uses an unexpected host: ${url.href}`);
+  check(url.hostname === 'riasconcept.sarl', `Sitemap URL uses an unexpected host: ${url.href}`);
   check(knownRoutes.has(url.pathname), `Sitemap contains a route missing from CanonicalRoute: ${url.pathname}`);
 }
 
@@ -37,7 +37,7 @@ for (const agent of ['OAI-SearchBot', 'GPTBot', 'ChatGPT-User', 'Googlebot', 'Go
   check(robots.includes(`User-agent: ${agent}`), `robots.txt is missing an explicit ${agent} group.`);
 }
 check(robots.includes('Disallow: /api/'), 'robots.txt must keep the API path out of crawler discovery.');
-check(robots.includes('Sitemap: https://rias.hdmd.workers.dev/sitemap.xml'), 'robots.txt must reference the canonical sitemap.');
+check(robots.includes('Sitemap: https://riasconcept.sarl/sitemap.xml'), 'robots.txt must reference the canonical sitemap.');
 
 const html = read('index.html');
 check(html.includes('<html lang="fr-MA">'), 'index.html must declare fr-MA.');
