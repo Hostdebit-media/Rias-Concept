@@ -30,7 +30,7 @@ const question=typeof body.question==="string"?body.question.trim():"";if(questi
 const before=await usage(env);if(before.calls>=MAX_DAILY_CALLS||before.neurons>=MAX_DAILY_NEURONS)return json({success:false,code:"DAILY_LIMIT",error:"The application daily AI safety limit has been reached. Try after the UTC reset."},429);
 const id=crypto.randomUUID(),start=Date.now(),data=await evidence(env);
 const system="You are the RIAS Concept SEO Intelligence Analyst for a Moroccan B2B company providing industrial floor marking, industrial signage, and traffic-flow planning. Use only supplied evidence. Never invent rankings, traffic, impressions, clicks, backlinks, conversions, competitor positions, AI citations, or business results. Separate verified observations, missing data, hypotheses, and prioritized actions. Explain why each recommendation matters and name the metric needed to validate impact. Do not claim to have queried Google or consumer AI products. If evidence is insufficient, say so. Respond in French unless the user's question is clearly in English. Use concise professional Markdown.";
-const prompt="USER QUESTION:\\n"+question+"\\n\\nVERIFIED RIAS DATA (JSON):\\n"+JSON.stringify(data);
+const prompt="USER QUESTION:\n"+question+"\n\nVERIFIED RIAS DATA (JSON):\n"+JSON.stringify(data);
 try{const result=await env.AI.run(MODEL,{messages:[{role:"system",content:system},{role:"user",content:prompt}],max_tokens:MAX_OUTPUT,temperature:.2,chat_template_kwargs:{enable_thinking:false}});
 const answer=textOf(result);if(!answer)throw Error("Empty model response");
 const u=result&&typeof result==="object"&&(result as Record<string,unknown>).usage;const x=u&&typeof u==="object"?u as Record<string,unknown>:{};
