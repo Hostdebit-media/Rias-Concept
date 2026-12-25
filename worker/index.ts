@@ -12,6 +12,7 @@ import { ROUTE_ALIASES } from '../src/data/routes';
 import { DEFAULT_SITE_URL, ROUTE_META } from '../src/data/seo-meta';
 import { getRouteJsonLd } from '../src/lib/structured-data';
 import { handleSeoRequest, handleSeoScheduled } from './seo-intelligence';
+import { handleAiSeoRequest, renderAiSeoDashboard } from './ai-seo';
 
 export interface WorkerEnv {
   ASSETS: { fetch(request: Request): Promise<Response> };
@@ -21,6 +22,7 @@ export interface WorkerEnv {
   LEAD_WEBHOOK_URL?: string;
   SEO_DB?: { prepare(query: string): any };
   SEO_SITE_URL?: string;
+  AI?: { run(model: string, input: Record<string, unknown>): Promise<unknown> };
 }
 
 declare class HTMLRewriter {
@@ -512,6 +514,7 @@ async function adminDashboardResponse(env: WorkerEnv): Promise<Response> {
   if (!upstream.ok) return jsonResponse({ success: false, code: 'SEO_DASHBOARD_UNAVAILABLE', error: 'Le tableau de bord SEO est temporairement indisponible.' }, 502);
   let html = await upstream.text();
   html = html.replace(/(['"])\/api\//g, '$1/api/admin/seo/');
+  html = html.replace('</nav>', '<a href="/admin/ai/" style="display:flex;align-items:center;gap:12px;padding:0 12px;min-height:42px;color:rgba(247,246,241,.78);font-size:16px;font-weight:600;text-decoration:none">✳ &nbsp; AI SEO Analyst</a></nav>');
   return new Response(html, { status: 200, headers: new Headers(ADMIN_HEADERS) });
 }
 
@@ -539,11 +542,14 @@ export default {
       return Response.redirect(url.toString(), 301);
     }
 
+    if (url.pathname === '/admin/ai') return Response.redirect(new URL('/admin/ai/', url.origin).toString(), 301);
+    if (url.pathname === '/admin/ai/') return renderAiSeoDashboard();
     if (url.pathname === '/admin') return Response.redirect(new URL('/admin/', url.origin).toString(), 301);
     if (url.pathname === '/admin/' || url.pathname === '/admin/seo-intelligence' || url.pathname === '/admin/seo-intelligence/') {
       if (url.pathname !== '/admin/') return Response.redirect(new URL('/admin/', url.origin).toString(), 301);
       return adminDashboardResponse(env);
     }
+    if (url.pathname.startsWith('/api/admin/seo/ai/')) return handleAiSeoRequest(request, url, env);
     if (url.pathname.startsWith('/api/admin/seo/')) return handleAdminSeoApi(request, url, env);
 
     if (url.pathname === '/api/contact/health' && request.method === 'GET') {

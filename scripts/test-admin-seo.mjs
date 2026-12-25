@@ -27,6 +27,18 @@ assert.match(home.headers.get('cache-control'), /no-store/);
 assert.match(home.headers.get('x-robots-tag'), /noindex/);
 const html = await home.text();
 assert.match(html, /SEO Intelligence/);
+assert.match(html, /\/admin\/ai\//);
+
+const aiPage = await worker.fetch(new Request('https://riasconcept.sarl/admin/ai/'), env);
+assert.equal(aiPage.status, 200);
+assert.match(aiPage.headers.get('x-robots-tag'), /noindex/);
+assert.match(await aiPage.text(), /AI SEO Analyst/);
+
+const aiStatus = await worker.fetch(new Request('https://riasconcept.sarl/api/admin/seo/ai/status'), env);
+assert.equal(aiStatus.status, 200);
+const aiStatusBody = await aiStatus.json();
+assert.equal(aiStatusBody.available, false);
+assert.equal(aiStatusBody.model, '@cf/zai-org/glm-4.7-flash');
 assert.match(html, /\/api\/admin\/seo\/status/);
 assert.doesNotMatch(html, /href=["']\/admin\/seo-intelligence/);
 

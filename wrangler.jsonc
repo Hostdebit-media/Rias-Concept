@@ -20,6 +20,7 @@
       "migrations_dir": "migrations"
     }
   ],
+  "ai": { "binding": "AI" },
   "vars": {
     "SEO_SITE_URL": "https://riasconcept.sarl"
   },
