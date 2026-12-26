@@ -1084,6 +1084,23 @@ const ServicePage: React.FC<{
           ))}
         </div>
 
+        <div className="mt-12 rounded-xl border border-[#142737]/12 bg-[#FFFFFF] p-6 sm:p-8">
+          <div className="max-w-3xl">
+            <h3 className="font-['Manrope'] text-xl font-bold text-[#142737]">Livrables possibles</h3>
+            <p className="mt-2 text-sm leading-relaxed text-[#142737]/75">
+              Les documents et supports remis sont définis selon le périmètre retenu, les données disponibles et les validations du site. La liste ci-dessous présente des exemples, pas un engagement automatique pour chaque intervention.
+            </p>
+          </div>
+          <ul className="mt-6 grid gap-3 sm:grid-cols-2">
+            {service.deliverables.map((item) => (
+              <li key={item} className="flex gap-3 text-sm leading-relaxed text-[#142737]/85">
+                <span aria-hidden="true" className="mt-0.5 text-[#A64A1D]">•</span>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
         <div className="mt-16 grid gap-10 lg:grid-cols-3">
           <div className="rounded-xl border border-[#142737]/12 bg-[#FFFFFF] p-6">
             <h3 className="text-xs font-semibold tracking-[0.12em] text-[#A64A1D] uppercase">

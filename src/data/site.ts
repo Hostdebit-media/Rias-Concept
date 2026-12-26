@@ -109,6 +109,7 @@ export interface ServiceDetail {
   problems: string[];
   solutions: { title: string; desc: string }[];
   applications: string[];
+  deliverables: string[];
   technicalNotes: string[];
   benefits: string[];
   faqs: { q: string; a: string }[];
@@ -155,6 +156,12 @@ export const SERVICES: ServiceDetail[] = [
       'Entrepôts logistiques et plateformes de distribution',
       'Zones de réception, expédition et quais',
       'Locaux techniques et zones de maintenance',
+    ],
+    deliverables: [
+      'Plan ou schéma de repérage des zones à marquer, selon les informations disponibles.',
+      'Définition des types de marquage et des repères visuels à valider après diagnostic du support et des usages.',
+      'Périmètre d’intervention et phasage prévisionnel convenus avec l’exploitant.',
+      'Revue de réception des zones traitées selon le périmètre accepté.',
     ],
     technicalNotes: [
       'Le choix du système de marquage dépend de l’état du support, de la nature du trafic, des contraintes de nettoyage et des conditions d’exploitation.',
@@ -216,6 +223,12 @@ export const SERVICES: ServiceDetail[] = [
       'Ateliers de production et zones à accès réglementé',
       'Bâtiments techniques et espaces professionnels',
     ],
+    deliverables: [
+      'Inventaire des besoins de signalisation par zone et par usage.',
+      'Proposition de repérage, de formats et de supports à valider avec le site.',
+      'Maquettes ou visuels de validation lorsque le périmètre le prévoit.',
+      'Liste des panneaux et principes d’implantation convenus avant fabrication ou pose.',
+    ],
     technicalNotes: [
       'Les formats, supports et modes de fixation sont adaptés à la distance de lecture, à la hauteur d’installation et à l’environnement du site.',
       'Les besoins de personnalisation (langues, codes internes, consignes spécifiques) sont précisés lors de la phase de structuration.',
@@ -274,6 +287,12 @@ export const SERVICES: ServiceDetail[] = [
       'Réorganisation d’une unité de production',
       'Préparation d’une démarche ou revue HSE/QHSE',
       'Remise à plat d’un marquage au sol existant',
+    ],
+    deliverables: [
+      'Synthèse des flux observés et des contraintes communiquées ou relevées.',
+      'Plan de circulation ou d’implantation annoté selon les données disponibles.',
+      'Repérage des parcours, accès, zones et points de croisement à examiner.',
+      'Version de travail pour revue avec les interlocuteurs désignés par le client.',
     ],
     technicalNotes: [
       'La précision du plan dépend des plans de masse, cotes ou relevés disponibles lors du cadrage du projet.',
