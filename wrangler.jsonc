@@ -14,5 +14,10 @@
       "/api",
       "/api/*"
     ]
+  },
+  "previews": {
+    "vars": {
+      "CONTACT_TO_EMAIL": "preview-disabled@invalid.example"
+    }
   }
 }
