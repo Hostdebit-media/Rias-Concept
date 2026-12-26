@@ -64,7 +64,7 @@ check(worker.includes('https://challenges.cloudflare.com/turnstile/v0/siteverify
 check(worker.includes('TURNSTILE_SECRET_KEY') && worker.includes('BOT_VERIFICATION_FAILED'), 'Contact Worker must fail closed when Turnstile verification is missing or invalid.');
 check(!worker.includes('LEAD_WEBHOOK_URL') && !worker.includes('withRouteSeo') && !worker.includes('HTMLRewriter'), 'Worker must not retain obsolete webhook or duplicate edge SEO logic.');
 check(!worker.includes('withRouteSeo') && !worker.includes('HTMLRewriter'), 'Worker must not rewrite static SEO metadata at the edge.');
-check(!worker.includes('ROUTE_META') && !worker.includes('ROUTE_ALIASES'), 'Worker must not bundle website routing and SEO content for API-only requests.');
+check(!worker.includes('ROUTE_META') && !worker.includes('ROUTE_ALIASES') && !worker.includes('ASSETS'), 'Worker must not bundle page routing, SEO content or static asset bindings for API-only requests.');
 check(wrangler.includes('"not_found_handling": "404-page"'), 'Static Assets must serve the generated custom 404 page.');
 check(wrangler.includes('"/api/*"') && !wrangler.includes('"/*"'), 'Only API paths should invoke the Worker before static asset serving.');
 const redirects = read('public/_redirects');
