@@ -480,7 +480,7 @@ const HomePage: React.FC<{
           <div className="home-hero-proof mx-auto mt-8 grid max-w-7xl grid-cols-2 gap-x-4 gap-y-4 border-t border-[#142737]/15 px-5 pt-5 sm:mt-10 sm:grid-cols-3 sm:px-8 sm:pt-6">            <div
                 role="list"
                 aria-label="La structure de l’offre"
-                className="mt-10 grid max-w-xl grid-cols-2 gap-x-4 gap-y-5 border-t border-[#142737]/15 pt-6 sm:grid-cols-3"
+                className="grid max-w-xl grid-cols-2 gap-x-4 gap-y-5 sm:grid-cols-3"
               >
               <div role="listitem" className="flex items-center gap-3">
                   <strong className="font-editorial-serif tabular-nums text-[1.9rem] leading-none text-[#A64A1D]">
