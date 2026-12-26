@@ -43,12 +43,12 @@ export const GUIDES: GuideArticle[] = [
     formatLabel: 'Guide pratique',
     title: 'Comment structurer les allées et zones d’un entrepôt ?',
     excerpt:
-      'Une méthode de relevé et de zonage pour organiser les allées, cheminements piétons, emplacements de stockage et quais avant de tracer le marquage au sol.',
+      'Ce guide traite de l’organisation de l’espace : fonctions des allées, implantation du stockage, zones tampons, préparation et quais. Il aide à structurer le plan d’entrepôt avant de définir les repères au sol.',
     primaryKeyword: 'organiser allées entrepôt',
     imageKey: 'hero',
     dateModified: '2026-12-25',
     directAnswer:
-      'Pour organiser les allées d’un entrepôt, relevez d’abord les déplacements réels des piétons, chariots et camions. Affectez ensuite une fonction aux allées et aux zones, dessinez les parcours sur le plan, puis faites valider les croisements et les accès par les équipes qui utilisent le site.',
+      'Pour organiser les allées d’un entrepôt, partez des fonctions à loger : réception, stockage, préparation, expédition et accès aux postes. Dimensionnez et positionnez les zones à partir des équipements et contraintes disponibles, puis vérifiez les parcours et croisements avec les équipes utilisatrices.',
     takeaways: [
       'Observez les trajets réellement empruntés avant de modifier le plan ou le marquage.',
       'Séparez sur le plan les voies engins, les cheminements piétons, le stockage et les zones de travail.',
@@ -313,12 +313,12 @@ export const GUIDES: GuideArticle[] = [
     formatLabel: 'Guide pratique',
     title: 'Séparer les flux piétons et engins de manutention : méthode',
     excerpt:
-      'Une démarche de repérage des croisements et de préparation d’un plan pour les déplacements des piétons, chariots et véhicules sur un site.',
+      'Ce guide se concentre sur les interactions entre usagers et véhicules : trajets, intersections, angles morts, sorties de portes et traversées. Il complète le guide d’organisation des allées sans reprendre le dimensionnement des zones de stockage.',
     primaryKeyword: 'circulation piétons chariots',
     imageKey: 'plans',
     dateModified: '2026-12-25',
     directAnswer:
-      'Pour préparer la séparation des flux piétons et engins, tracez les trajets réellement utilisés et repérez les intersections, sorties de portes, quais et zones où la visibilité manque. Comparez ensuite les options de parcours et faites valider les mesures retenues par les responsables du site avant de modifier les repères au sol.',
+      'Pour analyser les interactions entre piétons et engins, cartographiez séparément les trajets, localisez les points de rencontre et examinez les conditions de visibilité et de priorité définies par le site. Les options d’aménagement doivent ensuite être examinées et validées par les responsables compétents avant toute modification.',
     takeaways: [
       'Cartographiez séparément les parcours piétons, chariots et véhicules de livraison.',
       'Examinez les points où les flux se croisent ou où un obstacle réduit la visibilité.',
@@ -447,7 +447,7 @@ export const GUIDES: GuideArticle[] = [
     formatLabel: 'Méthode de devis',
     title: 'Prix du marquage au sol industriel au Maroc : comment cadrer un devis ?',
     excerpt:
-      'Les postes à décrire pour comparer des devis de marquage industriel au Maroc, sans annoncer de tarif au mètre carré sans données de projet.',
+      'Une grille de lecture pour comparer le périmètre, les quantités, la préparation du support, les systèmes proposés, le phasage et les exclusions d’un devis. Le guide ne publie pas de tarif moyen non vérifié.',
     primaryKeyword: 'prix marquage au sol industriel Maroc',
     imageKey: 'marquage',
     dateModified: '2026-12-25',
