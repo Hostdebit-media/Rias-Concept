@@ -45,6 +45,7 @@ export function organizationSchema(siteUrl: string): JsonLdNode {
     name: COMPANY.brandName,
     legalName: `${COMPANY.brandName} ${COMPANY.legalForm}`,
     description: COMPANY.descriptionFr,
+    foundingDate: String(COMPANY.foundedYear),
     url: `${base}/`,
     logo: imageObject(base, COMPANY.logoPath, 512, 512),
     image: imageObject(base, COMPANY.primaryImagePath, 1376, 768),
@@ -60,6 +61,7 @@ export function organizationSchema(siteUrl: string): JsonLdNode {
     },
     areaServed: [
       { '@type': 'AdministrativeArea', name: 'Casablanca-Settat' },
+      { '@type': 'AdministrativeArea', name: 'Régions voisines du Maroc' },
       { '@type': 'Country', name: 'Maroc' },
     ],
     knowsAbout: COMPANY.knowsAbout,
@@ -163,7 +165,7 @@ export function getRouteJsonLd(route: CanonicalRoute, siteUrl: string): JsonLdNo
         { '@type': 'AdministrativeArea', name: 'Casablanca-Settat' },
         { '@type': 'Country', name: 'Maroc' },
       ],
-      serviceType: meta.primaryKeyword,
+      serviceType: meta.h1,
     });
     graph.push({
       '@type': 'FAQPage',
