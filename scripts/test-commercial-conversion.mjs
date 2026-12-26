@@ -8,6 +8,12 @@ const analytics = readFileSync(new URL('../src/lib/analytics.ts', import.meta.ur
 const guides = readFileSync(new URL('../src/data/guides.ts', import.meta.url), 'utf8');
 
 assert.ok(app.includes("cta_name: `service_${service.id}`"), 'Service CTA event is retained');
+assert.ok(app.includes('Des espaces industriels lisibles.'), 'Homepage leads with one clear industrial-space proposition');
+assert.ok(app.includes('aspect-[4/3]'), 'Homepage hero image uses the audited landscape composition');
+assert.ok(app.includes('{COMPANY.legalForm}') && app.includes('{COMPANY.foundedYear}') &&
+  app.includes('{COMPANY.addressLocality}'), 'Homepage proof row uses verified company facts');
+assert.ok(!app.includes('id="simulateur"'), 'Homepage contact section no longer stacks the optional simulator above the form');
+
 assert.equal((app.match(/onContactRequest=\{handleContactRequest\}/g) || []).length, 4,
   'All three service pages and resource articles receive the contact-prefill handler');
 assert.ok(app.includes('setContactPrefill({ service, message })'),
