@@ -894,3 +894,82 @@ header.sticky {
   }
 }
 
+
+/* Homepage conversion refinement: shorter rhythm, consistent controls and cards. */
+#expertises,
+#secteurs,
+#methode,
+#simulateur,
+#contact-accueil,
+#questions {
+  padding-block: clamp(3.5rem, 5.2vw, 5rem) !important;
+  scroll-margin-top: 5.5rem;
+}
+
+#expertises > div > .mb-12,
+#secteurs > div > .mb-12 {
+  margin-bottom: clamp(1.75rem, 3vw, 2.5rem);
+}
+
+#expertises article,
+#secteurs article {
+  min-width: 0;
+}
+
+#expertises a,
+#secteurs a,
+#contact-accueil a,
+#simulateur button,
+#contact-accueil button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+#expertises a:focus-visible,
+#secteurs a:focus-visible,
+#contact-accueil a:focus-visible,
+#simulateur button:focus-visible,
+#contact-accueil button:focus-visible {
+  outline: 3px solid var(--rias-copper);
+  outline-offset: 4px;
+}
+
+#contact-accueil {
+  padding-top: clamp(2.5rem, 4vw, 3.5rem) !important;
+}
+
+#contact-accueil > div > div {
+  border-radius: 0.5rem;
+}
+
+#questions .mt-20 {
+  margin-top: clamp(2.5rem, 4vw, 3.5rem);
+}
+
+@media (max-width: 639px) {
+  #expertises,
+  #secteurs,
+  #methode,
+  #simulateur,
+  #contact-accueil,
+  #questions {
+    padding-block: 3.25rem !important;
+  }
+
+  #contact-accueil > div > div {
+    padding: 1.25rem;
+  }
+
+  #expertises a,
+  #secteurs a,
+  #contact-accueil a {
+    min-height: 44px;
+  }
+
+  #expertises h2,
+  #secteurs h2,
+  #methode h2,
+  #simulateur h2,
+  #questions h2 {
+    text-wrap: balance;
+  }
+}
