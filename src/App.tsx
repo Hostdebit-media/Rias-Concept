@@ -368,17 +368,20 @@ const HomePage: React.FC<{
                 id="home-hero-title"
                 className="mt-6 font-['Manrope'] text-[clamp(2.5rem,5.4vw,4.65rem)] font-bold leading-[1.03] tracking-[-0.04em] text-[#142737]"
               >
-                Marquage au sol et
+                Marquage au sol,
                 <br />
-                organisation des flux
+                signalétique et plans
                 <br />
-                <span className="font-editorial-serif text-[#A64A1D]">industriels au Maroc</span>
+                <span className="font-editorial-serif text-[#A64A1D]">de circulation industrielle</span>
+                <br />
+                <span className="text-[0.58em] font-semibold tracking-[-0.025em]">au Maroc</span>
               </h1>
               <p className="mt-4 max-w-xl text-base leading-[1.65] text-[#58656E] sm:mt-6 sm:text-[17px]">
-                RIAS Concept accompagne les usines, entrepôts et plateformes logistiques dans
-                la structuration des circulations piétons et engins, le zonage des espaces et la
-                signalétique, de l’analyse du site au déploiement des solutions retenues, à
-                Casablanca-Settat et dans les régions voisines.
+                RIAS Concept accompagne les sites de production et les entrepôts dans
+                l’organisation des circulations piétons et engins, l’identification des zones
+                opérationnelles et la cohérence des repères au sol et de la signalétique.
+                De l’analyse du site à la mise en place des solutions retenues, selon le périmètre
+                convenu. Interventions à Casablanca-Settat et dans les régions voisines.
               </p>
               <div className="home-hero-actions mt-6 flex flex-wrap items-center gap-3.5 sm:mt-8">
                 <a
@@ -444,49 +447,60 @@ const HomePage: React.FC<{
           <div className="mb-12 grid gap-6 lg:grid-cols-[1.2fr_0.65fr] lg:items-end lg:gap-12">
             <div>
               <p className="editorial-eyebrow text-xs font-semibold tracking-[0.12em] text-[#A64A1D]">
-                Terrains d’application
+                Marchés prioritaires
               </p>
               <h2
                 id="sectors-title"
                 className="mt-4 font-['Manrope'] text-[clamp(2.1rem,4.2vw,3.6rem)] font-semibold leading-[1.05] tracking-[-0.035em] text-[#142737]"
               >
-                Pensé pour les lieux
+                Des solutions pour
                 <br />
-                où{' '}
                 <span className="font-editorial-serif text-[#142737]">
-                  tout doit être clair.
+                  les usines et les entrepôts.
                 </span>
               </h2>
             </div>
             <div className="lg:pb-1">
               <p className="max-w-md text-base leading-relaxed text-[#58656E]">
-                Les besoins varient selon les activités, les contraintes et les usages d’un site. La
-                réponse part de son fonctionnement réel, pas d’un modèle générique.
+                Nous intervenons sur les environnements de production et de logistique où les
+                déplacements, les zones de travail et les repères visuels doivent être clairement
+                organisés selon les usages réels du site.
               </p>
               <a
                 href="/secteurs/"
                 onClick={linkTo('/secteurs/')}
                 className="mt-4 inline-flex items-center gap-2 text-xs font-bold tracking-[0.06em] text-[#A64A1D] transition-colors hover:text-[#142737]"
               >
-                Voir les {SECTORS.length} secteurs ciblés
+                Découvrir les autres environnements
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
               </a>
             </div>
           </div>
 
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {SECTORS.map((sector) => (
-              <article key={sector.number} className="flex min-h-[170px] flex-col border border-[#142737]/12 bg-[#F7F6F1] p-6">
+          <div className="grid gap-4 md:grid-cols-2">
+            {SECTORS.slice(0, 2).map((sector) => (
+              <article key={sector.number} className="flex min-h-[190px] flex-col border border-[#142737]/12 bg-[#F7F6F1] p-6 sm:p-8">
                 <span className="text-sm font-semibold tracking-[0.08em] text-[#A64A1D]">{sector.number}</span>
                 <h3 className="mt-5 font-['Manrope'] text-xl font-semibold leading-snug text-[#142737]">{sector.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-[#46545E]">{sector.env}</p>
+                <p className="mt-4 max-w-2xl text-sm leading-relaxed text-[#46545E]">{sector.needs}</p>
               </article>
             ))}
           </div>
-          <p className="mt-5 text-sm leading-relaxed text-[#46545E]">
-            Ces secteurs décrivent les environnements auxquels les expertises peuvent s’appliquer,
-            et non une liste de références clients publiées.
-          </p>
+
+          <div className="mt-6 border-t border-[#142737]/12 pt-5">
+            <p className="text-sm leading-relaxed text-[#46545E]">
+              Autres environnements concernés :{' '}
+              <span className="font-semibold text-[#142737]">
+                {SECTORS.slice(2).map((sector) => sector.title).join(' · ')}
+              </span>
+              .
+            </p>
+            <p className="mt-3 text-xs leading-relaxed text-[#58656E]">
+              Ces secteurs décrivent des environnements auxquels les expertises peuvent s’appliquer,
+              et non une liste de références clients publiées.
+            </p>
+          </div>
         </div>
       </section>
 
