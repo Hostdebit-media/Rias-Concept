@@ -1188,3 +1188,43 @@ header.sticky {
     scroll-behavior: auto;
   }
 }
+
+
+/* Native mobile navigation disclosure: works before React hydration and keeps
+   the menu operable if client-side hydration is delayed or fails. */
+.mobile-menu-trigger {
+  list-style: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.mobile-menu-trigger::-webkit-details-marker {
+  display: none;
+}
+.mobile-menu-close-icon {
+  display: none;
+}
+.mobile-menu[open] .mobile-menu-open-icon {
+  display: none;
+}
+.mobile-menu[open] .mobile-menu-close-icon {
+  display: block;
+}
+
+@media (max-width: 1023px) {
+  #mobile-navigation {
+    display: none;
+  }
+
+  header:has(.mobile-menu[open]) #mobile-navigation {
+    position: absolute;
+    z-index: 50;
+    top: 100%;
+    right: 0;
+    left: 0;
+    display: block;
+    max-height: calc(100dvh - 4.25rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    box-shadow: 0 18px 30px rgb(20 39 55 / 12%);
+  }
+}
