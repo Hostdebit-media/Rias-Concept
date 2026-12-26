@@ -1570,6 +1570,19 @@ const ResourceArticlePage: React.FC<{
               </ul>
             </section>
 
+            <p className="text-sm leading-relaxed text-[#142737]/80">
+              Pour passer de ces recommandations à un périmètre d’intervention adapté à votre site,
+              consultez notre page
+              {' '}
+              <a
+                href={guide.relatedService.route}
+                onClick={(event) => navigateFromLink(event, guide.relatedService.route, onNavigate)}
+                className="font-semibold text-[#142737] underline decoration-[#A64A1D]/60 underline-offset-4 hover:text-[#A64A1D]"
+              >
+                {guide.relatedService.label.toLowerCase()}
+              </a>.
+            </p>
+
             <nav
               aria-labelledby={`${guide.id}-contents`}
               className="resource-article-toc rounded-xl border border-[#142737]/12 bg-[#FFFFFF] p-5"
