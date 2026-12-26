@@ -835,7 +835,7 @@
   }
 
   :focus-visible {
-    outline: 3px solid var(--rias-focus-dark);
+    outline: 3px solid var(--rias-focus-dark) !important;
     outline-offset: 2px;
     box-shadow: 0 0 0 5px var(--rias-focus-light);
   }
