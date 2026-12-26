@@ -1452,7 +1452,7 @@ const ResourcesPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> =
           {ROUTE_META['/ressources/'].h1}
         </h1>
         <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#EEECE5]/82">
-          Guides pratiques pour traiter des questions distinctes : organiser l’espace d’un entrepôt, analyser les interactions entre piétons et engins, structurer la signalétique ou préparer la comparaison de devis de marquage.
+          Ces guides s’adressent aux responsables de site, équipes logistiques, production, HSE et achats. Choisissez le sujet correspondant à votre besoin : organiser les espaces d’un entrepôt, examiner les interactions entre piétons et engins, structurer les messages de signalétique ou comparer des devis de marquage sur un périmètre identique.
         </p>
       </div>
     </section>
