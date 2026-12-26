@@ -880,3 +880,17 @@ header.sticky {
   backdrop-filter: none;
 }
 
+/* Preserve the established narrow-screen gutter and section rhythm. */
+@media (max-width: 639px) {
+  :root {
+    --rias-gutter: 1.125rem;
+    --rias-section-space: clamp(3.25rem, 12vw, 4.5rem);
+  }
+}
+
+@media (max-width: 374px) {
+  :root {
+    --rias-gutter: 1rem;
+  }
+}
+
