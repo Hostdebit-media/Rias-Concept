@@ -29,7 +29,8 @@
   --ease-out-expo: cubic-bezier(.22, 1, .36, 1);
   --duration-fast: 180ms;
   --duration-base: 280ms;
-  --tap-min: 44px;  --rias-midnight: var(--color-midnight);
+  --tap-min: 44px;
+  --rias-midnight: var(--color-midnight);
   --rias-terracotta: var(--color-terracotta);
   --rias-copper: var(--color-copper);
   --rias-warm-white: var(--color-paper);
