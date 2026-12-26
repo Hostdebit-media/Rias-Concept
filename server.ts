@@ -15,9 +15,6 @@ const port = Number(process.env.PORT || 3000);
 const host = process.env.HOST || '127.0.0.1';
 
 const env: WorkerEnv = {
-  ASSETS: {
-    fetch: async () => new Response('Static assets are served by Vite in local development.', { status: 404 }),
-  },
   RESEND_API_KEY: process.env.RESEND_API_KEY,
   TURNSTILE_SECRET_KEY: process.env.TURNSTILE_SECRET_KEY,
   CONTACT_TO_EMAIL: process.env.CONTACT_TO_EMAIL,
