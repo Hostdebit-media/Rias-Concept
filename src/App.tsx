@@ -494,7 +494,7 @@ const HomePage: React.FC<{
         </div>
       </section>
 
-      {/* 2. Navy Ticker Band */}
+      {/* Service capability strip */}
       <div
         role="region"
         aria-label="Les composantes de l’approche RIAS"
