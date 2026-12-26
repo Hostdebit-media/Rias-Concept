@@ -1,16 +1,11 @@
 /**
- * Cloudflare Worker entrypoint for RIAS Concept.
- * Handles /api/contact (POST only, JSON responses, zero-PII logging, Resend or HTTPS webhook)
- * and forwards all non-API traffic to Cloudflare Static Assets (env.ASSETS).
- *
- * NOTE: Not deployed automatically. Keep secrets server-side via `wrangler secret put`:
- *   RESEND_API_KEY, CONTACT_TO_EMAIL, CONTACT_FROM_EMAIL (or LEAD_WEBHOOK_URL).
+ * Public Cloudflare Worker for RIAS Concept.
+ * Serves prerendered site assets and securely handles the contact form.
+ * Secrets are stored in Cloudflare Worker settings, never in source control.
  */
 
-import { COMPANY } from '../src/data/company';
 import { ROUTE_ALIASES } from '../src/data/routes';
-import { DEFAULT_SITE_URL, ROUTE_META } from '../src/data/seo-meta';
-import { getRouteJsonLd } from '../src/lib/structured-data';
+import { ROUTE_META } from '../src/data/seo-meta';
 
 export interface WorkerEnv {
   ASSETS: { fetch(request: Request): Promise<Response> };
@@ -18,26 +13,9 @@ export interface WorkerEnv {
   TURNSTILE_SECRET_KEY?: string;
   CONTACT_TO_EMAIL?: string;
   CONTACT_FROM_EMAIL?: string;
-  LEAD_WEBHOOK_URL?: string;
-}
-
-declare class HTMLRewriter {
-  on(
-    selector: string,
-    handlers: {
-      element?: (element: {
-        setAttribute(name: string, value: string): void;
-        setInnerContent(value: string, options?: { html?: boolean }): void;
-        append(content: string, options?: { html?: boolean }): void;
-      }) => void;
-    }
-  ): HTMLRewriter;
-  transform(response: Response): Response;
 }
 
 const MAX_BODY_BYTES = 32 * 1024;
-const RATE_LIMIT_WINDOW_MS = 15 * 60 * 1000;
-const RATE_LIMIT_MAX_REQUESTS = 8;
 const KNOWN_PAGE_PATHS = new Set(Object.keys(ROUTE_META));
 
 const STATIC_REDIRECTS: Record<string, string> = {
@@ -51,55 +29,8 @@ function getLegacyRedirect(pathname: string): string | null {
   return ROUTE_ALIASES[lower] || ROUTE_ALIASES[withTrailing] || STATIC_REDIRECTS[lower] || STATIC_REDIRECTS[withTrailing] || null;
 }
 
-function withRouteSeo(response: Response, pathname: string): Response {
-  const path = pathname === '/' ? '/' : pathname.endsWith('/') ? pathname : `${pathname}/`;
-  const meta = ROUTE_META[path as keyof typeof ROUTE_META];
-  if (!meta || !(response.headers.get('Content-Type') || '').toLowerCase().includes('text/html')) return response;
-
-  const canonical = `${DEFAULT_SITE_URL}${path}`;
-  const image = `${DEFAULT_SITE_URL}${meta.ogImage || '/images/organisation-industrielle-entrepot-maroc.webp'}`;
-  const jsonLd = JSON.stringify({
-    '@context': 'https://schema.org',
-    '@graph': getRouteJsonLd(path as keyof typeof ROUTE_META, DEFAULT_SITE_URL),
-  }).replace(/</g, '\\u003c');
-  const setMeta = (attribute: string, value: string) => ({
-    element(element: { setAttribute(name: string, value: string): void }) {
-      element.setAttribute(attribute, value);
-    },
-  });
-
-  return new HTMLRewriter()
-    .on('title', {
-      element(element: { setInnerContent(value: string): void }) { element.setInnerContent(meta.title); },
-    })
-    .on('meta[name="description"]', setMeta('content', meta.description))
-    .on('meta[name="robots"]', setMeta('content', meta.indexable ? 'index,follow' : 'noindex,nofollow'))
-    .on('meta[property="og:title"]', setMeta('content', meta.title))
-    .on('meta[property="og:description"]', setMeta('content', meta.description))
-    .on('meta[property="og:url"]', setMeta('content', canonical))
-    .on('meta[property="og:image"]', setMeta('content', image))
-    .on('meta[property="og:image:alt"]', setMeta('content', 'Illustration d’organisation des circulations et du marquage au sol industriel'))
-    .on('meta[property="og:image:type"]', setMeta('content', 'image/webp'))
-    .on('meta[property="og:image:width"]', setMeta('content', meta.ogImage?.includes('organisation-industrielle-entrepot-maroc') ? '1376' : '1200'))
-    .on('meta[property="og:image:height"]', setMeta('content', meta.ogImage?.includes('organisation-industrielle-entrepot-maroc') ? '768' : '670'))
-    .on('meta[name="twitter:title"]', setMeta('content', meta.title))
-    .on('meta[name="twitter:description"]', setMeta('content', meta.description))
-    .on('meta[name="twitter:image"]', setMeta('content', image))
-    .on('meta[name="twitter:image:alt"]', setMeta('content', 'Illustration d’organisation des circulations et du marquage au sol industriel'))
-    .on('link[rel="canonical"]', setMeta('href', canonical))
-    .on('script#rias-jsonld', {
-      element(element: { setInnerContent(value: string, options?: { html?: boolean }): void }) {
-        element.setInnerContent(jsonLd, { html: true });
-      },
-    })
-    .transform(response);
-}
-// Best-effort isolate-local rate limiter. Pair with Cloudflare Rate Limiting / Turnstile in production.
-const ipRequests = new Map<string, number[]>();
-
 const ALLOWED_SERVICES = new Set(['marquage', 'signaletique', 'plans', 'global', 'autre']);
 const EMAIL_REGEX = /^[^\s@]{1,64}@[^\s@]{1,190}\.[^\s@]{2,}$/;
-type ContactProvider = 'resend' | 'webhook';
 
 const SECURITY_HEADERS: Record<string, string> = {
   'X-Content-Type-Options': 'nosniff',
@@ -143,57 +74,11 @@ function sanitizeSingleLine(value: unknown, maxLen: number): string {
   return sanitizeText(value, maxLen).replace(/[\r\n]+/g, ' ');
 }
 
-function isRateLimited(ip: string): boolean {
-  const now = Date.now();
-  const timestamps = (ipRequests.get(ip) || []).filter((t) => now - t < RATE_LIMIT_WINDOW_MS);
-  if (timestamps.length >= RATE_LIMIT_MAX_REQUESTS) {
-    ipRequests.set(ip, timestamps);
-    return true;
-  }
-  timestamps.push(now);
-  ipRequests.set(ip, timestamps);
-  if (ipRequests.size > 5000) {
-    for (const [key, list] of ipRequests.entries()) {
-      const fresh = list.filter((t) => now - t < RATE_LIMIT_WINDOW_MS);
-      if (fresh.length === 0) ipRequests.delete(key);
-      else ipRequests.set(key, fresh);
-    }
-  }
-  return false;
-}
-
-function isSafeWebhookUrl(raw: string): boolean {
-  try {
-    const u = new URL(raw);
-    if (u.protocol !== 'https:') return false;
-    const host = u.hostname.toLowerCase();
-    if (
-      host === 'localhost' ||
-      host === '127.0.0.1' ||
-      host === '::1' ||
-      host.endsWith('.local') ||
-      host === '169.254.169.254' ||
-      /^10\./.test(host) ||
-      /^192\.168\./.test(host) ||
-      /^172\.(1[6-9]|2\d|3[0-1])\./.test(host)
-    ) {
-      return false;
-    }
-    return true;
-  } catch {
-    return false;
-  }
-}
-
-function getConfiguredProvider(env: WorkerEnv): ContactProvider | null {
+function isResendConfigured(env: WorkerEnv): boolean {
   const resendKey = (env.RESEND_API_KEY || '').trim();
   const toEmail = (env.CONTACT_TO_EMAIL || '').trim();
   const fromEmail = (env.CONTACT_FROM_EMAIL || '').trim();
-  if (resendKey && EMAIL_REGEX.test(toEmail) && EMAIL_REGEX.test(fromEmail)) return 'resend';
-
-  const webhookUrl = (env.LEAD_WEBHOOK_URL || '').trim();
-  if (webhookUrl && isSafeWebhookUrl(webhookUrl)) return 'webhook';
-  return null;
+  return Boolean(resendKey && EMAIL_REGEX.test(toEmail) && EMAIL_REGEX.test(fromEmail));
 }
 
 async function deliverLead(
@@ -208,76 +93,46 @@ async function deliverLead(
     service: string;
     message: string;
   }
-): Promise<{ delivered: boolean; provider?: string; notConfigured?: boolean }> {
-  const provider = getConfiguredProvider(env);
-  if (!provider) return { delivered: false, notConfigured: true };
+): Promise<{ delivered: boolean; notConfigured?: boolean }> {
+  if (!isResendConfigured(env)) return { delivered: false, notConfigured: true };
 
-  const resendKey = (env.RESEND_API_KEY || '').trim();
-  const toEmail = (env.CONTACT_TO_EMAIL || '').trim();
-  const fromEmail = (env.CONTACT_FROM_EMAIL || '').trim();
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 8000);
+  try {
+    const textBody = [
+      'Nouvelle demande de projet — RIAS Concept',
+      `Nom : ${payload.name}`,
+      `Société : ${payload.company}`,
+      `Fonction : ${payload.role || 'Non renseignée'}`,
+      `Email : ${payload.email}`,
+      `Téléphone : ${payload.phone || 'Non renseigné'}`,
+      `Ville : ${payload.city || 'Non renseignée'}`,
+      `Service : ${payload.service}`,
+      '',
+      'Description du projet :',
+      payload.message || 'Non précisée',
+    ].join('\\n');
 
-  if (provider === 'resend') {
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 8000);
-    try {
-      const textBody = [
-        'Nouvelle demande de projet — RIAS Concept',
-        `Nom : ${payload.name}`,
-        `Société : ${payload.company}`,
-        `Fonction : ${payload.role || 'Non renseignée'}`,
-        `Email : ${payload.email}`,
-        `Téléphone : ${payload.phone || 'Non renseigné'}`,
-        `Ville : ${payload.city || 'Non renseignée'}`,
-        `Service : ${payload.service}`,
-        '',
-        'Description du projet :',
-        payload.message || 'Non précisée',
-      ].join('\n');
+    const response = await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${(env.RESEND_API_KEY || '').trim()}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        from: (env.CONTACT_FROM_EMAIL || '').trim(),
+        to: [(env.CONTACT_TO_EMAIL || '').trim()],
+        reply_to: payload.email,
+        subject: `[RIAS Concept] Nouvelle demande — ${payload.service}`,
+        text: textBody,
+      }),
+      signal: controller.signal,
+    });
 
-      const resp = await fetch('https://api.resend.com/emails', {
-        method: 'POST',
-        headers: {
-          Authorization: `Bearer ${resendKey}`,
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          from: fromEmail,
-          to: [toEmail],
-          reply_to: payload.email,
-          subject: `[RIAS Concept] Nouvelle demande — ${payload.service}`,
-          text: textBody,
-        }),
-        signal: controller.signal,
-      });
-
-      return { delivered: resp.ok, provider: 'resend' };
-    } finally {
-      clearTimeout(timer);
-    }
+    return { delivered: response.ok };
+  } finally {
+    clearTimeout(timer);
   }
-
-  const webhookUrl = (env.LEAD_WEBHOOK_URL || '').trim();
-  if (provider === 'webhook' && webhookUrl && isSafeWebhookUrl(webhookUrl)) {
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 8000);
-    try {
-      const resp = await fetch(webhookUrl, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          source: 'rias-concept-web',
-          submittedAt: new Date().toISOString(),
-          ...payload,
-        }),
-        signal: controller.signal,
-      });
-      return { delivered: resp.ok, provider: 'webhook' };
-    } finally {
-      clearTimeout(timer);
-    }
-  }
-
-  return { delivered: false, provider };
 }
 
 
@@ -331,17 +186,6 @@ export async function handleContactRequest(request: Request, env: WorkerEnv): Pr
     request.headers.get('CF-Connecting-IP') ||
     request.headers.get('X-Forwarded-For')?.split(',')[0]?.trim() ||
     'unknown';
-  if (isRateLimited(clientIp)) {
-    return jsonResponse(
-      {
-        success: false,
-        code: 'RATE_LIMITED',
-        error: 'Trop de tentatives récentes. Merci de patienter quelques minutes ou de nous joindre par téléphone.',
-      },
-      429
-    );
-  }
-
   const contentLength = Number(request.headers.get('Content-Length') || 0);
   if (Number.isFinite(contentLength) && contentLength > MAX_BODY_BYTES) {
     return jsonResponse(
@@ -491,7 +335,7 @@ export async function handleContactRequest(request: Request, env: WorkerEnv): Pr
         event: 'contact_api',
         service,
         status: outcome.notConfigured ? 'not_configured' : outcome.delivered ? 'delivered' : 'failed',
-        provider: outcome.provider || 'none',
+        provider: 'resend',
         at: new Date().toISOString(),
       })
     );
@@ -561,8 +405,8 @@ export default {
     }
 
     if (url.pathname === '/api/contact/health' && request.method === 'GET') {
-      const provider = getConfiguredProvider(env);
-      return jsonResponse({ success: true, configured: Boolean(provider), provider: provider || 'none' }, 200);
+      const configured = isResendConfigured(env);
+      return jsonResponse({ success: true, configured, provider: configured ? 'resend' : 'none' }, 200);
     }
 
     if (url.pathname === '/api/contact' || url.pathname === '/api/contact/') {
@@ -612,7 +456,7 @@ export default {
       return new Response(notFoundResponse.body, { status: 404, statusText: 'Not Found', headers });
     }
 
-    return withRouteSeo(assetResponse, url.pathname.toLowerCase());
+    return assetResponse;
   },
 
 
