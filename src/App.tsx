@@ -1676,11 +1676,12 @@ const ResourceArticlePage: React.FC<{
                     cta_name: `resource_${guide.id}_contact`,
                     placement: 'resource_article',
                   });
-                  const serviceLabel = {
-                    '/marquage-au-sol-industriel/': 'Marquage au sol industriel',
-                    '/signaletique-industrielle/': 'Signalétique industrielle et professionnelle',
-                    '/plans-circulation-industrielle/': 'Plans de circulation et organisation des flux',
-                  }[guide.relatedService.route];
+                  const serviceLabel =
+                    guide.relatedService.route === '/marquage-au-sol-industriel/'
+                      ? 'Marquage au sol industriel'
+                      : guide.relatedService.route === '/signaletique-industrielle/'
+                        ? 'Signalétique industrielle et professionnelle'
+                        : 'Plans de circulation et organisation des flux';
                   onContactRequest(
                     serviceLabel,
                     `Je souhaite échanger sur le besoin abordé dans le guide « ${guide.title} ». Je peux préciser le site, la ville, les surfaces et les contraintes concernées.`
