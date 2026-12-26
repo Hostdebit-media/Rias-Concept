@@ -77,7 +77,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({ prefill }) => {
     let script = document.querySelector<HTMLScriptElement>('script[data-rias-turnstile]');
     if (!script) {
       script = document.createElement('script');
-      script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+      script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&hl=fr';
       script.async = true;
       script.defer = true;
       script.dataset.riasTurnstile = 'true';
@@ -403,7 +403,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({ prefill }) => {
             name="role"
             type="text"
             autoComplete="organization-title"
-            placeholder="Ex. : Responsable HSE, Logistique, Maintenance"
+            placeholder="Ex. : Responsable HSE"
             value={role}
             onFocus={markFormStarted}
             onChange={(e) => setRole(e.target.value)}
@@ -464,7 +464,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({ prefill }) => {
             id="contact-city"
             name="city"
             type="text"
-            placeholder="Ex. : Casablanca, Nouaceur, Berrechid"
+            placeholder="Ex. : Casablanca"
             value={city}
             onFocus={markFormStarted}
             onChange={(e) => setCity(e.target.value)}
@@ -504,7 +504,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({ prefill }) => {
           value={message}
           onFocus={markFormStarted}
           onChange={(e) => setMessage(e.target.value)}
-          placeholder="Précisez la nature du site, les zones concernées ou vos objectifs de circulation..."
+          placeholder="Site, zones et besoin à traiter..."
           className="mt-1.5 w-full rounded-lg border border-[#142737]/20 bg-[#F7F6F1]/50 px-3.5 py-2.5 text-sm leading-relaxed text-[#142737] placeholder:text-[#142737]/60 focus:border-[#A64A1D] focus:outline-none"
         />
       </div>
