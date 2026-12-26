@@ -28,6 +28,7 @@ const SERVICE_CHOICES = [
 ];
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const TURNSTILE_SITE_KEY = '0x4AAAAAAG6hTx-ptXRMcBqd';
 
 export const ContactForm: React.FC<ContactFormProps> = ({ prefill }) => {
   const [name, setName] = useState('');
