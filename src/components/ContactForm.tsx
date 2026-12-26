@@ -219,7 +219,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({ prefill }) => {
           kind: 'success',
           message:
             data.message ||
-            'Votre demande a bien été transmise à notre équipe. Nous vous recontacterons prochainement.',
+            'Votre demande a bien été transmise à RIAS Concept. Les informations communiquées serviront à comprendre votre site et à préparer un échange sur le périmètre du besoin.',
         });
         setName('');
         setCompany('');
@@ -298,8 +298,18 @@ export const ContactForm: React.FC<ContactFormProps> = ({ prefill }) => {
         <h2 className="font-['Manrope'] text-2xl font-bold tracking-tight text-[#142737]">
           Décrire votre projet
         </h2>
-        <p className="mt-2 text-sm text-[#142737]/75">
-          Les champs marqués d’un astérisque (*) sont obligatoires.
+        <p className="mt-2 text-sm leading-relaxed text-[#142737]/75">
+          Présentez votre site et le besoin à traiter. Une description initiale suffit ; vous
+          pourrez compléter les détails lors de l’échange.
+        </p>
+        <p className="mt-3 rounded-lg bg-[#EEECE5] px-4 py-3 text-xs leading-relaxed text-[#142737]/80">
+          Pour faciliter l’analyse : indiquez si possible la ville, le type de site, les zones
+          concernées et les flux à organiser (piétons, chariots, camions). Un plan ou des photos
+          peuvent être utiles, mais ne sont pas obligatoires pour envoyer votre demande.
+        </p>
+        <p className="mt-3 text-xs text-[#142737]/65">
+          Champs obligatoires : nom, société, e-mail professionnel et consentement. Les autres
+          informations restent facultatives.
         </p>
       </div>
 
@@ -504,7 +514,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({ prefill }) => {
           value={message}
           onFocus={markFormStarted}
           onChange={(e) => setMessage(e.target.value)}
-          placeholder="Site, zones et besoin à traiter..."
+          placeholder="Ex. : entrepôt à Casablanca, réorganisation des flux piétons et chariots, marquage des allées et des zones de stockage..."
           className="mt-1.5 w-full rounded-lg border border-[#142737]/20 bg-[#F7F6F1]/50 px-3.5 py-2.5 text-sm leading-relaxed text-[#142737] placeholder:text-[#142737]/60 focus:border-[#A64A1D] focus:outline-none"
         />
       </div>
