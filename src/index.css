@@ -742,3 +742,155 @@
     transition: none;
   }
 }
+
+/* --------------------------------------------------------------------------
+   RIAS Concept — Phase 1 visual system
+   Keep the existing brand palette; centralize semantic tokens and remove
+   decorative effects that compete with technical information.
+   Composition guidance: reserve at least 20% of each section for negative
+   space; keep terracotta accents below 10% of the visible section area.
+   -------------------------------------------------------------------------- */
+:root {
+  /* Brand palette — retained from the existing identity. */
+  --rias-color-midnight: #142737;
+  --rias-color-terracotta: #A64A1D;
+  --rias-color-copper: #D98148;
+  --rias-color-warm-white: #F7F6F1;
+  --rias-color-mineral: #EEECE5;
+  --rias-color-paper: #FFFEFA;
+  --rias-color-dark: #111820;
+  --rias-color-muted: #58656E;
+
+  /* Semantic roles. */
+  --rias-surface-main: #F7F6F1;
+  --rias-surface-soft: #EEECE5;
+  --rias-surface-paper: #FFFEFA;
+  --rias-text-main: #111820;
+  --rias-text-heading: #142737;
+  --rias-text-muted: #58656E;
+  --rias-accent: #A64A1D;
+  --rias-accent-support: #D98148;
+
+  /* Typography — two families only. */
+  --rias-font-display: "Manrope", system-ui, sans-serif;
+  --rias-font-body: "DM Sans", system-ui, sans-serif;
+  --rias-weight-regular: 400;
+  --rias-weight-medium: 500;
+  --rias-weight-semibold: 600;
+  --rias-weight-bold: 700;
+  --rias-type-caption: 0.75rem;
+  --rias-type-small: 0.875rem;
+  --rias-type-body: 1rem;
+  --rias-type-lead: 1.125rem;
+  --rias-type-h3: clamp(1.25rem, 1.7vw, 1.625rem);
+  --rias-type-h2: clamp(1.875rem, 3.4vw, 2.75rem);
+  --rias-type-h1: clamp(2.25rem, 5vw, 4rem);
+  --rias-leading-body: 1.65;
+  --rias-leading-heading: 1.12;
+
+  /* Spacing scale: 4 / 8 / 12 / 16 / 24 / 32 / 48 / 64 / 80 / 96 px. */
+  --rias-space-1: 0.25rem;
+  --rias-space-2: 0.5rem;
+  --rias-space-3: 0.75rem;
+  --rias-space-4: 1rem;
+  --rias-space-6: 1.5rem;
+  --rias-space-8: 2rem;
+  --rias-space-12: 3rem;
+  --rias-space-16: 4rem;
+  --rias-space-20: 5rem;
+  --rias-space-24: 6rem;
+
+  /* Layout and component geometry. */
+  --rias-content: 80rem;
+  --rias-gutter: clamp(1.25rem, 4vw, 2.5rem);
+  --rias-section-space: clamp(4.5rem, 7vw, 6.5rem);
+  --rias-radius-control: 0.25rem;
+  --rias-radius-card: 0.5rem;
+
+  /* Dual-tone focus indicator: dark ring on light surfaces, light ring
+     on dark surfaces. This avoids relying on copper against pale backgrounds. */
+  --rias-focus-dark: #142737;
+  --rias-focus-light: #F7F6F1;
+}
+
+@layer base {
+  html {
+    font-family: var(--rias-font-body);
+  }
+
+  body {
+    color: var(--rias-text-main);
+    font-size: var(--rias-type-body);
+    line-height: var(--rias-leading-body);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--rias-font-display);
+    line-height: var(--rias-leading-heading);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--rias-focus-dark) !important;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 5px var(--rias-focus-light);
+  }
+}
+
+/* Temporary compatibility for existing JSX: the legacy class name remains,
+   but its rendered typeface is now Manrope, not a third serif family. */
+.font-editorial-serif {
+  font-family: var(--rias-font-display);
+  font-style: normal;
+  font-weight: var(--rias-weight-semibold);
+  letter-spacing: -0.025em;
+}
+
+/* Flat, opaque surfaces replace decorative gradients, grid overlays and blur. */
+.home-hero {
+  background: var(--rias-surface-main);
+}
+
+.home-hero::after,
+.rias-page-hero::before,
+.rias-page-hero::after {
+  display: none;
+  content: none;
+}
+
+.rias-page-hero,
+.page-hero-expertise,
+.page-hero-service,
+.page-hero-sectors,
+.page-hero-methodology,
+.page-hero-about,
+.page-hero-resources,
+.page-hero-faq,
+.page-hero-contact {
+  background: var(--rias-color-midnight);
+}
+
+header.sticky {
+  background-color: var(--rias-surface-main);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* Preserve the established narrow-screen gutter and section rhythm. */
+@media (max-width: 639px) {
+  :root {
+    --rias-gutter: 1.125rem;
+    --rias-section-space: clamp(3.25rem, 12vw, 4.5rem);
+  }
+}
+
+@media (max-width: 374px) {
+  :root {
+    --rias-gutter: 1rem;
+  }
+}
+
