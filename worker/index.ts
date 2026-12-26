@@ -111,7 +111,7 @@ async function deliverLead(
       '',
       'Description du projet :',
       payload.message || 'Non précisée',
-    ].join('\\n');
+    ].join('\n');
 
     const response = await fetch('https://api.resend.com/emails', {
       method: 'POST',
