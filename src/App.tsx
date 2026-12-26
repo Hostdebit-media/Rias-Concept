@@ -990,7 +990,8 @@ const ExpertisesPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> 
 const ServicePage: React.FC<{
   service: ServiceDetail;
   onNavigate: (route: CanonicalRoute) => void;
-}> = ({ service, onNavigate }) => (
+  onContactRequest: (service: string, message: string) => void;
+}> = ({ service, onNavigate, onContactRequest }) => (
   <>
     <section className="rias-page-hero page-hero-service py-16 text-[#F7F6F1] sm:py-20">
       <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 sm:px-8 lg:grid-cols-12">
@@ -1013,14 +1014,23 @@ const ServicePage: React.FC<{
           <p className="mt-5 text-base leading-relaxed text-[#EEECE5]/82">{service.summary}</p>
           <a
             href="/contact/"
-            onClick={(e) =>
-              navigateFromLink(e, '/contact/', onNavigate, () =>
-                trackEvent('cta_click', {
-                  cta_name: `service_${service.id}`,
-                  placement: 'service_hero',
-                })
-              )
-            }
+            onClick={(e) => {
+              if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+              e.preventDefault();
+              trackEvent('cta_click', {
+                cta_name: `service_${service.id}`,
+                placement: 'service_hero',
+              });
+              const serviceLabel = {
+                marquage: 'Marquage au sol industriel',
+                signaletique: 'Signalétique industrielle et professionnelle',
+                plans: 'Plans de circulation et organisation des flux',
+              }[service.id];
+              onContactRequest(
+                serviceLabel,
+                `Je souhaite échanger sur ${service.shortTitle.toLowerCase()} pour mon site. Je peux préciser la ville, la surface et les contraintes d’exploitation.`
+              );
+            }}
             className="mt-8 inline-flex items-center gap-2 rounded-lg bg-[#D98148] px-6 py-3.5 text-sm font-semibold text-[#111820] transition-colors hover:bg-[#F7F6F1]"
           >
             {service.ctaLabel}
@@ -1459,7 +1469,8 @@ const ResourcesPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> =
 const ResourceArticlePage: React.FC<{
   guide: GuideArticle;
   onNavigate: (route: CanonicalRoute) => void;
-}> = ({ guide, onNavigate }) => {
+  onContactRequest: (service: string, message: string) => void;
+}> = ({ guide, onNavigate, onContactRequest }) => {
   const featuredImage = IMAGES[guide.imageKey];
   const modifiedDate = new Intl.DateTimeFormat('fr-MA', {
     day: 'numeric',
@@ -1658,17 +1669,27 @@ const ResourceArticlePage: React.FC<{
               </p>
               <a
                 href="/contact/"
-                onClick={(event) =>
-                  navigateFromLink(event, '/contact/', onNavigate, () =>
-                    trackEvent('cta_click', {
-                      cta_name: `resource_${guide.id}_contact`,
-                      placement: 'resource_article',
-                    })
-                  )
-                }
+                onClick={(event) => {
+                  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+                  event.preventDefault();
+                  trackEvent('cta_click', {
+                    cta_name: `resource_${guide.id}_contact`,
+                    placement: 'resource_article',
+                  });
+                  const serviceLabel =
+                    guide.relatedService.route === '/marquage-au-sol-industriel/'
+                      ? 'Marquage au sol industriel'
+                      : guide.relatedService.route === '/signaletique-industrielle/'
+                        ? 'Signalétique industrielle et professionnelle'
+                        : 'Plans de circulation et organisation des flux';
+                  onContactRequest(
+                    serviceLabel,
+                    `Je souhaite échanger sur le besoin abordé dans le guide « ${guide.title} ». Je peux préciser le site, la ville, les surfaces et les contraintes concernées.`
+                  );
+                }}
                 className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-lg bg-[#142737] px-5 py-3 text-sm font-semibold text-[#F7F6F1] hover:bg-[#A64A1D]"
               >
-                Préparer une demande d’étude
+                Demander une étude adaptée à ce sujet
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </a>
             </section>
@@ -2088,6 +2109,14 @@ export default function App({ initialRoute }: { initialRoute?: CanonicalRoute | 
     if (main) main.focus({ preventScroll: true });
   }, []);
 
+  const handleContactRequest = useCallback(
+    (service: string, message: string) => {
+      setContactPrefill({ service, message });
+      navigate('/contact/');
+    },
+    [navigate]
+  );
+
   const handleApplySimulator = useCallback(
     (selection: SimulatorSelection) => {
       setContactPrefill({
@@ -2109,7 +2138,13 @@ export default function App({ initialRoute }: { initialRoute?: CanonicalRoute | 
   const renderPage = () => {
     const matchedGuide = currentRoute ? GUIDES.find((guide) => guide.route === currentRoute) : undefined;
     if (matchedGuide) {
-      return <ResourceArticlePage guide={matchedGuide} onNavigate={navigate} />;
+      return (
+        <ResourceArticlePage
+          guide={matchedGuide}
+          onNavigate={navigate}
+          onContactRequest={handleContactRequest}
+        />
+      );
     }
 
     switch (currentRoute) {
@@ -2124,11 +2159,29 @@ export default function App({ initialRoute }: { initialRoute?: CanonicalRoute | 
       case '/expertises/':
         return <ExpertisesPage onNavigate={navigate} />;
       case '/marquage-au-sol-industriel/':
-        return <ServicePage service={SERVICES[0]} onNavigate={navigate} />;
+        return (
+          <ServicePage
+            service={SERVICES[0]}
+            onNavigate={navigate}
+            onContactRequest={handleContactRequest}
+          />
+        );
       case '/signaletique-industrielle/':
-        return <ServicePage service={SERVICES[1]} onNavigate={navigate} />;
+        return (
+          <ServicePage
+            service={SERVICES[1]}
+            onNavigate={navigate}
+            onContactRequest={handleContactRequest}
+          />
+        );
       case '/plans-circulation-industrielle/':
-        return <ServicePage service={SERVICES[2]} onNavigate={navigate} />;
+        return (
+          <ServicePage
+            service={SERVICES[2]}
+            onNavigate={navigate}
+            onContactRequest={handleContactRequest}
+          />
+        );
       case '/secteurs/':
         return <SectorsPage onNavigate={navigate} />;
       case '/methodologie/':

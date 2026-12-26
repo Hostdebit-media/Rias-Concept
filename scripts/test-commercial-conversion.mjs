@@ -1,0 +1,31 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+
+const app = readFileSync(new URL('../src/App.tsx', import.meta.url), 'utf8');
+const faq = readFileSync(new URL('../src/data/faq.ts', import.meta.url), 'utf8');
+const analytics = readFileSync(new URL('../src/lib/analytics.ts', import.meta.url), 'utf8');
+const guides = readFileSync(new URL('../src/data/guides.ts', import.meta.url), 'utf8');
+
+assert.ok(app.includes("cta_name: `service_${service.id}`"), 'Service CTA event is retained');
+assert.equal((app.match(/onContactRequest=\{handleContactRequest\}/g) || []).length, 4,
+  'All three service pages and resource articles receive the contact-prefill handler');
+assert.ok(app.includes('setContactPrefill({ service, message })'),
+  'Commercial CTAs prefill the contact form');
+assert.ok(app.includes("placement: 'resource_article'"),
+  'Resource CTA clicks are attributed');
+assert.ok(analytics.includes("| 'form_submit'") &&
+  analytics.includes("| 'phone_click'") &&
+  analytics.includes("| 'whatsapp_click'"),
+  'Lead submission and direct-contact event types remain available');
+assert.ok(guides.includes('relatedService:'),
+  'Guides remain linked to their relevant service pages');
+
+for (const phrase of [
+  'Quels éléments font varier le budget',
+  'Peut-on réaliser le marquage sans interrompre',
+  'Comment déterminer le nombre et l’emplacement des panneaux',
+  'Quels formats de plans pouvez-vous utiliser',
+  'Un plan de circulation remplace-t-il la validation HSE',
+]) assert.ok(faq.includes(phrase), `Commercial objection FAQ exists: ${phrase}`);
+
+console.log('Commercial conversion regression tests passed.');

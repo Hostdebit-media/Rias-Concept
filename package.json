@@ -12,7 +12,8 @@
     "test:seo": "node scripts/test-seo.mjs",
     "test:contact": "node scripts/test-contact-provider.mjs",
     "test:contact:flow": "node --import tsx scripts/test-contact-flow.mjs",
-    "test:mobile-navigation": "node scripts/test-mobile-navigation.mjs"
+    "test:mobile-navigation": "node scripts/test-mobile-navigation.mjs",
+    "test:commercial": "node scripts/test-commercial-conversion.mjs"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.3",
