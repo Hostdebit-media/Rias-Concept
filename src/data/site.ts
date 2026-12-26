@@ -8,7 +8,7 @@ export { FAQ_GROUPS, SERVICE_FAQS } from './faq';
 export { GUIDES, type GuideArticle } from './guides';
 export { DEFAULT_SITE_URL, ROUTE_META, type RouteMeta } from './seo-meta';
 
-export const SITE_URL = (import.meta.env.VITE_SITE_URL || DEFAULT_SITE_URL).replace(/\/+$/, '');
+export const SITE_URL = DEFAULT_SITE_URL;
 
 export interface ImageAsset {
   src: string;
