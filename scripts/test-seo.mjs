@@ -39,6 +39,35 @@ for (const agent of ['OAI-SearchBot', 'GPTBot', 'ChatGPT-User', 'Googlebot', 'Go
 check(robots.includes('Disallow: /api/'), 'robots.txt must keep the API path out of crawler discovery.');
 check(robots.includes('Sitemap: https://riasconcept.sarl/sitemap.xml'), 'robots.txt must reference the canonical sitemap.');
 
+const responseHeaders = read('public/_headers');
+const cspHeader = responseHeaders.match(/^\\s*Content-Security-Policy-Report-Only:\\s*(.+)$/mu)?.[1] || '';
+const cspDirectives = new Map(
+  cspHeader.split(';').map((part) => {
+    const [name, ...sources] = part.trim().split(/\\s+/u);
+    return [name, sources];
+  })
+);
+const cspAllows = (directive, source) => cspDirectives.get(directive)?.includes(source) === true;
+for (const source of [
+  'https://static.cloudflareinsights.com',
+  'https://challenges.cloudflare.com',
+  'https://www.googletagmanager.com',
+]) {
+  check(cspAllows('script-src', source), `CSP script-src is missing ${source}.`);
+}
+check(cspAllows('frame-src', 'https://challenges.cloudflare.com'), 'CSP frame-src must allow Cloudflare Turnstile.');
+for (const source of [
+  'https://cloudflareinsights.com',
+  'https://challenges.cloudflare.com',
+  'https://www.google-analytics.com',
+  'https://analytics.google.com',
+  'https://region1.google-analytics.com',
+]) {
+  check(cspAllows('connect-src', source), `CSP connect-src is missing ${source}.`);
+}
+check(cspAllows('img-src', 'https://www.google-analytics.com'), 'CSP img-src must allow Google Analytics collection pixels.');
+check(!/\\s\\*\\s/u.test(cspHeader), 'CSP must not use wildcard sources.');
+
 const html = read('index.html');
 check(html.includes('<html lang="fr-MA">'), 'index.html must declare fr-MA.');
 check(html.includes('rel="canonical"'), 'index.html must include a canonical link.');
