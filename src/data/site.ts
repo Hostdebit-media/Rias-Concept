@@ -124,9 +124,9 @@ export const SERVICES: ServiceDetail[] = [
     shortTitle: 'Marquage au sol',
     title: 'Marquage au sol industriel',
     summary:
-      'Définir et réaliser le marquage des allées, des parcours piétons, des zones de stockage et des périmètres de sécurité dans les usines et les entrepôts.',
+      'Matérialiser sur le sol l’organisation retenue pour les allées, traversées piétonnes, emplacements de stockage et zones d’intervention. Le choix du marquage se précise selon le support, le trafic et les conditions d’exploitation.',
     image: IMAGES.marquage,
-    ctaLabel: 'Étudier mon projet de marquage',
+    ctaLabel: 'Cadrer mon projet de marquage',
     problems: [
       'Allées et zones de stockage difficiles à repérer pour les équipes et les visiteurs.',
       'Parcours piétons et voies des engins qui se croisent sans repères au sol clairs.',
@@ -158,10 +158,10 @@ export const SERVICES: ServiceDetail[] = [
       'Locaux techniques et zones de maintenance',
     ],
     deliverables: [
-      'Plan ou schéma de repérage des zones à marquer, selon les informations disponibles.',
-      'Définition des types de marquage et des repères visuels à valider après diagnostic du support et des usages.',
-      'Périmètre d’intervention et phasage prévisionnel convenus avec l’exploitant.',
-      'Revue de réception des zones traitées selon le périmètre accepté.',
+      'Plan ou schéma de repérage des zones à traiter, préparé à partir des plans, relevés ou informations disponibles.',
+      'Principes de marquage proposés après examen du support, du trafic et des usages, puis soumis à validation avant intervention.',
+      'Périmètre des surfaces et séquencement prévisionnel à convenir avec l’exploitant.',
+      'Revue des zones traitées au regard du périmètre et des critères de réception convenus.',
     ],
     technicalNotes: [
       'Le choix du système de marquage dépend de l’état du support, de la nature du trafic, des contraintes de nettoyage et des conditions d’exploitation.',
@@ -190,9 +190,9 @@ export const SERVICES: ServiceDetail[] = [
     shortTitle: 'Signalétique industrielle',
     title: 'Signalétique professionnelle et industrielle',
     summary:
-      'Panneaux de sécurité, signalétique directionnelle, identification des zones et affichage des consignes pour rendre l’information immédiatement compréhensible sur site.',
+      'Organiser les informations visibles sur le site : orientation, identification des zones et affichage des consignes validées par vos équipes. Les formats, emplacements et supports sont définis selon les usages et les conditions de lecture.',
     image: IMAGES.signaletique,
-    ctaLabel: 'Concevoir ma signalétique',
+    ctaLabel: 'Étudier ma signalétique',
     problems: [
       'Visiteurs, transporteurs ou nouveaux opérateurs qui peinent à s’orienter dès l’entrée du site.',
       'Consignes QHSE dispersées, vieillissantes ou peu visibles dans les zones clés.',
@@ -224,10 +224,10 @@ export const SERVICES: ServiceDetail[] = [
       'Bâtiments techniques et espaces professionnels',
     ],
     deliverables: [
-      'Inventaire des besoins de signalisation par zone et par usage.',
-      'Proposition de repérage, de formats et de supports à valider avec le site.',
-      'Maquettes ou visuels de validation lorsque le périmètre le prévoit.',
-      'Liste des panneaux et principes d’implantation convenus avant fabrication ou pose.',
+      'Inventaire des messages et besoins de signalisation, classés par zone et par usage.',
+      'Proposition de libellés, formats, supports et emplacements à examiner avec les équipes du site.',
+      'Maquettes ou visuels de validation, si prévus dans le périmètre convenu.',
+      'Liste des panneaux et principes d’implantation validés avant fabrication ou installation.',
     ],
     technicalNotes: [
       'Les formats, supports et modes de fixation sont adaptés à la distance de lecture, à la hauteur d’installation et à l’environnement du site.',
@@ -255,9 +255,9 @@ export const SERVICES: ServiceDetail[] = [
     shortTitle: 'Plans de circulation',
     title: 'Plans de circulation et organisation des flux',
     summary:
-      'Observation des déplacements piétons et véhicules, puis préparation d’un plan de circulation pour définir les parcours et les zones avant intervention.',
+      'Analyser les déplacements piétons et véhicules à partir des plans et informations disponibles, repérer les accès et croisements à examiner, puis préparer un support de circulation à revoir avec les interlocuteurs du site.',
     image: IMAGES.plans,
-    ctaLabel: 'Étudier les flux de mon site',
+    ctaLabel: 'Étudier les circulations de mon site',
     problems: [
       'Points de croisement fréquents entre piétons, chariots élévateurs et poids lourds.',
       'Manque de visibilité globale sur les parcours internes lors d’extensions ou de réorganisations.',
@@ -289,10 +289,10 @@ export const SERVICES: ServiceDetail[] = [
       'Remise à plat d’un marquage au sol existant',
     ],
     deliverables: [
-      'Synthèse des flux observés et des contraintes communiquées ou relevées.',
-      'Plan de circulation ou d’implantation annoté selon les données disponibles.',
-      'Repérage des parcours, accès, zones et points de croisement à examiner.',
-      'Version de travail pour revue avec les interlocuteurs désignés par le client.',
+      'Synthèse des parcours, usages et contraintes observés ou communiqués.',
+      'Plan annoté présentant les parcours, accès, zones et points de croisement retenus pour la revue.',
+      'Repérage des parcours piétons et véhicules, accès, quais et intersections à examiner.',
+      'Version de travail destinée à la revue avec les interlocuteurs désignés par le client.',
     ],
     technicalNotes: [
       'La précision du plan dépend des plans de masse, cotes ou relevés disponibles lors du cadrage du projet.',
