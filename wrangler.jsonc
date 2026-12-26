@@ -3,6 +3,9 @@
   "name": "rias",
   "compatibility_date": "2026-12-24",
   "main": "worker/index.ts",
+  "vars": {
+    "CONTACT_TO_EMAIL": "riasconceptmaroc@gmail.com"
+  },
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
@@ -10,23 +13,6 @@
     "html_handling": "auto-trailing-slash",
     "run_worker_first": [
       "/*"
-    ]
-  },
-  "d1_databases": [
-    {
-      "binding": "SEO_DB",
-      "database_name": "rias-concept-seo",
-      "database_id": "7d5ba220-1bee-4760-bd46-877067319618",
-      "migrations_dir": "migrations"
-    }
-  ],
-  "ai": { "binding": "AI" },
-  "vars": {
-    "SEO_SITE_URL": "https://riasconcept.sarl"
-  },
-  "triggers": {
-    "crons": [
-      "0 8 * * *"
     ]
   }
 }

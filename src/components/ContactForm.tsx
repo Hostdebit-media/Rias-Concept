@@ -28,6 +28,7 @@ const SERVICE_CHOICES = [
 ];
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const TURNSTILE_SITE_KEY = '0x4AAAAAAG6hTx-ptXRMcBqd';
 
 export const ContactForm: React.FC<ContactFormProps> = ({ prefill }) => {
   const [name, setName] = useState('');
@@ -45,6 +46,56 @@ export const ContactForm: React.FC<ContactFormProps> = ({ prefill }) => {
   const [started, setStarted] = useState(false);
   const errorSummaryRef = useRef<HTMLDivElement>(null);
   const statusRegionRef = useRef<HTMLDivElement>(null);
+  const turnstileContainerRef = useRef<HTMLDivElement>(null);
+  const turnstileWidgetIdRef = useRef<string | null>(null);
+  const [turnstileToken, setTurnstileToken] = useState('');
+  const [turnstileError, setTurnstileError] = useState('');
+
+  useEffect(() => {
+    const renderWidget = () => {
+      if (!window.turnstile || !turnstileContainerRef.current || turnstileWidgetIdRef.current) return;
+      turnstileWidgetIdRef.current = window.turnstile.render(turnstileContainerRef.current, {
+        sitekey: TURNSTILE_SITE_KEY,
+        theme: 'light',
+        size: 'flexible',
+        action: 'contact_form',
+        callback: (token) => {
+          setTurnstileToken(token);
+          setTurnstileError('');
+        },
+        'expired-callback': () => {
+          setTurnstileToken('');
+          setTurnstileError('La vérification a expiré. Veuillez la renouveler.');
+        },
+        'error-callback': () => {
+          setTurnstileToken('');
+          setTurnstileError('La vérification de sécurité est momentanément indisponible.');
+        },
+      });
+    };
+
+    let script = document.querySelector<HTMLScriptElement>('script[data-rias-turnstile]');
+    if (!script) {
+      script = document.createElement('script');
+      script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+      script.async = true;
+      script.defer = true;
+      script.dataset.riasTurnstile = 'true';
+      script.addEventListener('load', renderWidget);
+      document.head.appendChild(script);
+    } else {
+      script.addEventListener('load', renderWidget);
+      if (window.turnstile) renderWidget();
+    }
+
+    return () => {
+      script?.removeEventListener('load', renderWidget);
+      if (turnstileWidgetIdRef.current && window.turnstile) {
+        window.turnstile.remove(turnstileWidgetIdRef.current);
+        turnstileWidgetIdRef.current = null;
+      }
+    };
+  }, []);
 
   useEffect(() => {
     if (prefill?.service) {
@@ -88,6 +139,8 @@ export const ContactForm: React.FC<ContactFormProps> = ({ prefill }) => {
     if (company.trim().length < 2) nextErrors.company = 'Veuillez indiquer le nom de votre société.';
     if (!EMAIL_RE.test(email.trim())) nextErrors.email = 'Veuillez saisir une adresse e-mail professionnelle valide.';
     if (!consent) nextErrors.consent = 'Veuillez confirmer votre accord pour le traitement de votre demande.';
+    if (!turnstileToken) nextErrors.turnstile = 'Veuillez terminer la vérification de sécurité Cloudflare.';
+    setTurnstileError(nextErrors.turnstile || '');
     setErrors(nextErrors);
     return Object.keys(nextErrors).length === 0;
   };
@@ -120,6 +173,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({ prefill }) => {
           message: message.trim(),
           consent,
           website_url: honeypot,
+          turnstileToken,
         }),
       });
 
@@ -225,6 +279,11 @@ export const ContactForm: React.FC<ContactFormProps> = ({ prefill }) => {
           'Le service d’envoi n’est pas accessible depuis cet environnement. Vos informations ont été conservées : utilisez les boutons directs ci-dessous pour transmettre votre demande préremplie.',
       });
       window.requestAnimationFrame(() => statusRegionRef.current?.focus());
+    } finally {
+      if (turnstileWidgetIdRef.current && window.turnstile) {
+        window.turnstile.reset(turnstileWidgetIdRef.current);
+      }
+      setTurnstileToken('');
     }
   };
 
@@ -485,6 +544,12 @@ export const ContactForm: React.FC<ContactFormProps> = ({ prefill }) => {
             {errors.consent}
           </p>
         )}
+      </div>
+
+      <div className="mt-5">
+        <p className="mb-2 text-xs font-medium text-[#142737]">Vérification de sécurité *</p>
+        <div ref={turnstileContainerRef} aria-label="Vérification anti-robot Cloudflare" />
+        {turnstileError && <p role="alert" className="mt-2 text-xs font-medium text-[#A64A1D]">{turnstileError}</p>}
       </div>
 
       <div ref={statusRegionRef} tabIndex={-1} aria-live="polite" className="outline-none">

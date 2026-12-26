@@ -11,8 +11,7 @@
     "clean": "rm -rf dist server.js",
     "lint": "tsc --noEmit",
     "test:seo": "node scripts/test-seo.mjs",
-    "test:contact": "node scripts/test-contact-provider.mjs",
-    "test:admin-seo": "node --import tsx scripts/test-admin-seo.mjs"
+    "test:contact": "node scripts/test-contact-provider.mjs"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.3",
