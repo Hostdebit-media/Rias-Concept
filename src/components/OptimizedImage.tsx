@@ -56,8 +56,13 @@ export const OptimizedImage: React.FC<OptimizedImageProps> = ({
           </div>
         )}
       </div>
+      {asset.isIllustration && (
+        <span className="mt-2 inline-flex items-center border border-[#142737]/15 bg-[#EEECE5] px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.1em] text-[#46545E]">
+          Visuel d’illustration — pas une photo de réalisation
+        </span>
+      )}
       {showCaption && (
-        <figcaption className={`mt-2.5 text-xs leading-relaxed ${captionColor}`}>
+        <figcaption className="mt-1.5 text-xs leading-relaxed text-[#142737]/72">
           {asset.caption}
         </figcaption>
       )}

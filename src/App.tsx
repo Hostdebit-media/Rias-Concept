@@ -707,6 +707,43 @@ const HomePage: React.FC<{
         </div>
       </section>
 
+      {/* Company facts — factual trust signals, not customer testimonials */}
+      <section
+        aria-labelledby="company-proof-title"
+        className="border-y border-[#142737]/10 bg-[#EEECE5]/55 py-16 sm:py-20"
+      >
+        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+          <div className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-end">
+            <div>
+              <p className="editorial-eyebrow text-xs font-semibold tracking-[0.12em] text-[#A64A1D]">
+                Repères sur l’entreprise
+              </p>
+              <h2 id="company-proof-title" className="mt-3 max-w-xl font-['Manrope'] text-2xl font-semibold leading-tight tracking-tight text-[#142737] sm:text-3xl">
+                Un interlocuteur marocain, ancré à Casablanca.
+              </h2>
+              <p className="mt-4 max-w-lg text-sm leading-relaxed text-[#46545E]">
+                RIAS Concept est une SARL marocaine créée en {COMPANY.foundedYear}, basée à {COMPANY.addressLocality}.
+                Son périmètre d’intervention couvre {COMPANY.serviceArea}.
+              </p>
+            </div>
+            <dl className="grid grid-cols-2 gap-px overflow-hidden border border-[#142737]/10 bg-[#142737]/10 sm:grid-cols-4">
+              <div className="bg-[#F7F6F1] p-4 sm:p-5"><dt className="text-xs text-[#58656E]">Structure</dt><dd className="mt-2 font-['Manrope'] text-base font-semibold text-[#142737]">{COMPANY.legalForm}</dd></div>
+              <div className="bg-[#F7F6F1] p-4 sm:p-5"><dt className="text-xs text-[#58656E]">Création</dt><dd className="mt-2 font-['Manrope'] text-base font-semibold text-[#142737]">{COMPANY.foundedYear}</dd></div>
+              <div className="bg-[#F7F6F1] p-4 sm:p-5"><dt className="text-xs text-[#58656E]">Implantation</dt><dd className="mt-2 font-['Manrope'] text-base font-semibold text-[#142737]">{COMPANY.addressLocality}</dd></div>
+              <div className="bg-[#F7F6F1] p-4 sm:p-5"><dt className="text-xs text-[#58656E]">Zone principale</dt><dd className="mt-2 font-['Manrope'] text-sm font-semibold leading-snug text-[#142737]">Casablanca-Settat</dd></div>
+            </dl>
+          </div>
+          <div className="mt-6 flex flex-col gap-3 border-t border-[#142737]/12 pt-5 sm:flex-row sm:items-center sm:justify-between">
+            <p className="max-w-2xl text-xs leading-relaxed text-[#58656E]">
+              Les visuels du site sont des illustrations de présentation. Ils ne représentent pas des chantiers ou des réalisations clients de RIAS Concept.
+            </p>
+            <a href="/contact/" onClick={linkTo('/contact/')} className="inline-flex min-h-11 shrink-0 items-center gap-2 text-sm font-semibold text-[#A64A1D] transition-colors hover:text-[#142737]">
+              Échanger sur votre projet <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </a>
+          </div>
+        </div>
+      </section>
+
       {/* 6. Contact panel with optional orientation tool */}
       <section
         id="contact-accueil"
