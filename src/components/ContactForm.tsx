@@ -547,7 +547,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({ prefill }) => {
       </div>
 
       <div className="mt-5">
-        <p className="mb-2 text-xs font-medium text-[#142737]">Vérification de sécurité *</p>
+        <p className="mb-2 text-sm font-medium text-[#142737]">Vérification de sécurité *</p>
         <div ref={turnstileContainerRef} aria-label="Vérification anti-robot Cloudflare" />
         {turnstileError && <p role="alert" className="mt-2 text-xs font-medium text-[#A64A1D]">{turnstileError}</p>}
       </div>
@@ -653,16 +653,12 @@ export const ContactForm: React.FC<ContactFormProps> = ({ prefill }) => {
           <Send className="h-4 w-4" aria-hidden="true" />
           {submitState.kind === 'submitting' ? 'Envoi en cours…' : 'Envoyer ma demande'}
         </button>
-        <p className="text-xs text-[#142737]/72">
-          Ou directement :{' '}
-          <a
-            href={`mailto:${COMPANY.email}`}
-            onClick={() => trackEvent('email_click', { placement: 'form_inline' })}
-            className="font-medium text-[#142737] underline underline-offset-2 hover:text-[#A64A1D]"
-          >
-            {COMPANY.email}
-          </a>
-        </p>
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-[#34434E]">
+          <span className="font-medium">Ou directement :</span>
+          <a href={`mailto:${COMPANY.email}`} onClick={() => trackEvent('email_click', { placement: 'form_inline' })} className="font-semibold underline underline-offset-2 hover:text-[#A64A1D]">{COMPANY.email}</a>
+          <a href={COMPANY.phoneHref} onClick={() => trackEvent('phone_click', { placement: 'form_inline' })} className="font-semibold underline underline-offset-2 hover:text-[#A64A1D]">{COMPANY.phoneDisplay}</a>
+          <a href={COMPANY.whatsappHref} target="_blank" rel="noopener noreferrer" onClick={() => trackEvent('whatsapp_click', { placement: 'form_inline' })} className="font-semibold underline underline-offset-2 hover:text-[#A64A1D]">WhatsApp</a>
+        </div>
       </div>
     </form>
   );
