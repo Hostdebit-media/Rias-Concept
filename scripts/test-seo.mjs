@@ -41,7 +41,7 @@ for (const url of sitemapUrls) {
 for (const route of routes) {
   check(sitemapUrls.some((url) => url.pathname === route), `Canonical route is missing from sitemap.xml: ${route}`);
 }
-const sitemapEntries = [...sitemap.matchAll(/<url>([\\s\\S]*?)<\\/url>/gu)].map((match) => match[1]);
+const sitemapEntries = [...sitemap.matchAll(/<url>([\s\S]*?)<\/url>/gu)].map((match) => match[1]);
 const sitemapEntryFor = (route) => sitemapEntries.find((entry) => entry.includes(`<loc>https://riasconcept.sarl${route}</loc>`)) || '';
 check(sitemapEntryFor('/').includes('<priority>1.0</priority>'), 'Homepage sitemap priority must be 1.0.');
 for (const route of ['/marquage-au-sol-industriel/', '/signaletique-industrielle/', '/plans-circulation-industrielle/']) {
