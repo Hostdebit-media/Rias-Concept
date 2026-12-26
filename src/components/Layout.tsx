@@ -226,7 +226,7 @@ export const Layout: React.FC<LayoutProps> = ({ currentRoute, onNavigate, childr
                 href={item.route}
                 onClick={(e) => handleLinkClick(e, item.route)}
                 aria-current={currentRoute === item.route ? 'page' : undefined}
-                className={`shrink-0 text-sm font-medium whitespace-nowrap transition-colors ${
+                className={`inline-flex min-h-11 shrink-0 items-center px-3 text-sm font-medium whitespace-nowrap transition-colors ${
                   currentRoute === item.route
                     ? 'text-[#A64A1D]'
                     : 'text-[#142737] hover:text-[#A64A1D]'
@@ -397,9 +397,9 @@ export const Layout: React.FC<LayoutProps> = ({ currentRoute, onNavigate, childr
             </div>
 
             <div className="lg:col-span-3">
-              <h2 className="text-xs font-semibold tracking-[0.12em] text-[#D98148] uppercase">
+              <p className="footer-title text-xs font-semibold tracking-[0.12em] text-[#D98148] uppercase">
                 Expertises
-              </h2>
+              </p>
               <ul className="mt-4 space-y-2.5 text-sm">
                 <li>
                   <a
@@ -415,7 +415,7 @@ export const Layout: React.FC<LayoutProps> = ({ currentRoute, onNavigate, childr
                     <a
                       href={service.route}
                       onClick={(e) => handleLinkClick(e, service.route)}
-                      className="text-[#EEECE5]/85 transition-colors hover:text-[#F7F6F1]"
+                      className="inline-flex min-h-11 items-center text-[#EEECE5]/85 transition-colors hover:text-[#F7F6F1]"
                     >
                       {service.shortTitle}
                     </a>
@@ -560,24 +560,23 @@ export const Layout: React.FC<LayoutProps> = ({ currentRoute, onNavigate, childr
         <div
           role="dialog"
           aria-label="Gestion des cookies de mesure d’audience"
-          className="fixed right-4 bottom-4 left-4 z-50 mx-auto max-w-2xl rounded-xl border border-[#142737]/15 bg-[#142737] p-5 text-[#F7F6F1] shadow-2xl"
+          className="fixed bottom-4 left-4 z-40 w-[min(22rem,calc(100vw-2rem))] rounded-xl border border-[#142737]/15 bg-[#142737] p-4 text-[#F7F6F1] shadow-2xl sm:bottom-5 sm:left-5"
         >
           <p className="text-sm leading-relaxed text-[#EEECE5]/90">
-            Nous souhaitons utiliser un outil de mesure d’audience sans données personnelles pour
-            améliorer l’ergonomie du site. Vous pouvez accepter ou refuser librement.
+            Mesure d’audience anonyme pour améliorer le site. Vous pouvez accepter ou refuser.
           </p>
-          <div className="mt-4 flex flex-wrap gap-3">
+          <div className="mt-3 flex flex-wrap gap-2">
             <button
               type="button"
               onClick={() => handleConsent(true)}
-              className="min-h-11 rounded-lg bg-[#D98148] px-4 py-3 text-xs font-semibold text-[#111820] hover:bg-[#F7F6F1]"
+              className="min-h-11 rounded-md bg-[#D98148] px-4 py-2 text-xs font-semibold text-[#111820] hover:bg-[#F7F6F1]"
             >
               Accepter
             </button>
             <button
               type="button"
               onClick={() => handleConsent(false)}
-              className="min-h-11 rounded-lg border border-[#EEECE5]/30 px-4 py-3 text-xs font-semibold text-[#F7F6F1] hover:bg-[#EEECE5]/10"
+              className="min-h-11 rounded-md border border-[#EEECE5]/30 px-4 py-2 text-xs font-semibold text-[#F7F6F1] hover:bg-[#EEECE5]/10"
             >
               Refuser
             </button>
