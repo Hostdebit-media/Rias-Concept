@@ -723,7 +723,7 @@ const HomePage: React.FC<{
               </h2>
               <p className="mt-4 max-w-lg text-sm leading-relaxed text-[#46545E]">
                 RIAS Concept est une SARL marocaine créée en {COMPANY.foundedYear}, basée à {COMPANY.addressLocality}.
-                Son périmètre d’intervention couvre {COMPANY.serviceArea.toLowerCase()}.
+                Son périmètre d’intervention couvre {COMPANY.serviceArea}.
               </p>
             </div>
             <dl className="grid grid-cols-2 gap-px overflow-hidden border border-[#142737]/10 bg-[#142737]/10 sm:grid-cols-4">
