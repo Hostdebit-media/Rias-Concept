@@ -387,7 +387,7 @@ export default {
       return jsonResponse({ success: true, configured, provider: configured ? 'resend' : 'none' }, 200);
     }
 
-    if (url.pathname === '/api/contact' || url.pathname === '/api/contact/') {
+    if (url.pathname === '/api/contact') {
       return handleContactRequest(request, env);
     }
 
