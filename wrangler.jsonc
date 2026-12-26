@@ -3,6 +3,9 @@
   "name": "rias",
   "compatibility_date": "2026-12-24",
   "main": "worker/index.ts",
+  "vars": {
+    "CONTACT_TO_EMAIL": "riasconceptmaroc@gmail.com"
+  },
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
