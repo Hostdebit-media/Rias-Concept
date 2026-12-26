@@ -16,12 +16,12 @@ export interface RouteMeta {
 
 export const ROUTE_META: Record<CanonicalRoute, RouteMeta> = {
   '/': {
-    title: 'RIAS Concept Maroc | Organisation industrielle des flux',
+    title: 'RIAS Concept Maroc | Organisation visuelle industrielle',
     description:
       'RIAS Concept structure vos sites au Maroc : marquage au sol industriel, signalétique et plans de circulation pour usines et entrepôts. Demandez une étude.',
-    h1: 'Marquage au sol et signalétique industrielle au Maroc',
-    primaryKeyword: 'marquage au sol industriel Maroc',
-    secondaryKeywords: ['signalétique industrielle Maroc', 'plan de circulation usine', 'organisation des flux industriels'],
+    h1: 'Marquage au sol, signalétique et plans de circulation industrielle au Maroc',
+    primaryKeyword: 'organisation visuelle industrielle Maroc',
+    secondaryKeywords: ['marquage au sol industriel Maroc', 'signalétique industrielle Maroc', 'plan de circulation usine'],
     breadcrumbLabel: 'Accueil',
     indexable: true,
     pageType: 'home',
@@ -78,7 +78,7 @@ export const ROUTE_META: Record<CanonicalRoute, RouteMeta> = {
   '/secteurs/': {
     title: 'Solutions d’organisation industrielle au Maroc | RIAS',
     description:
-      'RIAS Concept adapte l’organisation visuelle aux sites industriels, logistiques, automobiles, agroalimentaires et bâtiments professionnels au Maroc aujourd’hui.',
+      'RIAS Concept adapte l’organisation visuelle aux usines, entrepôts logistiques, sites automobiles, unités agroalimentaires et bâtiments professionnels au Maroc.',
     h1: 'Environnements et secteurs ciblés',
     primaryKeyword: 'signalisation pour sites industriels Maroc',
     secondaryKeywords: ['organisation entrepôt logistique', 'marquage sol usine', 'signalétique plateforme distribution'],
@@ -172,11 +172,11 @@ export const ROUTE_META: Record<CanonicalRoute, RouteMeta> = {
     ogImage: '/images/marquage-au-sol-industriel-entrepot-maroc.webp',
   },
   '/faq/': {
-    title: 'FAQ marquage au sol industriel | RIAS Concept SARL',
+    title: 'Questions fréquentes | Services RIAS Concept Maroc',
     description:
-      'Trouvez les réponses aux questions sur le marquage au sol industriel, la signalétique, les plans de circulation, les délais et la demande de devis au Maroc.',
+      'Réponses aux questions sur le marquage au sol, la signalétique industrielle, les plans de circulation et la préparation d’une demande d’étude au Maroc.',
     h1: 'Questions fréquentes sur l’organisation industrielle',
-    primaryKeyword: 'FAQ marquage au sol industriel',
+    primaryKeyword: 'FAQ RIAS Concept',
     secondaryKeywords: ['devis signalétique Maroc', 'zone intervention RIAS Concept'],
     breadcrumbLabel: 'FAQ',
     indexable: true,
@@ -184,11 +184,11 @@ export const ROUTE_META: Record<CanonicalRoute, RouteMeta> = {
     ogImage: '/images/organisation-industrielle-entrepot-maroc.webp',
   },
   '/contact/': {
-    title: 'Devis marquage au sol industriel au Maroc | RIAS Concept',
+    title: 'Contacter RIAS Concept au Maroc | Étude de site',
     description:
-      'Demandez une étude de marquage au sol, signalétique ou plan de circulation à RIAS Concept. Échange par formulaire, e-mail, téléphone ou WhatsApp au Maroc.',
+      'Présentez votre besoin en marquage au sol, signalétique ou plan de circulation. Contactez RIAS Concept pour cadrer une étude adaptée à votre site au Maroc.',
     h1: 'Demandez une étude de votre site industriel',
-    primaryKeyword: 'devis marquage au sol industriel Maroc',
+    primaryKeyword: 'contact RIAS Concept Maroc',
     secondaryKeywords: ['contact RIAS Concept Casablanca', 'étude plan de circulation'],
     breadcrumbLabel: 'Contact',
     indexable: true,
