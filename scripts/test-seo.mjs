@@ -29,7 +29,11 @@ check(sitemapUrls.length === new Set(sitemapUrls.map((url) => url.href)).size, '
 for (const url of sitemapUrls) {
   check(url.protocol === 'https:', `Sitemap URL is not HTTPS: ${url.href}`);
   check(url.hostname === 'riasconcept.sarl', `Sitemap URL uses an unexpected host: ${url.href}`);
+  check(!url.search && !url.hash, `Sitemap URL must not contain query strings or fragments: ${url.href}`);
   check(knownRoutes.has(url.pathname), `Sitemap contains a route missing from CanonicalRoute: ${url.pathname}`);
+}
+for (const route of routes) {
+  check(sitemapUrls.some((url) => url.pathname === route), `Canonical route is missing from sitemap.xml: ${route}`);
 }
 
 const robots = read('public/robots.txt');
@@ -97,9 +101,15 @@ check(!worker.includes("url.pathname === '/api/contact/'"), 'Contact Worker must
 check(worker.includes('TURNSTILE_SECRET_KEY') && worker.includes('BOT_VERIFICATION_FAILED'), 'Contact Worker must fail closed when Turnstile verification is missing or invalid.');
 check(!worker.includes('LEAD_WEBHOOK_URL') && !worker.includes('withRouteSeo') && !worker.includes('HTMLRewriter'), 'Worker must not retain obsolete webhook or duplicate edge SEO logic.');
 check(!worker.includes('withRouteSeo') && !worker.includes('HTMLRewriter'), 'Worker must not rewrite static SEO metadata at the edge.');
-check(!worker.includes('ROUTE_META') && !worker.includes('ROUTE_ALIASES') && !worker.includes('ASSETS'), 'Worker must not bundle page routing, SEO content or static asset bindings for API-only requests.');
+check(!worker.includes('ROUTE_META') && !worker.includes('ROUTE_ALIASES'), 'Worker must not bundle page routing or SEO content.');
+check(worker.includes('env.ASSETS.fetch(request)'), 'Worker must forward canonical public requests to the static asset binding.');
+check(worker.includes("SECONDARY_HOSTS.has(hostname)"), 'Worker must redirect secondary hostnames to the canonical host.');
+check(worker.includes("destination.protocol = 'https:'") && worker.includes("destination.hostname = PRIMARY_HOST"), 'Worker must consolidate HTTP and host variants in a single redirect.');
+check(worker.includes("status: 301") && worker.includes("Location: destination.toString()"), 'Canonical host redirects must use permanent 301 responses.');
 check(wrangler.includes('"not_found_handling": "404-page"'), 'Static Assets must serve the generated custom 404 page.');
-check(wrangler.includes('"/api/*"') && !wrangler.includes('"/*"'), 'Only API paths should invoke the Worker before static asset serving.');
+check(wrangler.includes('"binding": "ASSETS"') && wrangler.includes('"run_worker_first": true'), 'Worker must run before assets and use the configured ASSETS binding.');
+check(wrangler.includes('"workers_dev": true'), 'The production workers.dev hostname must remain enabled for canonical redirects.');
+check(wrangler.includes('"pattern": "riasconcept.sarl"') && wrangler.includes('"pattern": "www.riasconcept.sarl"'), 'Wrangler must declare both custom domains.');
 check(wrangler.includes('"previews"') && wrangler.includes('preview-disabled@invalid.example'), 'Previews must use a non-production email destination.');
 const redirects = read('public/_redirects');
 for (const route of routes.filter((route) => route !== '/')) {
