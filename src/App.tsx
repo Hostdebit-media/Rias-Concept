@@ -370,13 +370,15 @@ const HomePage: React.FC<{
               >
                 Marquage au sol et
                 <br />
-                signalisation industrielle
+                organisation des flux
                 <br />
-                <span className="font-editorial-serif text-[#A64A1D]">au Maroc</span>
+                <span className="font-editorial-serif text-[#A64A1D]">industriels au Maroc</span>
               </h1>
               <p className="mt-4 max-w-xl text-base leading-[1.65] text-[#58656E] sm:mt-6 sm:text-[17px]">
-                Nous organisons les flux piétons et engins des usines et entrepôts, de l'étude
-                au marquage, à Casablanca-Settat et dans les zones industrielles voisines.
+                RIAS Concept accompagne les usines, entrepôts et plateformes logistiques dans
+                la structuration des circulations piétons et engins, le zonage des espaces et la
+                signalétique, de l’analyse du site au déploiement des solutions retenues, à
+                Casablanca-Settat et dans les régions voisines.
               </p>
               <div className="home-hero-actions mt-6 flex flex-wrap items-center gap-3.5 sm:mt-8">
                 <a
@@ -473,17 +475,11 @@ const HomePage: React.FC<{
           </div>
 
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {[
-              { title: 'Automobile', description: 'Sites de production et équipementiers.' },
-              { title: 'Aéronautique', description: 'Environnements industriels et zones de production.' },
-              { title: 'Agroalimentaire', description: 'Zones de transformation, conditionnement et stockage.' },
-              { title: 'Logistique', description: 'Entrepôts, plateformes et centres de distribution.' },
-              { title: 'Industrie manufacturière', description: 'Usines, ateliers et lignes de fabrication.' },
-            ].map((sector, index) => (
-              <article key={sector.title} className="flex min-h-[170px] flex-col border border-[#142737]/12 bg-[#F7F6F1] p-6">
-                <span className="text-sm font-semibold tracking-[0.08em] text-[#A64A1D]">{String(index + 1).padStart(2, '0')}</span>
+            {SECTORS.map((sector) => (
+              <article key={sector.number} className="flex min-h-[170px] flex-col border border-[#142737]/12 bg-[#F7F6F1] p-6">
+                <span className="text-sm font-semibold tracking-[0.08em] text-[#A64A1D]">{sector.number}</span>
                 <h3 className="mt-5 font-['Manrope'] text-xl font-semibold leading-snug text-[#142737]">{sector.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#46545E]">{sector.description}</p>
+                <p className="mt-2 text-sm leading-relaxed text-[#46545E]">{sector.env}</p>
               </article>
             ))}
           </div>
