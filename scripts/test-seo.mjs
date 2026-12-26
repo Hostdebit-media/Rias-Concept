@@ -61,6 +61,7 @@ check(!worker.includes('/admin'), 'Public Worker must not expose admin routes.')
 check(!worker.includes('/api/admin/seo'), 'Public Worker must not expose admin SEO APIs.');
 check(!worker.includes('SEO_DB') && !worker.includes('handleSeoRequest'), 'Public Worker must not depend on SEO Intelligence.');
 check(worker.includes('https://challenges.cloudflare.com/turnstile/v0/siteverify'), 'Contact Worker must verify Turnstile tokens server-side.');
+check(!worker.includes("url.pathname === '/api/contact/'"), 'Contact Worker must not expose a trailing-slash endpoint outside the exact rate-limit match.');
 check(worker.includes('TURNSTILE_SECRET_KEY') && worker.includes('BOT_VERIFICATION_FAILED'), 'Contact Worker must fail closed when Turnstile verification is missing or invalid.');
 check(!worker.includes('LEAD_WEBHOOK_URL') && !worker.includes('withRouteSeo') && !worker.includes('HTMLRewriter'), 'Worker must not retain obsolete webhook or duplicate edge SEO logic.');
 check(!worker.includes('withRouteSeo') && !worker.includes('HTMLRewriter'), 'Worker must not rewrite static SEO metadata at the edge.');
