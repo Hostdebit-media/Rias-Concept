@@ -402,15 +402,16 @@ const HomePage: React.FC<{
                 id="home-hero-title"
                 className="mt-6 font-['Manrope'] text-[clamp(2.5rem,5.4vw,4.65rem)] font-bold leading-[1.03] tracking-[-0.04em] text-[#142737]"
               >
-                Marquage au sol industriel
+                Organisez vos flux industriels.
                 <br />
                 <span className="font-editorial-serif text-[#A64A1D]">
-                  et flux mieux structurés au Maroc.
+                  Sécurisez chaque circulation.
                 </span>
               </h1>
               <p className="mt-4 max-w-xl text-base leading-[1.65] text-[#58656E] sm:mt-6 sm:text-[17px]">
-                Nous aidons les entreprises à organiser leurs espaces professionnels grâce au
-                marquage au sol, à la signalétique et à des plans de circulation plus lisibles.
+                RIAS Concept accompagne les entreprises industrielles au Maroc dans le
+                marquage au sol, la signalétique professionnelle et la conception de plans de
+                circulation pour des sites plus sûrs, plus lisibles et mieux organisés.
               </p>
               <div className="home-hero-actions mt-6 flex flex-wrap items-center gap-3.5 sm:mt-8">
                 <a
@@ -421,18 +422,18 @@ const HomePage: React.FC<{
                   }}
                   className="home-hero-cta inline-flex min-h-[52px] items-center justify-center gap-3 whitespace-nowrap rounded-[3px] bg-[#A64A1D] px-6 text-xs font-bold tracking-[0.06em] text-[#FFFFFF] transition-colors duration-200 hover:bg-[#873B18]"
                 >
-                  Présenter mon projet
+                  Demander un devis
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </a>
                 <a
-                  href="#expertises"
+                  href="#secteurs"
                   onClick={(e) => {
-                    trackEvent('cta_click', { cta_name: 'hero_services', placement: 'hero' });
-                    scrollToSection('expertises')(e);
+                    trackEvent('cta_click', { cta_name: 'hero_sectors', placement: 'hero' });
+                    scrollToSection('secteurs')(e);
                   }}
                   className="home-hero-cta inline-flex min-h-[52px] items-center justify-center gap-2.5 whitespace-nowrap rounded-[3px] border border-[#142737]/28 bg-transparent px-6 text-xs font-bold tracking-[0.06em] text-[#142737] transition-colors duration-200 hover:border-[#142737] hover:bg-[#142737] hover:text-[#F7F6F1]"
                 >
-                  Découvrir nos expertises
+                  Voir nos secteurs
                   <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                 </a>
               </div>
@@ -477,42 +478,35 @@ const HomePage: React.FC<{
             </figure>
           </div>
 
-          <div className="home-hero-proof mx-auto mt-8 grid max-w-7xl grid-cols-2 gap-x-4 gap-y-4 border-t border-[#142737]/15 px-5 pt-5 sm:mt-10 sm:grid-cols-3 sm:px-8 sm:pt-6">            <div
-                role="list"
-                aria-label="La structure de l’offre"
-                className="grid max-w-xl grid-cols-2 gap-x-4 gap-y-5 sm:grid-cols-3"
-              >
-              <div role="listitem" className="flex items-center gap-3">
-                  <strong className="font-editorial-serif tabular-nums text-[1.9rem] leading-none text-[#A64A1D]">
-                    03
-                  </strong>
-                  <span className="text-[11px] font-semibold leading-snug text-[#58656E]">
-                    expertises
-                    <br />
-                    complémentaires
-                  </span>
+          <div
+            className="home-hero-proof mx-auto mt-8 grid max-w-7xl gap-5 border-t border-[#142737]/15 px-5 pt-5 sm:mt-10 sm:grid-cols-3 sm:px-8 sm:pt-6"
+            role="list"
+            aria-label="Repères sur RIAS Concept"
+          >
+            <div role="listitem" className="flex items-start gap-3">
+              <strong className="font-editorial-serif tabular-nums text-2xl leading-none text-[#A64A1D]">
+                {COMPANY.foundedYear}
+              </strong>
+              <span className="text-xs font-semibold leading-snug text-[#58656E]">
+                Entreprise fondée
+                <br />
+                au Maroc
+              </span>
             </div>
-              <div role="listitem" className="flex items-center gap-3">
-                  <strong className="font-editorial-serif tabular-nums text-[1.9rem] leading-none text-[#A64A1D]">
-                    04
-                  </strong>
-                  <span className="text-[11px] font-semibold leading-snug text-[#58656E]">
-                    étapes
-                    <br />
-                    de méthode
-                  </span>
-              </div>
-              <div role="listitem" className="col-span-2 flex items-center gap-3 sm:col-span-1">
-                  <strong className="font-editorial-serif tabular-nums text-[1.9rem] leading-none text-[#A64A1D]">
-                    01
-                  </strong>
-                  <span className="text-[11px] font-semibold leading-snug text-[#58656E]">
-                    approche
-                    <br />
-                    intégrée
-                  </span>
-              </div>
-              </div>
+            <div role="listitem" className="flex items-start gap-3">
+              <span className="font-editorial-serif text-2xl leading-none text-[#A64A1D]">03</span>
+              <span className="text-xs font-semibold leading-snug text-[#58656E]">
+                Expertises complémentaires
+                <br />
+                pour organiser vos sites
+              </span>
+            </div>
+            <div role="listitem" className="flex items-start gap-3">
+              <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-[#A64A1D]" aria-hidden="true" />
+              <span className="text-xs font-semibold leading-snug text-[#58656E]">
+                Intervention : {COMPANY.serviceArea}
+              </span>
+            </div>
           </div>
           <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-[#142737]/15 pt-5 text-xs font-medium tracking-[0.06em] text-[#58656E]">
             <span>{COMPANY.signature}</span>
