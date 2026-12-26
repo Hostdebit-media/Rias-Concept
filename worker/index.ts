@@ -15,6 +15,7 @@ import { getRouteJsonLd } from '../src/lib/structured-data';
 export interface WorkerEnv {
   ASSETS: { fetch(request: Request): Promise<Response> };
   RESEND_API_KEY?: string;
+  TURNSTILE_SECRET_KEY?: string;
   CONTACT_TO_EMAIL?: string;
   CONTACT_FROM_EMAIL?: string;
   LEAD_WEBHOOK_URL?: string;
@@ -279,6 +280,40 @@ async function deliverLead(
   return { delivered: false, provider };
 }
 
+
+async function verifyTurnstile(token: string, env: WorkerEnv, ip: string): Promise<boolean> {
+  const secret = (env.TURNSTILE_SECRET_KEY || '').trim();
+  if (!secret || !token) return false;
+
+  const form = new URLSearchParams({ secret, response: token });
+  if (ip !== 'unknown') form.set('remoteip', ip);
+
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 8000);
+  try {
+    const response = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: form.toString(),
+      signal: controller.signal,
+    });
+    if (!response.ok) return false;
+
+    const result = await response.json() as {
+      success?: boolean;
+      hostname?: string;
+      action?: string;
+    };
+    return result.success === true
+      && ['riasconcept.sarl', 'rias.hdmd.workers.dev'].includes((result.hostname || '').toLowerCase())
+      && result.action === 'contact_form';
+  } catch {
+    return false;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 export async function handleContactRequest(request: Request, env: WorkerEnv): Promise<Response> {
   if (request.method !== 'POST') {
     return jsonResponse(
@@ -419,6 +454,31 @@ export async function handleContactRequest(request: Request, env: WorkerEnv): Pr
         error: 'Veuillez accepter le traitement de vos données pour répondre à votre demande.',
       },
       400
+    );
+  }
+
+
+  const turnstileSecretConfigured = Boolean((env.TURNSTILE_SECRET_KEY || '').trim());
+  if (!turnstileSecretConfigured) {
+    return jsonResponse(
+      {
+        success: false,
+        code: 'BOT_PROTECTION_NOT_CONFIGURED',
+        error: "La protection anti-robot du formulaire n'est pas encore configurée.",
+      },
+      503
+    );
+  }
+
+  const turnstileToken = sanitizeSingleLine(body.turnstileToken, 2048);
+  if (!turnstileToken || !(await verifyTurnstile(turnstileToken, env, clientIp))) {
+    return jsonResponse(
+      {
+        success: false,
+        code: 'BOT_VERIFICATION_FAILED',
+        error: "La vérification de sécurité a échoué ou a expiré. Veuillez réessayer.",
+      },
+      403
     );
   }
 
