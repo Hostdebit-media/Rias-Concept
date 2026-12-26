@@ -1826,8 +1826,9 @@ const ContactPage: React.FC<{
           {ROUTE_META['/contact/'].h1}
         </h1>
         <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#EEECE5]/82">
-          Échangez directement avec {COMPANY.brandName} ou utilisez le formulaire pour préciser
-          votre site, vos flux et le type d’intervention envisagé.
+          Décrivez le besoin de votre usine, entrepôt ou plateforme logistique. Indiquez la ville,
+          les zones concernées et le type d’intervention recherché : marquage au sol, signalétique
+          ou plan de circulation. Les premiers éléments suffisent pour engager l’échange.
         </p>
       </div>
     </section>
@@ -1896,14 +1897,32 @@ const ContactPage: React.FC<{
 
           <div className="rounded-2xl border border-[#142737]/10 bg-[#EEECE5] p-6 text-sm leading-relaxed text-[#142737]/82">
             <h2 className="font-['Manrope'] text-base font-bold text-[#142737]">
-              Éléments utiles pour accélérer l’étude
+              Informations utiles pour cadrer le besoin
             </h2>
             <ul className="mt-3 space-y-2 text-xs leading-relaxed">
-              <li>Type de site (usine, entrepôt, plateforme, atelier)</li>
-              <li>Ville ou zone industrielle concernée</li>
-              <li>Estimation approximative des surfaces ou zones</li>
-              <li>Existence d’un plan de masse ou de photos</li>
+              <li>Type de site : usine, entrepôt, plateforme ou atelier</li>
+              <li>Ville et zones concernées</li>
+              <li>Surface approximative ou dimensions des zones</li>
+              <li>Flux à organiser : piétons, chariots, camions ou visiteurs</li>
+              <li>Plan existant ou photos, si disponibles</li>
             </ul>
+            <p className="mt-3 text-xs leading-relaxed text-[#142737]/70">
+              Ces éléments sont facultatifs au premier contact. Vous pouvez commencer avec une
+              description simple et compléter les informations lors de l’échange.
+            </p>
+          </div>
+          <div className="rounded-2xl border border-[#142737]/10 bg-[#FFFFFF] p-6">
+            <h2 className="font-['Manrope'] text-base font-bold text-[#142737]">
+              Après l’envoi de votre demande
+            </h2>
+            <ol className="mt-3 space-y-3 text-xs leading-relaxed text-[#142737]/80">
+              <li><span className="mr-2 font-semibold text-[#A64A1D]">01</span>Votre demande est transmise à RIAS Concept.</li>
+              <li><span className="mr-2 font-semibold text-[#A64A1D]">02</span>Les informations communiquées servent à comprendre le site et le besoin.</li>
+              <li><span className="mr-2 font-semibold text-[#A64A1D]">03</span>Un échange permet de préciser le périmètre et les éléments nécessaires à la suite.</li>
+            </ol>
+            <p className="mt-3 text-xs leading-relaxed text-[#142737]/65">
+              Aucun délai de réponse standard n’est annoncé sur le site.
+            </p>
           </div>
         </div>
 
