@@ -197,7 +197,7 @@ export const ROUTE_META: Record<CanonicalRoute, RouteMeta> = {
   },
   '/mentions-legales/': {
     title: 'Mentions légales | RIAS Concept SARL à Casablanca',
-    description: 'Consultez les informations légales de RIAS Concept SARL : identité de l’éditeur, coordonnées, directeur de publication et hébergeur du site basé à Casablanca, Maroc.',
+    description: 'Consultez l’identité de RIAS Concept SARL, ses coordonnées, le directeur de publication et l’hébergeur du site à Casablanca.',
     h1: 'Mentions légales',
     primaryKeyword: 'mentions légales RIAS Concept',
     secondaryKeywords: [],
@@ -208,7 +208,7 @@ export const ROUTE_META: Record<CanonicalRoute, RouteMeta> = {
   },
   '/confidentialite/': {
     title: 'Politique de confidentialité | RIAS Concept au Maroc',
-    description: 'Découvrez comment RIAS Concept traite les données personnelles lors de la consultation du site, d’une demande de contact et de l’exercice de vos droits au Maroc.',
+    description: 'Découvrez comment RIAS Concept traite vos données lors de la navigation, des demandes de contact et de l’exercice de vos droits.',
     h1: 'Politique de confidentialité',
     primaryKeyword: 'politique de confidentialité RIAS Concept',
     secondaryKeywords: [],

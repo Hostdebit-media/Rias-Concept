@@ -10,14 +10,23 @@
     "directory": "./dist",
     "not_found_handling": "404-page",
     "html_handling": "auto-trailing-slash",
-    "run_worker_first": [
-      "/api",
-      "/api/*"
-    ]
+    "run_worker_first": true,
+    "binding": "ASSETS"
   },
   "previews": {
     "vars": {
       "CONTACT_TO_EMAIL": "preview-disabled@invalid.example"
     }
-  }
+  },
+  "workers_dev": true,
+  "routes": [
+    {
+      "pattern": "riasconcept.sarl",
+      "custom_domain": true
+    },
+    {
+      "pattern": "www.riasconcept.sarl",
+      "custom_domain": true
+    }
+  ]
 }

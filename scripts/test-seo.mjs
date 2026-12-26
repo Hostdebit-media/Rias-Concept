@@ -16,6 +16,8 @@ const canonicalType = routesSource.match(/export type CanonicalRoute =([\s\S]*?)
 const routes = [...canonicalType.matchAll(/\|\s*'([^']+)'/gu)].map((match) => match[1]);
 const metaRoutes = [...metaSource.matchAll(/^\s*'([^']+)':\s*\{/gmu)].map((match) => match[1]);
 const titles = [...metaSource.matchAll(/^\s*title:\s*'([^']+)'/gmu)].map((match) => match[1]);
+const descriptions = [...metaSource.matchAll(/^\s*description:\s*'([^']*)'/gmu)].map((match) => match[1]);
+const h1s = [...metaSource.matchAll(/^\s*h1:\s*'([^']+)'/gmu)].map((match) => match[1]);
 const sitemap = read('public/sitemap.xml');
 const sitemapUrls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/gu)].map((match) => new URL(match[1]));
 const knownRoutes = new Set(routes);
@@ -24,12 +26,30 @@ check(routes.length > 0, 'CanonicalRoute must contain at least one route.');
 check(routes.length === metaRoutes.length, `Route metadata mismatch: ${routes.length} routes vs ${metaRoutes.length} metadata entries.`);
 for (const route of routes) check(metaRoutes.includes(route), `Missing route metadata for ${route}`);
 check(new Set(titles).size === titles.length, 'Duplicate SEO titles found in seo-meta.ts.');
+check(titles.every((title) => title.length <= 60), 'An SEO title exceeds 60 characters.');
+check(descriptions.length === routes.length, 'Every canonical route must have a meta description.');
+check(descriptions.every((description) => description.length <= 160), 'A meta description exceeds 160 characters.');
+check(new Set(h1s).size === h1s.length, 'Duplicate H1 values found in seo-meta.ts.');
 check(sitemapUrls.length === new Set(sitemapUrls.map((url) => url.href)).size, 'Duplicate sitemap URLs found.');
 
 for (const url of sitemapUrls) {
   check(url.protocol === 'https:', `Sitemap URL is not HTTPS: ${url.href}`);
   check(url.hostname === 'riasconcept.sarl', `Sitemap URL uses an unexpected host: ${url.href}`);
+  check(!url.search && !url.hash, `Sitemap URL must not contain query strings or fragments: ${url.href}`);
   check(knownRoutes.has(url.pathname), `Sitemap contains a route missing from CanonicalRoute: ${url.pathname}`);
+}
+for (const route of routes) {
+  check(sitemapUrls.some((url) => url.pathname === route), `Canonical route is missing from sitemap.xml: ${route}`);
+}
+const sitemapEntries = [...sitemap.matchAll(/<url>([\s\S]*?)<\/url>/gu)].map((match) => match[1]);
+const sitemapEntryFor = (route) => sitemapEntries.find((entry) => entry.includes(`<loc>https://riasconcept.sarl${route}</loc>`)) || '';
+check(sitemapEntryFor('/').includes('<priority>1.0</priority>'), 'Homepage sitemap priority must be 1.0.');
+for (const route of ['/marquage-au-sol-industriel/', '/signaletique-industrielle/', '/plans-circulation-industrielle/']) {
+  check(sitemapEntryFor(route).includes('<priority>0.9</priority>'), `Service sitemap priority must be 0.9: ${route}`);
+}
+for (const route of ['/ressources/organiser-allees-entrepot/', '/ressources/signaletique-site-industriel/', '/ressources/separer-flux-pietons-engins/', '/ressources/prix-marquage-au-sol-industriel-maroc/']) {
+  check(sitemapEntryFor(route).includes('<priority>0.7</priority>'), `Resource sitemap priority must be 0.7: ${route}`);
+  check(sitemapEntryFor(route).includes('<lastmod>2026-12-25</lastmod>'), `Resource sitemap lastmod must match the verified content date: ${route}`);
 }
 
 const robots = read('public/robots.txt');
@@ -71,6 +91,9 @@ for (const source of [
 check(cspAllows('img-src', 'https://www.google-analytics.com'), 'CSP img-src must allow Google Analytics collection pixels.');
 check(!cspHeader.includes('*'), 'CSP must not use wildcard sources.');
 
+const siteSource = read('src/data/site.ts');
+check(siteSource.includes('export const SITE_URL = DEFAULT_SITE_URL;'), 'Generated canonicals and JSON-LD must use the fixed primary domain.');
+
 const html = read('index.html');
 check(html.includes('<html lang="fr-MA">'), 'index.html must declare fr-MA.');
 check(html.includes('rel="canonical"'), 'index.html must include a canonical link.');
@@ -97,9 +120,15 @@ check(!worker.includes("url.pathname === '/api/contact/'"), 'Contact Worker must
 check(worker.includes('TURNSTILE_SECRET_KEY') && worker.includes('BOT_VERIFICATION_FAILED'), 'Contact Worker must fail closed when Turnstile verification is missing or invalid.');
 check(!worker.includes('LEAD_WEBHOOK_URL') && !worker.includes('withRouteSeo') && !worker.includes('HTMLRewriter'), 'Worker must not retain obsolete webhook or duplicate edge SEO logic.');
 check(!worker.includes('withRouteSeo') && !worker.includes('HTMLRewriter'), 'Worker must not rewrite static SEO metadata at the edge.');
-check(!worker.includes('ROUTE_META') && !worker.includes('ROUTE_ALIASES') && !worker.includes('ASSETS'), 'Worker must not bundle page routing, SEO content or static asset bindings for API-only requests.');
+check(!worker.includes('ROUTE_META') && !worker.includes('ROUTE_ALIASES'), 'Worker must not bundle page routing or SEO content.');
+check(worker.includes('env.ASSETS.fetch(request)'), 'Worker must forward canonical public requests to the static asset binding.');
+check(worker.includes("SECONDARY_HOSTS.has(hostname)"), 'Worker must redirect secondary hostnames to the canonical host.');
+check(worker.includes("destination.protocol = 'https:'") && worker.includes("destination.hostname = PRIMARY_HOST"), 'Worker must consolidate HTTP and host variants in a single redirect.');
+check(worker.includes("status: 301") && worker.includes("Location: destination.toString()"), 'Canonical host redirects must use permanent 301 responses.');
 check(wrangler.includes('"not_found_handling": "404-page"'), 'Static Assets must serve the generated custom 404 page.');
-check(wrangler.includes('"/api/*"') && !wrangler.includes('"/*"'), 'Only API paths should invoke the Worker before static asset serving.');
+check(wrangler.includes('"binding": "ASSETS"') && wrangler.includes('"run_worker_first": true'), 'Worker must run before assets and use the configured ASSETS binding.');
+check(wrangler.includes('"workers_dev": true'), 'The production workers.dev hostname must remain enabled for canonical redirects.');
+check(wrangler.includes('"pattern": "riasconcept.sarl"') && wrangler.includes('"pattern": "www.riasconcept.sarl"'), 'Wrangler must declare both custom domains.');
 check(wrangler.includes('"previews"') && wrangler.includes('preview-disabled@invalid.example'), 'Previews must use a non-production email destination.');
 const redirects = read('public/_redirects');
 for (const route of routes.filter((route) => route !== '/')) {
@@ -132,6 +161,8 @@ for (const route of llmsUrls) check(knownRoutes.has(route), `llms.txt links to a
 
 check(read('src/lib/structured-data.ts').includes("'@id': `${base}/#organization`"), 'Structured data must expose a stable organization @id.');
 check(read('src/lib/structured-data.ts').includes("'@type': 'Service'"), 'Service structured data is missing.');
+check(read('src/lib/structured-data.ts').includes('serviceType: meta.h1'), 'Service schema type must use the visible French service heading.');
+check(read('src/lib/structured-data.ts').includes("name: 'Régions voisines du Maroc'"), 'Service area must include neighboring Moroccan regions.');
 check(read('src/lib/structured-data.ts').includes("'@type': 'BreadcrumbList'"), 'Breadcrumb structured data is missing.');
 
 if (failures.length) {

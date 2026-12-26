@@ -10,6 +10,7 @@ export interface WorkerEnv {
   TURNSTILE_SECRET_KEY?: string;
   CONTACT_TO_EMAIL?: string;
   CONTACT_FROM_EMAIL?: string;
+  ASSETS?: { fetch(request: Request): Promise<Response> };
 }
 
 const MAX_BODY_BYTES = 32 * 1024;
@@ -24,7 +25,7 @@ const SECURITY_HEADERS: Record<string, string> = {
   'X-Frame-Options': 'DENY',
   'Strict-Transport-Security': 'max-age=31536000',
   'Content-Security-Policy-Report-Only':
-    "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'",
+    "default-src 'self'; object-src 'none'; script-src 'self' https://static.cloudflareinsights.com https://challenges.cloudflare.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://www.google-analytics.com https://www.googletagmanager.com; connect-src 'self' https://cloudflareinsights.com https://challenges.cloudflare.com https://www.google-analytics.com https://analytics.google.com https://region1.google-analytics.com; frame-src 'self' https://challenges.cloudflare.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'",
 };
 
 function jsonResponse(body: Record<string, unknown>, status: number, extraHeaders?: Record<string, string>): Response {
@@ -378,9 +379,59 @@ export async function handleContactRequest(request: Request, env: WorkerEnv): Pr
 }
 
 
+const PRIMARY_HOST = 'riasconcept.sarl';
+const SECONDARY_HOSTS = new Set(['www.riasconcept.sarl', 'rias.hdmd.workers.dev']);
+
+function withPublicResponseHeaders(response: Response, url: URL): Response {
+  const headers = new Headers(response.headers);
+
+  for (const [name, value] of Object.entries(SECURITY_HEADERS)) {
+    if (!headers.has(name)) headers.set(name, value);
+  }
+
+  if (url.pathname === '/robots.txt') {
+    headers.set('Content-Type', 'text/plain; charset=utf-8');
+    headers.set('Cache-Control', 'public, max-age=3600');
+  } else if (url.pathname === '/sitemap.xml') {
+    headers.set('Content-Type', 'application/xml; charset=utf-8');
+    headers.set('Cache-Control', 'public, max-age=3600');
+  } else if (url.pathname === '/llms.txt') {
+    headers.set('Content-Type', 'text/plain; charset=utf-8');
+    headers.set('Cache-Control', 'public, max-age=3600');
+  }
+
+  // Version and preview workers.dev URLs must never become indexable.
+  if (url.hostname.endsWith('.workers.dev') && url.hostname !== 'rias.hdmd.workers.dev') {
+    headers.set('X-Robots-Tag', 'noindex, nofollow');
+  }
+
+  return new Response(response.body, {
+    status: response.status,
+    statusText: response.statusText,
+    headers,
+  });
+}
+
 export default {
   async fetch(request: Request, env: WorkerEnv): Promise<Response> {
     const url = new URL(request.url);
+    const hostname = url.hostname.toLowerCase();
+
+    // Consolidate all public host variants in one hop while preserving path and query.
+    if (SECONDARY_HOSTS.has(hostname) || (hostname === PRIMARY_HOST && url.protocol !== 'https:')) {
+      const destination = new URL(url);
+      destination.protocol = 'https:';
+      destination.hostname = PRIMARY_HOST;
+      destination.port = '';
+      return new Response(null, {
+        status: 301,
+        headers: {
+          Location: destination.toString(),
+          'Cache-Control': 'public, max-age=3600',
+          ...SECURITY_HEADERS,
+        },
+      });
+    }
 
     if (url.pathname === '/api/contact/health' && request.method === 'GET') {
       const configured = isResendConfigured(env);
@@ -391,13 +442,22 @@ export default {
       return handleContactRequest(request, env);
     }
 
-    return jsonResponse(
-      {
-        success: false,
-        code: 'NOT_FOUND',
-        error: 'Endpoint introuvable.',
-      },
-      404
-    );
+    if (url.pathname.startsWith('/api/')) {
+      return jsonResponse(
+        {
+          success: false,
+          code: 'NOT_FOUND',
+          error: 'Endpoint introuvable.',
+        },
+        404
+      );
+    }
+
+    if (!env.ASSETS) {
+      return jsonResponse({ success: false, code: 'ASSETS_NOT_CONFIGURED', error: 'Service de fichiers statiques indisponible.' }, 503);
+    }
+
+    const assetResponse = await env.ASSETS.fetch(request);
+    return withPublicResponseHeaders(assetResponse, url);
   },
 };
