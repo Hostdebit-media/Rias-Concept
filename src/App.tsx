@@ -406,10 +406,71 @@ const HomePage: React.FC<{
             </div>
 
             <figure className="m-0 min-w-0">
-              <div className="group relative isolate aspect-[4/3] overflow-hidden bg-[#142737]">
-                <EditorialImg asset={IMAGES.hero} priority className="absolute inset-0 h-full w-full object-cover object-[center_70%] contrast-[1.04] saturate-[0.8] transition-transform duration-700 ease-out group-hover:scale-[1.025]" />
+              <div className="relative isolate aspect-[4/3] overflow-hidden border border-[#142737]/15 bg-[#F7F6F1] p-4 sm:p-6 lg:p-8">
+                <svg viewBox="0 0 720 540" role="img" aria-labelledby="hero-plan-title hero-plan-desc" className="h-full w-full">
+                  <title id="hero-plan-title">Schéma de principe d’organisation des flux industriels</title>
+                  <desc id="hero-plan-desc">Plan illustratif montrant des zones de stockage, des quais, un parcours piéton et une circulation d’engins distincts. Ce schéma ne représente pas un site client.</desc>
+                  <defs>
+                    <pattern id="hero-plan-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+                      <path d="M24 0H0V24" fill="none" stroke="#142737" strokeOpacity=".08" strokeWidth="1" />
+                    </pattern>
+                    <marker id="hero-plan-arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+                      <path d="M0 0L6 3L0 6" fill="none" stroke="#A64A1D" strokeWidth="1.2" />
+                    </marker>
+                    <marker id="hero-plan-arrow-copper" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+                      <path d="M0 0L6 3L0 6" fill="none" stroke="#D98148" strokeWidth="1.2" />
+                    </marker>
+                  </defs>
+                  <rect width="720" height="540" fill="#F7F6F1" />
+                  <rect width="720" height="540" fill="url(#hero-plan-grid)" />
+                  <g fill="none" stroke="#142737" strokeWidth="3">
+                    <path d="M62 78H658V450H62Z" />
+                    <path d="M62 78V42H658V78" strokeWidth="1.5" />
+                    <path d="M510 78V172H658" strokeWidth="1.5" />
+                    <path d="M62 335H190V450" strokeWidth="1.5" />
+                  </g>
+                  <g fill="#EEECE5" stroke="#142737" strokeOpacity=".45" strokeWidth="1.5">
+                    <rect x="92" y="112" width="190" height="174" />
+                    <rect x="302" y="112" width="168" height="174" />
+                    <rect x="492" y="112" width="132" height="174" />
+                    <rect x="222" y="316" width="402" height="102" />
+                  </g>
+                  <g stroke="#58656E" strokeWidth="2" opacity=".72">
+                    <path d="M112 138H262M112 158H262M112 178H262M112 198H262M112 218H262M112 238H262M112 258H262" />
+                    <path d="M322 138H450M322 158H450M322 178H450M322 198H450M322 218H450M322 238H450M322 258H450" />
+                    <path d="M512 138H604M512 158H604M512 178H604M512 198H604M512 218H604M512 238H604M512 258H604" />
+                  </g>
+                  <g fill="#142737" fontFamily="DM Sans, sans-serif" fontSize="13" fontWeight="700" letterSpacing="1.1">
+                    <text x="112" y="101">STOCKAGE A</text>
+                    <text x="322" y="101">PRÉPARATION</text>
+                    <text x="512" y="101">QUAIS</text>
+                    <text x="242" y="304">ALLÉE DE CIRCULATION</text>
+                  </g>
+                  <g fill="none" stroke="#A64A1D" strokeWidth="5" strokeDasharray="12 9" strokeLinecap="round" markerEnd="url(#hero-plan-arrow)">
+                    <path d="M92 385H180V465H590V385" />
+                  </g>
+                  <g fill="none" stroke="#D98148" strokeWidth="5" strokeDasharray="4 10" strokeLinecap="round" markerEnd="url(#hero-plan-arrow-copper)">
+                    <path d="M118 300V335H430V300" />
+                    <path d="M540 300V335H610V300" />
+                  </g>
+                  <g fill="#A64A1D" fontFamily="DM Sans, sans-serif" fontSize="12" fontWeight="700" letterSpacing="1">
+                    <text x="86" y="492">CHEMINEMENT PIÉTON</text>
+                  </g>
+                  <g fill="#8C3E17" fontFamily="DM Sans, sans-serif" fontSize="12" fontWeight="700" letterSpacing="1">
+                    <text x="390" y="354">FLUX ENGINS</text>
+                  </g>
+                  <g fill="#142737">
+                    <rect x="78" y="18" width="154" height="28" rx="2" />
+                    <text x="92" y="37" fill="#F7F6F1" fontFamily="DM Sans, sans-serif" fontSize="11" fontWeight="700" letterSpacing="1.2">SCHÉMA DE PRINCIPE</text>
+                  </g>
+                  <g stroke="#A64A1D" strokeWidth="1.2" fill="none">
+                    <path d="M62 472V508M658 472V508M62 500H658" />
+                    <path d="M62 495L68 500L62 505M658 495L652 500L658 505" />
+                  </g>
+                  <text x="360" y="523" textAnchor="middle" fill="#58656E" fontFamily="DM Sans, sans-serif" fontSize="10" letterSpacing="1.5">ZONAGE · ACCÈS · CIRCULATIONS</text>
+                </svg>
               </div>
-              <figcaption className="mt-3 text-sm leading-relaxed text-[#46545E]">Visuel d’illustration · entrepôt et logistique</figcaption>
+              <figcaption className="mt-3 text-sm leading-relaxed text-[#46545E]">Schéma de principe · illustration non issue d’un site client</figcaption>
             </figure>
           </div>
 
