@@ -1,6 +1,6 @@
 /**
  * Public Cloudflare Worker for RIAS Concept.
- * Serves prerendered site assets and securely handles the contact form.
+ * Handles only contact API requests; Cloudflare serves static assets directly.
  * Secrets are stored in Cloudflare Worker settings, never in source control.
  */
 
