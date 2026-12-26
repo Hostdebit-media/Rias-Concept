@@ -189,7 +189,7 @@ const ClosingCTA: React.FC<{
           }
           className="inline-flex items-center gap-2 rounded-lg bg-[#D98148] px-6 py-3.5 text-sm font-semibold text-[#111820] transition-colors hover:bg-[#F7F6F1]"
         >
-          Demander une étude de site
+          Demander un devis
           <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </a>
         <a
@@ -408,14 +408,14 @@ const HomePage: React.FC<{
               </div>
             </div>
 
-            <div className="min-w-0">
-              <figure className="editorial-hero-clip group relative isolate m-0 min-h-[400px] overflow-hidden bg-[#142737] sm:min-h-[500px] lg:min-h-[590px]">
+            <figure className="m-0 min-w-0">
+              <div className="editorial-hero-clip group relative isolate min-h-[400px] overflow-hidden bg-[#142737] sm:min-h-[500px] lg:min-h-[590px]">
                 <EditorialImg asset={IMAGES.hero} priority className="absolute inset-0 h-full w-full scale-[1.015] object-cover object-center contrast-[1.04] saturate-[0.8] transition-transform duration-700 ease-out group-hover:scale-[1.05]" />
                 <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0A1721]/45 via-[#0A1721]/10 to-[#0A1721]/5" />
                 <span aria-hidden="true" className="absolute right-6 top-6 bg-[#A64A1D] px-3.5 py-2.5 text-[10px] font-bold tracking-[0.14em] text-[#FFFFFF] sm:right-8 sm:top-8">RIAS / CONCEPT</span>
-              </figure>
-              <p className="mt-3 text-sm leading-relaxed text-[#46545E]">Visuel d’illustration · entrepôt et logistique</p>
-            </div>
+              </div>
+              <figcaption className="mt-3 text-sm leading-relaxed text-[#46545E]">Visuel d’illustration · entrepôt et logistique</figcaption>
+            </figure>
           </div>
 
           <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-[#142737]/15 pt-5 text-xs font-medium tracking-[0.06em] text-[#58656E]">
@@ -500,12 +500,17 @@ const HomePage: React.FC<{
           </div>
 
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {SECTORS.map((sector) => (
-              <article key={sector.number} className="flex min-h-[210px] flex-col border border-[#142737]/12 bg-[#F7F6F1] p-6">
-                <span className="text-sm font-semibold tracking-[0.08em] text-[#A64A1D]">{sector.number}</span>
+            {[
+              { title: 'Automobile', description: 'Sites de production et équipementiers.' },
+              { title: 'Aéronautique', description: 'Environnements industriels et zones de production.' },
+              { title: 'Agroalimentaire', description: 'Zones de transformation, conditionnement et stockage.' },
+              { title: 'Logistique', description: 'Entrepôts, plateformes et centres de distribution.' },
+              { title: 'Industrie manufacturière', description: 'Usines, ateliers et lignes de fabrication.' },
+            ].map((sector, index) => (
+              <article key={sector.title} className="flex min-h-[170px] flex-col border border-[#142737]/12 bg-[#F7F6F1] p-6">
+                <span className="text-sm font-semibold tracking-[0.08em] text-[#A64A1D]">{String(index + 1).padStart(2, '0')}</span>
                 <h3 className="mt-5 font-['Manrope'] text-xl font-semibold leading-snug text-[#142737]">{sector.title}</h3>
-                <p className="mt-2 text-sm font-medium leading-relaxed text-[#34434E]">{sector.env}</p>
-                <p className="mt-3 text-sm leading-relaxed text-[#46545E]">{sector.needs}</p>
+                <p className="mt-2 text-sm leading-relaxed text-[#46545E]">{sector.description}</p>
               </article>
             ))}
           </div>
