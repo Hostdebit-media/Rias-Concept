@@ -1,5 +1,5 @@
 # Redirections permanentes 301 depuis les anciennes URLs Astro et blog
-# Les 6 routes exactes (/, /a-propos/, /contact/, /mentions-legales/, /methodologie/, /secteurs/) ne sont pas redirigees.
+# Les URLs canoniques avec barre finale restent inchangées ; seules les anciennes URL et variantes sans barre sont redirigées.
 
 # Services
 /services/ /expertises/ 301
