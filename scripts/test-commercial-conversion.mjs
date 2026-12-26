@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
 const app = readFileSync(new URL('../src/App.tsx', import.meta.url), 'utf8');
+const form = readFileSync(new URL('../src/components/ContactForm.tsx', import.meta.url), 'utf8');
 const faq = readFileSync(new URL('../src/data/faq.ts', import.meta.url), 'utf8');
 const analytics = readFileSync(new URL('../src/lib/analytics.ts', import.meta.url), 'utf8');
 const guides = readFileSync(new URL('../src/data/guides.ts', import.meta.url), 'utf8');
