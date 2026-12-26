@@ -322,28 +322,7 @@ const HOME_SECTOR_HIGHLIGHTS = [
   },
 ];
 
-const HOME_PRINCIPLES = [
-  {
-    num: '01',
-    title: 'La fonction guide la forme',
-    text: 'La hiérarchie visuelle, les couleurs et les signes doivent aider à comprendre l’espace, pas le surcharger.',
-  },
-  {
-    num: '02',
-    title: 'La cohérence fait système',
-    text: 'Marquage, signalétique et planification gagnent à suivre un langage visuel et une logique communs.',
-  },
-  {
-    num: '03',
-    title: 'Le terrain reste la référence',
-    text: 'Les solutions doivent tenir compte des conditions d’usage, de la circulation et de l’environnement réel.',
-  },
-  {
-    num: '04',
-    title: 'La simplicité est une exigence',
-    text: 'Un bon repère se remarque, se comprend et permet d’agir sans détour inutile.',
-  },
-];
+
 
 const HomePage: React.FC<{
   onNavigate: (route: CanonicalRoute) => void;
@@ -575,40 +554,6 @@ const HomePage: React.FC<{
         </div>
       </div>
 
-      {/* 3. Manifesto Band */}
-      <section
-        aria-labelledby="manifesto-title"
-        className="bg-[#142737] py-20 text-[#F7F6F1] sm:py-28"
-      >
-        <div className="mx-auto grid max-w-7xl gap-8 px-5 sm:px-8 lg:grid-cols-[0.38fr_1fr] lg:gap-14">
-          <div className="pt-2">
-            <p className="editorial-eyebrow text-xs font-semibold tracking-[0.12em] text-[#E8A477]">
-              Notre conviction
-            </p>
-          </div>
-          <div>
-            <h2
-              id="manifesto-title"
-              className="max-w-4xl font-['Manrope'] text-[clamp(2.1rem,4.6vw,4.1rem)] font-semibold leading-[1.07] tracking-[-0.035em] text-[#F7F6F1]"
-            >
-              Un espace bien pensé se comprend{' '}
-              <em className="font-editorial-serif text-[#F0B182]">
-                sans avoir à l’expliquer.
-              </em>
-            </h2>
-            <div className="mt-10 flex flex-col gap-5 border-t border-[#F7F6F1]/20 pt-7 sm:flex-row sm:items-end sm:justify-between">
-              <p className="max-w-xl text-base leading-relaxed text-[#CBD4D9]">
-                Quand les zones, les cheminements et les informations sont lisibles, chacun dispose
-                de meilleurs repères pour comprendre son environnement de travail.
-              </p>
-              <span className="shrink-0 text-xs font-semibold tracking-[0.1em] text-[#E8A477]">
-                La fonction avant le décor.
-              </span>
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* 4. Three Core Services — Editorial Hairline Grid */}
       <section
         id="expertises"
@@ -709,92 +654,6 @@ const HomePage: React.FC<{
             Les visuels présentés sont des illustrations de concepts d’organisation industrielle,
             et non des photographies de chantiers clients.
           </p>
-        </div>
-      </section>
-
-      {/* 5. Field Clarity Split */}
-      <section aria-labelledby="field-title" className="bg-[#EEECE5] py-20 sm:py-28">
-        <div className="mx-auto grid max-w-7xl items-stretch gap-12 px-5 sm:px-8 lg:grid-cols-2 lg:gap-20">
-          <figure className="relative isolate m-0 min-h-[380px] overflow-hidden bg-[#142737] sm:min-h-[460px] lg:h-full">
-            <EditorialImg
-              asset={IMAGES.methodo}
-              className="absolute inset-0 h-full w-full object-cover object-center contrast-[1.04] saturate-[0.78]"
-            />
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0A1721]/82 via-[#0A1721]/25 to-[#0A1721]/5"
-            />
-            <span className="absolute left-5 top-5 bg-[#D98148] px-3.5 py-2.5 text-[10px] font-bold tracking-[0.12em] text-[#111820] sm:left-6 sm:top-6">
-              Observer les usages · comprendre le site
-            </span>
-            <figcaption className="font-editorial-serif absolute bottom-6 left-6 right-6 max-w-md text-[clamp(1.55rem,2.5vw,2.15rem)] leading-[1.1] text-[#FFFFFF]">
-              La réalité du terrain guide la logique d’organisation.
-            </figcaption>
-          </figure>
-
-          <div className="flex flex-col justify-center">
-            <p className="editorial-eyebrow text-xs font-semibold tracking-[0.12em] text-[#A64A1D]">
-              L’intelligence du terrain
-            </p>
-            <h2
-              id="field-title"
-              className="mt-4 font-['Manrope'] text-[clamp(2.1rem,3.9vw,3.4rem)] font-semibold leading-[1.06] tracking-[-0.035em] text-[#142737]"
-            >
-              La lisibilité se construit{' '}
-              <span className="font-editorial-serif text-[#142737]">à chaque niveau.</span>
-            </h2>
-            <p className="mt-5 max-w-lg text-base leading-relaxed text-[#58656E]">
-              Un marquage, un panneau ou un plan ne fonctionne pas isolément. Leur cohérence permet
-              de faire correspondre l’espace réel, les informations affichées et les parcours
-              attendus.
-            </p>
-
-            <div className="my-8 border-b border-[#142737]/15">
-              {[
-                {
-                  num: '01',
-                  title: 'Voir les zones',
-                  desc: 'Des espaces identifiables et des limites compréhensibles.',
-                },
-                {
-                  num: '02',
-                  title: 'Lire les parcours',
-                  desc: 'Des cheminements représentés avec une logique claire.',
-                },
-                {
-                  num: '03',
-                  title: 'Comprendre les consignes',
-                  desc: 'Des repères visuels qui donnent la bonne information au bon endroit.',
-                },
-              ].map((point) => (
-                <div
-                  key={point.num}
-                  className="grid grid-cols-[36px_1fr] gap-3 border-t border-[#142737]/15 py-4"
-                >
-                  <b className="font-editorial-serif tabular-nums text-lg text-[#A64A1D]">
-                    {point.num}
-                  </b>
-                  <div>
-                    <span className="block text-sm font-semibold text-[#142737]">
-                      {point.title}
-                    </span>
-                    <small className="mt-0.5 block text-sm text-[#58656E]">{point.desc}</small>
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            <div>
-              <a
-                href="/methodologie/"
-                onClick={linkTo('/methodologie/')}
-                className="inline-flex items-center gap-2 text-xs font-bold tracking-[0.06em] text-[#A64A1D] transition-colors hover:text-[#142737]"
-              >
-                Découvrir notre méthode
-                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-              </a>
-            </div>
-          </div>
         </div>
       </section>
 
@@ -955,71 +814,6 @@ const HomePage: React.FC<{
               Voir les étapes de notre méthode
               <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
             </a>
-          </div>
-        </div>
-      </section>
-
-      {/* 8. Principles / Approach Split */}
-      <section
-        id="approche"
-        aria-labelledby="principles-title"
-        className="bg-[#F7F6F1] py-20 sm:py-28"
-      >
-        <div className="mx-auto grid max-w-7xl items-start gap-12 px-5 sm:px-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
-          <div className="lg:sticky lg:top-28">
-            <p className="editorial-eyebrow text-xs font-semibold tracking-[0.12em] text-[#A64A1D]">
-              Notre approche
-            </p>
-            <h2
-              id="principles-title"
-              className="mt-4 font-['Manrope'] text-[clamp(2.1rem,4.2vw,3.6rem)] font-semibold leading-[1.05] tracking-[-0.035em] text-[#142737]"
-            >
-              Moins de bruit.
-              <br />
-              <span className="font-editorial-serif text-[#142737]">Plus de repères.</span>
-            </h2>
-            <p className="mt-5 max-w-sm text-base leading-relaxed text-[#58656E]">
-              Établie à Casablanca depuis {COMPANY.foundedYear}, {COMPANY.brandName} met le design
-              au service de l’usage réel : choix lisibles, systèmes cohérents et informations utiles.
-            </p>
-            <div className="mt-6 flex flex-wrap items-center gap-6">
-              <a
-                href="#contact-accueil"
-                onClick={scrollToSection('contact-accueil')}
-                className="inline-flex items-center gap-2 text-xs font-bold tracking-[0.06em] text-[#A64A1D] transition-colors hover:text-[#142737]"
-              >
-                Échanger sur votre projet
-                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-              </a>
-              <a
-                href="/a-propos/"
-                onClick={linkTo('/a-propos/')}
-                className="inline-flex items-center gap-2 text-xs font-semibold text-[#58656E] transition-colors hover:text-[#142737]"
-              >
-                À propos de RIAS Concept
-              </a>
-            </div>
-          </div>
-
-          <div className="border-t border-[#142737]/15">
-            {HOME_PRINCIPLES.map((item) => (
-              <article
-                key={item.num}
-                className="grid grid-cols-[48px_1fr] gap-4 border-b border-[#142737]/15 py-6 sm:grid-cols-[58px_1fr]"
-              >
-                <span className="font-editorial-serif tabular-nums text-[1.4rem] text-[#A64A1D]">
-                  {item.num}
-                </span>
-                <div>
-                  <h3 className="font-['Manrope'] text-[1.15rem] font-semibold text-[#142737]">
-                    {item.title}
-                  </h3>
-                  <p className="mt-1.5 max-w-lg text-sm leading-relaxed text-[#58656E]">
-                    {item.text}
-                  </p>
-                </div>
-              </article>
-            ))}
           </div>
         </div>
       </section>
