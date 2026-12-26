@@ -17,7 +17,7 @@ export const COMPANY = {
   addressRegion: 'Casablanca-Settat',
   addressCountry: 'MA',
   publicationDirector: 'J.mellal',
-  email: 'riasconceptmaroc@gmail.com',
+  email: 'contact@riasconcept.sarl',
   phoneDisplay: '06 68 80 20 96',
   phoneHref: 'tel:+212668802096',
   phoneE164: '+212668802096',
