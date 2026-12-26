@@ -174,6 +174,7 @@ export const Simulator: React.FC<SimulatorProps> = ({ onApplyToContact }) => {
               }}
               className="mt-3 h-2 w-full cursor-pointer appearance-none rounded-full bg-[#EEECE5] accent-[#A64A1D]"
             />
+            <p className="mt-2 text-xs leading-relaxed text-[#58656E]">La valeur affichée au départ est un exemple modifiable : ajustez-la selon la surface réelle de votre site.</p>
             <div className="mt-1.5 flex justify-between text-xs text-[#142737]/72 tabular-nums">
               <span>500 m²</span>
               <span>10 000 m²</span>
