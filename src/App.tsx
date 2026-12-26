@@ -1383,10 +1383,10 @@ const AboutPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> = ({ 
             </a>.
           </p>
           <p>
-            L’approche consiste à relier l’organisation des déplacements aux repères visibles sur le terrain : allées, traversées piétonnes, quais, zones de stockage et accès.
+            L’organisation se construit à partir des usages du site : circulation des piétons et des engins, accès aux quais, zones de stockage, postes de travail et espaces réservés. Les solutions visuelles doivent traduire les choix retenus avec l’exploitant.
           </p>
           <p>
-            Chaque site présente des contraintes propres. Le besoin est cadré avec les interlocuteurs concernés afin de distinguer les éléments à étudier, les interventions retenues et les validations relevant de l’exploitant.
+            Le périmètre est défini avec les interlocuteurs concernés. Les plans disponibles, les contraintes d’accès, les supports et les validations attendues sont examinés avant de préciser les documents remis et les interventions à réaliser.
           </p>
         </div>
 
