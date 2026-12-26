@@ -43,17 +43,17 @@ export const GUIDES: GuideArticle[] = [
     formatLabel: 'Guide pratique',
     title: 'Comment structurer les allées et zones d’un entrepôt ?',
     excerpt:
-      'Ce guide traite de l’organisation de l’espace : fonctions des allées, implantation du stockage, zones tampons, préparation et quais. Il aide à structurer le plan d’entrepôt avant de définir les repères au sol.',
+      'Un guide centré sur l’implantation de l’entrepôt : affectation des espaces, organisation du stockage, zones de préparation et quais. Il aide à établir un plan fonctionnel avant de définir les circulations et les repères au sol.',
     primaryKeyword: 'organiser allées entrepôt',
     imageKey: 'hero',
     dateModified: '2026-12-25',
     directAnswer:
-      'Pour organiser les allées d’un entrepôt, partez des fonctions à loger : réception, stockage, préparation, expédition et accès aux postes. Dimensionnez et positionnez les zones à partir des équipements et contraintes disponibles, puis vérifiez les parcours et croisements avec les équipes utilisatrices.',
+      'Pour organiser un entrepôt, affectez d’abord les espaces à la réception, au stockage, à la préparation et à l’expédition. Positionnez ensuite les zones selon les équipements, les accès et les contraintes d’exploitation, puis faites vérifier le plan par les équipes qui utilisent ces espaces.',
     takeaways: [
-      'Observez les trajets réellement empruntés avant de modifier le plan ou le marquage.',
-      'Séparez sur le plan les voies engins, les cheminements piétons, le stockage et les zones de travail.',
-      'Examinez en priorité les croisements, sorties de portes, quais et zones de préparation.',
-      'Faites relire le plan par la logistique, la production et le responsable HSE avant le chantier.',
+      'Affectez une fonction explicite à chaque espace : stockage, préparation, attente, circulation ou expédition.',
+      'Vérifiez les dimensions et accès à partir des équipements et des opérations réellement prévus.',
+      'Repérez les zones temporaires et définissez qui peut en modifier l’usage.',
+      'Faites valider le plan d’implantation par la logistique, la production et les responsables concernés.',
     ],
     sections: [
       {
@@ -136,10 +136,8 @@ export const GUIDES: GuideArticle[] = [
         answer:
           'Conservez une version datée du plan validé, sa légende, les noms de zones retenus et les décisions qui conditionnent l’usage des espaces. Ajoutez la liste des éléments prévus ou réalisés et les points laissés en attente. Ce dossier aide les équipes à travailler à partir du même document.',
         paragraphs: [
-          'Lorsqu’un chantier a lieu, le responsable du site peut joindre des photos des zones terminées si leur diffusion est autorisée. Les images servent à comparer le terrain au plan; elles ne remplacent pas la validation de la réalisation ou les vérifications requises par l’entreprise.',
-          'Indiquez qui détient le document de référence et comment les équipes obtiennent la dernière version. Une copie ancienne qui circule sans date peut contredire les repères posés dans l’entrepôt.',
-          'Pour préparer les interventions futures, consignez les choix qui expliquent le zonage : sens retenus, accès à maintenir, usages temporaires et responsables consultés. Ce contexte évite qu’une équipe interprète une limite sans connaître la décision d’exploitation qui l’a motivée.',
-          'Si les équipes ne sont pas d’accord sur un trajet, notez les deux usages et la décision qui reste à prendre. Le plan de travail peut ainsi circuler sans présenter une option non validée comme l’organisation définitive.',
+          'Conservez le plan validé avec sa date, sa légende, les noms de zones retenus et les décisions qui conditionnent leur utilisation. Identifiez aussi les points qui restent à arbitrer pour ne pas présenter une proposition comme une règle déjà approuvée.',
+          'Désignez le document de référence et l’endroit où les équipes trouveront sa dernière version. Des photos de terrain peuvent compléter le dossier si leur diffusion est autorisée, mais elles ne remplacent ni les contrôles ni la validation prévus par l’entreprise.',
         ],
       },
       {
@@ -180,12 +178,12 @@ export const GUIDES: GuideArticle[] = [
     formatLabel: 'Guide pratique',
     title: 'Concevoir une signalétique claire pour un site industriel',
     excerpt:
-      'Un guide pour organiser les messages d’orientation, d’identification et de consigne aux entrées, intersections, ateliers et zones de stockage.',
+      'Un guide pour construire une architecture de messages cohérente : orientation aux accès, identification des espaces, consignes validées et implantation des panneaux sur les parcours des utilisateurs.',
     primaryKeyword: 'signalétique site industriel',
     imageKey: 'signaletique',
     dateModified: '2026-12-25',
     directAnswer:
-      'Pour concevoir la signalétique d’un site industriel, définissez d’abord ce que la personne doit savoir à chaque point de décision : où aller, quelle zone elle a atteinte ou quelle consigne appliquer. Placez ensuite le bon message sur le parcours, avec des noms identiques à ceux du plan et du marquage au sol.',
+      'Pour concevoir la signalétique d’un site industriel, recensez les informations attendues à chaque étape du parcours : destination, identification d’une zone ou consigne. Hiérarchisez les messages, choisissez leur emplacement en fonction du point de lecture et reprenez les mêmes noms que sur les plans et le marquage.',
     takeaways: [
       'Séparez les messages d’orientation, d’identification et de consigne.',
       'Employez une nomenclature commune pour les bâtiments, ateliers, allées et zones.',
@@ -219,8 +217,8 @@ export const GUIDES: GuideArticle[] = [
         answer:
           'Placez en premier l’information qui permet d’agir immédiatement, puis ajoutez les détails nécessaires à l’identification ou à l’explication. Évitez de réunir une direction, un nom de zone et plusieurs consignes sans ordre. Si les messages répondent à des besoins différents, répartissez-les entre plusieurs emplacements.',
         paragraphs: [
-          'La hiérarchie commence par les mots employés. Une zone doit conserver le même nom sur le plan, le panneau, le marquage et les documents internes. Si l’exploitation utilise un code, précisez à quels utilisateurs il s’adresse et ajoutez le libellé connu des équipes lorsque cela aide au repérage.',
-          'Le responsable HSE/QHSE valide les consignes et références de sécurité; la maintenance ou les services généraux confirment les supports et emplacements possibles. Les achats peuvent ensuite comparer des quantités et des formats décrits de la même façon.',
+          'Reprenez une nomenclature unique sur les plans, panneaux, marquages et documents internes. Lorsqu’un code est nécessaire, associez-le au libellé compris par les utilisateurs concernés.',
+          'Faites valider le contenu des consignes par les responsables qui en ont la charge. La maintenance ou les services généraux peuvent ensuite confirmer les contraintes de support et de fixation.',
         ],
       },
       {
@@ -281,9 +279,8 @@ export const GUIDES: GuideArticle[] = [
           'Lorsqu’une zone, une direction ou une consigne change, identifiez les panneaux, plans et documents qui reprennent l’information. Attribuez une version aux supports mis à jour et retirez les anciens repères selon les règles du site. La modification doit être coordonnée avec les équipes qui utilisent les informations.',
         paragraphs: [
           'La logistique peut signaler les destinations qui ont changé; la maintenance ou les services généraux recensent les emplacements à modifier; le responsable HSE/QHSE valide les messages de sécurité. Les achats ont alors un périmètre clair pour commander les supports concernés.',
-          'Un registre simple avec l’emplacement, la date de modification et le responsable de validation suffit à retrouver ce qui a été changé. Il ne remplace pas la procédure de gestion documentaire déjà appliquée par l’entreprise.',
-          'Quand plusieurs bâtiments utilisent la même nomenclature, partagez la liste des noms et codes avec les équipes qui tiennent les plans et les supports d’accueil. Une liste commune aide les nouveaux panneaux à reprendre les termes déjà employés dans les opérations.',
-          'Une fiche de suivi peut réunir le texte final, le public concerné, l’emplacement et la personne qui a validé le message. Elle donne aux équipes de fabrication et de pose des instructions lisibles et limite les retours liés à des contenus incomplets.',
+          'Un registre indiquant l’emplacement, le message, la date de modification et le responsable de validation permet de retrouver les changements. Il doit rester cohérent avec la gestion documentaire déjà appliquée par l’entreprise.',
+          'Pour chaque nouveau panneau, transmettez le texte approuvé, le public visé, l’emplacement et les contraintes de pose. Mettez à jour en parallèle les plans et supports d’accueil qui reprennent les mêmes noms ou directions.',
         ],
       },
     ],
@@ -313,12 +310,12 @@ export const GUIDES: GuideArticle[] = [
     formatLabel: 'Guide pratique',
     title: 'Séparer les flux piétons et engins de manutention : méthode',
     excerpt:
-      'Ce guide se concentre sur les interactions entre usagers et véhicules : trajets, intersections, angles morts, sorties de portes et traversées. Il complète le guide d’organisation des allées sans reprendre le dimensionnement des zones de stockage.',
+      'Ce guide traite spécifiquement des interfaces entre piétons et engins : parcours, croisements, visibilité, traversées et règles d’usage. Il complète le guide sur l’implantation des allées, sans détailler le dimensionnement des zones de stockage.',
     primaryKeyword: 'circulation piétons chariots',
     imageKey: 'plans',
     dateModified: '2026-12-25',
     directAnswer:
-      'Pour analyser les interactions entre piétons et engins, cartographiez séparément les trajets, localisez les points de rencontre et examinez les conditions de visibilité et de priorité définies par le site. Les options d’aménagement doivent ensuite être examinées et validées par les responsables compétents avant toute modification.',
+      'Pour examiner la coactivité entre piétons et engins, cartographiez leurs parcours séparément, localisez les points de rencontre et relevez les obstacles à la visibilité. Comparez les options d’aménagement avec les contraintes d’exploitation, puis faites valider les règles retenues par les responsables compétents du site.',
     takeaways: [
       'Cartographiez séparément les parcours piétons, chariots et véhicules de livraison.',
       'Examinez les points où les flux se croisent ou où un obstacle réduit la visibilité.',
@@ -415,15 +412,14 @@ export const GUIDES: GuideArticle[] = [
         paragraphs: [
           'Les modifications peuvent concerner une seule zone ou plusieurs documents à la fois. Gardez une liste des éléments affectés pour que le plan, la signalétique, le marquage au sol et les supports remis aux visiteurs soient mis à jour ensemble.',
           'Datez le document révisé et indiquez où l’ancienne version ne doit plus être utilisée. Si certains parcours restent à étudier, distinguez-les des décisions déjà approuvées afin qu’une proposition de travail ne soit pas prise pour une règle en vigueur.',
-          'Au cours de la revue, attribuez chaque correction à un responsable et notez les validations encore attendues. Cette liste sépare les changements déjà décidés des sujets à trancher avec HSE/QHSE, production ou logistique avant le déploiement.',
-          'Pensez également aux plans affichés dans les bureaux, aux documents remis au poste de garde et aux repères près des quais. Leur révision fait partie du changement de parcours lorsqu’ils indiquent encore l’ancienne organisation.',
+          'Attribuez chaque correction à un responsable et distinguez les décisions approuvées des points encore ouverts. Mettez à jour ensemble les plans de référence, les affichages au poste de garde et les repères près des quais lorsqu’ils décrivent les anciens parcours.',
         ],
       },
     ],
     faqs: [
       {
         q: 'Comment séparer les piétons et les chariots dans un entrepôt ?',
-        a: 'Commencez par tracer les trajets réels et repérer les croisements, angles morts et accès partagés. Comparez les parcours possibles, puis faites valider les mesures par les responsables HSE et d’exploitation avant de modifier le plan ou le marquage.',
+        a: 'Tracez les parcours réellement utilisés, puis examinez chaque croisement selon les directions d’arrivée, la visibilité, la fréquence de passage et les contraintes d’exploitation. Les mesures retenues doivent être validées par les responsables HSE et opérationnels du site.',
       },
       {
         q: 'Que faut-il relever pour préparer un plan de circulation ?',
@@ -447,12 +443,12 @@ export const GUIDES: GuideArticle[] = [
     formatLabel: 'Méthode de devis',
     title: 'Prix du marquage au sol industriel au Maroc : comment cadrer un devis ?',
     excerpt:
-      'Une grille de lecture pour comparer le périmètre, les quantités, la préparation du support, les systèmes proposés, le phasage et les exclusions d’un devis. Le guide ne publie pas de tarif moyen non vérifié.',
+      'Une méthode pour mettre plusieurs offres sur une base comparable : périmètre, quantités, état du support, préparation, solution proposée, phasage, réception et exclusions. Aucun tarif moyen n’est avancé sans données de chantier vérifiables.',
     primaryKeyword: 'prix marquage au sol industriel Maroc',
     imageKey: 'marquage',
     dateModified: '2026-12-25',
     directAnswer:
-      'Le prix d’un marquage au sol industriel dépend du périmètre, de l’état du support, des repères à réaliser et des conditions d’intervention. Pour comparer des devis, transmettez les mêmes plans, photos et priorités à chaque prestataire, puis demandez une ventilation des quantités, de la préparation, des travaux et des exclusions.',
+      'Le coût d’un marquage dépend des quantités à réaliser, de l’état du support, de la préparation nécessaire, de la solution retenue et des conditions d’intervention. Pour comparer les offres, transmettez le même dossier à chaque prestataire et demandez un chiffrage détaillé des postes, hypothèses et exclusions.',
     takeaways: [
       'La surface seule ne décrit ni le nombre de repères ni le travail de préparation.',
       'Les accès, horaires, trafic et contraintes de continuité d’activité influencent l’organisation du chantier.',
@@ -467,7 +463,7 @@ export const GUIDES: GuideArticle[] = [
           'Deux projets de même surface peuvent inclure des quantités de lignes, pictogrammes, traversées et zones très différentes. Le support peut aussi demander plus ou moins de préparation. Un montant au mètre carré ne permet donc pas, à lui seul, de savoir ce que le prestataire a inclus dans son offre.',
         paragraphs: [
           'Décrivez d’abord les éléments à réaliser : allées, cheminements piétons, emplacements de stockage, quais, périmètres de sécurité ou repères associés. Précisez les quantités disponibles et demandez au prestataire d’indiquer ce qu’il a estimé lorsqu’elles manquent.',
-          'Le présent guide ne publie pas de prix de référence : aucun tarif vérifié ni jeu de projets comparables n’est disponible dans les informations fournies pour établir un montant fiable.',
+          'Sans relevé des quantités, description du support et conditions d’intervention, un prix au mètre carré ne permet pas de comparer correctement deux offres. Demandez plutôt un chiffrage fondé sur un périmètre décrit et des hypothèses explicites.',
         ],
       },
       {
@@ -534,7 +530,7 @@ export const GUIDES: GuideArticle[] = [
           'Indiquez que les quantités sont estimatives et expliquez comment elles ont été obtenues. Joignez un plan ou un croquis des zones concernées, puis demandez au prestataire si un relevé ou une visite est nécessaire. Le devis doit préciser quelles lignes reposent sur une hypothèse.',
         paragraphs: [
           'Une estimation de surface ne donne pas automatiquement le nombre de lignes, de traversées ou de pictogrammes. Si vous ne disposez que d’une surface globale, demandez quelles mesures complémentaires permettront de fixer le périmètre avant l’intervention.',
-          'Lorsqu’un site comprend plusieurs bâtiments ou zones, séparez-les dans les documents transmis. Cette présentation aide les achats et le responsable de site à examiner le coût et le phasage sans confondre des espaces soumis à des contraintes différentes.',
+          'Si le site comprend plusieurs bâtiments ou zones, séparez-les dans le dossier de consultation. Les achats et les responsables opérationnels pourront ainsi comparer les quantités et le phasage sans mélanger des espaces soumis à des contraintes différentes.',
         ],
       },
       {
@@ -543,8 +539,7 @@ export const GUIDES: GuideArticle[] = [
         answer:
           'Demandez que l’offre sépare le relevé ou le plan, la préparation du support, les matériaux, l’application, la signalétique associée et la réception. Le niveau de détail dépend du projet, mais chaque poste doit indiquer ce qui est compris et les informations qui restent à confirmer.',
         paragraphs: [
-          'Cette ventilation aide à comparer des propositions dont le périmètre semble similaire. Elle indique aussi si le plan de circulation, le marquage et les panneaux font partie de la même offre ou sont chiffrés séparément.',
-          'Si une étape dépend de l’approbation d’un plan ou d’une inspection du support, demandez comment cette dépendance apparaît dans le calendrier et le montant. N’interprétez pas un poste absent comme inclus sans confirmation écrite.',
+          'Cette ventilation permet de voir si l’étude, le plan, le marquage et les panneaux sont compris dans la même offre ou chiffrés séparément. Faites préciser les étapes qui dépendent d’une validation de plan ou d’une inspection du support; un poste absent ne doit pas être considéré comme inclus sans confirmation écrite.',
         ],
       },
       {
@@ -553,11 +548,8 @@ export const GUIDES: GuideArticle[] = [
         answer:
           'Relisez les hypothèses de quantités, d’état du support, d’accès, d’horaires et de disponibilité des zones. Repérez les tâches exclues, les informations attendues de votre équipe et les conditions qui pourraient modifier l’offre. Faites clarifier ces points avant de comparer les montants.',
         paragraphs: [
-          'Une proposition peut supposer que les zones sont libérées, que l’accès est possible à certaines heures ou que le support est dans l’état décrit. Si ces conditions ne correspondent pas au site, le phasage et les travaux prévus peuvent devoir être revus.',
-          'Demandez au responsable de site, à la maintenance et à la production de confirmer les contraintes d’exploitation. Le responsable HSE/QHSE vérifie les exigences internes pertinentes; les achats gardent une trace des réponses qui modifient le périmètre commercial.',
-          'Rassemblez les réponses dans le dossier de consultation et transmettez la même version à chaque prestataire. Si une information change après l’envoi, signalez-la à tous les interlocuteurs concernés afin que les propositions reposent sur des hypothèses comparables.',
-          'Une visite peut lever des inconnues sur le support, les accès ou les zones à maintenir en service. Demandez si elle est comprise dans l’offre, facturée à part ou prévue avant le chiffrage final, puis consignez la réponse avec les autres hypothèses.',
-          'Si une offre inclut des produits ou méthodes encore à choisir, demandez à quel moment ces choix seront arrêtés et qui les validera. Comparez les offres sur les informations déjà confirmées et gardez les choix techniques provisoires identifiés comme tels.',
+          'Vérifiez notamment si les zones doivent être libérées, si certains horaires sont imposés et si l’état du support correspond à l’hypothèse du prestataire. Faites confirmer ces conditions par les responsables du site et demandez comment une différence constatée modifierait le périmètre ou le calendrier.',
+          'Transmettez les mêmes informations à chaque prestataire et consignez les réponses qui modifient le montant ou les travaux prévus. Si une visite, un relevé ou un choix technique reste à effectuer, identifiez-le comme une condition à lever avant validation de l’offre.',
         ],
       },
     ],
