@@ -368,20 +368,18 @@ const HomePage: React.FC<{
                 id="home-hero-title"
                 className="mt-6 font-['Manrope'] text-[clamp(2.5rem,5.4vw,4.65rem)] font-bold leading-[1.03] tracking-[-0.04em] text-[#142737]"
               >
-                Marquage au sol,
+                Structurez les espaces
                 <br />
-                signalétique et plans
+                et les circulations
                 <br />
-                <span className="font-editorial-serif text-[#A64A1D]">de circulation industrielle</span>
-                <br />
-                <span className="text-[0.58em] font-semibold tracking-[-0.025em]">au Maroc</span>
+                <span className="font-editorial-serif text-[#A64A1D]">de votre site industriel.</span>
               </h1>
               <p className="mt-4 max-w-xl text-base leading-[1.65] text-[#58656E] sm:mt-6 sm:text-[17px]">
-                RIAS Concept accompagne les sites de production et les entrepôts dans
-                l’organisation des circulations piétons et engins, l’identification des zones
-                opérationnelles et la cohérence des repères au sol et de la signalétique.
-                De l’analyse du site à la mise en place des solutions retenues, selon le périmètre
-                convenu. Interventions à Casablanca-Settat et dans les régions voisines.
+                RIAS Concept accompagne les usines et les entrepôts dans l’analyse des déplacements,
+                l’organisation des zones opérationnelles et la définition de repères visuels cohérents.
+                Plans de circulation, marquage au sol et signalétique sont étudiés comme des leviers
+                complémentaires, selon les contraintes du site et le périmètre convenu. Intervention
+                prioritaire à Casablanca-Settat et dans les régions voisines.
               </p>
               <div className="home-hero-actions mt-6 flex flex-wrap items-center gap-3.5 sm:mt-8">
                 <a
@@ -392,7 +390,7 @@ const HomePage: React.FC<{
                   }}
                   className="home-hero-cta inline-flex min-h-[52px] items-center justify-center gap-3 whitespace-nowrap rounded-[3px] bg-[#A64A1D] px-6 text-xs font-bold tracking-[0.06em] text-[#FFFFFF] transition-colors duration-200 hover:bg-[#873B18]"
                 >
-                  Demander un devis
+                  Étudier mon site industriel
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </a>
                 <a
@@ -556,8 +554,7 @@ const HomePage: React.FC<{
             </div>
             <div className="lg:pb-1">
               <p className="max-w-md text-base leading-relaxed text-[#58656E]">
-                Marquage au sol, panneaux et plans de circulation : trois services pour repérer les zones,
-                guider les déplacements et rendre les consignes visibles.
+                Trois leviers complémentaires : le plan organise les déplacements, le marquage matérialise les parcours et la signalétique rend les informations et les zones identifiables.
               </p>
               <a
                 href="/expertises/"
@@ -1386,12 +1383,10 @@ const AboutPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> = ({ 
             </a>.
           </p>
           <p>
-            Des zones bien identifiées et des parcours clairement indiqués aident les équipes, visiteurs
-            et transporteurs à comprendre où circuler, où travailler et où accéder.
+            L’organisation se construit à partir des usages du site : circulation des piétons et des engins, accès aux quais, zones de stockage, postes de travail et espaces réservés. Les solutions visuelles doivent traduire les choix retenus avec l’exploitant.
           </p>
           <p>
-            Chaque site a ses propres accès, flux et contraintes. Nous échangeons avec les responsables
-            concernés pour définir les repères et les interventions adaptés à son fonctionnement.
+            Le périmètre est défini avec les interlocuteurs concernés. Les plans disponibles, les contraintes d’accès, les supports et les validations attendues sont examinés avant de préciser les documents remis et les interventions à réaliser.
           </p>
         </div>
 
@@ -1450,8 +1445,7 @@ const ResourcesPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> =
           {ROUTE_META['/ressources/'].h1}
         </h1>
         <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#EEECE5]/82">
-          Notes pratiques et grilles de lecture pour préparer la structuration des circulations,
-          du marquage au sol et de la signalétique sur votre site.
+          Guides pratiques pour traiter des questions distinctes : organiser l’espace d’un entrepôt, analyser les interactions entre piétons et engins, structurer la signalétique ou préparer la comparaison de devis de marquage.
         </p>
       </div>
     </section>
@@ -1839,9 +1833,10 @@ const ContactPage: React.FC<{
           {ROUTE_META['/contact/'].h1}
         </h1>
         <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#EEECE5]/82">
-          Décrivez le besoin de votre usine, entrepôt ou plateforme logistique. Indiquez la ville,
-          les zones concernées et le type d’intervention recherché : marquage au sol, signalétique
-          ou plan de circulation. Les premiers éléments suffisent pour engager l’échange.
+          Présentez simplement votre site et le besoin à étudier : organisation des circulations,
+          marquage au sol, signalétique ou démarche combinée. La ville et les zones concernées nous
+          aident à orienter le premier échange. Un plan ou des photos peuvent être ajoutés si vous
+          les avez, mais ne sont pas nécessaires pour prendre contact.
         </p>
       </div>
     </section>
@@ -2052,9 +2047,10 @@ const PrivacyPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> = (
           </h2>
           <p className="mt-2">
             Lorsque vous soumettez le formulaire de contact, les informations saisies (nom,
-            société, fonction, e-mail, téléphone, ville, service souhaité et message) sont
-            uniquement utilisées pour analyser et répondre à votre demande commerciale ou technique.
-            Aucune donnée personnelle n’est transmise aux outils de mesure d’audience.
+            société, fonction, e-mail, téléphone, ville, service souhaité et message) sont utilisées
+            pour examiner et traiter votre demande commerciale ou technique. Les événements de mesure
+            d’audience sont déclenchés uniquement après consentement et ne doivent pas contenir de
+            données personnelles ni le texte libre de votre demande.
           </p>
         </div>
 
@@ -2065,10 +2061,9 @@ const PrivacyPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> = (
           <p className="mt-2">
             Le site ne conserve pas de copie des formulaires dans une base de demandes. Lorsque
             l’envoi automatique est activé, les messages sont transmis au destinataire et au service
-            d’acheminement configurés par {COMPANY.brandName}. La conservation dans ces outils
-            dépend de leurs paramètres et de la politique appliquée par {COMPANY.brandName}.
-            <br />
-            Prestataire d’hébergement : {COMPANY.hostingProvider}.
+            d’acheminement configurés par {COMPANY.brandName}. Les durées de conservation appliquées
+            dans les boîtes de réception et les outils de messagerie doivent être définies et gérées
+            par {COMPANY.brandName}. Le site est hébergé par {COMPANY.hostingProvider}.
           </p>
         </div>
 
