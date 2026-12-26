@@ -41,7 +41,7 @@ check(robots.includes('Sitemap: https://riasconcept.sarl/sitemap.xml'), 'robots.
 
 const responseHeaders = read('public/_headers');
 const cspLine = responseHeaders
-  .split('\\n')
+  .split(String.fromCharCode(10))
   .find((line) => line.includes('Content-Security-Policy-Report-Only:')) || '';
 const cspHeader = cspLine.slice(cspLine.indexOf(':') + 1).trim();
 const cspDirectives = new Map(
