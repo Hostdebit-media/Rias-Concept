@@ -1346,6 +1346,7 @@ header.sticky {
 .rias-card:hover, .resource-index-card:hover { border-color: rgb(166 74 29 / 40%); box-shadow: none; transform: none; }
 .rias-progress { display: none; }
 footer .footer-title { margin: 0; }
+footer ul a { display: inline-flex; min-height: var(--tap-min); align-items: center; }
 footer a { min-height: var(--tap-min); }
 @media (min-width: 1680px) {
   .home-hero h1 { font-size: clamp(4.25rem, 3.1vw, 5.25rem); }
