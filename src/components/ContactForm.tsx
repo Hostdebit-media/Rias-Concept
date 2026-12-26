@@ -137,7 +137,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({ prefill }) => {
     const nextErrors: Record<string, string> = {};
     if (name.trim().length < 2) nextErrors.name = 'Veuillez indiquer votre nom complet.';
     if (company.trim().length < 2) nextErrors.company = 'Veuillez indiquer le nom de votre société.';
-    if (!EMAIL_RE.test(email.trim())) nextErrors.email = 'Veuillez saisir une adresse e-mail professionnelle valide.';
+    if (!EMAIL_RE.test(email.trim())) nextErrors.email = 'Veuillez saisir une adresse e-mail valide.';
     if (!consent) nextErrors.consent = 'Veuillez confirmer votre accord pour le traitement de votre demande.';
     if (!turnstileToken) nextErrors.turnstile = 'Veuillez terminer la vérification de sécurité Cloudflare.';
     setTurnstileError(nextErrors.turnstile || '');
@@ -308,7 +308,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({ prefill }) => {
           peuvent être utiles, mais ne sont pas obligatoires pour envoyer votre demande.
         </p>
         <p className="mt-3 text-xs text-[#142737]/65">
-          Champs obligatoires : nom, société, e-mail professionnel et consentement. Les autres
+          Champs obligatoires : nom, société, adresse e-mail et consentement. Les autres
           informations restent facultatives.
         </p>
       </div>
@@ -423,7 +423,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({ prefill }) => {
 
         <div>
           <label htmlFor="contact-email" className="block text-sm font-medium text-[#142737]">
-            E-mail professionnel *
+            Adresse e-mail *
           </label>
           <input
             id="contact-email"

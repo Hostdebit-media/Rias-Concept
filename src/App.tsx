@@ -1452,7 +1452,7 @@ const ResourcesPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> =
           {ROUTE_META['/ressources/'].h1}
         </h1>
         <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#EEECE5]/82">
-          Guides pratiques pour traiter des questions distinctes : organiser l’espace d’un entrepôt, analyser les interactions entre piétons et engins, structurer la signalétique ou préparer la comparaison de devis de marquage.
+          Ces guides s’adressent aux responsables de site, équipes logistiques, production, HSE et achats. Choisissez le sujet correspondant à votre besoin : organiser les espaces d’un entrepôt, examiner les interactions entre piétons et engins, structurer les messages de signalétique ou comparer des devis de marquage sur un périmètre identique.
         </p>
       </div>
     </section>
@@ -2056,9 +2056,9 @@ const PrivacyPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> = (
           <p className="mt-2">
             Lorsque vous soumettez le formulaire de contact, les informations saisies (nom,
             société, fonction, e-mail, téléphone, ville, service souhaité et message) sont utilisées
-            pour examiner et traiter votre demande commerciale ou technique. Les événements de mesure
-            d’audience sont déclenchés uniquement après consentement et ne doivent pas contenir de
-            données personnelles ni le texte libre de votre demande.
+            pour examiner et traiter votre demande commerciale ou technique. La mesure d’audience via
+            Google Tag Manager est activée uniquement après votre acceptation. Les événements prévus
+            par le code du site ne transmettent ni coordonnées ni texte libre de votre demande.
           </p>
         </div>
 
@@ -2068,10 +2068,12 @@ const PrivacyPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> = (
           </h2>
           <p className="mt-2">
             Le site ne conserve pas de copie des formulaires dans une base de demandes. Lorsque
-            l’envoi automatique est activé, les messages sont transmis au destinataire et au service
-            d’acheminement configurés par {COMPANY.brandName}. Les durées de conservation appliquées
-            dans les boîtes de réception et les outils de messagerie doivent être définies et gérées
-            par {COMPANY.brandName}. Le site est hébergé par {COMPANY.hostingProvider}.
+            l’envoi automatique est activé, les données du formulaire sont transmises par le Worker à
+            Resend, prestataire d’acheminement des e-mails, puis à l’adresse de réception configurée
+            par {COMPANY.brandName}. Cloudflare héberge le site et fournit Turnstile pour la vérification
+            anti-robot. Les messages transmis peuvent rester dans les boîtes de réception et outils de
+            messagerie des destinataires. {COMPANY.brandName} doit définir et appliquer leur durée de
+            conservation ainsi que les modalités de suppression.
           </p>
         </div>
 

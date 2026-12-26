@@ -14,15 +14,15 @@ export const FAQ_GROUPS: FAQGroup[] = [
     items: [
       {
         q: 'Quels sont les services principaux proposés par RIAS Concept ?',
-        a: 'RIAS Concept articule trois services complémentaires : le plan de circulation prépare l’organisation des déplacements, le marquage matérialise les parcours et les zones, et la signalétique identifie les destinations et consignes.',
+        a: 'RIAS Concept intervient sur trois volets complémentaires : les plans de circulation organisent les déplacements, le marquage matérialise les parcours et les zones, et la signalétique identifie les espaces, destinations et consignes.',
       },
       {
         q: 'Intervenez-vous à la fois sur la réflexion en amont et sur la mise en place ?',
-        a: 'Selon le périmètre convenu, l’accompagnement peut couvrir l’analyse des plans et des usages, la définition des repères, la préparation des interventions et une revue des zones traitées avec les interlocuteurs du site.',
+        a: 'Le périmètre est défini selon le besoin et les conditions du site. La proposition précise les prestations retenues, les éléments fournis par le client, les validations attendues et, le cas échéant, les modalités de préparation et de contrôle de l’intervention.',
       },
       {
         q: 'Quels types de sites sont concernés par vos solutions ?',
-        a: 'Les environnements principalement ciblés sont les usines, ateliers de production, entrepôts et plateformes logistiques. Les autres sites professionnels ou infrastructures techniques sont examinés au cas par cas.',
+        a: 'Les besoins concernent principalement les usines, ateliers de production, entrepôts et plateformes logistiques. Un autre site professionnel ou une infrastructure technique peut être étudié au cas par cas, selon sa configuration et le périmètre demandé.',
       },
     ],
   },
@@ -31,15 +31,15 @@ export const FAQ_GROUPS: FAQGroup[] = [
     items: [
       {
         q: 'Quelle est la zone d’intervention de RIAS Concept ?',
-        a: 'RIAS Concept est établie à Casablanca (Hay Sidi Moumen). La zone d’intervention prioritaire couvre Casablanca-Settat et les régions voisines, avec étude au cas par cas pour les projets situés dans d’autres pôles industriels au Maroc.',
+        a: 'RIAS Concept est établie à Casablanca (Hay Sidi Moumen). Les demandes de Casablanca-Settat et des régions voisines sont prioritaires. Les projets situés dans d’autres pôles industriels du Maroc sont examinés selon leur localisation et leur périmètre.',
       },
       {
         q: 'Quels éléments partager pour préparer un premier échange ou un devis ?',
-        a: 'Pour cadrer le premier échange, indiquez le type de site, la ville, le besoin principal et les zones concernées. Une estimation de surface, un plan ou quelques photos peuvent aider, mais ne sont pas indispensables pour prendre contact.',
+        a: 'Indiquez le type de site, la ville, le besoin principal et les zones concernées. Une estimation de surface, un plan ou des photos peuvent faciliter l’étude, mais vous pouvez prendre contact même si ces éléments ne sont pas encore disponibles.',
       },
       {
         q: 'Comment se déroule l’étude d’un plan de circulation ?',
-        a: 'L’étude s’appuie sur les plans et informations disponibles, complétés si nécessaire par des observations sur site. Les parcours, accès et intersections sont représentés dans un document de travail à examiner avec les équipes désignées.',
+        a: 'L’étude commence par l’examen des plans et informations disponibles. Selon le projet, elle peut être complétée par des observations sur site. Les accès, parcours et intersections sont ensuite représentés dans un document de travail à faire examiner et valider par les responsables désignés par l’exploitant.',
       },
     ],
   },
@@ -48,11 +48,11 @@ export const FAQ_GROUPS: FAQGroup[] = [
     items: [
       {
         q: 'Quels sont les moyens de contact directs avec RIAS Concept ?',
-        a: 'Vous pouvez joindre RIAS Concept par e-mail, par téléphone, sur WhatsApp, ou préparer votre demande détaillée depuis la page Contact.',
+        a: 'Vous pouvez contacter RIAS Concept par e-mail, téléphone ou WhatsApp. La page Contact permet également de décrire le site et le besoin dans un formulaire.',
       },
       {
         q: 'Les spécifications techniques et délais sont-ils définis à l’avance ?',
-        a: 'Les choix techniques, le phasage et le calendrier dépendent de l’état du support, des surfaces, des contraintes d’exploitation et de la localisation du site. Ils sont précisés dans la proposition commerciale après cadrage.',
+        a: 'Les choix techniques et le calendrier dépendent notamment des quantités, de l’état du support, des accès, des contraintes d’exploitation et de la localisation. La proposition commerciale doit préciser les hypothèses, le phasage envisagé et les points qui restent à confirmer.',
       },
     ],
   },

@@ -258,7 +258,7 @@ export async function handleContactRequest(request: Request, env: WorkerEnv): Pr
       {
         success: false,
         code: 'MISSING_FIELDS',
-        error: 'Veuillez renseigner les champs obligatoires : nom, société et e-mail professionnel.',
+        error: 'Veuillez renseigner les champs obligatoires : nom, société et adresse e-mail.',
       },
       400
     );
@@ -269,7 +269,7 @@ export async function handleContactRequest(request: Request, env: WorkerEnv): Pr
       {
         success: false,
         code: 'INVALID_EMAIL',
-        error: 'Veuillez saisir une adresse e-mail professionnelle valide.',
+        error: 'Veuillez saisir une adresse e-mail valide.',
       },
       400
     );
