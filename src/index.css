@@ -973,3 +973,218 @@ header.sticky {
     text-wrap: balance;
   }
 }
+
+
+/* --------------------------------------------------------------------------
+   Mobile experience hardening — 320px to tablet widths.
+   Keep desktop composition intact; improve fit, touch, reading and form entry.
+   -------------------------------------------------------------------------- */
+@media (max-width: 1023px) {
+  /* Grid/flex children must be allowed to shrink instead of widening the page. */
+  main,
+  main section,
+  main article,
+  main aside,
+  footer,
+  footer section,
+  footer nav,
+  header,
+  header > div,
+  .rias-container {
+    min-width: 0;
+  }
+
+  main :is(.grid, [class*="grid-cols-"]) > *,
+  main :is(.flex, [class*="flex"]) > * {
+    min-width: 0;
+  }
+
+  /* Long labels, URLs and technical terms must wrap instead of causing overflow. */
+  main :is(h1, h2, h3, p, li, a, label, legend, button, span, strong),
+  footer :is(p, li, a, span) {
+    overflow-wrap: anywhere;
+  }
+
+  /* Avoid clipped focus rings at the viewport edge while retaining horizontal safety. */
+  main img,
+  main svg,
+  main video,
+  main canvas {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 639px) {
+  html {
+    scroll-padding-top: 4.5rem;
+  }
+
+  header > div:first-child {
+    height: 4.25rem;
+    gap: 0.5rem;
+    padding-left: max(1rem, env(safe-area-inset-left));
+    padding-right: max(1rem, env(safe-area-inset-right));
+  }
+
+  header > div:first-child > a[aria-label="RIAS Concept — Accueil"] {
+    min-width: 0;
+    gap: 0.55rem;
+  }
+
+  header > div:first-child > a[aria-label="RIAS Concept — Accueil"] > span {
+    min-width: 0;
+  }
+
+  header > div:first-child > a[aria-label="RIAS Concept — Accueil"] > span > span:first-child {
+    font-size: 0.95rem;
+  }
+
+  header > div:first-child > a[aria-label="RIAS Concept — Accueil"] > span > span:last-child {
+    font-size: 0.58rem;
+    letter-spacing: 0.035em;
+  }
+
+  header > div:first-child > div {
+    gap: 0.5rem;
+  }
+
+  #mobile-navigation {
+    max-height: calc(100dvh - 4.25rem);
+    padding-left: max(1rem, env(safe-area-inset-left));
+    padding-right: max(1rem, env(safe-area-inset-right));
+    padding-bottom: max(1.5rem, env(safe-area-inset-bottom));
+  }
+
+  #mobile-navigation nav {
+    gap: 0.15rem;
+  }
+
+  #mobile-navigation nav > a {
+    min-height: 2.9rem;
+    display: flex;
+    align-items: center;
+  }
+
+  #mobile-navigation nav > div a {
+    min-height: 2.75rem;
+  }
+
+  main section {
+    scroll-margin-top: 4.75rem;
+  }
+
+  main :is(button, [role="button"], input[type="submit"], input[type="button"]) {
+    min-height: 2.75rem;
+  }
+
+  main :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), select, textarea) {
+    max-width: 100%;
+    min-width: 0;
+    font-size: 16px;
+  }
+
+  main textarea {
+    resize: vertical;
+  }
+
+  /* Keep primary actions usable on narrow screens without forcing one-line labels. */
+  main a[class*="inline-flex"],
+  main button[class*="inline-flex"] {
+    max-width: 100%;
+    white-space: normal;
+    text-align: center;
+  }
+
+  /* Reduce oversized visual blocks and keep the home hero proportionate. */
+  .home-hero {
+    padding-top: 2rem;
+    padding-bottom: 2.5rem;
+  }
+
+  .home-hero h1 {
+    max-width: 100%;
+    font-size: clamp(2rem, 8.2vw, 2.8rem);
+    line-height: 1.08;
+    letter-spacing: -0.045em;
+  }
+
+  .home-hero .editorial-hero-clip {
+    min-height: clamp(17rem, 88vw, 24rem);
+  }
+
+  .home-hero .editorial-hero-clip > div[aria-hidden="true"]:last-of-type {
+    left: 1.25rem;
+    right: 1.25rem;
+    bottom: 2.75rem;
+  }
+
+  .home-hero .editorial-hero-clip strong {
+    font-size: clamp(1.8rem, 8vw, 2.5rem);
+  }
+
+  /* Form controls and simulator choices need clear separation and full-width fit. */
+  main form,
+  main fieldset {
+    min-width: 0;
+  }
+
+  main fieldset {
+    padding-inline: 0;
+  }
+
+  main table,
+  .resource-article-content table {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .resource-article-content {
+    overflow-wrap: anywhere;
+  }
+
+  .resource-article-content pre,
+  main pre {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  footer {
+    padding-bottom: max(1rem, env(safe-area-inset-bottom));
+  }
+
+  footer .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  footer :is(a, button) {
+    min-height: 2.75rem;
+  }
+}
+
+@media (max-width: 374px) {
+  header > div:first-child > a[aria-label="RIAS Concept — Accueil"] > span > span:last-child {
+    display: none;
+  }
+
+  .home-hero h1 {
+    font-size: 2rem;
+  }
+
+  .home-hero .editorial-hero-clip {
+    min-height: 17rem;
+  }
+
+  #mobile-navigation .mt-3.flex.flex-wrap {
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #mobile-navigation {
+    scroll-behavior: auto;
+  }
+}
