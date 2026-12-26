@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
 const app = readFileSync(new URL('../src/App.tsx', import.meta.url), 'utf8');
+const form = readFileSync(new URL('../src/components/ContactForm.tsx', import.meta.url), 'utf8');
 const faq = readFileSync(new URL('../src/data/faq.ts', import.meta.url), 'utf8');
 const analytics = readFileSync(new URL('../src/lib/analytics.ts', import.meta.url), 'utf8');
 const guides = readFileSync(new URL('../src/data/guides.ts', import.meta.url), 'utf8');
@@ -13,6 +14,16 @@ assert.ok(app.includes('setContactPrefill({ service, message })'),
   'Commercial CTAs prefill the contact form');
 assert.ok(app.includes("placement: 'resource_article'"),
   'Resource CTA clicks are attributed');
+assert.ok(app.includes('Après l’envoi de votre demande') &&
+  app.includes('Les premiers éléments suffisent pour engager l’échange.'),
+  'Contact messaging explains the next steps and lowers the initial information barrier');
+assert.ok(app.includes('Aucun délai de réponse standard n’est annoncé sur le site.'),
+  'Contact copy avoids inventing a response-time commitment');
+assert.ok(app.includes('Flux à organiser : piétons, chariots, camions ou visiteurs'),
+  'Contact guidance identifies useful operational project details');
+assert.ok(form.includes('Une description initiale suffit') &&
+  form.includes('ne sont pas obligatoires pour envoyer votre demande'),
+  'Contact form explains that optional project details are not blockers');
 assert.ok(analytics.includes("| 'form_submit'") &&
   analytics.includes("| 'phone_click'") &&
   analytics.includes("| 'whatsapp_click'"),
