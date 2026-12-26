@@ -48,7 +48,7 @@ Required Worker settings:
 - `CONTACT_FROM_EMAIL`: Cloudflare Worker secret, set to `contact@riasconcept.sarl`.
 - `CONTACT_TO_EMAIL`: server-side destination for submitted leads.
 
-Static assets are deployed from `dist/` and served by the Workers Static Assets layer. The Worker does not bind or fetch the asset bundle at runtime.
+Static assets are deployed from `dist/` and served by the Workers Static Assets layer. The Worker does not bind or fetch the asset bundle at runtime. Preview deployments use `preview-disabled@invalid.example` as a non-production recipient and do not inherit production secrets; contact submissions in Preview fail closed until separate Preview secrets are deliberately configured.
 
 Turnstile is validated server-side against the expected hostnames and the `contact_form` action. Cloudflare's zone rate-limit ruleset protects POST requests to `/api/contact`. Do not remove or weaken that ruleset as part of source cleanup.
 
