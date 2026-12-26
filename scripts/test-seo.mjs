@@ -53,14 +53,22 @@ check(layout.includes('getAnalyticsConsent()'), 'Shared layout must respect save
 check(layout.includes('initGTMIfConfigured()'), 'Shared layout must initialize GTM for returning consented visitors.');
 check(layout.includes("trackEvent('page_view'"), 'Shared layout must track page views on initial load and route changes.');
 const worker = read('worker/index.ts');
+const localServer = read('server.ts');
+check(localServer.includes('handleContactRequest'), 'Local development must reuse the production contact handler.');
+check(!localServer.includes('api.resend.com'), 'Local server must not maintain a second Resend implementation.');
 const wrangler = read('wrangler.jsonc');
 check(!worker.includes('/admin'), 'Public Worker must not expose admin routes.');
 check(!worker.includes('/api/admin/seo'), 'Public Worker must not expose admin SEO APIs.');
 check(!worker.includes('SEO_DB') && !worker.includes('handleSeoRequest'), 'Public Worker must not depend on SEO Intelligence.');
 check(worker.includes('https://challenges.cloudflare.com/turnstile/v0/siteverify'), 'Contact Worker must verify Turnstile tokens server-side.');
 check(worker.includes('TURNSTILE_SECRET_KEY') && worker.includes('BOT_VERIFICATION_FAILED'), 'Contact Worker must fail closed when Turnstile verification is missing or invalid.');
+check(!worker.includes('LEAD_WEBHOOK_URL') && !worker.includes('withRouteSeo') && !worker.includes('HTMLRewriter'), 'Worker must not retain obsolete webhook or duplicate edge SEO logic.');
+check(worker.includes('return assetResponse;'), 'Worker must serve build-time prerendered HTML without an edge metadata rewrite.');
+check(!worker.includes('isRateLimited'), 'Worker must rely on the active Cloudflare zone rate-limit rule, not isolate-local memory.');
 check(read('src/components/ContactForm.tsx').includes('turnstileToken'), 'Contact form must submit the Cloudflare Turnstile token.');
-check(wrangler.includes('riasconceptmaroc@gmail.com'), 'Contact Worker must route leads to the requested Gmail inbox.');
+check(wrangler.includes('riasconceptmaroc@gmail.com'), 'Contact Worker must keep the private lead recipient configured.');
+const company = read('src/data/company.ts');
+check(company.includes("email: 'contact@riasconcept.sarl'"), 'Public company contact email must use the official domain address.');
 check(!wrangler.includes('d1_databases') && !wrangler.includes('"ai"') && !wrangler.includes('"crons"'), 'Wrangler must not configure admin-only D1, AI or cron bindings.');
 
 const llms = read('public/llms.txt');
