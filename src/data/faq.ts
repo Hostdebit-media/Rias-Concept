@@ -14,15 +14,15 @@ export const FAQ_GROUPS: FAQGroup[] = [
     items: [
       {
         q: 'Quels sont les services principaux proposés par RIAS Concept ?',
-        a: 'RIAS Concept intervient autour de trois expertises complémentaires : le marquage au sol industriel, la signalétique professionnelle et industrielle, et la conception de plans de circulation et d’organisation des flux.',
+        a: 'RIAS Concept propose trois services : le marquage au sol industriel, les panneaux de signalétique et les plans de circulation.',
       },
       {
         q: 'Intervenez-vous à la fois sur la réflexion en amont et sur la mise en place ?',
-        a: 'Oui. La démarche associe la compréhension des espaces et des flux, la structuration de la réponse visuelle, le déploiement des solutions retenues et la vérification de la lisibilité sur site.',
+        a: 'Oui. Nous examinons les espaces et les déplacements, définissons les repères à mettre en place, puis organisons l’intervention et vérifions le résultat avec les équipes.',
       },
       {
         q: 'Quels types de sites sont concernés par vos solutions ?',
-        a: 'Nos solutions s’adressent aux environnements professionnels exigeants : usines et ateliers de production, entrepôts logistiques, plateformes de distribution, sites industriels spécialisés et infrastructures techniques.',
+        a: 'Nous travaillons principalement avec les usines, ateliers de production, entrepôts et plateformes logistiques. Les autres sites industriels et infrastructures techniques sont étudiés selon leur besoin.',
       },
     ],
   },
@@ -39,7 +39,7 @@ export const FAQ_GROUPS: FAQGroup[] = [
       },
       {
         q: 'Comment se déroule l’étude d’un plan de circulation ?',
-        a: 'L’étude s’appuie sur vos plans et observations terrain afin de recenser les déplacements piétons et véhicules, repérer les zones de croisement et proposer une organisation visuelle cohérente et exploitable.',
+        a: 'Nous utilisons les plans disponibles et les observations sur site pour relever les parcours piétons et véhicules, repérer les croisements et préparer un plan à examiner avec vos équipes.',
       },
     ],
   },
@@ -70,17 +70,17 @@ export const SERVICE_FAQS: Record<'marquage' | 'signaletique' | 'plans', FAQItem
     },
     {
       q: 'Comment définir le bon type de marquage pour mon entrepôt ?',
-      a: 'Le choix repose sur l’analyse du support existant, de l’intensité du trafic, de l’environnement (intérieur ou extérieur) et des éventuelles évolutions d’implantation prévues. Une visite ou un échange sur plan permet d’orienter la solution.',
+      a: 'Le choix dépend de l’état du sol, du trafic, de l’usage intérieur ou extérieur et des changements prévus dans le site. Un échange sur plan ou une visite permet de préciser le besoin.',
     },
     {
       q: 'Le marquage au sol suffit-il pour sécuriser la circulation ?',
-      a: 'Il constitue un pilier essentiel mais gagne à être associé à un plan de circulation cohérent et à une signalétique verticale adaptée aux points de croisement et d’accès.',
+      a: 'Le marquage indique les parcours et les limites au sol. Il doit être défini avec le plan de circulation et complété par des panneaux aux accès et aux croisements lorsque c’est nécessaire.',
     },
   ],
   signaletique: [
     {
       q: 'Comment déterminer le nombre et l’emplacement des panneaux nécessaires ?',
-      a: 'Le besoin se définit à partir des entrées, intersections, accès, changements de zone et points où un opérateur, visiteur ou transporteur doit prendre une décision. Un relevé du site et une nomenclature des zones permettent d’établir un périmètre cohérent.',
+      a: 'Il faut repérer les entrées, intersections, accès et changements de zone, ainsi que les endroits où les usagers doivent choisir une direction. Le relevé du site et la liste des zones servent à établir les besoins en panneaux.',
     },
     {
       q: 'Pouvez-vous reprendre les noms de zones et codes déjà utilisés en interne ?',
@@ -88,7 +88,7 @@ export const SERVICE_FAQS: Record<'marquage' | 'signaletique' | 'plans', FAQItem
     },
     {
       q: 'Faut-il revoir la signalétique en même temps que le marquage au sol ?',
-      a: 'Traiter les deux conjointement garantit la cohérence des repères (couleurs, fléchages, dénominations de zones) et évite les messages contradictoires.',
+      a: 'Oui, lorsque les deux besoins sont liés. Les couleurs, flèches et noms de zones peuvent ainsi être vérifiés ensemble pour éviter des indications contradictoires.',
     },
     {
       q: 'Pouvez-vous intégrer nos codes internes et nos consignes spécifiques ?',
