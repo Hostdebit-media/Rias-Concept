@@ -14,15 +14,15 @@ export const FAQ_GROUPS: FAQGroup[] = [
     items: [
       {
         q: 'Quels sont les services principaux proposés par RIAS Concept ?',
-        a: 'RIAS Concept propose trois services : le marquage au sol industriel, les panneaux de signalétique et les plans de circulation.',
+        a: 'RIAS Concept articule trois services complémentaires : le plan de circulation prépare l’organisation des déplacements, le marquage matérialise les parcours et les zones, et la signalétique identifie les destinations et consignes.',
       },
       {
         q: 'Intervenez-vous à la fois sur la réflexion en amont et sur la mise en place ?',
-        a: 'Oui. Nous examinons les espaces et les déplacements, définissons les repères à mettre en place, puis organisons l’intervention et vérifions le résultat avec les équipes.',
+        a: 'Selon le périmètre convenu, l’accompagnement peut couvrir l’analyse des plans et des usages, la définition des repères, la préparation des interventions et une revue des zones traitées avec les interlocuteurs du site.',
       },
       {
         q: 'Quels types de sites sont concernés par vos solutions ?',
-        a: 'Nous travaillons principalement avec les usines, ateliers de production, entrepôts et plateformes logistiques. Les autres sites industriels et infrastructures techniques sont étudiés selon leur besoin.',
+        a: 'Les environnements principalement ciblés sont les usines, ateliers de production, entrepôts et plateformes logistiques. Les autres sites professionnels ou infrastructures techniques sont examinés au cas par cas.',
       },
     ],
   },
@@ -35,11 +35,11 @@ export const FAQ_GROUPS: FAQGroup[] = [
       },
       {
         q: 'Quels éléments partager pour préparer un premier échange ou un devis ?',
-        a: 'Indiquez idéalement le type de site (usine, entrepôt, bâtiment professionnel), la ville, le besoin principal, une estimation de surface et, si vous en disposez, un plan d’implantation ou des photos des zones concernées.',
+        a: 'Pour cadrer le premier échange, indiquez le type de site, la ville, le besoin principal et les zones concernées. Une estimation de surface, un plan ou quelques photos peuvent aider, mais ne sont pas indispensables pour prendre contact.',
       },
       {
         q: 'Comment se déroule l’étude d’un plan de circulation ?',
-        a: 'Nous utilisons les plans disponibles et les observations sur site pour relever les parcours piétons et véhicules, repérer les croisements et préparer un plan à examiner avec vos équipes.',
+        a: 'L’étude s’appuie sur les plans et informations disponibles, complétés si nécessaire par des observations sur site. Les parcours, accès et intersections sont représentés dans un document de travail à examiner avec les équipes désignées.',
       },
     ],
   },
