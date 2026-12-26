@@ -124,9 +124,9 @@ export const SERVICES: ServiceDetail[] = [
     shortTitle: 'Marquage au sol',
     title: 'Marquage au sol industriel',
     summary:
-      'Matérialiser sur le sol l’organisation retenue pour les allées, traversées piétonnes, emplacements de stockage et zones d’intervention. Le choix du marquage se précise selon le support, le trafic et les conditions d’exploitation.',
+      'Traduire l’organisation validée en repères directement visibles au sol : voies de circulation, traversées piétonnes, emplacements de stockage et zones d’intervention. Le système et le phasage sont définis selon l’état du support, le trafic et les contraintes d’exploitation.',
     image: IMAGES.marquage,
-    ctaLabel: 'Cadrer mon projet de marquage',
+    ctaLabel: 'Définir le périmètre de marquage',
     problems: [
       'Allées et zones de stockage difficiles à repérer pour les équipes et les visiteurs.',
       'Parcours piétons et voies des engins qui se croisent sans repères au sol clairs.',
@@ -190,9 +190,9 @@ export const SERVICES: ServiceDetail[] = [
     shortTitle: 'Signalétique industrielle',
     title: 'Signalétique professionnelle et industrielle',
     summary:
-      'Organiser les informations visibles sur le site : orientation, identification des zones et affichage des consignes validées par vos équipes. Les formats, emplacements et supports sont définis selon les usages et les conditions de lecture.',
+      'Structurer les informations que les personnes doivent trouver sur le site : direction à suivre, zone à identifier ou consigne à consulter. Les messages, codes internes, formats et emplacements sont préparés avec vos équipes selon les usages et les conditions réelles de lecture.',
     image: IMAGES.signaletique,
-    ctaLabel: 'Étudier ma signalétique',
+    ctaLabel: 'Structurer les besoins de signalétique',
     problems: [
       'Visiteurs, transporteurs ou nouveaux opérateurs qui peinent à s’orienter dès l’entrée du site.',
       'Consignes QHSE dispersées, vieillissantes ou peu visibles dans les zones clés.',
@@ -255,9 +255,9 @@ export const SERVICES: ServiceDetail[] = [
     shortTitle: 'Plans de circulation',
     title: 'Plans de circulation et organisation des flux',
     summary:
-      'Analyser les déplacements piétons et véhicules à partir des plans et informations disponibles, repérer les accès et croisements à examiner, puis préparer un support de circulation à revoir avec les interlocuteurs du site.',
+      'Construire une lecture commune des déplacements du site à partir des plans, des usages et des informations disponibles. Les accès, itinéraires, croisements et zones de coactivité sont représentés sur un document de travail à examiner avec les responsables désignés.',
     image: IMAGES.plans,
-    ctaLabel: 'Étudier les circulations de mon site',
+    ctaLabel: 'Faire étudier les flux de mon site',
     problems: [
       'Points de croisement fréquents entre piétons, chariots élévateurs et poids lourds.',
       'Manque de visibilité globale sur les parcours internes lors d’extensions ou de réorganisations.',

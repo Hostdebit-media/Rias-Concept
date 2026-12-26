@@ -1356,8 +1356,15 @@ const AboutPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> = ({ 
             Des repères clairs pour les sites industriels et logistiques
           </h2>
           <p>
-            {COMPANY.descriptionFr} Basée à Casablanca, {COMPANY.brandName} intervient autour de
-            trois leviers complémentaires : le{' '}
+            Créée en 2014, {COMPANY.brandName} est une entreprise marocaine basée à Casablanca.
+            Son activité associe l’organisation des circulations, le marquage au sol et la
+            signalétique pour les environnements professionnels. Ces interventions sont pensées
+            comme des composantes d’un même sujet : rendre les espaces, les parcours et les
+            informations plus faciles à comprendre sur le site.
+          </p>
+          <p>
+            Basée à Casablanca, {COMPANY.brandName} intervient autour de trois leviers
+            complémentaires : le{' '}
             <a
               href="/marquage-au-sol-industriel/"
               onClick={(e) => navigateFromLink(e, '/marquage-au-sol-industriel/', onNavigate)}
@@ -1835,8 +1842,9 @@ const ContactPage: React.FC<{
         <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#EEECE5]/82">
           Présentez simplement votre site et le besoin à étudier : organisation des circulations,
           marquage au sol, signalétique ou démarche combinée. La ville et les zones concernées nous
-          aident à orienter le premier échange. Un plan ou des photos peuvent être ajoutés si vous
-          les avez, mais ne sont pas nécessaires pour prendre contact.
+          aident à orienter le premier échange. Les premiers éléments suffisent pour engager l’échange.
+          Un plan ou des photos peuvent être ajoutés si vous les avez, mais ne sont pas nécessaires
+          pour prendre contact.
         </p>
       </div>
     </section>
