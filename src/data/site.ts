@@ -124,31 +124,31 @@ export const SERVICES: ServiceDetail[] = [
     shortTitle: 'Marquage au sol',
     title: 'Marquage au sol industriel',
     summary:
-      'Concevoir et matérialiser les allées de circulation, les cheminements piétons, les zones de stockage et les périmètres de sécurité au sein des sites industriels et logistiques.',
+      'Définir et réaliser le marquage des allées, des parcours piétons, des zones de stockage et des périmètres de sécurité dans les usines et les entrepôts.',
     image: IMAGES.marquage,
     ctaLabel: 'Étudier mon projet de marquage',
     problems: [
-      'Zones de stockage et allées de circulation insuffisamment lisibles pour les équipes et les visiteurs.',
-      'Coexistence non matérialisée entre flux piétons et engins de manutention.',
-      'Repères au sol effacés ou incohérents suite à une évolution de l’implantation.',
-      'Difficulté à faire comprendre rapidement les consignes de circulation lors d’un audit interne.',
+      'Allées et zones de stockage difficiles à repérer pour les équipes et les visiteurs.',
+      'Parcours piétons et voies des engins qui se croisent sans repères au sol clairs.',
+      'Marquages effacés ou devenus inadaptés après un changement d’implantation.',
+      'Consignes de circulation difficiles à expliquer ou à repérer lors des contrôles internes.',
     ],
     solutions: [
       {
         title: 'Allées de circulation et voies engins',
-        desc: 'Traçage structuré des axes principaux et secondaires afin de clarifier les trajectoires des chariots élévateurs et véhicules internes.',
+        desc: 'Marquage des voies principales et secondaires pour guider les chariots élévateurs et les véhicules internes.',
       },
       {
         title: 'Zones et cheminements piétons',
-        desc: 'Délimitation visuelle des parcours dédiés aux opérateurs et visiteurs, incluant les traversées identifiées.',
+        desc: 'Repérage des parcours piétons et des traversées prévues pour les opérateurs et les visiteurs.',
       },
       {
         title: 'Zones de stockage et de picking',
-        desc: 'Matérialisation claire des emplacements palettes, zones tampons, zones de préparation et espaces dédiés.',
+        desc: 'Délimitation des emplacements palettes, zones tampons et espaces de préparation.',
       },
       {
         title: 'Quais de chargement et zones de sécurité',
-        desc: 'Repérage des zones d’accès, des périmètres sensibles, des emplacements d’équipements de secours et des espaces de travail.',
+        desc: 'Marquage des accès, zones sensibles, emplacements des équipements de secours et espaces de travail.',
       },
     ],
     applications: [
@@ -202,19 +202,19 @@ export const SERVICES: ServiceDetail[] = [
     solutions: [
       {
         title: 'Signalétique de sécurité et pictogrammes',
-        desc: 'Panneaux d’information, d’avertissement, d’obligation et d’évacuation conçus pour renforcer la lisibilité des consignes applicables sur le site.',
+        desc: 'Panneaux d’information, d’avertissement, d’obligation et d’évacuation présentant les consignes applicables sur le site.',
       },
       {
         title: 'Panneaux directionnels et orientation',
-        desc: 'Repérage cohérent des entrées, circulations, zones de réception, bureaux, parkings et accès spécifiques.',
+        desc: 'Panneaux directionnels pour identifier les entrées, les circulations, la réception, les bureaux, les parkings et les accès réservés.',
       },
       {
         title: 'Identification des zones et emplacements',
-        desc: 'Signalétique dédiée aux ateliers, zones de stockage, allées et espaces techniques pour faciliter le repérage quotidien.',
+        desc: 'Panneaux d’identification pour les ateliers, les zones de stockage, les allées et les locaux techniques.',
       },
       {
         title: 'Affichage opérationnel et QHSE',
-        desc: 'Supports structurés pour afficher les règles internes, consignes de sécurité et repères de circulation.',
+        desc: 'Supports d’affichage pour les règles internes, les consignes de sécurité et les indications de circulation.',
       },
     ],
     applications: [
@@ -237,7 +237,7 @@ export const SERVICES: ServiceDetail[] = [
     benefits: [
       'Orientation fluide pour les équipes internes et les intervenants externes.',
       'Information visuelle immédiatement perceptible.',
-      'Cohérence esthétique et organisationnelle sur l’ensemble des installations.',
+      'Même présentation des informations dans les différents bâtiments et zones du site.',
       'Complémentarité directe avec le marquage au sol.',
     ],
     faqs: SERVICE_FAQS.signaletique,
@@ -255,7 +255,7 @@ export const SERVICES: ServiceDetail[] = [
     shortTitle: 'Plans de circulation',
     title: 'Plans de circulation et organisation des flux',
     summary:
-      'Analyse des déplacements, étude des flux piétons et véhicules et conception de plans de circulation lisibles pour structurer vos espaces opérationnels avant déploiement.',
+      'Observation des déplacements piétons et véhicules, puis préparation d’un plan de circulation pour définir les parcours et les zones avant intervention.',
     image: IMAGES.plans,
     ctaLabel: 'Étudier les flux de mon site',
     problems: [
@@ -279,7 +279,7 @@ export const SERVICES: ServiceDetail[] = [
       },
       {
         title: 'Conception de plans d’implantation lisibles',
-        desc: 'Production d’un support visuel structuré servant de référence pour valider les choix et guider la mise en place sur le terrain.',
+        desc: 'Préparation d’un plan annoté pour examiner les choix avec les équipes et guider leur mise en place sur le site.',
       },
     ],
     applications: [
@@ -300,10 +300,10 @@ export const SERVICES: ServiceDetail[] = [
       'Le plan de circulation constitue un outil d’organisation interne et ne remplace pas la validation réglementaire propre à l’exploitant.',
     ],
     benefits: [
-      'Vision globale et partagée des déplacements internes.',
-      'Identification en amont des zones de conflit potentielles.',
-      'Support de travail clair pour les comités HSE, maintenance et logistique.',
-      'Base fiable pour déployer un marquage et une signalétique cohérents.',
+      'Vue d’ensemble des déplacements sur le site.',
+      'Repérage des croisements et des zones où les parcours se rencontrent.',
+      'Document de travail pour les échanges entre HSE, maintenance et logistique.',
+      'Plan de référence pour préparer le marquage au sol et les panneaux.',
     ],
     faqs: SERVICE_FAQS.plans,
     relatedRoutes: [
