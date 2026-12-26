@@ -343,7 +343,7 @@ export const METHODOLOGY_STEPS = [
   {
     step: '01',
     title: 'Comprendre le site',
-    summary: 'Observation du terrain, des flux réels et des contraintes opérationnelles.',
+    summary: 'Recueil des besoins, lecture des plans disponibles et repérage des flux et contraintes du site.',
     details: [
       'Recueil du besoin auprès des équipes (HSE, logistique, maintenance, direction).',
       'Prise en compte des plans existants, des types de circulations et des accès.',
@@ -353,7 +353,7 @@ export const METHODOLOGY_STEPS = [
   {
     step: '02',
     title: 'Structurer la réponse',
-    summary: 'Conception cohérente du zonage, des circulations et de la signalétique.',
+    summary: 'Définition des cheminements, du zonage et des repères visuels, avec une proposition structurée par zone.',
     details: [
       'Organisation logique des cheminements piétons, voies engins et zones de stockage.',
       'Harmonisation des repères visuels et des messages de signalétique.',
@@ -363,7 +363,7 @@ export const METHODOLOGY_STEPS = [
   {
     step: '03',
     title: 'Déployer avec précision',
-    summary: 'Mise en place coordonnée des dispositifs validés selon le périmètre retenu.',
+    summary: 'Préparation des zones et coordination des interventions selon le périmètre validé.',
     details: [
       'Préparation et organisation de la zone d’intervention selon les modalités convenues.',
       'Exécution soignée du marquage au sol et installation des panneaux.',
@@ -373,7 +373,7 @@ export const METHODOLOGY_STEPS = [
   {
     step: '04',
     title: 'Vérifier la lisibilité',
-    summary: 'Contrôle visuel de cohérence et revue finale avec vos équipes.',
+    summary: 'Vérification des parcours et des implantations, puis revue finale avec vos équipes.',
     details: [
       'Vérification de la clarté des parcours et du repérage des zones.',
       'Contrôle de la conformité de l’implantation par rapport au plan validé.',
