@@ -45,9 +45,10 @@ const BrandMark: React.FC<{ inverted?: boolean }> = ({ inverted = false }) => (
 
 export const Layout: React.FC<LayoutProps> = ({ currentRoute, onNavigate, children }) => {
   const [servicesOpen, setServicesOpen] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [showConsentBanner, setShowConsentBanner] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
-  const mobileMenuRef = useRef<HTMLDetailsElement>(null);
+  const mobileMenuRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (!isGTMConfigured()) return;
@@ -65,19 +66,17 @@ export const Layout: React.FC<LayoutProps> = ({ currentRoute, onNavigate, childr
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         const mobileMenu = mobileMenuRef.current;
-        const wasMobileOpen = Boolean(mobileMenu?.open);
-        if (mobileMenu) mobileMenu.open = false;
+        const wasMobileOpen = mobileMenuOpen;
+        setMobileMenuOpen(false);
         setServicesOpen(false);
-        if (wasMobileOpen) mobileMenu?.querySelector('summary')?.focus();
+        if (wasMobileOpen) mobileMenu?.querySelector('button')?.focus();
       }
     };
     const handleClickOutside = (e: MouseEvent) => {
       const target = e.target as Node;
       if (dropdownRef.current && !dropdownRef.current.contains(target)) setServicesOpen(false);
       const inPanel = document.getElementById('mobile-navigation')?.contains(target);
-      if (mobileMenuRef.current?.open && !inPanel && !mobileMenuRef.current.contains(target)) {
-      mobileMenuRef.current.open = false;
-      }
+      if (mobileMenuOpen && !inPanel && !mobileMenuRef.current?.contains(target)) setMobileMenuOpen(false);
     };
     window.addEventListener('keydown', handleKeyDown);
     document.addEventListener('mousedown', handleClickOutside);
@@ -85,10 +84,10 @@ export const Layout: React.FC<LayoutProps> = ({ currentRoute, onNavigate, childr
       window.removeEventListener('keydown', handleKeyDown);
       document.removeEventListener('mousedown', handleClickOutside);
     };
-  }, []);
+  }, [mobileMenuOpen]);
 
   useEffect(() => {
-    if (mobileMenuRef.current) mobileMenuRef.current.open = false;
+    setMobileMenuOpen(false);
     setServicesOpen(false);
 
     // Reinitialize GTM for returning visitors who previously granted consent.
@@ -226,7 +225,7 @@ export const Layout: React.FC<LayoutProps> = ({ currentRoute, onNavigate, childr
                 href={item.route}
                 onClick={(e) => handleLinkClick(e, item.route)}
                 aria-current={currentRoute === item.route ? 'page' : undefined}
-                className={`shrink-0 text-sm font-medium whitespace-nowrap transition-colors ${
+                className={`inline-flex min-h-11 shrink-0 items-center px-3 text-sm font-medium whitespace-nowrap transition-colors ${
                   currentRoute === item.route
                     ? 'text-[#A64A1D]'
                     : 'text-[#142737] hover:text-[#A64A1D]'
@@ -258,31 +257,26 @@ export const Layout: React.FC<LayoutProps> = ({ currentRoute, onNavigate, childr
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </a>
 
-            <details
-              ref={mobileMenuRef}
-              className="mobile-menu group relative lg:hidden"
-              onClick={(e) => {
-                if ((e.target as HTMLElement).closest('a') && mobileMenuRef.current) {
-                  mobileMenuRef.current.open = false;
-                }
-              }}
-            >
-              <summary
-                aria-label="Navigation mobile"
-                className="mobile-menu-trigger inline-flex h-11 w-11 cursor-pointer list-none items-center justify-center rounded-lg border border-[#142737]/15 text-[#142737] transition-colors hover:bg-[#EEECE5] [&::-webkit-details-marker]:hidden"
+            <div ref={mobileMenuRef} className="mobile-menu group relative lg:hidden">
+              <button
+                type="button"
+                aria-expanded={mobileMenuOpen}
+                aria-controls="mobile-navigation"
+                aria-label={mobileMenuOpen ? "Fermer le menu de navigation" : "Ouvrir le menu de navigation"}
+                onClick={() => setMobileMenuOpen((open) => !open)}
+                className="mobile-menu-trigger inline-flex h-11 w-11 items-center justify-center rounded-md border border-[#142737]/15 text-[#142737] transition-colors hover:bg-[#EEECE5]"
               >
-                <Menu className="mobile-menu-open-icon h-5 w-5" aria-hidden="true" />
-                <X className="mobile-menu-close-icon h-5 w-5" aria-hidden="true" />
-                <span className="sr-only">Ouvrir ou fermer le menu de navigation</span>
-              </summary>
-            </details>
+                {mobileMenuOpen ? <X className="h-5 w-5" aria-hidden="true" /> : <Menu className="h-5 w-5" aria-hidden="true" />}
+              </button>
+            </div>
           </div>
         </div>
 
         <div
           id="mobile-navigation"
+          hidden={!mobileMenuOpen}
           onClick={(e) => {
-            if ((e.target as HTMLElement).closest('a') && mobileMenuRef.current) mobileMenuRef.current.open = false;
+            if ((e.target as HTMLElement).closest('a')) setMobileMenuOpen(false);
           }}
                 
           className="border-t border-[#142737]/10 bg-[#F7F6F1] px-5 pt-4 pb-6 lg:hidden"
@@ -397,9 +391,9 @@ export const Layout: React.FC<LayoutProps> = ({ currentRoute, onNavigate, childr
             </div>
 
             <div className="lg:col-span-3">
-              <h2 className="text-xs font-semibold tracking-[0.12em] text-[#D98148] uppercase">
+              <p className="footer-title text-xs font-semibold tracking-[0.12em] text-[#D98148] uppercase">
                 Expertises
-              </h2>
+              </p>
               <ul className="mt-4 space-y-2.5 text-sm">
                 <li>
                   <a
@@ -415,7 +409,7 @@ export const Layout: React.FC<LayoutProps> = ({ currentRoute, onNavigate, childr
                     <a
                       href={service.route}
                       onClick={(e) => handleLinkClick(e, service.route)}
-                      className="text-[#EEECE5]/85 transition-colors hover:text-[#F7F6F1]"
+                      className="inline-flex min-h-11 items-center text-[#EEECE5]/85 transition-colors hover:text-[#F7F6F1]"
                     >
                       {service.shortTitle}
                     </a>
@@ -434,9 +428,9 @@ export const Layout: React.FC<LayoutProps> = ({ currentRoute, onNavigate, childr
             </div>
 
             <div className="lg:col-span-2">
-              <h2 className="text-xs font-semibold tracking-[0.12em] text-[#D98148] uppercase">
+              <p className="footer-title text-xs font-semibold tracking-[0.12em] text-[#D98148] uppercase">
                 Informations
-              </h2>
+              </p>
               <ul className="mt-4 space-y-2.5 text-sm">
                 <li>
                   <a
@@ -487,9 +481,9 @@ export const Layout: React.FC<LayoutProps> = ({ currentRoute, onNavigate, childr
             </div>
 
             <div className="lg:col-span-3">
-              <h2 className="text-xs font-semibold tracking-[0.12em] text-[#D98148] uppercase">
+              <p className="footer-title text-xs font-semibold tracking-[0.12em] text-[#D98148] uppercase">
                 Contact direct
-              </h2>
+              </p>
               <ul className="mt-4 space-y-3 text-sm text-[#EEECE5]/85">
                 <li>
                   <a
@@ -558,26 +552,25 @@ export const Layout: React.FC<LayoutProps> = ({ currentRoute, onNavigate, childr
 
       {showConsentBanner && (
         <div
-          role="dialog"
-          aria-label="Gestion des cookies de mesure d’audience"
-          className="fixed right-4 bottom-4 left-4 z-50 mx-auto max-w-2xl rounded-xl border border-[#142737]/15 bg-[#142737] p-5 text-[#F7F6F1] shadow-2xl"
+          role="region"
+          aria-label="Préférences de mesure d’audience"
+          className="fixed bottom-4 left-4 z-40 w-[min(22rem,calc(100vw-2rem))] rounded-xl border border-[#142737]/15 bg-[#142737] p-4 text-[#F7F6F1] shadow-2xl sm:bottom-5 sm:left-5"
         >
           <p className="text-sm leading-relaxed text-[#EEECE5]/90">
-            Nous souhaitons utiliser un outil de mesure d’audience sans données personnelles pour
-            améliorer l’ergonomie du site. Vous pouvez accepter ou refuser librement.
+            Mesure d’audience anonyme pour améliorer le site. Vous pouvez accepter ou refuser.
           </p>
-          <div className="mt-4 flex flex-wrap gap-3">
+          <div className="mt-3 flex flex-wrap gap-2">
             <button
               type="button"
               onClick={() => handleConsent(true)}
-              className="min-h-11 rounded-lg bg-[#D98148] px-4 py-3 text-xs font-semibold text-[#111820] hover:bg-[#F7F6F1]"
+              className="min-h-11 rounded-md bg-[#D98148] px-4 py-2 text-xs font-semibold text-[#111820] hover:bg-[#F7F6F1]"
             >
               Accepter
             </button>
             <button
               type="button"
               onClick={() => handleConsent(false)}
-              className="min-h-11 rounded-lg border border-[#EEECE5]/30 px-4 py-3 text-xs font-semibold text-[#F7F6F1] hover:bg-[#EEECE5]/10"
+              className="min-h-11 rounded-md border border-[#EEECE5]/30 px-4 py-2 text-xs font-semibold text-[#F7F6F1] hover:bg-[#EEECE5]/10"
             >
               Refuser
             </button>

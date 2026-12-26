@@ -1,6 +1,5 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import {
-  ArrowDown,
   ArrowLeft,
   ArrowRight,
   ArrowUp,
@@ -29,7 +28,6 @@ import { initGTMIfConfigured, trackEvent } from './lib/analytics';
 import { applySEO } from './lib/seo';
 import { Layout } from './components/Layout';
 import { OptimizedImage } from './components/OptimizedImage';
-import { Simulator, SimulatorSelection } from './components/Simulator';
 import { ContactForm, ContactPrefill } from './components/ContactForm';
 
 function resolveInitialRoute(): CanonicalRoute | null {
@@ -292,20 +290,13 @@ const HOME_SERVICES_META = [
 
 const HomePage: React.FC<{
   onNavigate: (route: CanonicalRoute) => void;
-  onApplySimulator: (selection: SimulatorSelection) => void;
   contactPrefill: ContactPrefill | null;
-}> = ({ onNavigate, onApplySimulator, contactPrefill }) => {
+}> = ({ onNavigate, contactPrefill }) => {
   const [showBackTop, setShowBackTop] = useState(false);
-  const progressRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     let ticking = false;
     const updateScroll = () => {
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      const ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
-      if (progressRef.current) {
-        progressRef.current.style.transform = `scaleX(${ratio})`;
-      }
       setShowBackTop(window.scrollY > 600);
       ticking = false;
     };
@@ -341,13 +332,6 @@ const HomePage: React.FC<{
 
   return (
     <>
-      {/* Fixed hairline scroll progress */}
-      <div
-        ref={progressRef}
-        aria-hidden="true"
-        className="rias-progress pointer-events-none fixed inset-x-0 top-0 z-50 h-[3px] bg-[#A64A1D]"
-      />
-
       {/* 1. Editorial Hero */}
       <section
         id="accueil"
@@ -368,18 +352,15 @@ const HomePage: React.FC<{
                 id="home-hero-title"
                 className="mt-6 font-['Manrope'] text-[clamp(2.5rem,5.4vw,4.65rem)] font-bold leading-[1.03] tracking-[-0.04em] text-[#142737]"
               >
-                Structurez les espaces
-                <br />
-                et les circulations
-                <br />
-                <span className="font-editorial-serif text-[#A64A1D]">de votre site industriel.</span>
+                Des espaces industriels lisibles.
+                <span className="block font-editorial-serif font-normal text-[#A64A1D]"> Des circulations mieux organisées.</span>
               </h1>
               <p className="mt-4 max-w-xl text-base leading-[1.65] text-[#58656E] sm:mt-6 sm:text-[17px]">
-                RIAS Concept accompagne les usines et les entrepôts dans l’analyse des déplacements,
-                l’organisation des zones opérationnelles et la définition de repères visuels cohérents.
-                Plans de circulation, marquage au sol et signalétique sont étudiés comme des leviers
-                complémentaires, selon les contraintes du site et le périmètre convenu. Intervention
-                prioritaire à Casablanca-Settat et dans les régions voisines.
+                Nous aidons les responsables de sites industriels et logistiques à organiser les déplacements,
+                clarifier les zones opérationnelles et définir des repères visuels cohérents. Plans de
+                circulation, marquage au sol et signalétique sont pensés ensemble, selon les usages et
+                les contraintes de votre site. Basés à Casablanca, nous intervenons prioritairement
+                dans la région Casablanca-Settat.
               </p>
               <div className="home-hero-actions mt-6 flex flex-wrap items-center gap-3.5 sm:mt-8">
                 <a
@@ -412,26 +393,80 @@ const HomePage: React.FC<{
             </div>
 
             <figure className="m-0 min-w-0">
-              <div className="editorial-hero-clip group relative isolate min-h-[400px] overflow-hidden bg-[#142737] sm:min-h-[500px] lg:min-h-[590px]">
-                <EditorialImg asset={IMAGES.hero} priority className="absolute inset-0 h-full w-full scale-[1.015] object-cover object-center contrast-[1.04] saturate-[0.8] transition-transform duration-700 ease-out group-hover:scale-[1.05]" />
-                <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0A1721]/45 via-[#0A1721]/10 to-[#0A1721]/5" />
-                <span aria-hidden="true" className="absolute right-6 top-6 bg-[#A64A1D] px-3.5 py-2.5 text-[10px] font-bold tracking-[0.14em] text-[#FFFFFF] sm:right-8 sm:top-8">RIAS / CONCEPT</span>
+              <div className="relative isolate aspect-[4/3] overflow-hidden border border-[#142737]/15 bg-[#F7F6F1] p-4 sm:p-6 lg:p-8">
+                <svg viewBox="0 0 720 540" role="img" aria-labelledby="hero-plan-title hero-plan-desc" className="h-full w-full">
+                  <title id="hero-plan-title">Schéma de principe d’organisation des flux industriels</title>
+                  <desc id="hero-plan-desc">Plan illustratif montrant des zones de stockage, des quais, un parcours piéton et une circulation d’engins distincts. Ce schéma ne représente pas un site client.</desc>
+                  <defs>
+                    <pattern id="hero-plan-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+                      <path d="M24 0H0V24" fill="none" stroke="#142737" strokeOpacity=".08" strokeWidth="1" />
+                    </pattern>
+                    <marker id="hero-plan-arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+                      <path d="M0 0L6 3L0 6" fill="none" stroke="#A64A1D" strokeWidth="1.2" />
+                    </marker>
+                    <marker id="hero-plan-arrow-copper" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+                      <path d="M0 0L6 3L0 6" fill="none" stroke="#D98148" strokeWidth="1.2" />
+                    </marker>
+                  </defs>
+                  <rect width="720" height="540" fill="#F7F6F1" />
+                  <rect width="720" height="540" fill="url(#hero-plan-grid)" />
+                  <g fill="none" stroke="#142737" strokeWidth="3">
+                    <path d="M62 78H658V450H62Z" />
+                    <path d="M62 78V42H658V78" strokeWidth="1.5" />
+                    <path d="M510 78V172H658" strokeWidth="1.5" />
+                    <path d="M62 335H190V450" strokeWidth="1.5" />
+                  </g>
+                  <g fill="#EEECE5" stroke="#142737" strokeOpacity=".45" strokeWidth="1.5">
+                    <rect x="92" y="112" width="190" height="174" />
+                    <rect x="302" y="112" width="168" height="174" />
+                    <rect x="492" y="112" width="132" height="174" />
+                    <rect x="222" y="316" width="402" height="102" />
+                  </g>
+                  <g stroke="#58656E" strokeWidth="2" opacity=".72">
+                    <path d="M112 138H262M112 158H262M112 178H262M112 198H262M112 218H262M112 238H262M112 258H262" />
+                    <path d="M322 138H450M322 158H450M322 178H450M322 198H450M322 218H450M322 238H450M322 258H450" />
+                    <path d="M512 138H604M512 158H604M512 178H604M512 198H604M512 218H604M512 238H604M512 258H604" />
+                  </g>
+                  <g fill="#142737" fontFamily="DM Sans, sans-serif" fontSize="13" fontWeight="700" letterSpacing="1.1">
+                    <text x="112" y="101">STOCKAGE A</text>
+                    <text x="322" y="101">PRÉPARATION</text>
+                    <text x="512" y="101">QUAIS</text>
+                    <text x="242" y="304">ALLÉE DE CIRCULATION</text>
+                  </g>
+                  <g fill="none" stroke="#A64A1D" strokeWidth="5" strokeDasharray="12 9" strokeLinecap="round" markerEnd="url(#hero-plan-arrow)">
+                    <path d="M92 385H180V465H590V385" />
+                  </g>
+                  <g fill="none" stroke="#D98148" strokeWidth="5" strokeDasharray="4 10" strokeLinecap="round" markerEnd="url(#hero-plan-arrow-copper)">
+                    <path d="M118 300V335H430V300" />
+                    <path d="M540 300V335H610V300" />
+                  </g>
+                  <g fill="#A64A1D" fontFamily="DM Sans, sans-serif" fontSize="12" fontWeight="700" letterSpacing="1">
+                    <text x="86" y="492">CHEMINEMENT PIÉTON</text>
+                  </g>
+                  <g fill="#8C3E17" fontFamily="DM Sans, sans-serif" fontSize="12" fontWeight="700" letterSpacing="1">
+                    <text x="390" y="354">FLUX ENGINS</text>
+                  </g>
+                  <g fill="#142737">
+                    <rect x="78" y="18" width="154" height="28" rx="2" />
+                    <text x="92" y="37" fill="#F7F6F1" fontFamily="DM Sans, sans-serif" fontSize="11" fontWeight="700" letterSpacing="1.2">SCHÉMA DE PRINCIPE</text>
+                  </g>
+                  <g stroke="#A64A1D" strokeWidth="1.2" fill="none">
+                    <path d="M62 472V508M658 472V508M62 500H658" />
+                    <path d="M62 495L68 500L62 505M658 495L652 500L658 505" />
+                  </g>
+                  <text x="360" y="523" textAnchor="middle" fill="#58656E" fontFamily="DM Sans, sans-serif" fontSize="10" letterSpacing="1.5">ZONAGE · ACCÈS · CIRCULATIONS</text>
+                </svg>
               </div>
-              <figcaption className="mt-3 text-sm leading-relaxed text-[#46545E]">Visuel d’illustration · entrepôt et logistique</figcaption>
+              <figcaption className="mt-3 text-sm leading-relaxed text-[#46545E]">Schéma de principe · illustration non issue d’un site client</figcaption>
             </figure>
           </div>
 
-          <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-[#142737]/15 pt-5 text-xs font-medium tracking-[0.06em] text-[#58656E]">
-            <span>{COMPANY.signature}</span>
-            <a
-              href="#expertises"
-              onClick={scrollToSection('expertises')}
-              className="inline-flex items-center gap-2 transition-colors hover:text-[#142737]"
-            >
-              Explorer la page
-              <ArrowDown className="h-3.5 w-3.5 text-[#A64A1D]" aria-hidden="true" />
-            </a>
-          </div>
+          <dl className="mt-8 grid grid-cols-2 gap-px overflow-hidden border border-[#142737]/12 bg-[#142737]/12 sm:grid-cols-4">
+            <div className="bg-[#FFFEFA] px-4 py-4 sm:px-5"><dt className="text-xs text-[#58656E]">Structure</dt><dd className="mt-1 font-['Manrope'] text-sm font-bold text-[#142737]">{COMPANY.legalForm}</dd></div>
+            <div className="bg-[#FFFEFA] px-4 py-4 sm:px-5"><dt className="text-xs text-[#58656E]">Création</dt><dd className="mt-1 font-['Manrope'] text-sm font-bold text-[#142737]">{COMPANY.foundedYear}</dd></div>
+            <div className="bg-[#FFFEFA] px-4 py-4 sm:px-5"><dt className="text-xs text-[#58656E]">Implantation</dt><dd className="mt-1 font-['Manrope'] text-sm font-bold text-[#142737]">{COMPANY.addressLocality}</dd></div>
+            <div className="bg-[#FFFEFA] px-4 py-4 sm:px-5"><dt className="text-xs text-[#58656E]">Zone prioritaire</dt><dd className="mt-1 font-['Manrope'] text-sm font-bold text-[#142737]">Casablanca-Settat</dd></div>
+          </dl>
         </div>
       </section>
 
@@ -782,55 +817,13 @@ const HomePage: React.FC<{
                   utiles pour étudier votre demande.
                 </p>
 
-                <div className="mt-8 space-y-3 border-t border-[#F7F6F1]/20 pt-6 text-sm text-[#EEECE5]">
-                  <a
-                    href={COMPANY.phoneHref}
-                    onClick={() => trackEvent('phone_click', { placement: 'home_contact_panel' })}
-                    className="flex items-center gap-3 transition-colors hover:text-[#F0B182]"
-                  >
-                    <Phone className="h-4 w-4 shrink-0 text-[#D98148]" aria-hidden="true" />
-                    <span className="tabular-nums">{COMPANY.phoneDisplay}</span>
-                  </a>
-                  <a
-                    href={`mailto:${COMPANY.email}`}
-                    onClick={() => trackEvent('email_click', { placement: 'home_contact_panel' })}
-                    className="flex items-center gap-3 transition-colors hover:text-[#F0B182]"
-                  >
-                    <Mail className="h-4 w-4 shrink-0 text-[#D98148]" aria-hidden="true" />
-                    <span className="break-all">{COMPANY.email}</span>
-                  </a>
-                  <a
-                    href={COMPANY.whatsappHref}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={() => trackEvent('whatsapp_click', { placement: 'home_contact_panel' })}
-                    className="flex items-center gap-3 transition-colors hover:text-[#F0B182]"
-                  >
-                    <MessageCircle className="h-4 w-4 shrink-0 text-[#D98148]" aria-hidden="true" />
-                    <span>Échanger via WhatsApp</span>
-                  </a>
-                </div>
-
                 <div className="mt-8 border-t border-[#F7F6F1]/20 pt-6">
-                  <h3 className="text-base font-semibold text-[#F7F6F1]">Prochaines étapes</h3>
-                  <ol className="mt-4 space-y-3 text-sm leading-relaxed text-[#E4E9EC]">
-                    <li><span className="mr-2 font-semibold text-[#F0B182]">01</span>Décrivez votre site et votre besoin.</li>
-                    <li><span className="mr-2 font-semibold text-[#F0B182]">02</span>Précisez les zones et les contraintes à examiner.</li>
-                    <li><span className="mr-2 font-semibold text-[#F0B182]">03</span>Échangeons sur le périmètre de votre demande.</li>
-                  </ol>
+                  <h3 className="text-base font-semibold text-[#F7F6F1]">Pour préparer l’échange</h3>
+                  <p className="mt-3 max-w-md text-sm leading-relaxed text-[#E4E9EC]">Indiquez simplement la ville, le type de site et les zones concernées. Un plan ou des photos peuvent compléter votre demande, sans être nécessaires pour ce premier contact.</p>
                 </div>
               </div>
 
               <div className="min-w-0">
-                <details id="simulateur" className="mb-5 rounded-lg border border-[#142737]/15 bg-[#F7F6F1]">
-                  <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-sm font-semibold text-[#142737] marker:hidden">
-                    <span>Préparer mon besoin (facultatif)</span>
-                    <ChevronDown className="h-4 w-4 shrink-0 text-[#A64A1D]" aria-hidden="true" />
-                  </summary>
-                  <div className="border-t border-[#142737]/10 p-3 sm:p-4">
-                    <Simulator onApplyToContact={onApplySimulator} />
-                  </div>
-                </details>
                 <ContactForm prefill={contactPrefill} />
               </div>
             </div>
@@ -2183,24 +2176,6 @@ export default function App({ initialRoute }: { initialRoute?: CanonicalRoute | 
     [navigate]
   );
 
-  const handleApplySimulator = useCallback(
-    (selection: SimulatorSelection) => {
-      setContactPrefill({
-        service: selection.service,
-        message: selection.summary,
-      });
-      if (currentRoute === '/') {
-        const contactEl = document.getElementById('contact-accueil');
-        if (contactEl) {
-          contactEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          return;
-        }
-      }
-      navigate('/contact/');
-    },
-    [currentRoute, navigate]
-  );
-
   const renderPage = () => {
     const matchedGuide = currentRoute ? GUIDES.find((guide) => guide.route === currentRoute) : undefined;
     if (matchedGuide) {
@@ -2218,7 +2193,6 @@ export default function App({ initialRoute }: { initialRoute?: CanonicalRoute | 
         return (
           <HomePage
             onNavigate={navigate}
-            onApplySimulator={handleApplySimulator}
             contactPrefill={contactPrefill}
           />
         );

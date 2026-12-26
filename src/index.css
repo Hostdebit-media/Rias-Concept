@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./styles/tokens.css";
 
 :root {
   color-scheme: light;
@@ -1322,4 +1323,39 @@ header.sticky {
   #accueil .editorial-hero-clip {
     clip-path: none;
   }
+}
+
+
+/* --------------------------------------------------------------------------
+   RIAS Concept — audit implementation overrides
+   Keep existing component utilities compatible while the token migration lands.
+   -------------------------------------------------------------------------- */
+@layer base {
+  html { font-family: var(--font-body); }
+  body { font-size: var(--text-body); line-height: var(--leading-body); }
+  h1 { font-family: var(--font-display); font-size: var(--text-display); line-height: var(--leading-display); letter-spacing: -.04em; }
+  h2 { font-family: var(--font-display); font-size: var(--text-h2); line-height: 1.08; letter-spacing: -.035em; }
+  :focus-visible { outline: 3px solid var(--color-copper); outline-offset: 3px; box-shadow: 0 0 0 5px rgb(20 39 55 / 16%); }
+}
+.max-w-7xl { max-width: var(--container-max); }
+.home-hero h1 { max-width: 15ch; font-size: clamp(2.55rem, 4.1vw + .8rem, 4.75rem); line-height: 1.04; }
+.home-hero .editorial-hero-clip { clip-path: none; }
+.home-hero figure > div { aspect-ratio: 4 / 3; min-height: 0; }
+.home-hero .home-hero-cta { min-height: 48px; border-radius: var(--radius-control); }
+.rias-card, .resource-index-card { border-radius: var(--radius-card); box-shadow: none; }
+.rias-card:hover, .resource-index-card:hover { border-color: rgb(166 74 29 / 40%); box-shadow: none; transform: none; }
+.rias-progress { display: none; }
+footer .footer-title { margin: 0; }
+footer ul a { display: inline-flex; min-height: var(--tap-min); align-items: center; }
+footer a { min-height: var(--tap-min); }
+@media (min-width: 1680px) {
+  .home-hero h1 { font-size: clamp(4.25rem, 3.1vw, 5.25rem); }
+}
+@media (max-width: 639px) {
+  .home-hero h1 { max-width: 13ch; font-size: clamp(2.35rem, 9.2vw, 3.2rem); }
+  .home-hero .home-hero-actions { align-items: stretch; }
+  .home-hero .home-hero-cta { width: 100%; white-space: normal; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-hero img, .resource-index-image img { transition: none !important; }
 }

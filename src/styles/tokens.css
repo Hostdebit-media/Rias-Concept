@@ -1,0 +1,50 @@
+/* RIAS Concept — canonical semantic design tokens.
+   Brand colours are retained; this file is the single reference for new UI work. */
+:root {
+  --color-midnight: #142737;
+  --color-terracotta: #a64a1d;
+  --color-terracotta-deep: #8c3e17;
+  --color-paper: #f7f6f1;
+  --color-paper-pure: #fffefa;
+  --color-mineral: #eeece5;
+  --color-copper: #d98148;
+  --color-text: #111820;
+  --color-text-muted: #4d5a63;
+  --color-border: rgb(20 39 55 / 12%);
+  --font-display: "Manrope", system-ui, sans-serif;
+  --font-body: "DM Sans", system-ui, sans-serif;
+  --text-display: clamp(2.5rem, 3.2vw + 1.1rem, 4.75rem);
+  --text-h2: clamp(2rem, 2.4vw + .8rem, 3.25rem);
+  --text-body: 1.0625rem;
+  --leading-display: 1.04;
+  --leading-body: 1.65;
+  --container-max: 88rem;
+  --page-gutter: clamp(1.25rem, 4vw, 3rem);
+  --section-space: clamp(4.5rem, 8vw, 7.5rem);
+  --radius-media: 2px;
+  --radius-control: 4px;
+  --radius-card: 6px;
+  --radius-shell: 12px;
+  --shadow-tier-2: 0 20px 50px rgb(20 39 55 / 16%), 0 4px 12px rgb(20 39 55 / 8%);
+  --ease-out-expo: cubic-bezier(.22, 1, .36, 1);
+  --duration-fast: 180ms;
+  --duration-base: 280ms;
+  --tap-min: 44px;
+  --rias-midnight: var(--color-midnight);
+  --rias-terracotta: var(--color-terracotta);
+  --rias-copper: var(--color-copper);
+  --rias-warm-white: var(--color-paper);
+  --rias-mineral-grey: var(--color-mineral);
+  --rias-paper-pure: var(--color-paper-pure);
+  --rias-dark: var(--color-text);
+  --rias-muted: var(--color-text-muted);
+  --rias-line: var(--color-border);
+  --rias-content: var(--container-max);
+  --rias-gutter: var(--page-gutter);
+  --rias-section-space: var(--section-space);
+  --rias-radius-sm: var(--radius-control);
+  --rias-radius-md: var(--radius-card);
+  --rias-radius-lg: var(--radius-shell);
+  --rias-ease: var(--ease-out-expo);
+  --rias-duration: var(--duration-base);
+}
