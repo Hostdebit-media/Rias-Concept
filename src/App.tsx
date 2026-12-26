@@ -1842,8 +1842,9 @@ const ContactPage: React.FC<{
         <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#EEECE5]/82">
           Présentez simplement votre site et le besoin à étudier : organisation des circulations,
           marquage au sol, signalétique ou démarche combinée. La ville et les zones concernées nous
-          aident à orienter le premier échange. Un plan ou des photos peuvent être ajoutés si vous
-          les avez, mais ne sont pas nécessaires pour prendre contact.
+          aident à orienter le premier échange. Les premiers éléments suffisent pour engager l’échange ;
+          un plan ou des photos peuvent être ajoutés si vous les avez, mais ne sont pas nécessaires
+          pour prendre contact.
         </p>
       </div>
     </section>
