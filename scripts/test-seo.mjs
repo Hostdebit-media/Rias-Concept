@@ -68,6 +68,7 @@ check(!worker.includes('withRouteSeo') && !worker.includes('HTMLRewriter'), 'Wor
 check(!worker.includes('ROUTE_META') && !worker.includes('ROUTE_ALIASES') && !worker.includes('ASSETS'), 'Worker must not bundle page routing, SEO content or static asset bindings for API-only requests.');
 check(wrangler.includes('"not_found_handling": "404-page"'), 'Static Assets must serve the generated custom 404 page.');
 check(wrangler.includes('"/api/*"') && !wrangler.includes('"/*"'), 'Only API paths should invoke the Worker before static asset serving.');
+check(wrangler.includes('"previews"') && wrangler.includes('preview-disabled@invalid.example'), 'Previews must use a non-production email destination.');
 const redirects = read('public/_redirects');
 for (const route of routes.filter((route) => route !== '/')) {
   check(redirects.includes(`${route.slice(0, -1)} ${route} 301`), `Missing permanent trailing-slash redirect for ${route}`);
