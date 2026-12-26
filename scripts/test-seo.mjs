@@ -91,6 +91,9 @@ for (const source of [
 check(cspAllows('img-src', 'https://www.google-analytics.com'), 'CSP img-src must allow Google Analytics collection pixels.');
 check(!cspHeader.includes('*'), 'CSP must not use wildcard sources.');
 
+const siteSource = read('src/data/site.ts');
+check(siteSource.includes('export const SITE_URL = DEFAULT_SITE_URL;'), 'Generated canonicals and JSON-LD must use the fixed primary domain.');
+
 const html = read('index.html');
 check(html.includes('<html lang="fr-MA">'), 'index.html must declare fr-MA.');
 check(html.includes('rel="canonical"'), 'index.html must include a canonical link.');
