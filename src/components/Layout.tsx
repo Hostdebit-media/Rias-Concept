@@ -481,9 +481,9 @@ export const Layout: React.FC<LayoutProps> = ({ currentRoute, onNavigate, childr
             </div>
 
             <div className="lg:col-span-3">
-              <h2 className="text-xs font-semibold tracking-[0.12em] text-[#D98148] uppercase">
+              <p className="footer-title text-xs font-semibold tracking-[0.12em] text-[#D98148] uppercase">
                 Contact direct
-              </h2>
+              </p>
               <ul className="mt-4 space-y-3 text-sm text-[#EEECE5]/85">
                 <li>
                   <a
