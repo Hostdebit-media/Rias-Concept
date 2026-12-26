@@ -320,83 +320,83 @@ export const SECTORS = [
     title: 'Industrie et production',
     env: 'Usines d’assemblage, ateliers mécaniques et lignes de fabrication',
     needs:
-      'Structuration des allées internes, repérage des postes de travail, délimitation des zones de sécurité et lisibilité des consignes pour les équipes.',
+      'Organiser les allées entre postes et zones de stockage, identifier les accès aux lignes et rendre visibles les limites définies par l’exploitant.',
   },
   {
     number: '02',
     title: 'Logistique et entreposage',
     env: 'Entrepôts, plateformes logistiques et centres de distribution',
     needs:
-      'Clarification des flux chariots et piétons, repérage des quais de chargement, zonage des espaces de stockage et orientation des transporteurs.',
+      'Distinguer les parcours piétons et chariots, repérer les quais et zones tampons, organiser les emplacements et faciliter l’orientation des transporteurs.',
   },
   {
     number: '03',
     title: 'Automobile et équipementiers',
     env: 'Sites de production et environnements sous-traitants à cadence soutenue',
     needs:
-      'Cohérence visuelle entre zones de flux, repérage rigoureux des allées, identification des espaces de contrôle et cheminements sécurisés.',
+      'Mettre en cohérence les allées, zones de contrôle, approvisionnements et cheminements entre ateliers, en tenant compte des contraintes de production communiquées.',
   },
   {
     number: '04',
     title: 'Agroalimentaire',
     env: 'Espaces de transformation, conditionnement et stockage',
     needs:
-      'Identification lisible des zones fonctionnelles, signalétique claire des accès et sélection de solutions compatibles avec les contraintes d’hygiène à valider.',
+      'Identifier les zones de réception, transformation, conditionnement et stockage. Les supports et modes de pose doivent être validés au regard des exigences d’hygiène propres au site.',
   },
   {
     number: '05',
     title: 'Pharmaceutique et chimie',
     env: 'Unités de fabrication, laboratoires et zones techniques sensibles',
     needs:
-      'Repérage rigoureux des accès, affichage des consignes de sécurité et zonage précis défini en lien étroit avec les équipes QHSE.',
+      'Structurer le repérage des accès et des zones techniques avec les équipes QHSE, qui valident les consignes, contraintes spécifiques et règles applicables.',
   },
   {
     number: '06',
     title: 'Bâtiments et espaces professionnels',
     env: 'Infrastructures techniques, centres de maintenance et parkings professionnels',
     needs:
-      'Orientation des visiteurs et prestataires, organisation des accès et délimitation claire des cheminements piétons et espaces de stationnement.',
+      'Faciliter l’orientation des visiteurs et prestataires, distinguer les accès piétons et véhicules et identifier les espaces de stationnement.',
   },
 ];
 export const METHODOLOGY_STEPS = [
   {
     step: '01',
     title: 'Comprendre le site',
-    summary: 'Recueil des besoins, lecture des plans disponibles et repérage des flux et contraintes du site.',
+    summary: 'Rassembler les informations utiles pour comprendre les usages, les déplacements et les contraintes réelles du site.',
     details: [
-      'Recueil du besoin auprès des équipes (HSE, logistique, maintenance, direction).',
-      'Prise en compte des plans existants, des types de circulations et des accès.',
-      'Identification des contraintes d’exploitation et de phasage éventuel.',
+      'Échanger avec les interlocuteurs désignés : exploitation, logistique, maintenance et HSE.',
+      'Examiner les plans, photos, accès, zones de stockage et principaux parcours disponibles.',
+      'Lister les contraintes d’accès, de coactivité et de phasage à intégrer au cadrage.',
     ],
   },
   {
     step: '02',
     title: 'Structurer la réponse',
-    summary: 'Définition des cheminements, du zonage et des repères visuels, avec une proposition structurée par zone.',
+    summary: 'Traduire les besoins retenus en principes d’organisation et en périmètre d’intervention compréhensible.',
     details: [
-      'Organisation logique des cheminements piétons, voies engins et zones de stockage.',
-      'Harmonisation des repères visuels et des messages de signalétique.',
-      'Élaboration d’une proposition claire et chiffrée par zone et nature d’intervention.',
+      'Représenter les parcours piétons et véhicules, les accès, intersections et zones fonctionnelles à examiner.',
+      'Définir les principes de marquage et les messages de signalétique en cohérence avec les règles communiquées par le site.',
+      'Présenter une proposition structurée par zone et nature d’intervention, avec les limites et validations nécessaires.',
     ],
   },
   {
     step: '03',
     title: 'Déployer avec précision',
-    summary: 'Préparation des zones et coordination des interventions selon le périmètre validé.',
+    summary: 'Préparer les interventions dans les conditions définies avec l’exploitant et les équipes concernées.',
     details: [
-      'Préparation et organisation de la zone d’intervention selon les modalités convenues.',
-      'Exécution soignée du marquage au sol et installation des panneaux.',
-      'Coordination avec l’exploitation pour limiter les perturbations sur l’activité.',
+      'Confirmer les zones accessibles, les prérequis du support et les modalités de balisage convenues.',
+      'Séquencer les opérations de marquage et de pose selon le périmètre contractualisé.',
+      'Coordonner les accès et les périodes d’intervention avec les responsables d’exploitation.',
     ],
   },
   {
     step: '04',
     title: 'Vérifier la lisibilité',
-    summary: 'Vérification des parcours et des implantations, puis revue finale avec vos équipes.',
+    summary: 'Examiner les zones réalisées au regard du plan et des critères convenus pour le projet.',
     details: [
-      'Vérification de la clarté des parcours et du repérage des zones.',
-      'Contrôle de la conformité de l’implantation par rapport au plan validé.',
-      'Échanges de réception et recommandations d’entretien adaptées à l’usage.',
+      'Revoir la lisibilité des parcours, l’identification des zones et le positionnement des panneaux.',
+      'Comparer les implantations réalisées au périmètre et aux documents validés.',
+      'Consigner les réserves éventuelles et les recommandations d’entretien prévues au projet.',
     ],
   },
 ];
