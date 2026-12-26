@@ -1833,9 +1833,10 @@ const ContactPage: React.FC<{
           {ROUTE_META['/contact/'].h1}
         </h1>
         <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#EEECE5]/82">
-          Décrivez le besoin de votre usine, entrepôt ou plateforme logistique. Indiquez la ville,
-          les zones concernées et le type d’intervention recherché : marquage au sol, signalétique
-          ou plan de circulation. Les premiers éléments suffisent pour engager l’échange.
+          Présentez simplement votre site et le besoin à étudier : organisation des circulations,
+          marquage au sol, signalétique ou démarche combinée. La ville et les zones concernées nous
+          aident à orienter le premier échange. Un plan ou des photos peuvent être ajoutés si vous
+          les avez, mais ne sont pas nécessaires pour prendre contact.
         </p>
       </div>
     </section>
@@ -2046,9 +2047,10 @@ const PrivacyPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> = (
           </h2>
           <p className="mt-2">
             Lorsque vous soumettez le formulaire de contact, les informations saisies (nom,
-            société, fonction, e-mail, téléphone, ville, service souhaité et message) sont
-            uniquement utilisées pour analyser et répondre à votre demande commerciale ou technique.
-            Aucune donnée personnelle n’est transmise aux outils de mesure d’audience.
+            société, fonction, e-mail, téléphone, ville, service souhaité et message) sont utilisées
+            pour examiner et traiter votre demande commerciale ou technique. Les événements de mesure
+            d’audience sont déclenchés uniquement après consentement et ne doivent pas contenir de
+            données personnelles ni le texte libre de votre demande.
           </p>
         </div>
 
@@ -2059,10 +2061,9 @@ const PrivacyPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> = (
           <p className="mt-2">
             Le site ne conserve pas de copie des formulaires dans une base de demandes. Lorsque
             l’envoi automatique est activé, les messages sont transmis au destinataire et au service
-            d’acheminement configurés par {COMPANY.brandName}. La conservation dans ces outils
-            dépend de leurs paramètres et de la politique appliquée par {COMPANY.brandName}.
-            <br />
-            Prestataire d’hébergement : {COMPANY.hostingProvider}.
+            d’acheminement configurés par {COMPANY.brandName}. Les durées de conservation appliquées
+            dans les boîtes de réception et les outils de messagerie doivent être définies et gérées
+            par {COMPANY.brandName}. Le site est hébergé par {COMPANY.hostingProvider}.
           </p>
         </div>
 
