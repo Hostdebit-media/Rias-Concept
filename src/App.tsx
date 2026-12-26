@@ -1,6 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
-  ArrowDown,
   ArrowLeft,
   ArrowRight,
   ArrowUp,
@@ -29,7 +28,6 @@ import { initGTMIfConfigured, trackEvent } from './lib/analytics';
 import { applySEO } from './lib/seo';
 import { Layout } from './components/Layout';
 import { OptimizedImage } from './components/OptimizedImage';
-import { Simulator, SimulatorSelection } from './components/Simulator';
 import { ContactForm, ContactPrefill } from './components/ContactForm';
 
 function resolveInitialRoute(): CanonicalRoute | null {
@@ -292,9 +290,8 @@ const HOME_SERVICES_META = [
 
 const HomePage: React.FC<{
   onNavigate: (route: CanonicalRoute) => void;
-  onApplySimulator: (selection: SimulatorSelection) => void;
   contactPrefill: ContactPrefill | null;
-}> = ({ onNavigate, onApplySimulator, contactPrefill }) => {
+}> = ({ onNavigate, contactPrefill }) => {
   const [showBackTop, setShowBackTop] = useState(false);
   const progressRef = useRef<HTMLDivElement>(null);
 
@@ -2131,24 +2128,6 @@ export default function App({ initialRoute }: { initialRoute?: CanonicalRoute | 
     [navigate]
   );
 
-  const handleApplySimulator = useCallback(
-    (selection: SimulatorSelection) => {
-      setContactPrefill({
-        service: selection.service,
-        message: selection.summary,
-      });
-      if (currentRoute === '/') {
-        const contactEl = document.getElementById('contact-accueil');
-        if (contactEl) {
-          contactEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          return;
-        }
-      }
-      navigate('/contact/');
-    },
-    [currentRoute, navigate]
-  );
-
   const renderPage = () => {
     const matchedGuide = currentRoute ? GUIDES.find((guide) => guide.route === currentRoute) : undefined;
     if (matchedGuide) {
@@ -2166,7 +2145,6 @@ export default function App({ initialRoute }: { initialRoute?: CanonicalRoute | 
         return (
           <HomePage
             onNavigate={navigate}
-            onApplySimulator={handleApplySimulator}
             contactPrefill={contactPrefill}
           />
         );
