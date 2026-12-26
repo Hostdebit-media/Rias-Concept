@@ -368,20 +368,18 @@ const HomePage: React.FC<{
                 id="home-hero-title"
                 className="mt-6 font-['Manrope'] text-[clamp(2.5rem,5.4vw,4.65rem)] font-bold leading-[1.03] tracking-[-0.04em] text-[#142737]"
               >
-                Marquage au sol,
+                Structurez les espaces
                 <br />
-                signalétique et plans
+                et les circulations
                 <br />
-                <span className="font-editorial-serif text-[#A64A1D]">de circulation industrielle</span>
-                <br />
-                <span className="text-[0.58em] font-semibold tracking-[-0.025em]">au Maroc</span>
+                <span className="font-editorial-serif text-[#A64A1D]">de votre site industriel.</span>
               </h1>
               <p className="mt-4 max-w-xl text-base leading-[1.65] text-[#58656E] sm:mt-6 sm:text-[17px]">
-                RIAS Concept accompagne les sites de production et les entrepôts dans
-                l’organisation des circulations piétons et engins, l’identification des zones
-                opérationnelles et la cohérence des repères au sol et de la signalétique.
-                De l’analyse du site à la mise en place des solutions retenues, selon le périmètre
-                convenu. Interventions à Casablanca-Settat et dans les régions voisines.
+                RIAS Concept accompagne les usines et les entrepôts dans l’analyse des déplacements,
+                l’organisation des zones opérationnelles et la définition de repères visuels cohérents.
+                Plans de circulation, marquage au sol et signalétique sont étudiés comme des leviers
+                complémentaires, selon les contraintes du site et le périmètre convenu. Intervention
+                prioritaire à Casablanca-Settat et dans les régions voisines.
               </p>
               <div className="home-hero-actions mt-6 flex flex-wrap items-center gap-3.5 sm:mt-8">
                 <a
@@ -392,7 +390,7 @@ const HomePage: React.FC<{
                   }}
                   className="home-hero-cta inline-flex min-h-[52px] items-center justify-center gap-3 whitespace-nowrap rounded-[3px] bg-[#A64A1D] px-6 text-xs font-bold tracking-[0.06em] text-[#FFFFFF] transition-colors duration-200 hover:bg-[#873B18]"
                 >
-                  Demander un devis
+                  Étudier mon site industriel
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </a>
                 <a
@@ -556,8 +554,7 @@ const HomePage: React.FC<{
             </div>
             <div className="lg:pb-1">
               <p className="max-w-md text-base leading-relaxed text-[#58656E]">
-                Marquage au sol, panneaux et plans de circulation : trois services pour repérer les zones,
-                guider les déplacements et rendre les consignes visibles.
+                Trois leviers complémentaires : le plan organise les déplacements, le marquage matérialise les parcours et la signalétique rend les informations et les zones identifiables.
               </p>
               <a
                 href="/expertises/"
@@ -1386,12 +1383,10 @@ const AboutPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> = ({ 
             </a>.
           </p>
           <p>
-            Des zones bien identifiées et des parcours clairement indiqués aident les équipes, visiteurs
-            et transporteurs à comprendre où circuler, où travailler et où accéder.
+            L’approche consiste à relier l’organisation des déplacements aux repères visibles sur le terrain : allées, traversées piétonnes, quais, zones de stockage et accès.
           </p>
           <p>
-            Chaque site a ses propres accès, flux et contraintes. Nous échangeons avec les responsables
-            concernés pour définir les repères et les interventions adaptés à son fonctionnement.
+            Chaque site présente des contraintes propres. Le besoin est cadré avec les interlocuteurs concernés afin de distinguer les éléments à étudier, les interventions retenues et les validations relevant de l’exploitant.
           </p>
         </div>
 
