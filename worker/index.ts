@@ -433,6 +433,20 @@ export default {
       });
     }
 
+    // Retire the obsolete English URL without redirecting it to the French canonical route.
+    // Both slash variants and any stale descendants return Gone; /ressources/ remains the only valid route.
+    if (url.pathname === '/resources' || url.pathname === '/resources/' || url.pathname.startsWith('/resources/')) {
+      return new Response('Cette URL a été définitivement retirée. Consultez /ressources/.', {
+        status: 410,
+        headers: {
+          'Content-Type': 'text/plain; charset=utf-8',
+          'Cache-Control': 'public, max-age=3600',
+          'X-Robots-Tag': 'noindex, nofollow',
+          ...SECURITY_HEADERS,
+        },
+      });
+    }
+
     if (url.pathname === '/api/contact/health' && request.method === 'GET') {
       const configured = isResendConfigured(env);
       return jsonResponse({ success: true, configured, provider: configured ? 'resend' : 'none' }, 200);
