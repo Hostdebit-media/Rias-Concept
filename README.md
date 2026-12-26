@@ -42,12 +42,13 @@ The build prerenders all canonical pages and the 404 page into `dist/`. Do not e
 
 The Worker is deployed as `rias` using `wrangler.jsonc`.
 
-Required runtime bindings:
-- `ASSETS`: Static Assets binding.
+Required Worker settings:
 - `RESEND_API_KEY`: Cloudflare Worker secret.
 - `TURNSTILE_SECRET_KEY`: Cloudflare Worker secret.
 - `CONTACT_FROM_EMAIL`: Cloudflare Worker secret, set to `contact@riasconcept.sarl`.
 - `CONTACT_TO_EMAIL`: server-side destination for submitted leads.
+
+Static assets are deployed from `dist/` and served by the Workers Static Assets layer. The Worker does not bind or fetch the asset bundle at runtime.
 
 Turnstile is validated server-side against the expected hostnames and the `contact_form` action. Cloudflare's zone rate-limit ruleset protects POST requests to `/api/contact`. Do not remove or weaken that ruleset as part of source cleanup.
 
