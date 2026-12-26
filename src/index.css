@@ -701,7 +701,9 @@
 }
 
 .home-hero h1 {
-  max-width: 23ch;
+  max-width: 24ch;
+  font-size: clamp(2.2rem, 3.4vw, 2.95rem);
+  line-height: 1.08;
   text-wrap: balance;
 }
 
