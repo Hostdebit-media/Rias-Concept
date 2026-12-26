@@ -33,7 +33,7 @@ try {
     RESEND_API_KEY: 're_test_mock_key',
     TURNSTILE_SECRET_KEY: 'turnstile_mock_secret',
     CONTACT_TO_EMAIL: 'contact@example.test',
-    CONTACT_FROM_EMAIL: 'RIAS Concept <no-reply@example.test>',
+    CONTACT_FROM_EMAIL: 'no-reply@example.test',
   };
 
   const payload = {
