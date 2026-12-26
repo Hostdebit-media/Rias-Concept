@@ -10,7 +10,7 @@ export interface WorkerEnv {
   TURNSTILE_SECRET_KEY?: string;
   CONTACT_TO_EMAIL?: string;
   CONTACT_FROM_EMAIL?: string;
-  ASSETS: { fetch(request: Request): Promise<Response> };
+  ASSETS?: { fetch(request: Request): Promise<Response> };
 }
 
 const MAX_BODY_BYTES = 32 * 1024;
@@ -451,6 +451,10 @@ export default {
         },
         404
       );
+    }
+
+    if (!env.ASSETS) {
+      return jsonResponse({ success: false, code: 'ASSETS_NOT_CONFIGURED', error: 'Service de fichiers statiques indisponible.' }, 503);
     }
 
     const assetResponse = await env.ASSETS.fetch(request);
