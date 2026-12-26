@@ -108,6 +108,12 @@ check(layout.includes('getAnalyticsConsent()'), 'Shared layout must respect save
 check(layout.includes('initGTMIfConfigured()'), 'Shared layout must initialize GTM for returning consented visitors.');
 check(layout.includes("trackEvent('page_view'"), 'Shared layout must track page views on initial load and route changes.');
 const worker = read('worker/index.ts');
+check(!routes.includes('/resources/') && routes.includes('/ressources/'), 'Only the French resources route may be canonical.');
+check(!read('public/sitemap.xml').includes('https://riasconcept.sarl/resources/'), 'Sitemap must not contain the obsolete English resources URL.');
+check(!read('public/_redirects').split(String.fromCharCode(10)).some((line) => line.trim().startsWith('/resources ' ) || line.trim().startsWith('/resources/ ')), 'Obsolete English resources URL must not be redirected by the static redirect map.');
+check(worker.includes("url.pathname === '/resources' || url.pathname === '/resources/' || url.pathname.startsWith('/resources/')"), 'Obsolete English resources URL and descendants must return Gone.');
+check(worker.includes("status: 410"), 'Obsolete English resources URL must return HTTP 410, not a redirect.');
+
 const localServer = read('server.ts');
 check(localServer.includes('handleContactRequest'), 'Local development must reuse the production contact handler.');
 check(!localServer.includes('api.resend.com'), 'Local server must not maintain a second Resend implementation.');
