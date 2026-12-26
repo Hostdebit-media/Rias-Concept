@@ -1445,8 +1445,7 @@ const ResourcesPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> =
           {ROUTE_META['/ressources/'].h1}
         </h1>
         <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#EEECE5]/82">
-          Notes pratiques et grilles de lecture pour préparer la structuration des circulations,
-          du marquage au sol et de la signalétique sur votre site.
+          Guides pratiques pour traiter des questions distinctes : organiser l’espace d’un entrepôt, analyser les interactions entre piétons et engins, structurer la signalétique ou préparer la comparaison de devis de marquage.
         </p>
       </div>
     </section>
