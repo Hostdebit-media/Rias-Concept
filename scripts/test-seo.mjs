@@ -52,7 +52,12 @@ check(layout.includes('setAnalyticsConsent(granted)'), 'Shared layout must persi
 check(layout.includes('getAnalyticsConsent()'), 'Shared layout must respect saved analytics consent.');
 check(layout.includes('initGTMIfConfigured()'), 'Shared layout must initialize GTM for returning consented visitors.');
 check(layout.includes("trackEvent('page_view'"), 'Shared layout must track page views on initial load and route changes.');
-check(!read('worker/seo-intelligence.ts').includes('GTM-PCM8F7NJ'), 'Admin SEO dashboard must not load the public GTM container.');
+const worker = read('worker/index.ts');
+const wrangler = read('wrangler.jsonc');
+check(!worker.includes('/admin'), 'Public Worker must not expose admin routes.');
+check(!worker.includes('/api/admin/seo'), 'Public Worker must not expose admin SEO APIs.');
+check(!worker.includes('SEO_DB') && !worker.includes('handleSeoRequest'), 'Public Worker must not depend on SEO Intelligence.');
+check(!wrangler.includes('d1_databases') && !wrangler.includes('"ai"') && !wrangler.includes('"crons"'), 'Wrangler must not configure admin-only D1, AI or cron bindings.');
 
 const llms = read('public/llms.txt');
 const llmsUrls = [...llms.matchAll(/https:\/\/riasconcept\.sarl(\/[^\s)]+)/gu)].map((match) => match[1]);
