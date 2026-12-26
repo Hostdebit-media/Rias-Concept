@@ -74,7 +74,7 @@ function sanitizeSingleLine(value: unknown, maxLen: number): string {
   return sanitizeText(value, maxLen).replace(/[\r\n]+/g, ' ');
 }
 
-function isResendConfigured(env: WorkerEnv): boolean {
+export function isResendConfigured(env: WorkerEnv): boolean {
   const resendKey = (env.RESEND_API_KEY || '').trim();
   const toEmail = (env.CONTACT_TO_EMAIL || '').trim();
   const fromEmail = (env.CONTACT_FROM_EMAIL || '').trim();
