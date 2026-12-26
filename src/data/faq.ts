@@ -61,6 +61,14 @@ export const FAQ_GROUPS: FAQGroup[] = [
 export const SERVICE_FAQS: Record<'marquage' | 'signaletique' | 'plans', FAQItem[]> = {
   marquage: [
     {
+      q: 'Quels éléments font varier le budget d’un marquage au sol industriel ?',
+      a: 'Le périmètre à traiter, les quantités, l’état et la préparation du support, le système de marquage retenu ainsi que les conditions d’accès et d’intervention influencent le chiffrage. Un montant fiable nécessite de cadrer ces éléments sur plan, photos ou visite selon le projet.',
+    },
+    {
+      q: 'Peut-on réaliser le marquage sans interrompre l’activité du site ?',
+      a: 'Le phasage dépend des zones concernées, des flux maintenus, des accès et des règles de sécurité du site. Les contraintes de coactivité et les périodes possibles doivent être précisées avant de définir le calendrier d’intervention.',
+    },
+    {
       q: 'Comment définir le bon type de marquage pour mon entrepôt ?',
       a: 'Le choix repose sur l’analyse du support existant, de l’intensité du trafic, de l’environnement (intérieur ou extérieur) et des éventuelles évolutions d’implantation prévues. Une visite ou un échange sur plan permet d’orienter la solution.',
     },
@@ -71,6 +79,14 @@ export const SERVICE_FAQS: Record<'marquage' | 'signaletique' | 'plans', FAQItem
   ],
   signaletique: [
     {
+      q: 'Comment déterminer le nombre et l’emplacement des panneaux nécessaires ?',
+      a: 'Le besoin se définit à partir des entrées, intersections, accès, changements de zone et points où un opérateur, visiteur ou transporteur doit prendre une décision. Un relevé du site et une nomenclature des zones permettent d’établir un périmètre cohérent.',
+    },
+    {
+      q: 'Pouvez-vous reprendre les noms de zones et codes déjà utilisés en interne ?',
+      a: 'Oui, les libellés et codes fournis par l’entreprise peuvent servir de base. Ils doivent être vérifiés avec les équipes concernées afin de conserver la même nomenclature sur les panneaux, les plans et les repères au sol.',
+    },
+    {
       q: 'Faut-il revoir la signalétique en même temps que le marquage au sol ?',
       a: 'Traiter les deux conjointement garantit la cohérence des repères (couleurs, fléchages, dénominations de zones) et évite les messages contradictoires.',
     },
@@ -80,6 +96,14 @@ export const SERVICE_FAQS: Record<'marquage' | 'signaletique' | 'plans', FAQItem
     },
   ],
   plans: [
+    {
+      q: 'Quels formats de plans pouvez-vous utiliser pour commencer l’étude ?',
+      a: 'Un plan PDF ou un fichier de dessin exploitable peut servir de base. À défaut, un croquis lisible accompagné de photos et d’informations sur les principaux flux permet de préparer un premier échange. La précision du livrable dépendra des données disponibles.',
+    },
+    {
+      q: 'Un plan de circulation remplace-t-il la validation HSE du site ?',
+      a: 'Non. Le plan est un support d’organisation et de coordination. Les règles applicables, les choix de circulation et leur validation restent à confirmer par les responsables compétents de l’exploitant, selon la configuration réelle du site.',
+    },
     {
       q: 'Quels éléments faut-il préparer pour initier une étude de circulation ?',
       a: 'Un plan existant du site (même simple), des photos des zones clés, une indication de la superficie et la liste des flux principaux (piétons, chariots, camions) suffisent pour un premier échange.',
