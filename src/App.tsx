@@ -408,19 +408,18 @@ const HomePage: React.FC<{
                   et flux mieux structurés au Maroc.
                 </span>
               </h1>
-              <p className="mt-6 max-w-xl text-base leading-[1.72] text-[#58656E] sm:text-[17px]">
-                RIAS Concept accompagne les entreprises dans l’organisation visuelle de leurs
-                espaces professionnels grâce au marquage industriel au sol, à la signalétique et à
-                la structuration des flux.
+              <p className="mt-4 max-w-xl text-base leading-[1.65] text-[#58656E] sm:mt-6 sm:text-[17px]">
+                Nous aidons les entreprises à organiser leurs espaces professionnels grâce au
+                marquage au sol, à la signalétique et à des plans de circulation plus lisibles.
               </p>
-              <div className="mt-8 flex flex-wrap items-center gap-3.5">
+              <div className="home-hero-actions mt-6 flex flex-wrap items-center gap-3.5 sm:mt-8">
                 <a
                   href="#contact-accueil"
                   onClick={(e) => {
                     trackEvent('cta_click', { cta_name: 'hero_project', placement: 'hero' });
                     scrollToSection('contact-accueil')(e);
                   }}
-                  className="inline-flex min-h-[52px] items-center justify-center gap-3 whitespace-nowrap rounded-[3px] bg-[#A64A1D] px-6 text-xs font-bold tracking-[0.06em] text-[#FFFFFF] transition-colors duration-200 hover:bg-[#873B18]"
+                  className="home-hero-cta inline-flex min-h-[52px] items-center justify-center gap-3 whitespace-nowrap rounded-[3px] bg-[#A64A1D] px-6 text-xs font-bold tracking-[0.06em] text-[#FFFFFF] transition-colors duration-200 hover:bg-[#873B18]"
                 >
                   Présenter mon projet
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -431,49 +430,14 @@ const HomePage: React.FC<{
                     trackEvent('cta_click', { cta_name: 'hero_services', placement: 'hero' });
                     scrollToSection('expertises')(e);
                   }}
-                  className="inline-flex min-h-[52px] items-center justify-center gap-2.5 whitespace-nowrap rounded-[3px] border border-[#142737]/28 bg-transparent px-6 text-xs font-bold tracking-[0.06em] text-[#142737] transition-colors duration-200 hover:border-[#142737] hover:bg-[#142737] hover:text-[#F7F6F1]"
+                  className="home-hero-cta inline-flex min-h-[52px] items-center justify-center gap-2.5 whitespace-nowrap rounded-[3px] border border-[#142737]/28 bg-transparent px-6 text-xs font-bold tracking-[0.06em] text-[#142737] transition-colors duration-200 hover:border-[#142737] hover:bg-[#142737] hover:text-[#F7F6F1]"
                 >
                   Découvrir nos expertises
                   <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                 </a>
               </div>
 
-              <div
-                role="list"
-                aria-label="La structure de l’offre"
-                className="mt-10 grid max-w-xl grid-cols-2 gap-x-4 gap-y-5 border-t border-[#142737]/15 pt-6 sm:grid-cols-3"
-              >
-                <div role="listitem" className="flex items-center gap-3">
-                  <strong className="font-editorial-serif tabular-nums text-[1.9rem] leading-none text-[#A64A1D]">
-                    03
-                  </strong>
-                  <span className="text-[11px] font-semibold leading-snug text-[#58656E]">
-                    expertises
-                    <br />
-                    complémentaires
-                  </span>
-                </div>
-                <div role="listitem" className="flex items-center gap-3">
-                  <strong className="font-editorial-serif tabular-nums text-[1.9rem] leading-none text-[#A64A1D]">
-                    04
-                  </strong>
-                  <span className="text-[11px] font-semibold leading-snug text-[#58656E]">
-                    étapes
-                    <br />
-                    de méthode
-                  </span>
-                </div>
-                <div role="listitem" className="col-span-2 flex items-center gap-3 sm:col-span-1">
-                  <strong className="font-editorial-serif tabular-nums text-[1.9rem] leading-none text-[#A64A1D]">
-                    01
-                  </strong>
-                  <span className="text-[11px] font-semibold leading-snug text-[#58656E]">
-                    approche
-                    <br />
-                    intégrée
-                  </span>
-                </div>
-              </div>
+
             </div>
 
             <figure className="editorial-hero-clip group relative isolate m-0 min-h-[400px] overflow-hidden bg-[#142737] sm:min-h-[500px] lg:min-h-[590px]">
@@ -513,6 +477,43 @@ const HomePage: React.FC<{
             </figure>
           </div>
 
+          <div className="home-hero-proof mx-auto mt-8 grid max-w-7xl grid-cols-2 gap-x-4 gap-y-4 border-t border-[#142737]/15 px-5 pt-5 sm:mt-10 sm:grid-cols-3 sm:px-8 sm:pt-6">            <div
+                role="list"
+                aria-label="La structure de l’offre"
+                className="mt-10 grid max-w-xl grid-cols-2 gap-x-4 gap-y-5 border-t border-[#142737]/15 pt-6 sm:grid-cols-3"
+              >
+              <div role="listitem" className="flex items-center gap-3">
+                  <strong className="font-editorial-serif tabular-nums text-[1.9rem] leading-none text-[#A64A1D]">
+                    03
+                  </strong>
+                  <span className="text-[11px] font-semibold leading-snug text-[#58656E]">
+                    expertises
+                    <br />
+                    complémentaires
+                  </span>
+            </div>
+              <div role="listitem" className="flex items-center gap-3">
+                  <strong className="font-editorial-serif tabular-nums text-[1.9rem] leading-none text-[#A64A1D]">
+                    04
+                  </strong>
+                  <span className="text-[11px] font-semibold leading-snug text-[#58656E]">
+                    étapes
+                    <br />
+                    de méthode
+                  </span>
+              </div>
+              <div role="listitem" className="col-span-2 flex items-center gap-3 sm:col-span-1">
+                  <strong className="font-editorial-serif tabular-nums text-[1.9rem] leading-none text-[#A64A1D]">
+                    01
+                  </strong>
+                  <span className="text-[11px] font-semibold leading-snug text-[#58656E]">
+                    approche
+                    <br />
+                    intégrée
+                  </span>
+              </div>
+              </div>
+          </div>
           <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-[#142737]/15 pt-5 text-xs font-medium tracking-[0.06em] text-[#58656E]">
             <span>{COMPANY.signature}</span>
             <a
