@@ -428,7 +428,7 @@ export const Layout: React.FC<LayoutProps> = ({ currentRoute, onNavigate, childr
             </div>
 
             <div className="lg:col-span-2">
-              <h2 className="text-xs font-semibold tracking-[0.12em] text-[#D98148] uppercase">
+              <p className="footer-title text-xs font-semibold tracking-[0.12em] text-[#D98148] uppercase">
                 Informations
               </p>
               <ul className="mt-4 space-y-2.5 text-sm">
@@ -552,8 +552,8 @@ export const Layout: React.FC<LayoutProps> = ({ currentRoute, onNavigate, childr
 
       {showConsentBanner && (
         <div
-          role="dialog"
-          aria-label="Gestion des cookies de mesure d’audience"
+          role="region"
+          aria-label="Préférences de mesure d’audience"
           className="fixed bottom-4 left-4 z-40 w-[min(22rem,calc(100vw-2rem))] rounded-xl border border-[#142737]/15 bg-[#142737] p-4 text-[#F7F6F1] shadow-2xl sm:bottom-5 sm:left-5"
         >
           <p className="text-sm leading-relaxed text-[#EEECE5]/90">
