@@ -432,34 +432,7 @@ const HomePage: React.FC<{
         </div>
       </section>
 
-      {/* 2. Navy Ticker Band */}
-      <div
-        role="region"
-        aria-label="Les composantes de l’approche RIAS"
-        className="border-b border-[#F7F6F1]/10 bg-[#142737] py-5 text-[#F7F6F1]"
-      >
-        <div className="mx-auto grid max-w-7xl grid-cols-2 gap-x-6 gap-y-3 px-5 sm:px-8 lg:grid-cols-4">
-          {[
-            'Marquage au sol industriel',
-            'Signalétique professionnelle',
-            'Plans de circulation',
-            'Organisation des espaces',
-          ].map((item) => (
-            <span
-              key={item}
-              className="flex items-center gap-3 text-xs font-semibold tracking-[0.06em] text-[#E7E5DE]"
-            >
-              <span
-                aria-hidden="true"
-                className="h-[6px] w-[6px] shrink-0 rotate-45 bg-[#D98148]"
-              />
-              {item}
-            </span>
-          ))}
-        </div>
-      </div>
-
-      {/* 4. Target industrial sectors */}
+      {/* 3. Target industrial sectors */}
       <section
         id="secteurs"
         aria-labelledby="sectors-title"
@@ -521,7 +494,34 @@ const HomePage: React.FC<{
         </div>
       </section>
 
-      {/* 5. Core services — Editorial Hairline Grid */}
+      {/* 2. Navy Ticker Band */}
+      <div
+        role="region"
+        aria-label="Les composantes de l’approche RIAS"
+        className="border-b border-[#F7F6F1]/10 bg-[#142737] py-5 text-[#F7F6F1]"
+      >
+        <div className="mx-auto grid max-w-7xl grid-cols-2 gap-x-6 gap-y-3 px-5 sm:px-8 lg:grid-cols-4">
+          {[
+            'Marquage au sol industriel',
+            'Signalétique professionnelle',
+            'Plans de circulation',
+            'Organisation des espaces',
+          ].map((item) => (
+            <span
+              key={item}
+              className="flex items-center gap-3 text-xs font-semibold tracking-[0.06em] text-[#E7E5DE]"
+            >
+              <span
+                aria-hidden="true"
+                className="h-[6px] w-[6px] shrink-0 rotate-45 bg-[#D98148]"
+              />
+              {item}
+            </span>
+          ))}
+        </div>
+      </div>
+
+      {/* 4. Core services — Editorial Hairline Grid */}
       <section
         id="expertises"
         aria-labelledby="services-title"
@@ -631,7 +631,7 @@ const HomePage: React.FC<{
         </div>
       </section>
 
-      {/* 6. Method Band — 4-Column Navy Timeline */}
+      {/* 5. Method Band — 4-Column Navy Timeline */}
       <section
         id="methode"
         aria-labelledby="method-title"
@@ -711,7 +711,7 @@ const HomePage: React.FC<{
         </div>
       </section>
 
-      {/* 8. Contact panel with optional orientation tool */}
+      {/* 6. Contact panel with optional orientation tool */}
       <section
         id="contact-accueil"
         aria-labelledby="contact-home-title"
@@ -794,7 +794,7 @@ const HomePage: React.FC<{
         </div>
       </section>
 
-      {/* 9. FAQ and practical resources */}
+      {/* 7. FAQ and practical resources */}
       <section
         id="questions"
         aria-labelledby="faq-title"
