@@ -30,6 +30,12 @@ check(titles.every((title) => title.length <= 60), 'An SEO title exceeds 60 char
 check(descriptions.length === routes.length, 'Every canonical route must have a meta description.');
 check(descriptions.every((description) => description.length <= 160), 'A meta description exceeds 160 characters.');
 check(new Set(h1s).size === h1s.length, 'Duplicate H1 values found in seo-meta.ts.');
+const homepageMeta = metaSource.slice(metaSource.indexOf("  '/': {"));
+const marquageMeta = metaSource.slice(metaSource.indexOf("  '/marquage-au-sol-industriel/': {"));
+check(homepageMeta.includes("primaryKeyword: 'organisation visuelle industrielle Maroc'"), 'Homepage must own the broad industrial visual-organisation keyword.');
+check(!homepageMeta.includes("primaryKeyword: 'marquage au sol industriel Maroc'"), 'Homepage must not target the marquage service page primary keyword.');
+check(marquageMeta.includes("primaryKeyword: 'marquage au sol industriel Maroc'"), 'Marquage service page must own the marquage au sol primary keyword.');
+
 check(sitemapUrls.length === new Set(sitemapUrls.map((url) => url.href)).size, 'Duplicate sitemap URLs found.');
 
 for (const url of sitemapUrls) {
@@ -160,6 +166,10 @@ check(responsiveCss.includes('font-size: 16px'), 'Mobile form controls must use 
 check(responsiveCss.includes('overflow-x: auto'), 'Wide content and tables must scroll within their own region.');
 check(responsiveCss.includes('env(safe-area-inset-bottom)'), 'Mobile layout must respect device safe areas.');
 check(responsiveCss.includes('min-width: 0'), 'Responsive grid and flex children must be allowed to shrink.');
+
+const appSource = read('src/App.tsx');
+check(appSource.includes('href={guide.relatedService.route}'), 'Guide articles must link contextually to their primary related service.');
+check(appSource.includes('guide.relatedService.label.toLowerCase()'), 'Contextual guide-to-service links must use descriptive service anchor text.');
 
 const llms = read('public/llms.txt');
 const llmsUrls = [...llms.matchAll(/https:\/\/riasconcept\.sarl(\/[^\s)]+)/gu)].map((match) => match[1]);
