@@ -74,8 +74,9 @@ export const Layout: React.FC<LayoutProps> = ({ currentRoute, onNavigate, childr
     const handleClickOutside = (e: MouseEvent) => {
       const target = e.target as Node;
       if (dropdownRef.current && !dropdownRef.current.contains(target)) setServicesOpen(false);
-      if (mobileMenuRef.current?.open && !mobileMenuRef.current.contains(target)) {
-        mobileMenuRef.current.open = false;
+      const inPanel = document.getElementById('mobile-navigation')?.contains(target);
+      if (mobileMenuRef.current?.open && !inPanel && !mobileMenuRef.current.contains(target)) {
+      mobileMenuRef.current.open = false;
       }
     };
     window.addEventListener('keydown', handleKeyDown);
@@ -271,7 +272,9 @@ export const Layout: React.FC<LayoutProps> = ({ currentRoute, onNavigate, childr
         </div>
 
         <div
-          id="mobile-navigation"
+          onClick={(e) => {
+            if ((e.target as HTMLElement).closest('a') && mobileMenuRef.current) mobileMenuRef.current.open = false;
+          }}
           className="border-t border-[#142737]/10 bg-[#F7F6F1] px-5 pt-4 pb-6 lg:hidden"
         >
             <nav aria-label="Navigation mobile" className="flex flex-col gap-1">
