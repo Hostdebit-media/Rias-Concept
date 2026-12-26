@@ -40,11 +40,14 @@ check(robots.includes('Disallow: /api/'), 'robots.txt must keep the API path out
 check(robots.includes('Sitemap: https://riasconcept.sarl/sitemap.xml'), 'robots.txt must reference the canonical sitemap.');
 
 const responseHeaders = read('public/_headers');
-const cspHeader = responseHeaders.match(/^\\s*Content-Security-Policy-Report-Only:\\s*(.+)$/mu)?.[1] || '';
+const cspLine = responseHeaders
+  .split('\\n')
+  .find((line) => line.includes('Content-Security-Policy-Report-Only:')) || '';
+const cspHeader = cspLine.slice(cspLine.indexOf(':') + 1).trim();
 const cspDirectives = new Map(
   cspHeader.split(';').map((part) => {
-    const [name, ...sources] = part.trim().split(/\\s+/u);
-    return [name, sources];
+    const tokens = part.trim().split(' ').filter(Boolean);
+    return [tokens.shift(), tokens];
   })
 );
 const cspAllows = (directive, source) => cspDirectives.get(directive)?.includes(source) === true;
@@ -66,7 +69,7 @@ for (const source of [
   check(cspAllows('connect-src', source), `CSP connect-src is missing ${source}.`);
 }
 check(cspAllows('img-src', 'https://www.google-analytics.com'), 'CSP img-src must allow Google Analytics collection pixels.');
-check(!/\\s\\*\\s/u.test(cspHeader), 'CSP must not use wildcard sources.');
+check(!cspHeader.includes('*'), 'CSP must not use wildcard sources.');
 
 const html = read('index.html');
 check(html.includes('<html lang="fr-MA">'), 'index.html must declare fr-MA.');
