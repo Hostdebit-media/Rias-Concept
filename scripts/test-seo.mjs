@@ -30,8 +30,8 @@ check(titles.every((title) => title.length <= 60), 'An SEO title exceeds 60 char
 check(descriptions.length === routes.length, 'Every canonical route must have a meta description.');
 check(descriptions.every((description) => description.length <= 160), 'A meta description exceeds 160 characters.');
 check(new Set(h1s).size === h1s.length, 'Duplicate H1 values found in seo-meta.ts.');
-const homepageMeta = metaSource.slice(metaSource.indexOf("  '/': {"));
-const marquageMeta = metaSource.slice(metaSource.indexOf("  '/marquage-au-sol-industriel/': {"));
+const homepageMeta = metaSource.match(/^\\s*'\\/':\\s*\\{([\\s\\S]*?)^\\s*\\},/mu)?.[1] || '';
+const marquageMeta = metaSource.match(/^\\s*'\\/marquage-au-sol-industriel\\/':\\s*\\{([\\s\\S]*?)^\\s*\\},/mu)?.[1] || '';
 check(homepageMeta.includes("primaryKeyword: 'organisation visuelle industrielle Maroc'"), 'Homepage must own the broad industrial visual-organisation keyword.');
 check(!homepageMeta.includes("primaryKeyword: 'marquage au sol industriel Maroc'"), 'Homepage must not target the marquage service page primary keyword.');
 check(marquageMeta.includes("primaryKeyword: 'marquage au sol industriel Maroc'"), 'Marquage service page must own the marquage au sol primary keyword.');
