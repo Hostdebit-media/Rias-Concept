@@ -550,14 +550,14 @@ const HomePage: React.FC<{
                 Trois expertises.
                 <br />
                 <span className="font-editorial-serif text-[#142737]">
-                  Un langage cohérent.
+                  Pour des sites mieux organisés.
                 </span>
               </h2>
             </div>
             <div className="lg:pb-1">
               <p className="max-w-md text-base leading-relaxed text-[#58656E]">
-                Marquage au sol industriel, signalétique d’entrepôt et plans de circulation : trois
-                leviers complémentaires pour organiser les espaces professionnels.
+                Marquage au sol, panneaux et plans de circulation : trois services pour repérer les zones,
+                guider les déplacements et rendre les consignes visibles.
               </p>
               <a
                 href="/expertises/"
@@ -651,7 +651,7 @@ const HomePage: React.FC<{
           <div className="mb-12 grid gap-6 lg:grid-cols-[1.2fr_0.65fr] lg:items-start lg:gap-12">
             <div>
               <p className="editorial-eyebrow text-xs font-semibold tracking-[0.12em] text-[#E8A477]">
-                Une méthode structurée
+                Notre méthode
               </p>
               <h2
                 id="method-title"
@@ -662,8 +662,8 @@ const HomePage: React.FC<{
               </h2>
             </div>
             <p className="max-w-md text-base leading-relaxed text-[#CBD4D9] lg:pt-8">
-              Une démarche progressive pour comprendre les usages, construire une réponse cohérente
-              et garder le sens pratique au centre de chaque étape.
+              Nous partons du fonctionnement réel du site pour définir les interventions, les préparer avec
+              vos équipes et vérifier le résultat sur place.
             </p>
           </div>
 
@@ -775,14 +775,14 @@ const HomePage: React.FC<{
                   id="contact-home-title"
                   className="mt-5 max-w-lg font-['Manrope'] text-[clamp(2.1rem,4vw,3.5rem)] font-semibold leading-[1.05] tracking-[-0.035em] text-[#F7F6F1]"
                 >
-                  Un site à structurer ?{' '}
+                  Un projet de marquage, de panneaux ou de circulation ?{' '}
                   <span className="font-editorial-serif text-[#F0B182]">
-                    Commençons par le comprendre.
+                    Parlons de votre site.
                   </span>
                 </h2>
                 <p className="mt-5 max-w-md text-base leading-relaxed text-[#CBD4D9]">
-                  Décrivez votre environnement et votre besoin. Le premier échange permet de poser
-                  le contexte et d’identifier les points à examiner sur site.
+                  Indiquez le type de site, la ville et votre besoin. Nous pourrons préciser les informations
+                  utiles pour étudier votre demande.
                 </p>
 
                 <div className="mt-8 space-y-3 border-t border-[#F7F6F1]/20 pt-6 text-sm text-[#EEECE5]">
@@ -1269,8 +1269,8 @@ const MethodologyPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }>
             {ROUTE_META['/methodologie/'].h1}
           </h1>
           <p className="mt-5 text-base leading-relaxed text-[#EEECE5]/82">
-            Avant toute application au sol ou pose de panneau, la compréhension des usages réels
-            garantit un résultat cohérent, lisible et adapté à vos contraintes de production.
+            Avant de définir le marquage ou les panneaux, nous examinons les déplacements, les zones
+            de travail et les contraintes d’exploitation du site.
           </p>
         </div>
         <div className="lg:col-span-6">
@@ -1319,8 +1319,8 @@ const MethodologyPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }>
           </article>
         ))}
         <p className="text-xs leading-relaxed text-[#142737]/72">
-          Les livrables exacts (plans, schémas, prescriptions techniques et calendrier) sont
-          convenus conjointement dans la proposition commerciale selon le périmètre retenu.
+          La proposition commerciale précise les documents remis, leur niveau de détail et le calendrier,
+          en fonction du besoin et des informations disponibles.
         </p>
       </div>
     </section>
@@ -1346,8 +1346,8 @@ const AboutPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> = ({ 
           {ROUTE_META['/a-propos/'].h1}
         </h1>
         <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#EEECE5]/82">
-          Une entreprise marocaine indépendante dédiée à la clarté des circulations et à
-          l’organisation visuelle des environnements industriels et logistiques.
+          RIAS Concept accompagne les usines et les entrepôts dans le marquage au sol, la signalétique
+          et la préparation des plans de circulation.
         </p>
       </div>
     </section>
@@ -1356,7 +1356,7 @@ const AboutPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> = ({ 
       <div className="mx-auto grid max-w-7xl gap-12 px-5 sm:px-8 lg:grid-cols-12">
         <div className="space-y-6 text-base leading-relaxed text-[#142737]/85 lg:col-span-7">
           <h2 className="font-['Manrope'] text-2xl font-bold text-[#142737] sm:text-3xl">
-            Notre vocation : rendre l’organisation industrielle visible
+            Des repères clairs pour les sites industriels et logistiques
           </h2>
           <p>
             {COMPANY.descriptionFr} Basée à Casablanca, {COMPANY.brandName} intervient autour de
@@ -1386,14 +1386,12 @@ const AboutPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> = ({ 
             </a>.
           </p>
           <p>
-            Notre conviction est simple : un espace bien identifié facilite le travail quotidien,
-            réduit les ambiguïtés de circulation et appuie concrètement la compréhension des
-            consignes HSE et logistiques par l’ensemble des équipes et intervenants.
+            Des zones bien identifiées et des parcours clairement indiqués aident les équipes, visiteurs
+            et transporteurs à comprendre où circuler, où travailler et où accéder.
           </p>
           <p>
-            Plutôt que d’appliquer des solutions standardisées, nous privilégions un échange de
-            cadrage avec les responsables de site, de maintenance, de logistique ou QHSE afin
-            d’adapter le repérage visuel aux contraintes réelles de chaque bâtiment.
+            Chaque site a ses propres accès, flux et contraintes. Nous échangeons avec les responsables
+            concernés pour définir les repères et les interventions adaptés à son fonctionnement.
           </p>
         </div>
 
