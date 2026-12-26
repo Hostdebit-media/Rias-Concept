@@ -1302,12 +1302,6 @@ header.sticky {
 
 
 /* Homepage refinement: ensure contact, FAQ and compact orientation remain visible. */
-#contact-accueil .lg\\:sticky,
-#questions .lg\\:sticky {
-  position: static;
-  top: auto;
-}
-
 #contact-accueil details > summary {
   list-style: none;
 }
