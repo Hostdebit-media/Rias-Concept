@@ -112,6 +112,20 @@ const company = read('src/data/company.ts');
 check(company.includes("email: 'contact@riasconcept.sarl'"), 'Public company contact email must use the official domain address.');
 check(!wrangler.includes('d1_databases') && !wrangler.includes('"ai"') && !wrangler.includes('"crons"'), 'Wrangler must not configure admin-only D1, AI or cron bindings.');
 
+
+
+// Responsive regression guards: verify mobile viewport, shrink-safe layout,
+// usable navigation and mobile form/table safeguards remain in the source.
+const responsiveCss = read('src/index.css');
+const viewportMeta = html.match(/<meta\s+name=["']viewport["'][^>]*>/iu)?.[0] || '';
+check(viewportMeta.includes('width=device-width'), 'Viewport must use the device width.');
+check(responsiveCss.includes('@media (max-width: 639px)'), 'Mobile breakpoint styles are required.');
+check(responsiveCss.includes('max-height: calc(100dvh - 4.25rem)'), 'Mobile navigation must fit the dynamic viewport.');
+check(responsiveCss.includes('font-size: 16px'), 'Mobile form controls must use 16px text to avoid iOS zoom.');
+check(responsiveCss.includes('overflow-x: auto'), 'Wide content and tables must scroll within their own region.');
+check(responsiveCss.includes('env(safe-area-inset-bottom)'), 'Mobile layout must respect device safe areas.');
+check(responsiveCss.includes('min-width: 0'), 'Responsive grid and flex children must be allowed to shrink.');
+
 const llms = read('public/llms.txt');
 const llmsUrls = [...llms.matchAll(/https:\/\/riasconcept\.sarl(\/[^\s)]+)/gu)].map((match) => match[1]);
 for (const route of llmsUrls) check(knownRoutes.has(route), `llms.txt links to an unknown route: ${route}`);
