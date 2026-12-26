@@ -117,7 +117,7 @@ check(!wrangler.includes('d1_databases') && !wrangler.includes('"ai"') && !wrang
 // Responsive regression guards: verify mobile viewport, shrink-safe layout,
 // usable navigation and mobile form/table safeguards remain in the source.
 const responsiveCss = read('src/index.css');
-const viewportMeta = html.match(/<meta\\s+name=["']viewport["'][^>]*>/iu)?.[0] || '';
+const viewportMeta = html.match(/<meta\s+name=["']viewport["'][^>]*>/iu)?.[0] || '';
 check(viewportMeta.includes('width=device-width'), 'Viewport must use the device width.');
 check(responsiveCss.includes('@media (max-width: 639px)'), 'Mobile breakpoint styles are required.');
 check(responsiveCss.includes('max-height: calc(100dvh - 4.25rem)'), 'Mobile navigation must fit the dynamic viewport.');
