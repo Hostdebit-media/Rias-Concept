@@ -368,18 +368,15 @@ const HomePage: React.FC<{
                 id="home-hero-title"
                 className="mt-6 font-['Manrope'] text-[clamp(2.5rem,5.4vw,4.65rem)] font-bold leading-[1.03] tracking-[-0.04em] text-[#142737]"
               >
-                Structurez les espaces
-                <br />
-                et les circulations
-                <br />
-                <span className="font-editorial-serif text-[#A64A1D]">de votre site industriel.</span>
+                Des espaces industriels lisibles.
+                <span className="block font-editorial-serif font-normal text-[#A64A1D]"> Des circulations mieux organisées.</span>
               </h1>
               <p className="mt-4 max-w-xl text-base leading-[1.65] text-[#58656E] sm:mt-6 sm:text-[17px]">
-                RIAS Concept accompagne les usines et les entrepôts dans l’analyse des déplacements,
-                l’organisation des zones opérationnelles et la définition de repères visuels cohérents.
-                Plans de circulation, marquage au sol et signalétique sont étudiés comme des leviers
-                complémentaires, selon les contraintes du site et le périmètre convenu. Intervention
-                prioritaire à Casablanca-Settat et dans les régions voisines.
+                Nous aidons les responsables de sites industriels et logistiques à organiser les déplacements,
+                clarifier les zones opérationnelles et définir des repères visuels cohérents. Plans de
+                circulation, marquage au sol et signalétique sont pensés ensemble, selon les usages et
+                les contraintes de votre site. Basés à Casablanca, nous intervenons prioritairement
+                dans la région Casablanca-Settat.
               </p>
               <div className="home-hero-actions mt-6 flex flex-wrap items-center gap-3.5 sm:mt-8">
                 <a
@@ -412,26 +409,19 @@ const HomePage: React.FC<{
             </div>
 
             <figure className="m-0 min-w-0">
-              <div className="editorial-hero-clip group relative isolate min-h-[400px] overflow-hidden bg-[#142737] sm:min-h-[500px] lg:min-h-[590px]">
-                <EditorialImg asset={IMAGES.hero} priority className="absolute inset-0 h-full w-full scale-[1.015] object-cover object-center contrast-[1.04] saturate-[0.8] transition-transform duration-700 ease-out group-hover:scale-[1.05]" />
-                <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0A1721]/45 via-[#0A1721]/10 to-[#0A1721]/5" />
-                <span aria-hidden="true" className="absolute right-6 top-6 bg-[#A64A1D] px-3.5 py-2.5 text-[10px] font-bold tracking-[0.14em] text-[#FFFFFF] sm:right-8 sm:top-8">RIAS / CONCEPT</span>
+              <div className="group relative isolate aspect-[4/3] overflow-hidden bg-[#142737]">
+                <EditorialImg asset={IMAGES.hero} priority className="absolute inset-0 h-full w-full object-cover object-[center_70%] contrast-[1.04] saturate-[0.8] transition-transform duration-700 ease-out group-hover:scale-[1.025]" />
               </div>
               <figcaption className="mt-3 text-sm leading-relaxed text-[#46545E]">Visuel d’illustration · entrepôt et logistique</figcaption>
             </figure>
           </div>
 
-          <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-[#142737]/15 pt-5 text-xs font-medium tracking-[0.06em] text-[#58656E]">
-            <span>{COMPANY.signature}</span>
-            <a
-              href="#expertises"
-              onClick={scrollToSection('expertises')}
-              className="inline-flex items-center gap-2 transition-colors hover:text-[#142737]"
-            >
-              Explorer la page
-              <ArrowDown className="h-3.5 w-3.5 text-[#A64A1D]" aria-hidden="true" />
-            </a>
-          </div>
+          <dl className="mt-8 grid grid-cols-2 gap-px overflow-hidden border border-[#142737]/12 bg-[#142737]/12 sm:grid-cols-4">
+            <div className="bg-[#FFFEFA] px-4 py-4 sm:px-5"><dt className="text-xs text-[#58656E]">Structure</dt><dd className="mt-1 font-['Manrope'] text-sm font-bold text-[#142737]">{COMPANY.legalForm}</dd></div>
+            <div className="bg-[#FFFEFA] px-4 py-4 sm:px-5"><dt className="text-xs text-[#58656E]">Création</dt><dd className="mt-1 font-['Manrope'] text-sm font-bold text-[#142737]">{COMPANY.foundedYear}</dd></div>
+            <div className="bg-[#FFFEFA] px-4 py-4 sm:px-5"><dt className="text-xs text-[#58656E]">Implantation</dt><dd className="mt-1 font-['Manrope'] text-sm font-bold text-[#142737]">{COMPANY.addressLocality}</dd></div>
+            <div className="bg-[#FFFEFA] px-4 py-4 sm:px-5"><dt className="text-xs text-[#58656E]">Zone prioritaire</dt><dd className="mt-1 font-['Manrope'] text-sm font-bold text-[#142737]">Casablanca-Settat</dd></div>
+          </dl>
         </div>
       </section>
 
@@ -782,55 +772,13 @@ const HomePage: React.FC<{
                   utiles pour étudier votre demande.
                 </p>
 
-                <div className="mt-8 space-y-3 border-t border-[#F7F6F1]/20 pt-6 text-sm text-[#EEECE5]">
-                  <a
-                    href={COMPANY.phoneHref}
-                    onClick={() => trackEvent('phone_click', { placement: 'home_contact_panel' })}
-                    className="flex items-center gap-3 transition-colors hover:text-[#F0B182]"
-                  >
-                    <Phone className="h-4 w-4 shrink-0 text-[#D98148]" aria-hidden="true" />
-                    <span className="tabular-nums">{COMPANY.phoneDisplay}</span>
-                  </a>
-                  <a
-                    href={`mailto:${COMPANY.email}`}
-                    onClick={() => trackEvent('email_click', { placement: 'home_contact_panel' })}
-                    className="flex items-center gap-3 transition-colors hover:text-[#F0B182]"
-                  >
-                    <Mail className="h-4 w-4 shrink-0 text-[#D98148]" aria-hidden="true" />
-                    <span className="break-all">{COMPANY.email}</span>
-                  </a>
-                  <a
-                    href={COMPANY.whatsappHref}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={() => trackEvent('whatsapp_click', { placement: 'home_contact_panel' })}
-                    className="flex items-center gap-3 transition-colors hover:text-[#F0B182]"
-                  >
-                    <MessageCircle className="h-4 w-4 shrink-0 text-[#D98148]" aria-hidden="true" />
-                    <span>Échanger via WhatsApp</span>
-                  </a>
-                </div>
-
                 <div className="mt-8 border-t border-[#F7F6F1]/20 pt-6">
-                  <h3 className="text-base font-semibold text-[#F7F6F1]">Prochaines étapes</h3>
-                  <ol className="mt-4 space-y-3 text-sm leading-relaxed text-[#E4E9EC]">
-                    <li><span className="mr-2 font-semibold text-[#F0B182]">01</span>Décrivez votre site et votre besoin.</li>
-                    <li><span className="mr-2 font-semibold text-[#F0B182]">02</span>Précisez les zones et les contraintes à examiner.</li>
-                    <li><span className="mr-2 font-semibold text-[#F0B182]">03</span>Échangeons sur le périmètre de votre demande.</li>
-                  </ol>
+                  <h3 className="text-base font-semibold text-[#F7F6F1]">Pour préparer l’échange</h3>
+                  <p className="mt-3 max-w-md text-sm leading-relaxed text-[#E4E9EC]">Indiquez simplement la ville, le type de site et les zones concernées. Un plan ou des photos peuvent compléter votre demande, sans être nécessaires pour ce premier contact.</p>
                 </div>
               </div>
 
               <div className="min-w-0">
-                <details id="simulateur" className="mb-5 rounded-lg border border-[#142737]/15 bg-[#F7F6F1]">
-                  <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-sm font-semibold text-[#142737] marker:hidden">
-                    <span>Préparer mon besoin (facultatif)</span>
-                    <ChevronDown className="h-4 w-4 shrink-0 text-[#A64A1D]" aria-hidden="true" />
-                  </summary>
-                  <div className="border-t border-[#142737]/10 p-3 sm:p-4">
-                    <Simulator onApplyToContact={onApplySimulator} />
-                  </div>
-                </details>
                 <ContactForm prefill={contactPrefill} />
               </div>
             </div>
