@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
@@ -293,16 +293,10 @@ const HomePage: React.FC<{
   contactPrefill: ContactPrefill | null;
 }> = ({ onNavigate, contactPrefill }) => {
   const [showBackTop, setShowBackTop] = useState(false);
-  const progressRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     let ticking = false;
     const updateScroll = () => {
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      const ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
-      if (progressRef.current) {
-        progressRef.current.style.transform = `scaleX(${ratio})`;
-      }
       setShowBackTop(window.scrollY > 600);
       ticking = false;
     };
@@ -338,13 +332,6 @@ const HomePage: React.FC<{
 
   return (
     <>
-      {/* Fixed hairline scroll progress */}
-      <div
-        ref={progressRef}
-        aria-hidden="true"
-        className="rias-progress pointer-events-none fixed inset-x-0 top-0 z-50 h-[3px] bg-[#A64A1D]"
-      />
-
       {/* 1. Editorial Hero */}
       <section
         id="accueil"
