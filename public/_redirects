@@ -1,5 +1,5 @@
 # Redirections permanentes 301 depuis les anciennes URLs Astro et blog
-# Les 6 routes exactes (/, /a-propos/, /contact/, /mentions-legales/, /methodologie/, /secteurs/) ne sont pas redirigees.
+# Les URLs canoniques avec barre finale restent inchangées ; seules les anciennes URL et variantes sans barre sont redirigées.
 
 # Services
 /services/ /expertises/ 301
@@ -54,3 +54,21 @@
 /politique-confidentialite /confidentialite/ 301
 /sitemap-index.xml /sitemap.xml 301
 /sitemap-0.xml /sitemap.xml 301
+
+# Canonical trailing-slash URLs
+/expertises /expertises/ 301
+/marquage-au-sol-industriel /marquage-au-sol-industriel/ 301
+/signaletique-industrielle /signaletique-industrielle/ 301
+/plans-circulation-industrielle /plans-circulation-industrielle/ 301
+/secteurs /secteurs/ 301
+/methodologie /methodologie/ 301
+/a-propos /a-propos/ 301
+/ressources /ressources/ 301
+/ressources/organiser-allees-entrepot /ressources/organiser-allees-entrepot/ 301
+/ressources/signaletique-site-industriel /ressources/signaletique-site-industriel/ 301
+/ressources/separer-flux-pietons-engins /ressources/separer-flux-pietons-engins/ 301
+/ressources/prix-marquage-au-sol-industriel-maroc /ressources/prix-marquage-au-sol-industriel-maroc/ 301
+/faq /faq/ 301
+/contact /contact/ 301
+/mentions-legales /mentions-legales/ 301
+/confidentialite /confidentialite/ 301

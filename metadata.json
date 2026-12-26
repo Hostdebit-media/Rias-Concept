@@ -1,6 +1,5 @@
 {
   "name": "RIAS Concept — Organisation Industrielle & Marquage au Sol",
   "description": "Organisation visuelle des environnements industriels et professionnels au Maroc : marquage au sol, signalétique et plans de circulation.",
-  "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+  "requestFramePermissions": []
 }

@@ -8,11 +8,16 @@
   },
   "assets": {
     "directory": "./dist",
-    "binding": "ASSETS",
-    "not_found_handling": "single-page-application",
+    "not_found_handling": "404-page",
     "html_handling": "auto-trailing-slash",
     "run_worker_first": [
-      "/*"
+      "/api",
+      "/api/*"
     ]
+  },
+  "previews": {
+    "vars": {
+      "CONTACT_TO_EMAIL": "preview-disabled@invalid.example"
+    }
   }
 }
