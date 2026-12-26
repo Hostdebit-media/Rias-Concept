@@ -60,6 +60,7 @@ check(!worker.includes('SEO_DB') && !worker.includes('handleSeoRequest'), 'Publi
 check(worker.includes('https://challenges.cloudflare.com/turnstile/v0/siteverify'), 'Contact Worker must verify Turnstile tokens server-side.');
 check(worker.includes('TURNSTILE_SECRET_KEY') && worker.includes('BOT_VERIFICATION_FAILED'), 'Contact Worker must fail closed when Turnstile verification is missing or invalid.');
 check(read('src/components/ContactForm.tsx').includes('turnstileToken'), 'Contact form must submit the Cloudflare Turnstile token.');
+check(wrangler.includes('riasconceptmaroc@gmail.com'), 'Contact Worker must route leads to the requested Gmail inbox.');
 check(!wrangler.includes('d1_databases') && !wrangler.includes('"ai"') && !wrangler.includes('"crons"'), 'Wrangler must not configure admin-only D1, AI or cron bindings.');
 
 const llms = read('public/llms.txt');
