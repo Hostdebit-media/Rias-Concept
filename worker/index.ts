@@ -4,11 +4,8 @@
  * Secrets are stored in Cloudflare Worker settings, never in source control.
  */
 
-import { ROUTE_ALIASES } from '../src/data/routes';
-import { ROUTE_META } from '../src/data/seo-meta';
 
 export interface WorkerEnv {
-  ASSETS: { fetch(request: Request): Promise<Response> };
   RESEND_API_KEY?: string;
   TURNSTILE_SECRET_KEY?: string;
   CONTACT_TO_EMAIL?: string;
@@ -16,19 +13,6 @@ export interface WorkerEnv {
 }
 
 const MAX_BODY_BYTES = 32 * 1024;
-const KNOWN_PAGE_PATHS = new Set(Object.keys(ROUTE_META));
-
-const STATIC_REDIRECTS: Record<string, string> = {
-  '/sitemap-index.xml': '/sitemap.xml',
-  '/sitemap-0.xml': '/sitemap.xml',
-};
-
-function getLegacyRedirect(pathname: string): string | null {
-  const lower = pathname.toLowerCase();
-  const withTrailing = lower === '/' ? '/' : lower.endsWith('/') ? lower : `${lower}/`;
-  return ROUTE_ALIASES[lower] || ROUTE_ALIASES[withTrailing] || STATIC_REDIRECTS[lower] || STATIC_REDIRECTS[withTrailing] || null;
-}
-
 const ALLOWED_SERVICES = new Set(['marquage', 'signaletique', 'plans', 'global', 'autre']);
 const EMAIL_REGEX = /^[^\s@]{1,64}@[^\s@]{1,190}\.[^\s@]{2,}$/;
 
@@ -398,12 +382,6 @@ export default {
   async fetch(request: Request, env: WorkerEnv): Promise<Response> {
     const url = new URL(request.url);
 
-    // Enforce HTTPS redirect at Worker level (backup to Cloudflare Always Use HTTPS)
-    if (url.protocol === 'http:') {
-      url.protocol = 'https:';
-      return Response.redirect(url.toString(), 301);
-    }
-
     if (url.pathname === '/api/contact/health' && request.method === 'GET') {
       const configured = isResendConfigured(env);
       return jsonResponse({ success: true, configured, provider: configured ? 'resend' : 'none' }, 200);
@@ -413,51 +391,13 @@ export default {
       return handleContactRequest(request, env);
     }
 
-    if (url.pathname.startsWith('/api/')) {
-      return jsonResponse(
-        {
-          success: false,
-          code: 'NOT_FOUND',
-          error: 'Endpoint introuvable.',
-        },
-        404
-      );
-    }
-
-    const legacyRedirect = getLegacyRedirect(url.pathname);
-    if (legacyRedirect) {
-      const redirectUrl = new URL(legacyRedirect, url.origin);
-      redirectUrl.search = url.search;
-      return Response.redirect(redirectUrl.toString(), 301);
-    }
-
-    const lowerPath = url.pathname.toLowerCase();
-    const canonicalPagePath = lowerPath === '/' ? '/' : lowerPath.endsWith('/') ? lowerPath : `${lowerPath}/`;
-    if (KNOWN_PAGE_PATHS.has(canonicalPagePath) && url.pathname !== canonicalPagePath) {
-      const redirectUrl = new URL(url);
-      redirectUrl.pathname = canonicalPagePath;
-      return Response.redirect(redirectUrl.toString(), 301);
-    }
-
-    const assetResponse = await env.ASSETS.fetch(request);
-    const isHtmlFallback =
-      !KNOWN_PAGE_PATHS.has(url.pathname.toLowerCase()) &&
-      assetResponse.status === 200 &&
-      (assetResponse.headers.get('Content-Type') || '').toLowerCase().includes('text/html');
-
-    if (isHtmlFallback) {
-      const notFoundAsset = await env.ASSETS.fetch(
-        new Request(new URL('/404.html', url.origin), { method: 'GET' })
-      );
-      const notFoundResponse = notFoundAsset.status === 200 ? notFoundAsset : assetResponse;
-      const headers = new Headers(notFoundResponse.headers);
-      headers.set('Cache-Control', 'no-store');
-      headers.set('X-Robots-Tag', 'noindex, nofollow');
-      return new Response(notFoundResponse.body, { status: 404, statusText: 'Not Found', headers });
-    }
-
-    return assetResponse;
+    return jsonResponse(
+      {
+        success: false,
+        code: 'NOT_FOUND',
+        error: 'Endpoint introuvable.',
+      },
+      404
+    );
   },
-
-
 };
