@@ -778,7 +778,7 @@ const HomePage: React.FC<{
               </div>
 
               <div className="min-w-0">
-                <details className="mb-5 rounded-lg border border-[#142737]/15 bg-[#F7F6F1]">
+                <details id="simulateur" className="mb-5 rounded-lg border border-[#142737]/15 bg-[#F7F6F1]">
                   <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-sm font-semibold text-[#142737] marker:hidden">
                     <span>Préparer mon besoin (facultatif)</span>
                     <ChevronDown className="h-4 w-4 shrink-0 text-[#A64A1D]" aria-hidden="true" />
