@@ -45,9 +45,10 @@ const BrandMark: React.FC<{ inverted?: boolean }> = ({ inverted = false }) => (
 
 export const Layout: React.FC<LayoutProps> = ({ currentRoute, onNavigate, children }) => {
   const [servicesOpen, setServicesOpen] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [showConsentBanner, setShowConsentBanner] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
-  const mobileMenuRef = useRef<HTMLDetailsElement>(null);
+  const mobileMenuRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (!isGTMConfigured()) return;
@@ -65,19 +66,17 @@ export const Layout: React.FC<LayoutProps> = ({ currentRoute, onNavigate, childr
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         const mobileMenu = mobileMenuRef.current;
-        const wasMobileOpen = Boolean(mobileMenu?.open);
-        if (mobileMenu) mobileMenu.open = false;
+        const wasMobileOpen = mobileMenuOpen;
+        setMobileMenuOpen(false);
         setServicesOpen(false);
-        if (wasMobileOpen) mobileMenu?.querySelector('summary')?.focus();
+        if (wasMobileOpen) mobileMenu?.querySelector('button')?.focus();
       }
     };
     const handleClickOutside = (e: MouseEvent) => {
       const target = e.target as Node;
       if (dropdownRef.current && !dropdownRef.current.contains(target)) setServicesOpen(false);
       const inPanel = document.getElementById('mobile-navigation')?.contains(target);
-      if (mobileMenuRef.current?.open && !inPanel && !mobileMenuRef.current.contains(target)) {
-      mobileMenuRef.current.open = false;
-      }
+      if (mobileMenuOpen && !inPanel && !mobileMenuRef.current?.contains(target)) setMobileMenuOpen(false);
     };
     window.addEventListener('keydown', handleKeyDown);
     document.addEventListener('mousedown', handleClickOutside);
@@ -85,10 +84,10 @@ export const Layout: React.FC<LayoutProps> = ({ currentRoute, onNavigate, childr
       window.removeEventListener('keydown', handleKeyDown);
       document.removeEventListener('mousedown', handleClickOutside);
     };
-  }, []);
+  }, [mobileMenuOpen]);
 
   useEffect(() => {
-    if (mobileMenuRef.current) mobileMenuRef.current.open = false;
+    setMobileMenuOpen(false);
     setServicesOpen(false);
 
     // Reinitialize GTM for returning visitors who previously granted consent.
@@ -258,31 +257,26 @@ export const Layout: React.FC<LayoutProps> = ({ currentRoute, onNavigate, childr
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </a>
 
-            <details
-              ref={mobileMenuRef}
-              className="mobile-menu group relative lg:hidden"
-              onClick={(e) => {
-                if ((e.target as HTMLElement).closest('a') && mobileMenuRef.current) {
-                  mobileMenuRef.current.open = false;
-                }
-              }}
-            >
-              <summary
-                aria-label="Navigation mobile"
-                className="mobile-menu-trigger inline-flex h-11 w-11 cursor-pointer list-none items-center justify-center rounded-lg border border-[#142737]/15 text-[#142737] transition-colors hover:bg-[#EEECE5] [&::-webkit-details-marker]:hidden"
+            <div ref={mobileMenuRef} className="mobile-menu group relative lg:hidden">
+              <button
+                type="button"
+                aria-expanded={mobileMenuOpen}
+                aria-controls="mobile-navigation"
+                aria-label={mobileMenuOpen ? "Fermer le menu de navigation" : "Ouvrir le menu de navigation"}
+                onClick={() => setMobileMenuOpen((open) => !open)}
+                className="mobile-menu-trigger inline-flex h-11 w-11 items-center justify-center rounded-md border border-[#142737]/15 text-[#142737] transition-colors hover:bg-[#EEECE5]"
               >
-                <Menu className="mobile-menu-open-icon h-5 w-5" aria-hidden="true" />
-                <X className="mobile-menu-close-icon h-5 w-5" aria-hidden="true" />
-                <span className="sr-only">Ouvrir ou fermer le menu de navigation</span>
-              </summary>
-            </details>
+                {mobileMenuOpen ? <X className="h-5 w-5" aria-hidden="true" /> : <Menu className="h-5 w-5" aria-hidden="true" />}
+              </button>
+            </div>
           </div>
         </div>
 
         <div
           id="mobile-navigation"
+          hidden={!mobileMenuOpen}
           onClick={(e) => {
-            if ((e.target as HTMLElement).closest('a') && mobileMenuRef.current) mobileMenuRef.current.open = false;
+            if ((e.target as HTMLElement).closest('a')) setMobileMenuOpen(false);
           }}
                 
           className="border-t border-[#142737]/10 bg-[#F7F6F1] px-5 pt-4 pb-6 lg:hidden"
@@ -436,7 +430,7 @@ export const Layout: React.FC<LayoutProps> = ({ currentRoute, onNavigate, childr
             <div className="lg:col-span-2">
               <h2 className="text-xs font-semibold tracking-[0.12em] text-[#D98148] uppercase">
                 Informations
-              </h2>
+              </p>
               <ul className="mt-4 space-y-2.5 text-sm">
                 <li>
                   <a
