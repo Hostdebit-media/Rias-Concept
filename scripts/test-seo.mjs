@@ -207,7 +207,10 @@ check(homepageHero.includes('plans de circulation, marquage au sol industriel et
 check(homepageMeta.includes("title: 'Organisation visuelle industrielle au Maroc | RIAS Concept'"), 'Homepage title must align with the primary keyword.');
 check(homepageMeta.includes("h1: 'Organisation visuelle industrielle au Maroc'"), 'Homepage metadata H1 must match the visible H1.');
 check(html.includes('<title>Organisation visuelle industrielle au Maroc | RIAS Concept</title>'), 'Initial HTML title must match homepage route metadata.');
-check((html.match(/name="description" content="RIAS Concept organise les espaces et les flux des usines et entrepôts au Maroc : analyse du site, plans de circulation, marquage au sol et signalétique\\."/gu) || []).length === 1, 'Initial HTML meta description must match homepage route metadata.');
+const homepageDescription = 'RIAS Concept organise les espaces et les flux des usines et entrepôts au Maroc : analyse du site, plans de circulation, marquage au sol et signalétique.';
+check(html.includes(`<meta name="description" content="${homepageDescription}" />`), 'Initial HTML meta description must match homepage route metadata.');
+check(html.includes(`<meta property="og:description" content="${homepageDescription}" />`), 'Initial Open Graph description must match homepage route metadata.');
+check(html.includes(`<meta name="twitter:description" content="${homepageDescription}" />`), 'Initial Twitter description must match homepage route metadata.');
 check(html.includes('property="og:title" content="Organisation visuelle industrielle au Maroc | RIAS Concept"'), 'Initial Open Graph title must match homepage route metadata.');
 check(html.includes('name="twitter:title" content="Organisation visuelle industrielle au Maroc | RIAS Concept"'), 'Initial Twitter title must match homepage route metadata.');
 check(appSource.includes('href={guide.relatedService.route}'), 'Guide articles must link contextually to their primary related service.');
