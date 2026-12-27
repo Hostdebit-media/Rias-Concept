@@ -43,12 +43,12 @@ export const GUIDES: GuideArticle[] = [
     formatLabel: 'Guide pratique',
     title: 'Comment structurer les allées et zones d’un entrepôt ?',
     excerpt:
-      'Un guide centré sur l’implantation de l’entrepôt : affectation des espaces, organisation du stockage, zones de préparation et quais. Il aide à établir un plan fonctionnel avant de définir les circulations et les repères au sol.',
+      'Un guide pratique pour responsables logistique, production et HSE : affecter les zones de réception, stockage, préparation et expédition, relever les déplacements et préparer un plan d’implantation cohérent avant le marquage.',
     primaryKeyword: 'organiser allées entrepôt',
     imageKey: 'hero',
-    dateModified: '2026-12-25',
+    dateModified: '2026-12-27',
     directAnswer:
-      'Pour organiser un entrepôt, affectez d’abord les espaces à la réception, au stockage, à la préparation et à l’expédition. Positionnez ensuite les zones selon les équipements, les accès et les contraintes d’exploitation, puis faites vérifier le plan par les équipes qui utilisent ces espaces.',
+      'Pour organiser les allées d’un entrepôt, commencez par cartographier les opérations de réception, rangement, préparation et expédition. Affectez une fonction aux zones, représentez séparément les parcours piétons et engins, repérez les croisements puis faites examiner le plan par la logistique, la production et le responsable HSE avant de matérialiser les repères.',
     takeaways: [
       'Affectez une fonction explicite à chaque espace : stockage, préparation, attente, circulation ou expédition.',
       'Vérifiez les dimensions et accès à partir des équipements et des opérations réellement prévus.',
@@ -178,12 +178,12 @@ export const GUIDES: GuideArticle[] = [
     formatLabel: 'Guide pratique',
     title: 'Concevoir une signalétique claire pour un site industriel',
     excerpt:
-      'Un guide pour construire une architecture de messages cohérente : orientation aux accès, identification des espaces, consignes validées et implantation des panneaux sur les parcours des utilisateurs.',
+      'Un guide de conception pour responsables HSE, services généraux et exploitation : distinguer orientation, identification et consignes, harmoniser les noms de zones et vérifier chaque panneau depuis le parcours réel de ses utilisateurs.',
     primaryKeyword: 'signalétique site industriel',
     imageKey: 'signaletique',
-    dateModified: '2026-12-25',
+    dateModified: '2026-12-27',
     directAnswer:
-      'Pour concevoir la signalétique d’un site industriel, recensez les informations attendues à chaque étape du parcours : destination, identification d’une zone ou consigne. Hiérarchisez les messages, choisissez leur emplacement en fonction du point de lecture et reprenez les mêmes noms que sur les plans et le marquage.',
+      'Pour concevoir une signalétique industrielle utile, recensez les décisions prises par les opérateurs, visiteurs et transporteurs. Classez les messages en orientation, identification ou consigne, utilisez une nomenclature commune avec les plans et le marquage, puis validez textes, langues et emplacements avec les responsables du site avant fabrication.',
     takeaways: [
       'Séparez les messages d’orientation, d’identification et de consigne.',
       'Employez une nomenclature commune pour les bâtiments, ateliers, allées et zones.',
@@ -310,12 +310,12 @@ export const GUIDES: GuideArticle[] = [
     formatLabel: 'Guide pratique',
     title: 'Séparer les flux piétons et engins de manutention : méthode',
     excerpt:
-      'Ce guide traite spécifiquement des interfaces entre piétons et engins : parcours, croisements, visibilité, traversées et règles d’usage. Il complète le guide sur l’implantation des allées, sans détailler le dimensionnement des zones de stockage.',
+      'Un guide opérationnel pour responsables HSE/QHSE, logistique et production : cartographier séparément les parcours piétons et engins, analyser les croisements, la visibilité et les traversées, puis préparer les arbitrages à valider par l’exploitant.',
     primaryKeyword: 'circulation piétons chariots',
     imageKey: 'plans',
-    dateModified: '2026-12-25',
+    dateModified: '2026-12-27',
     directAnswer:
-      'Pour examiner la coactivité entre piétons et engins, cartographiez leurs parcours séparément, localisez les points de rencontre et relevez les obstacles à la visibilité. Comparez les options d’aménagement avec les contraintes d’exploitation, puis faites valider les règles retenues par les responsables compétents du site.',
+      'Pour analyser la coactivité entre piétons et engins, relevez d’abord leurs parcours réels séparément. Localisez ensuite les intersections, sorties de portes, quais et zones de manœuvre, notez les obstacles à la visibilité et les périodes de forte activité, puis faites examiner les mesures possibles par les responsables HSE et exploitation. Le plan ne remplace pas leur validation des règles applicables.',
     takeaways: [
       'Cartographiez séparément les parcours piétons, chariots et véhicules de livraison.',
       'Examinez les points où les flux se croisent ou où un obstacle réduit la visibilité.',
@@ -443,12 +443,12 @@ export const GUIDES: GuideArticle[] = [
     formatLabel: 'Méthode de devis',
     title: 'Prix du marquage au sol industriel au Maroc : comment cadrer un devis ?',
     excerpt:
-      'Une méthode pour mettre plusieurs offres sur une base comparable : périmètre, quantités, état du support, préparation, solution proposée, phasage, réception et exclusions. Aucun tarif moyen n’est avancé sans données de chantier vérifiables.',
+      'Un guide d’achat B2B pour comparer des devis de marquage au sol industriel au Maroc : vérifier le périmètre, les quantités, la préparation du support, le système proposé, les conditions d’intervention, les exclusions et les modalités de réception. Aucun prix moyen non vérifié n’est avancé.',
     primaryKeyword: 'prix marquage au sol industriel Maroc',
     imageKey: 'marquage',
-    dateModified: '2026-12-25',
+    dateModified: '2026-12-27',
     directAnswer:
-      'Le coût d’un marquage dépend des quantités à réaliser, de l’état du support, de la préparation nécessaire, de la solution retenue et des conditions d’intervention. Pour comparer les offres, transmettez le même dossier à chaque prestataire et demandez un chiffrage détaillé des postes, hypothèses et exclusions.',
+      'Le prix d’un marquage au sol industriel dépend du périmètre mesuré, de l’état et de la préparation du support, du système proposé, des quantités et des conditions d’intervention. Pour comparer les offres au Maroc, transmettez le même plan et les mêmes informations à chaque prestataire, puis demandez le détail des postes, hypothèses, exclusions et conditions de réception. Sans relevé de chantier comparable, un prix moyen au mètre carré serait trompeur.',
     takeaways: [
       'La surface seule ne décrit ni le nombre de repères ni le travail de préparation.',
       'Les accès, horaires, trafic et contraintes de continuité d’activité influencent l’organisation du chantier.',
