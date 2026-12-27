@@ -92,23 +92,31 @@ export const SERVICE_FAQS: Record<'marquage' | 'signaletique' | 'plans', FAQItem
   signaletique: [
     {
       q: 'Comment déterminer le nombre et l’emplacement des panneaux nécessaires ?',
-      a: 'Il faut repérer les entrées, intersections, accès et changements de zone, ainsi que les endroits où les usagers doivent choisir une direction. Le relevé du site et la liste des zones servent à établir les besoins en panneaux.',
+      a: 'Il faut repérer les entrées, intersections, accès, changements de zone et points où une personne doit prendre une décision. L’inventaire des destinations et le relevé des parcours permettent de proposer les emplacements à examiner avec les équipes du site.',
+    },
+    {
+      q: 'Quels types de signalétique prévoir dans une usine ou un entrepôt ?',
+      a: 'Les besoins peuvent associer panneaux directionnels, identification des zones et racks, informations d’accès, consignes opérationnelles et panneaux de sécurité ou d’évacuation. La sélection dépend des usages, des publics et des règles validées par le site.',
+    },
+    {
+      q: 'Peut-on créer des panneaux en français et en arabe ?',
+      a: 'Oui, les langues sont définies selon les salariés, visiteurs et transporteurs concernés. Les textes, traductions, termes métier et sens de lecture doivent être relus et validés par le client avant la préparation des maquettes ou leur fabrication.',
     },
     {
       q: 'Pouvez-vous reprendre les noms de zones et codes déjà utilisés en interne ?',
-      a: 'Oui, les libellés et codes fournis par l’entreprise peuvent servir de base. Ils doivent être vérifiés avec les équipes concernées afin de conserver la même nomenclature sur les panneaux, les plans et les repères au sol.',
+      a: 'Oui, les libellés et codes fournis par l’entreprise peuvent servir de base. Ils sont à vérifier avec les équipes concernées afin de conserver une nomenclature cohérente sur les panneaux, les plans et les repères au sol.',
+    },
+    {
+      q: 'Comment vérifier la lisibilité d’un panneau avant son installation ?',
+      a: 'Il faut examiner le message depuis la position réelle du lecteur : distance, angle de vue, hauteur, éclairage, obstacles et environnement. Une maquette ou un repérage sur plan facilite la revue, mais la validation finale doit tenir compte des conditions sur site.',
     },
     {
       q: 'Faut-il revoir la signalétique en même temps que le marquage au sol ?',
-      a: 'Oui, lorsque les deux besoins sont liés. Les couleurs, flèches et noms de zones peuvent ainsi être vérifiés ensemble pour éviter des indications contradictoires.',
-    },
-    {
-      q: 'Pouvez-vous intégrer nos codes internes et nos consignes spécifiques ?',
-      a: 'Oui, le contenu des panneaux d’identification et de consignes est structuré à partir des informations et règles validées par vos équipes.',
+      a: 'Lorsque les deux dispositifs se répondent, leur cohérence doit être vérifiée : noms de zones, destinations, flèches, parcours et points de décision. Le plan de circulation peut servir de référence pour éviter des indications contradictoires.',
     },
     {
       q: 'Comment préparer un projet de signalétique pour plusieurs bâtiments ?',
-      a: 'Commencez par dresser la liste des bâtiments, zones, destinations et publics concernés. Regroupez les messages récurrents, identifiez les besoins propres à chaque bâtiment et faites valider une nomenclature commune avant de préparer les formats et emplacements.',
+      a: 'Dressez la liste des bâtiments, zones, destinations et publics concernés. Regroupez les messages communs, identifiez les besoins propres à chaque bâtiment, puis faites valider une nomenclature partagée avant de préciser les formats et emplacements.',
     },
   ],
   plans: [

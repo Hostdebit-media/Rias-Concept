@@ -53,12 +53,12 @@ export const ROUTE_META: Record<CanonicalRoute, RouteMeta> = {
     ogImage: '/images/marquage-au-sol-industriel-entrepot-maroc.webp',
   },
   '/signaletique-industrielle/': {
-    title: 'Signalétique industrielle Maroc | RIAS Concept',
+    title: 'Signalétique industrielle au Maroc | RIAS Concept',
     description:
-      'Signalétique pour usines et entrepôts au Maroc : panneaux directionnels, identification des zones et consignes. Préparons votre projet.',
+      'RIAS Concept structure la signalétique des usines et entrepôts au Maroc : panneaux de sécurité, orientation, identification des zones et affichage QHSE.',
     h1: 'Signalétique industrielle pour usines et entrepôts au Maroc',
     primaryKeyword: 'signalétique industrielle Maroc',
-    secondaryKeywords: ['signalétique industrielle Casablanca', 'signalétique entrepôt', 'panneaux sécurité usine', 'panneaux directionnels entrepôt', 'signalétique HSE entreprise'], 
+    secondaryKeywords: ['signalétique industrielle Casablanca', 'entreprise signalétique industrielle', 'signalétique usine', 'signalétique entrepôt', 'panneaux signalisation industrielle', 'panneaux sécurité usine', 'signalisation sécurité entrepôt', 'panneaux directionnels site industriel', 'identification zones de stockage', 'signalétique logistique', 'signalétique HSE entreprise', 'signalétique en arabe et français usine', 'signalétique évacuation entrepôt'],
     breadcrumbLabel: 'Signalétique industrielle',
     indexable: true,
     pageType: 'service',
