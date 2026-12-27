@@ -70,7 +70,7 @@ const strategyFiles = [
 for (const file of strategyFiles) check(fs.existsSync(path.join(root, file)), `Missing 2027 SEO/GEO strategy asset: ${file}`);
 if (fs.existsSync(path.join(root, 'docs/seo-geo-2027/keyword-clusters.csv'))) {
   const keywordRows = read('docs/seo-geo-2027/keyword-clusters.csv').trim().split(String.fromCharCode(10));
-  check(keywordRows.length === 166, `Keyword cluster file must contain 165 candidates plus a header; found ${keywordRows.length - 1}.`);
+  check(keywordRows.length === 171, `Keyword cluster file must contain 170 candidates plus a header; found ${keywordRows.length - 1}.`);
   const homepageKeyword = keywordRows.find((line) => line.includes('"organisation visuelle industrielle"'));
   check(homepageKeyword?.includes('"Organisation visuelle / management visuel","/","organisation visuelle industrielle"'), 'The broad visual-organisation keyword must belong to the homepage URL.');
 }
@@ -325,6 +325,15 @@ check(faqSource.includes('Faut-il déjà disposer d’un plan technique pour dem
 check(faqSource.includes('Quels interlocuteurs doivent participer à la validation d’un projet industriel ?'), 'FAQ must identify the stakeholders involved in project validation.');
 check(faqSource.includes('Comment préparer une intervention lorsque l’usine ou l’entrepôt reste en activité ?'), 'FAQ must cover intervention planning at an active site.');
 check(faqSource.includes('Quels formats de plans pouvez-vous utiliser pour commencer l’étude ? Un plan PDF') === false, 'Plans FAQ must not contain a duplicated question inside its answer.');
+
+
+const aboutMeta = metaSource.split("  '/a-propos/': {")[1]?.split("  '/ressources/': {")[0] || '';
+check(aboutMeta.includes("primaryKeyword: 'RIAS Concept Casablanca'"), 'About page must own the brand and local entity query.');
+check(aboutMeta.includes("title: 'RIAS Concept Casablanca | Organisation industrielle'"), 'About page title must identify the company and its location.');
+check(aboutMeta.includes("'entreprise marquage au sol industriel Casablanca'") && aboutMeta.includes("'entreprise signalétique industrielle Maroc'"), 'About metadata must cover the company and its two principal service areas.');
+check(appSource.includes('Du diagnostic des flux à leur matérialisation sur le site'), 'About page must explain how the three expertise areas relate.');
+check(appSource.includes('La zone prioritaire annoncée est {COMPANY.serviceArea}'), 'About page must state the declared service area without implying nationwide coverage.');
+check(appSource.includes('Découvrir les plans de circulation') && appSource.includes('Découvrir le marquage au sol') && appSource.includes('Découvrir la signalétique'), 'About page must link to all three dedicated service pages.');
 
 const resourcesMeta = metaSource.split("  '/ressources/': {")[1]?.split("  '/ressources/organiser-allees-entrepot/': {")[0] || '';
 check(resourcesMeta.includes("primaryKeyword: 'guides pratiques site industriel Maroc'"), 'Resources hub must target broad practical-guide intent, not a commercial service keyword.');
