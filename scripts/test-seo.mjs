@@ -70,7 +70,7 @@ const strategyFiles = [
 for (const file of strategyFiles) check(fs.existsSync(path.join(root, file)), `Missing 2027 SEO/GEO strategy asset: ${file}`);
 if (fs.existsSync(path.join(root, 'docs/seo-geo-2027/keyword-clusters.csv'))) {
   const keywordRows = read('docs/seo-geo-2027/keyword-clusters.csv').trim().split(String.fromCharCode(10));
-  check(keywordRows.length === 160, `Keyword cluster file must contain 159 candidates plus a header; found ${keywordRows.length - 1}.`);
+  check(keywordRows.length === 166, `Keyword cluster file must contain 165 candidates plus a header; found ${keywordRows.length - 1}.`);
   const homepageKeyword = keywordRows.find((line) => line.includes('"organisation visuelle industrielle"'));
   check(homepageKeyword?.includes('"Organisation visuelle / management visuel","/","organisation visuelle industrielle"'), 'The broad visual-organisation keyword must belong to the homepage URL.');
 }
@@ -265,7 +265,7 @@ check(faqSource.includes('L’étude peut-elle concerner un entrepôt en extensi
 check(faqSource.includes('Le plan inclut-il automatiquement le marquage au sol et les panneaux ?'), 'Plans FAQ must clarify scope boundaries with marking and signage.');
 check(serviceSource.includes('origines et destinations') && serviceSource.includes('zones de congestion'), 'Plans service content must describe the flow diagnosis.');
 check(serviceSource.includes('Liste des points à arbitrer'), 'Plans deliverables must include points for client review.');
-check(faqSource.includes('Quelles informations sont nécessaires pour étudier les flux d’un entrepôt ?'), 'Plans FAQ must explain the information needed to scope a study.');
+check(faqSource.includes('Quels formats de plans pouvez-vous utiliser pour commencer l’étude ?'), 'Plans FAQ must explain the information needed to scope a study.');
 check(faqSource.includes('export const METHODOLOGY_FAQS'), 'Methodology FAQ data must be defined.');
 check(faqSource.includes('Qui valide les plans, les règles et les choix proposés ?'), 'Methodology FAQ must clarify client-side validation responsibilities.');
 check(faqSource.includes('La méthodologie comprend-elle automatiquement le marquage et la pose des panneaux ?'), 'Methodology FAQ must clarify service scope boundaries.');
@@ -313,6 +313,18 @@ check(guideSource.includes('grille-comparaison-devis') && guideSource.includes('
 check(guideSource.includes('Que doit contenir un devis de marquage au sol industriel ?'), 'Price guide FAQ must explain quote contents.');
 check(guideSource.includes('Peut-on comparer les tarifs au mètre carré entre prestataires ?'), 'Price guide FAQ must qualify per-square-metre comparisons.');
 check(guideSource.includes('Aucun prix moyen non vérifié') || guideSource.includes('Un tarif au mètre carré isolé'), 'Price guide must avoid unsupported price claims.');
+
+
+const faqMeta = metaSource.split("  '/faq/': {")[1]?.split("  '/contact/': {")[0] || '';
+check(faqMeta.includes("primaryKeyword: 'FAQ organisation industrielle Maroc'"), 'FAQ page must own the broad informational FAQ keyword.');
+check(faqMeta.includes("title: 'FAQ organisation industrielle au Maroc | RIAS Concept'"), 'FAQ title must identify its subject and Morocco.');
+check(faqMeta.includes("'différence plan circulation marquage signalétique'") && faqMeta.includes("'étude flux usine entrepôt Maroc'"), 'FAQ metadata must cover the main comparison and project-preparation intents.');
+check(faqSource.includes('Quelle est la différence entre un plan de circulation, le marquage au sol et la signalétique ?'), 'FAQ must clearly distinguish the three complementary services.');
+check(faqSource.includes('Peut-on regrouper l’étude des flux, le marquage au sol et la signalétique dans un même projet ?'), 'FAQ must explain when services can be coordinated.');
+check(faqSource.includes('Faut-il déjà disposer d’un plan technique pour demander une étude ?'), 'FAQ must clarify the documents needed for a first exchange.');
+check(faqSource.includes('Quels interlocuteurs doivent participer à la validation d’un projet industriel ?'), 'FAQ must identify the stakeholders involved in project validation.');
+check(faqSource.includes('Comment préparer une intervention lorsque l’usine ou l’entrepôt reste en activité ?'), 'FAQ must cover intervention planning at an active site.');
+check(faqSource.includes('Quels formats de plans pouvez-vous utiliser pour commencer l’étude ? Un plan PDF') === false, 'Plans FAQ must not contain a duplicated question inside its answer.');
 
 const resourcesMeta = metaSource.split("  '/ressources/': {")[1]?.split("  '/ressources/organiser-allees-entrepot/': {")[0] || '';
 check(resourcesMeta.includes("primaryKeyword: 'guides pratiques site industriel Maroc'"), 'Resources hub must target broad practical-guide intent, not a commercial service keyword.');

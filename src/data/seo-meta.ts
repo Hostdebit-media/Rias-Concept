@@ -178,12 +178,12 @@ export const ROUTE_META: Record<CanonicalRoute, RouteMeta> = {
     ogImageAlt: 'Relevé technique sur sol béton avec lignes de marquage industriel jaunes et blanches, mètre laser, fiche d’étude et casque de sécurité',
   },
   '/faq/': {
-    title: 'Questions fréquentes | Services RIAS Concept Maroc',
+    title: 'FAQ organisation industrielle au Maroc | RIAS Concept',
     description:
-      'Réponses aux questions sur le marquage au sol, la signalétique industrielle, les plans de circulation et la préparation d’une demande d’étude au Maroc.',
-    h1: 'Questions fréquentes sur l’organisation industrielle',
-    primaryKeyword: 'FAQ RIAS Concept',
-    secondaryKeywords: ['devis signalétique Maroc', 'zone intervention RIAS Concept'],
+      'Réponses sur les plans de circulation, le marquage au sol, la signalétique industrielle, les devis et la préparation d’un projet au Maroc.',
+    h1: 'Questions fréquentes sur les projets d’organisation industrielle',
+    primaryKeyword: 'FAQ organisation industrielle Maroc',
+    secondaryKeywords: ['différence plan circulation marquage signalétique', 'devis marquage signalétique industrielle Maroc', 'étude flux usine entrepôt Maroc', 'marquage au sol site industriel en activité', 'signalétique industrielle français arabe Maroc'],
     breadcrumbLabel: 'FAQ',
     indexable: true,
     pageType: 'editorial',
