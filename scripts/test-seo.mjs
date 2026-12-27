@@ -70,7 +70,7 @@ const strategyFiles = [
 for (const file of strategyFiles) check(fs.existsSync(path.join(root, file)), `Missing 2027 SEO/GEO strategy asset: ${file}`);
 if (fs.existsSync(path.join(root, 'docs/seo-geo-2027/keyword-clusters.csv'))) {
   const keywordRows = read('docs/seo-geo-2027/keyword-clusters.csv').trim().split(String.fromCharCode(10));
-  check(keywordRows.length === 143, `Keyword cluster file must contain 142 candidates plus a header; found ${keywordRows.length - 1}.`);
+  check(keywordRows.length === 148, `Keyword cluster file must contain 147 candidates plus a header; found ${keywordRows.length - 1}.`);
   const homepageKeyword = keywordRows.find((line) => line.includes('"organisation visuelle industrielle"'));
   check(homepageKeyword?.includes('"Organisation visuelle / management visuel","/","organisation visuelle industrielle"'), 'The broad visual-organisation keyword must belong to the homepage URL.');
 }
@@ -284,6 +284,17 @@ check(warehouseGuideMeta.includes("primaryKeyword: 'organiser allées entrepôt 
 check(warehouseGuideMeta.includes("title: 'Organiser les allées d’un entrepôt au Maroc | Guide RIAS'"), 'Warehouse guide title must include its local context.');
 check(guideSource.includes('Comment adapter le plan des allées à une extension ou à un nouvel agencement ?'), 'Warehouse guide FAQ must address layout changes and extensions.');
 check(guideSource.includes('Qui doit valider l’organisation des allées et des zones de stockage ?'), 'Warehouse guide FAQ must clarify operational validation responsibilities.');
+
+const signageGuideMeta = metaSource.split("  '/ressources/signaletique-site-industriel/': {")[1]?.split("  '/ressources/separer-flux-pietons-engins/': {")[0] || '';
+check(signageGuideMeta.includes("primaryKeyword: 'concevoir signalétique site industriel'"), 'Signage guide must own an informational design keyword distinct from the commercial service page.');
+check(signageGuideMeta.includes("title: 'Concevoir la signalétique d’un site industriel | Guide RIAS'"), 'Signage guide title must express practical editorial intent.');
+check(signageGuideMeta.includes("'plan de signalétique usine'"), 'Signage guide metadata must cover planning intent.');
+check(signageGuideMeta.includes("'inventaire panneaux site industriel'"), 'Signage guide metadata must cover signage inventory intent.');
+check(signageGuideMeta.includes("primaryKeyword: 'concevoir signalétique site industriel'") && !signageGuideMeta.includes("primaryKeyword: 'signalétique industrielle Maroc'"), 'Signage guide must not take the commercial service primary keyword.');
+check(guideSource.includes('construire-plan-signaletique') && guideSource.includes('Champs utiles pour suivre chaque panneau dans le plan'), 'Signage guide must explain how to create a usable signage plan.');
+check(guideSource.includes('Comment préparer un plan de signalétique avant de commander les panneaux ?'), 'Signage guide FAQ must cover preparation of a signage plan.');
+check(guideSource.includes('Comment vérifier qu’un panneau sera compris par ses utilisateurs ?'), 'Signage guide FAQ must cover user-based legibility checks.');
+check(guideSource.includes('Quels panneaux prévoir pour les visiteurs et les chauffeurs ?'), 'Signage guide FAQ must cover visitor and driver wayfinding.');
 
 const resourcesMeta = metaSource.split("  '/ressources/': {")[1]?.split("  '/ressources/organiser-allees-entrepot/': {")[0] || '';
 check(resourcesMeta.includes("primaryKeyword: 'guides pratiques site industriel Maroc'"), 'Resources hub must target broad practical-guide intent, not a commercial service keyword.');

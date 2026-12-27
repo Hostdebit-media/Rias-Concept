@@ -139,12 +139,12 @@ export const ROUTE_META: Record<CanonicalRoute, RouteMeta> = {
     ogImageAlt: 'Allées d’entrepôt logistique organisées avec rayonnages palettes et marquage au sol jaune et blanc délimitant les zones de circulation et de stockage',
   },
   '/ressources/signaletique-site-industriel/': {
-    title: 'Signalétique industrielle : concevoir les panneaux',
+    title: 'Concevoir la signalétique d’un site industriel | Guide RIAS',
     description:
-      'Concevez la signalétique d’un site industriel : hiérarchisez les messages, placez les panneaux et faites valider textes et pictogrammes sur votre site.',
-    h1: 'Concevoir une signalétique claire pour un site industriel',
-    primaryKeyword: 'signalétique site industriel',
-    secondaryKeywords: ['signalétique industrielle', 'panneaux sécurité entreprise', 'orientation site industriel'],
+      'Méthode pour préparer un plan de signalétique industrielle : messages, zones, langues, emplacements et validation avant fabrication sur site.',
+    h1: 'Comment concevoir la signalétique d’un site industriel ?',
+    primaryKeyword: 'concevoir signalétique site industriel',
+    secondaryKeywords: ['plan de signalétique usine', 'inventaire panneaux site industriel', 'panneaux directionnels entrepôt', 'lisibilité panneau industriel', 'signalétique visiteurs site industriel'],
     breadcrumbLabel: 'Signalétique pour site industriel',
     indexable: true,
     pageType: 'editorial',
