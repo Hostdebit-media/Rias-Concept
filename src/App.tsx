@@ -812,14 +812,14 @@ const HomePage: React.FC<{
                     Parlons de votre site.
                   </span>
                 </h2>
-                <p className="mt-5 max-w-md text-base leading-relaxed text-[#CBD4D9]">
-                  Indiquez le type de site, la ville et votre besoin. Nous pourrons préciser les informations
-                  utiles pour étudier votre demande.
+                <p className="mt-4 max-w-md text-base leading-relaxed text-[#CBD4D9]">
+                  Ville, type de site et besoin : ces trois éléments suffisent pour amorcer l’étude.
+                  Un plan ou des photos peuvent compléter votre demande, sans être obligatoires.
                 </p>
 
-                <div className="mt-8 border-t border-[#F7F6F1]/20 pt-6">
-                  <h3 className="text-base font-semibold text-[#F7F6F1]">Pour préparer l’échange</h3>
-                  <p className="mt-3 max-w-md text-sm leading-relaxed text-[#E4E9EC]">Indiquez simplement la ville, le type de site et les zones concernées. Un plan ou des photos peuvent compléter votre demande, sans être nécessaires pour ce premier contact.</p>
+                <div className="mt-6 border-t border-[#F7F6F1]/20 pt-5">
+                  <h3 className="text-sm font-semibold text-[#F7F6F1]">Pour préparer l’échange</h3>
+                  <p className="mt-2 max-w-md text-sm leading-relaxed text-[#E4E9EC]">Précisez les zones concernées et les flux à organiser : piétons, chariots ou camions.</p>
                 </div>
               </div>
 
