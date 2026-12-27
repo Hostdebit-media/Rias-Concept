@@ -346,21 +346,24 @@ const HomePage: React.FC<{
           <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1.02fr)_minmax(380px,0.98fr)] lg:gap-14">
             <div className="py-2 lg:py-6">
               <p className="editorial-eyebrow text-xs font-semibold tracking-[0.12em] text-[#A64A1D]">
-                RIAS Concept · Organisation industrielle
+                RIAS Concept · Organisation visuelle industrielle
               </p>
               <h1
                 id="home-hero-title"
                 className="mt-6 font-['Manrope'] text-[clamp(2.5rem,5.4vw,4.65rem)] font-bold leading-[1.03] tracking-[-0.04em] text-[#142737]"
               >
-                Des espaces industriels lisibles.
-                <span className="block font-editorial-serif font-normal text-[#A64A1D]"> Des circulations mieux organisées.</span>
+                Organisation visuelle
+                <span className="block font-editorial-serif font-normal text-[#A64A1D]">industrielle au Maroc</span>
               </h1>
-              <p className="mt-4 max-w-xl text-base leading-[1.65] text-[#58656E] sm:mt-6 sm:text-[17px]">
-                Nous aidons les responsables de sites industriels et logistiques à organiser les déplacements,
-                clarifier les zones opérationnelles et définir des repères visuels cohérents. Plans de
-                circulation, marquage au sol et signalétique sont pensés ensemble, selon les usages et
-                les contraintes de votre site. Basés à Casablanca, nous intervenons prioritairement
-                dans la région Casablanca-Settat.
+              <p className="mt-5 font-editorial-serif text-xl leading-snug text-[#142737] sm:text-2xl">
+                Des espaces industriels lisibles. Des circulations mieux organisées.
+              </p>
+              <p className="mt-3 max-w-xl text-base leading-[1.65] text-[#58656E] sm:mt-4 sm:text-[17px]">
+                RIAS Concept accompagne les usines, entrepôts et plateformes logistiques au Maroc dans
+                l’organisation de leurs espaces et de leurs flux. À partir des usages et des contraintes
+                du site, nous articulons plans de circulation, marquage au sol industriel et signalétique
+                pour rendre les zones, les parcours et les repères opérationnels plus lisibles. Basés à
+                Casablanca, nous intervenons prioritairement dans la région Casablanca-Settat.
               </p>
               <div className="home-hero-actions mt-6 flex flex-wrap items-center gap-3.5 sm:mt-8">
                 <a
@@ -2197,11 +2200,6 @@ export default function App({ initialRoute }: { initialRoute?: CanonicalRoute | 
 
   useEffect(() => {
     applySEO(currentRoute);
-    trackEvent('page_view', {
-      page_type: currentRoute ? ROUTE_META[currentRoute].pageType : 'error',
-      page_path: currentRoute || window.location.pathname,
-      lang: 'fr-MA',
-    });
   }, [currentRoute]);
 
   const navigate = useCallback((route: CanonicalRoute) => {

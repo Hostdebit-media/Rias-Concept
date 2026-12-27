@@ -39,7 +39,7 @@ export const GUIDES: GuideArticle[] = [
   {
     id: 'guide-marquage-entrepot',
     route: '/ressources/organiser-allees-entrepot/',
-    category: 'Marquage industriel',
+    category: 'Marquage au sol industriel',
     formatLabel: 'Guide pratique',
     title: 'Comment structurer les allées et zones d’un entrepôt ?',
     excerpt:
@@ -504,7 +504,7 @@ export const GUIDES: GuideArticle[] = [
       },
       {
         id: 'comparer-les-devis',
-        heading: 'Comment comparer deux devis de marquage industriel ?',
+        heading: 'Comment comparer deux devis de marquage au sol industriel ?',
         answer:
           'Comparez les offres poste par poste, sur un plan et des quantités identiques. Vérifiez les zones incluses, la préparation du support, le système proposé, le phasage, les exclusions et la réception. Si une offre regroupe tout dans un montant global, demandez les détails nécessaires avant de conclure qu’elle est moins chère.',
         paragraphs: [
@@ -563,7 +563,7 @@ export const GUIDES: GuideArticle[] = [
         a: 'Le périmètre, les quantités, la préparation du support, le système proposé, l’accès au site, les horaires et le phasage doivent être précisés. L’environnement, le trafic et les conditions de nettoyage peuvent aussi orienter le choix technique.',
       },
       {
-        q: 'Comment comparer plusieurs devis de marquage industriel ?',
+        q: 'Comment comparer plusieurs devis de marquage au sol industriel ?',
         a: 'Transmettez le même dossier à chaque prestataire et comparez les zones incluses, quantités, travaux de préparation, système proposé, contraintes d’intervention, exclusions et conditions de réception. Demandez une précision lorsqu’un montant global ne permet pas de rapprocher les offres.',
       },
     ],
