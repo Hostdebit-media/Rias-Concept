@@ -48,10 +48,37 @@ export const ContactForm: React.FC<ContactFormProps> = ({ prefill }) => {
   const statusRegionRef = useRef<HTMLDivElement>(null);
   const turnstileContainerRef = useRef<HTMLDivElement>(null);
   const turnstileWidgetIdRef = useRef<string | null>(null);
+  const [turnstileActivated, setTurnstileActivated] = useState(false);
   const [turnstileToken, setTurnstileToken] = useState('');
   const [turnstileError, setTurnstileError] = useState('');
 
+  // Load the Turnstile widget only when the verification area approaches the viewport.
+  // The homepage embeds the contact form far below the fold; loading the 300 KB
+  // challenge iframe on initial page load added ~1.9 s of blocking time on mobile.
   useEffect(() => {
+    if (turnstileActivated) return;
+    const container = turnstileContainerRef.current;
+    if (!container) return;
+    if (typeof IntersectionObserver === 'undefined') {
+      setTurnstileActivated(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setTurnstileActivated(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: '320px 0px' }
+    );
+    observer.observe(container);
+    return () => observer.disconnect();
+  }, [turnstileActivated]);
+
+  useEffect(() => {
+    if (!turnstileActivated) return;
+
     const renderWidget = () => {
       if (!window.turnstile || !turnstileContainerRef.current || turnstileWidgetIdRef.current) return;
       turnstileWidgetIdRef.current = window.turnstile.render(turnstileContainerRef.current, {
@@ -95,7 +122,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({ prefill }) => {
         turnstileWidgetIdRef.current = null;
       }
     };
-  }, []);
+  }, [turnstileActivated]);
 
   useEffect(() => {
     if (prefill?.service) {
@@ -556,7 +583,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({ prefill }) => {
 
       <div className="mt-5">
         <p className="mb-2 text-sm font-medium text-[#142737]">Vérification de sécurité *</p>
-        <div ref={turnstileContainerRef} aria-label="Vérification anti-robot Cloudflare" />
+        <div ref={turnstileContainerRef} role="group" aria-label="Vérification anti-robot Cloudflare" />
         {turnstileError && <p role="alert" className="mt-2 text-xs font-medium text-[#A64A1D]">{turnstileError}</p>}
       </div>
 

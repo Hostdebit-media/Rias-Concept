@@ -95,7 +95,9 @@ check(robots.includes('Sitemap: https://riasconcept.sarl/sitemap.xml'), 'robots.
 const responseHeaders = read('public/_headers');
 const cspLine = responseHeaders
   .split(String.fromCharCode(10))
-  .find((line) => line.includes('Content-Security-Policy-Report-Only:')) || '';
+  .find((line) => line.includes('Content-Security-Policy:')) || '';
+check(cspLine.length > 0, 'The site must ship an enforced Content-Security-Policy header.');
+check(!responseHeaders.includes('Content-Security-Policy-Report-Only'), 'Legacy report-only CSP header must not remain once policy is enforced.');
 const cspHeader = cspLine.slice(cspLine.indexOf(':') + 1).trim();
 const cspDirectives = new Map(
   cspHeader.split(';').map((part) => {
@@ -118,11 +120,16 @@ for (const source of [
   'https://www.google-analytics.com',
   'https://analytics.google.com',
   'https://region1.google-analytics.com',
+  'https://stats.g.doubleclick.net',
 ]) {
   check(cspAllows('connect-src', source), `CSP connect-src is missing ${source}.`);
 }
 check(cspAllows('img-src', 'https://www.google-analytics.com'), 'CSP img-src must allow Google Analytics collection pixels.');
+check(cspAllows('img-src', 'https://www.google.co.ma') && cspAllows('img-src', 'https://www.google.com'), 'CSP img-src must allow Google remarketing pixels used by the GTM container.');
 check(!cspHeader.includes('*'), 'CSP must not use wildcard sources.');
+const workerHeaders = read('worker/index.ts');
+const workerCsp = workerHeaders.includes("'Content-Security-Policy':") && !workerHeaders.includes('Content-Security-Policy-Report-Only');
+check(workerCsp, 'Worker response headers must mirror the enforced CSP for API responses.');
 
 const siteSource = read('src/data/site.ts');
 check(siteSource.includes('export const SITE_URL = DEFAULT_SITE_URL;'), 'Generated canonicals and JSON-LD must use the fixed primary domain.');

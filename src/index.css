@@ -1029,20 +1029,20 @@ header.sticky {
     padding-right: max(1rem, env(safe-area-inset-right));
   }
 
-  header > div:first-child > a[aria-label="RIAS Concept — Accueil"] {
+  header > div:first-child > a.header-logo {
     min-width: 0;
     gap: 0.55rem;
   }
 
-  header > div:first-child > a[aria-label="RIAS Concept — Accueil"] > span {
+  header > div:first-child > a.header-logo > span {
     min-width: 0;
   }
 
-  header > div:first-child > a[aria-label="RIAS Concept — Accueil"] > span > span:first-child {
+  header > div:first-child > a.header-logo > span > span:first-child {
     font-size: 0.95rem;
   }
 
-  header > div:first-child > a[aria-label="RIAS Concept — Accueil"] > span > span:last-child {
+  header > div:first-child > a.header-logo > span > span:last-child {
     font-size: 0.58rem;
     letter-spacing: 0.035em;
   }
@@ -1168,7 +1168,7 @@ header.sticky {
 }
 
 @media (max-width: 374px) {
-  header > div:first-child > a[aria-label="RIAS Concept — Accueil"] > span > span:last-child {
+  header > div:first-child > a.header-logo > span > span:last-child {
     display: none;
   }
 
@@ -1371,14 +1371,14 @@ footer a { min-height: var(--tap-min); }
     height: 4.25rem;
     gap: .5rem;
   }
-  header > div:first-child > a[aria-label="RIAS Concept — Accueil"] {
+  header > div:first-child > a.header-logo {
     flex: 1 1 auto;
     min-width: 0;
   }
-  header > div:first-child > a[aria-label="RIAS Concept — Accueil"] > span > span:first-child {
+  header > div:first-child > a.header-logo > span > span:first-child {
     font-size: .94rem;
   }
-  header > div:first-child > a[aria-label="RIAS Concept — Accueil"] > span > span:last-child {
+  header > div:first-child > a.header-logo > span > span:last-child {
     font-size: .56rem;
   }
   header > div:first-child > div {
@@ -1664,7 +1664,7 @@ footer a { min-height: var(--tap-min); }
 }
 
 @media (max-width: 374px) {
-  header > div:first-child > a[aria-label="RIAS Concept — Accueil"] > span > span:last-child {
+  header > div:first-child > a.header-logo > span > span:last-child {
     display: none;
   }
   header > div:first-child > div > a[href="/contact/"] {

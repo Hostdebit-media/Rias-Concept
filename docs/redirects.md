@@ -13,6 +13,18 @@ The Worker constructs each destination directly from the incoming URL, preservin
 
 The primary and www custom domains are declared in `wrangler.jsonc`. The production workers.dev hostname remains enabled so the Worker can issue the redirect. Cloudflare preview/version URLs are not production aliases and receive `X-Robots-Tag: noindex, nofollow` instead.
 
+## Diagnostic observé le 27 décembre 2026 — http://www (2 sauts)
+
+| Requête testée | Réponse observée |
+|---|---|
+| `http://riasconcept.sarl/{path}` | `301 https://riasconcept.sarl/{path}` en 1 saut (Worker) |
+| `https://www.riasconcept.sarl/{path}` | `301 https://riasconcept.sarl/{path}` en 1 saut (Worker) |
+| `http://www.riasconcept.sarl/{path}` | `301 https://www.riasconcept.sarl/{path}` (edge Cloudflare, sans les en-têtes du Worker), puis `301 https://riasconcept.sarl/{path}` (Worker) — 2 sauts |
+
+Le premier saut de `http://www` est émis par le réglage de zone Cloudflare **Always Use HTTPS** avant l’exécution du Worker. Le Worker ne peut pas supprimer ce saut depuis le code : le jeton OAuth Wrangler disponible donne `zone:read` mais pas `Zone Settings:Edit`.
+
+**Correctif recommandé (dashboard Cloudflare, zone `riasconcept.sarl`)** : désactiver **SSL/TLS → Edge Certificates → Always Use HTTPS** (le Worker gère déjà `http→https` et `www→apex` en un seul 301 pour les domaines personnalisés apex et www), ou ajouter une règle de redirection unique `http://www.riasconcept.sarl/* → https://riasconcept.sarl/$1` si le réglage de zone doit rester actif. Rejouer ensuite le test `curl -sSI http://www.riasconcept.sarl/contact/` : un seul `301` vers l’apex est attendu. Un chaîne de deux 301 reste suivie par les moteurs de recherche, mais le saut unique est préférable.
+
 
 ## Retired URL — no redirect
 

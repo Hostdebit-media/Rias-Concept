@@ -140,8 +140,7 @@ export const Layout: React.FC<LayoutProps> = ({ currentRoute, onNavigate, childr
           <a
             href="/"
             onClick={(e) => handleLinkClick(e, '/')}
-            className="flex shrink-0 items-center gap-3 text-[#142737] no-underline"
-            aria-label="RIAS Concept — Accueil"
+            className="header-logo flex shrink-0 items-center gap-3 text-[#142737] no-underline"
           >
             <BrandMark />
             <span className="flex flex-col leading-none">
@@ -152,6 +151,7 @@ export const Layout: React.FC<LayoutProps> = ({ currentRoute, onNavigate, childr
                 Organisation industrielle
               </span>
             </span>
+            <span className="sr-only">— Accueil</span>
           </a>
 
           <nav aria-label="Navigation principale" className="hidden items-center gap-7 lg:flex">

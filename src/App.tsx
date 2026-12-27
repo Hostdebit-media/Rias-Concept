@@ -1677,7 +1677,12 @@ const ResourceArticlePage: React.FC<{
                   </ul>
                 )}
                 {section.table && (
-                  <div className="mt-5 overflow-x-auto rounded-xl border border-[#142737]/12 bg-[#FFFFFF]">
+                  <div
+                    role="region"
+                    aria-label={section.table.caption}
+                    tabIndex={0}
+                    className="mt-5 overflow-x-auto rounded-xl border border-[#142737]/12 bg-[#FFFFFF]"
+                  >
                     <table className="w-full min-w-[560px] border-collapse text-left text-sm">
                       <caption className="px-4 py-3 text-left font-semibold text-[#142737]">
                         {section.table.caption}
