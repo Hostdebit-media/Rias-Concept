@@ -47,3 +47,26 @@ jobs:
 
       - name: Production build
         run: npm run build
+
+      - name: Install Chromium for responsive QA
+        run: npx playwright install --with-deps chromium
+
+      - name: Start production preview
+        run: npm run preview -- --host 127.0.0.1 > /tmp/rias-preview.log 2>&1 &
+
+      - name: Wait for production preview
+        run: npx --yes wait-on http://127.0.0.1:4173
+
+      - name: Install Playwright runtime
+        run: npm install --no-save --no-package-lock playwright
+
+      - name: Mobile and desktop visual smoke tests
+        run: node scripts/qa-visual.mjs
+
+      - name: Upload responsive screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rias-responsive-qa-screenshots
+          path: artifacts/visual-qa/
+          if-no-files-found: ignore
