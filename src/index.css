@@ -264,10 +264,10 @@
 }
 
 .home-hero h1 {
-  max-width: 15ch;
-  font-size: clamp(2.45rem, 4.3vw + 0.45rem, 4.35rem);
-  line-height: 1.03;
-  letter-spacing: -0.04em;
+  max-width: 16ch;
+  font-size: clamp(2.5rem, 4.5vw + 0.45rem, 4.5rem);
+  line-height: 1.02;
+  letter-spacing: -0.045em;
   text-wrap: balance;
 }
 
@@ -292,11 +292,12 @@
 }
 
 .home-hero .home-hero-cta {
-  min-height: 48px;
+  min-height: 52px;
   border-radius: var(--radius-control);
-  transition: background-color var(--duration-fast) var(--ease-out-expo),
-    border-color var(--duration-fast) var(--ease-out-expo),
-    color var(--duration-fast) var(--ease-out-expo);
+  transition: background-color var(--duration-base) var(--ease-out-expo),
+    border-color var(--duration-base) var(--ease-out-expo),
+    color var(--duration-base) var(--ease-out-expo),
+    box-shadow var(--duration-base) var(--ease-out-expo);
 }
 
 .home-hero :focus-visible {
@@ -304,6 +305,7 @@
   box-shadow: 0 0 0 4px rgb(233 162 116 / 22%);
 }
 
+#domaines,
 #expertises,
 #secteurs,
 #methode,
@@ -312,12 +314,14 @@
   scroll-margin-top: 5.25rem;
 }
 
+#domaines article,
 #expertises article,
 #secteurs article,
 #methode article {
   min-width: 0;
 }
 
+#domaines a,
 #expertises a,
 #secteurs a,
 #contact-accueil a,
@@ -690,16 +694,18 @@ footer ul a {
   #accueil #home-hero-title {
     max-width: 16ch;
     margin-top: 1rem;
+    margin-inline: auto;
     font-size: clamp(2rem, 8.2vw, 2.85rem);
     line-height: 1.05;
     letter-spacing: -0.038em;
+    text-align: center;
     text-wrap: balance;
   }
 
   #accueil .home-hero-actions {
     display: flex;
     flex-direction: column;
-    align-items: stretch;
+    align-items: center;
     gap: 0.5rem;
     margin-top: 1.5rem;
   }
@@ -707,14 +713,15 @@ footer ul a {
   #accueil .home-hero-actions .home-hero-cta:first-child {
     width: 100%;
     min-height: 3.1rem;
-    justify-content: space-between;
+    justify-content: center;
     padding-inline: 1.1rem;
   }
 
   #accueil .home-hero-actions .home-hero-cta + .home-hero-cta {
     width: fit-content;
     min-height: 2.75rem;
-    justify-content: flex-start;
+    margin-inline: auto;
+    justify-content: center;
     padding: 0.25rem 0;
     border: 0;
     background: transparent;

@@ -381,48 +381,117 @@ export const SERVICES: ServiceDetail[] = [
     ],
   },
 ];
-export const SECTORS = [
+export interface SectorItem {
+  number: string;
+  title: string;
+  env: string;
+  shortDesc: string;
+  needs: string;
+  image: ImageAsset;
+}
+
+export const SECTORS: SectorItem[] = [
   {
     number: '01',
     title: 'Industrie et production',
     env: 'Usines d’assemblage, ateliers mécaniques et lignes de fabrication',
+    shortDesc: 'Allées de production, accès aux lignes et zones de travail délimités.',
     needs:
       'Organiser les allées entre postes et zones de stockage, identifier les accès aux lignes et rendre visibles les limites définies par l’exploitant.',
+    image: {
+      src: '/images/sector-landscape-hall.webp',
+      srcSet: responsiveSrcSet('/images/sector-landscape-hall.webp', 1376),
+      width: 1376,
+      height: 768,
+      alt: 'Illustration d’un atelier de production industrielle avec allées de circulation et zones délimitées au sol',
+      caption: 'Organisation visuelle en atelier de production',
+      isIllustration: true,
+    },
   },
   {
     number: '02',
     title: 'Logistique et entreposage',
     env: 'Entrepôts, plateformes logistiques et centres de distribution',
+    shortDesc: 'Voies chariots, cheminements piétons, quais et repères de stockage.',
     needs:
       'Distinguer les parcours piétons et chariots, repérer les quais et zones tampons, organiser les emplacements et faciliter l’orientation des transporteurs.',
+    image: {
+      src: '/images/guide-organiser-allees-entrepot-maroc.webp',
+      srcSet: responsiveSrcSet('/images/guide-organiser-allees-entrepot-maroc.webp', 1376),
+      width: 1376,
+      height: 768,
+      alt: 'Illustration d’un entrepôt logistique avec rayonnages palettes, quais et allées marquées au sol en jaune et blanc',
+      caption: 'Structuration des allées et quais en entrepôt logistique',
+      isIllustration: true,
+    },
   },
   {
     number: '03',
     title: 'Automobile et équipementiers',
     env: 'Sites de production et environnements sous-traitants à cadence soutenue',
+    shortDesc: 'Flux d’approvisionnement, traversées piétonnes et zones de kitting.',
     needs:
       'Mettre en cohérence les allées, zones de contrôle, approvisionnements et cheminements entre ateliers, en tenant compte des contraintes de production communiquées.',
+    image: {
+      src: '/images/domaine-automobile-equipementiers-maroc.webp',
+      srcSet: responsiveSrcSet('/images/domaine-automobile-equipementiers-maroc.webp', 1376),
+      width: 1376,
+      height: 774,
+      alt: 'Illustration d’un site équipementier automobile avec séparation au sol des voies engins et des cheminements piétons',
+      caption: 'Séparation des flux dans un site équipementier automobile',
+      isIllustration: true,
+    },
   },
   {
     number: '04',
     title: 'Agroalimentaire',
     env: 'Espaces de transformation, conditionnement et stockage',
+    shortDesc: 'Zonage sur sol résine, flux propres et repérage des accès.',
     needs:
       'Identifier les zones de réception, transformation, conditionnement et stockage. Les supports et modes de pose doivent être validés au regard des exigences d’hygiène propres au site.',
+    image: {
+      src: '/images/domaine-agroalimentaire-marquage-sol.webp',
+      srcSet: responsiveSrcSet('/images/domaine-agroalimentaire-marquage-sol.webp', 1376),
+      width: 1376,
+      height: 774,
+      alt: 'Illustration d’une halle agroalimentaire propre avec marquage au sol sur résine et zones de conditionnement',
+      caption: 'Délimitation des zones en environnement agroalimentaire',
+      isIllustration: true,
+    },
   },
   {
     number: '05',
     title: 'Pharmaceutique et chimie',
     env: 'Unités de fabrication, laboratoires et zones techniques sensibles',
+    shortDesc: 'Couloirs techniques, sas et emplacements identifiés selon les règles QHSE.',
     needs:
       'Structurer le repérage des accès et des zones techniques avec les équipes QHSE, qui valident les consignes, contraintes spécifiques et règles applicables.',
+    image: {
+      src: '/images/domaine-pharmaceutique-chimie-signaletique.webp',
+      srcSet: responsiveSrcSet('/images/domaine-pharmaceutique-chimie-signaletique.webp', 1376),
+      width: 1376,
+      height: 774,
+      alt: 'Illustration d’un couloir technique pharmaceutique avec marquage au sol sur résine époxy et accès réglementés',
+      caption: 'Repérage des circulations en environnement pharmaceutique et technique',
+      isIllustration: true,
+    },
   },
   {
     number: '06',
     title: 'Bâtiments et espaces professionnels',
     env: 'Infrastructures techniques, centres de maintenance et parkings professionnels',
+    shortDesc: 'Stationnements, accès visiteurs et orientation entre bâtiments.',
     needs:
       'Faciliter l’orientation des visiteurs et prestataires, distinguer les accès piétons et véhicules et identifier les espaces de stationnement.',
+    image: {
+      src: '/images/about-industrial-campus.webp',
+      srcSet: responsiveSrcSet('/images/about-industrial-campus.webp', 1376),
+      width: 1376,
+      height: 768,
+      alt: 'Illustration de l’extérieur d’un bâtiment professionnel moderne avec marquage au sol de stationnement et traversée piétonne',
+      caption: 'Organisation des accès et stationnements professionnels',
+      isIllustration: true,
+    },
   },
 ];
 export const METHODOLOGY_STEPS = [
