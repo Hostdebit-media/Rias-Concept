@@ -1,0 +1,72 @@
+name: Validate commercial content release
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: validate-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm install --no-package-lock
+
+      - name: TypeScript validation
+        run: npm run lint
+
+      - name: SEO regression tests
+        run: npm run test:seo
+
+      - name: Contact API contract tests
+        run: npm run test:contact:flow
+
+      - name: Mobile navigation regression tests
+        run: npm run test:mobile-navigation
+
+      - name: Commercial conversion regression tests
+        run: npm run test:commercial
+
+      - name: Production build
+        run: npm run build
+
+      - name: Install Chromium for responsive QA
+        run: npx playwright install --with-deps chromium
+
+      - name: Start production preview
+        run: npm run preview -- --host 127.0.0.1 > /tmp/rias-preview.log 2>&1 &
+
+      - name: Wait for production preview
+        run: npx --yes wait-on http://127.0.0.1:4173
+
+      - name: Install Playwright runtime
+        run: npm install --no-save --no-package-lock playwright
+
+      - name: Mobile and desktop visual smoke tests
+        run: node scripts/qa-visual.mjs
+
+      - name: Upload responsive screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rias-responsive-qa-screenshots
+          path: artifacts/visual-qa/
+          if-no-files-found: ignore
