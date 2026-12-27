@@ -4,7 +4,7 @@ import { DEFAULT_SITE_URL, ROUTE_META } from './seo-meta';
 
 export { ROUTE_ALIASES, type CanonicalRoute } from './routes';
 export { COMPANY } from './company';
-export { FAQ_GROUPS, SERVICE_FAQS } from './faq';
+export { FAQ_GROUPS, METHODOLOGY_FAQS, SERVICE_FAQS } from './faq';
 export { GUIDES, type GuideArticle } from './guides';
 export { DEFAULT_SITE_URL, ROUTE_META, type RouteMeta } from './seo-meta';
 
@@ -508,42 +508,46 @@ export const SECTORS: SectorItem[] = [
 export const METHODOLOGY_STEPS = [
   {
     step: '01',
-    title: 'Comprendre le site',
-    summary: 'Rassembler les informations utiles pour comprendre les usages, les déplacements et les contraintes réelles du site.',
+    title: 'Diagnostiquer le site et ses usages',
+    summary: 'Comprendre la configuration réelle, les activités et les contraintes avant de proposer des repères ou des interventions.',
     details: [
-      'Échanger avec les interlocuteurs désignés : exploitation, logistique, maintenance et HSE.',
-      'Examiner les plans, photos, accès, zones de stockage et principaux parcours disponibles.',
-      'Lister les contraintes d’accès, de coactivité et de phasage à intégrer au cadrage.',
+      'Échanger avec les interlocuteurs désignés : direction de site, exploitation, logistique, production, maintenance et HSE.',
+      'Examiner les plans disponibles, photos, accès, zones de stockage, postes de travail et parcours habituels.',
+      'Identifier les flux concernés, les points de croisement, les changements d’implantation et les contraintes de coactivité.',
+      'Préciser les données manquantes et les éventuels relevés complémentaires à prévoir avec le client.',
     ],
   },
   {
     step: '02',
-    title: 'Structurer la réponse',
-    summary: 'Traduire les besoins retenus en principes d’organisation et en périmètre d’intervention compréhensible.',
+    title: 'Concevoir une réponse cohérente',
+    summary: 'Traduire les besoins validés en principes d’organisation visuelle, en documents de travail et en périmètre clair.',
     details: [
-      'Représenter les parcours piétons et véhicules, les accès, intersections et zones fonctionnelles à examiner.',
-      'Définir les principes de marquage et les messages de signalétique en cohérence avec les règles communiquées par le site.',
-      'Présenter une proposition structurée par zone et nature d’intervention, avec les limites et validations nécessaires.',
+      'Structurer les parcours piétons et véhicules, les accès, intersections et zones fonctionnelles lorsque le projet le nécessite.',
+      'Définir les principes de marquage et de signalétique à partir des règles, usages et référentiels communiqués par le site.',
+      'Coordonner les plans, noms de zones, messages et repères pour éviter les indications contradictoires.',
+      'Présenter les options, limites de prestation, hypothèses et points à arbitrer avant validation.',
     ],
   },
   {
     step: '03',
-    title: 'Déployer avec précision',
-    summary: 'Préparer les interventions dans les conditions définies avec l’exploitant et les équipes concernées.',
+    title: 'Préparer et coordonner le déploiement',
+    summary: 'Organiser les interventions retenues en tenant compte des conditions d’accès et de la continuité d’exploitation.',
     details: [
-      'Confirmer les zones accessibles, les prérequis du support et les modalités de balisage convenues.',
-      'Séquencer les opérations de marquage et de pose selon le périmètre contractualisé.',
-      'Coordonner les accès et les périodes d’intervention avec les responsables d’exploitation.',
+      'Confirmer le périmètre, les documents validés, les prérequis des supports et les zones accessibles.',
+      'Définir le séquencement, les interfaces et les modalités de balisage convenues avec l’exploitant.',
+      'Coordonner les accès et les périodes d’intervention avec les responsables désignés.',
+      'Réaliser uniquement les prestations prévues au périmètre contractuel et selon les validations obtenues.',
     ],
   },
   {
     step: '04',
-    title: 'Vérifier la lisibilité',
-    summary: 'Examiner les zones réalisées au regard du plan et des critères convenus pour le projet.',
+    title: 'Contrôler et transmettre les éléments de clôture',
+    summary: 'Vérifier les réalisations au regard du périmètre convenu et partager les éventuels points restant à traiter.',
     details: [
-      'Revoir la lisibilité des parcours, l’identification des zones et le positionnement des panneaux.',
-      'Comparer les implantations réalisées au périmètre et aux documents validés.',
-      'Consigner les réserves éventuelles et les recommandations d’entretien prévues au projet.',
+      'Revoir la lisibilité des parcours, l’identification des zones et le positionnement des panneaux prévus au projet.',
+      'Comparer les réalisations aux plans, maquettes et critères de réception validés.',
+      'Consigner les réserves éventuelles et les corrections à arbitrer avec le client.',
+      'Transmettre les documents de clôture et recommandations d’entretien uniquement lorsqu’ils sont inclus au périmètre.',
     ],
   },
 ];
