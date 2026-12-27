@@ -265,7 +265,7 @@ check(faqSource.includes('L’étude peut-elle concerner un entrepôt en extensi
 check(faqSource.includes('Le plan inclut-il automatiquement le marquage au sol et les panneaux ?'), 'Plans FAQ must clarify scope boundaries with marking and signage.');
 check(serviceSource.includes('origines et destinations') && serviceSource.includes('zones de congestion'), 'Plans service content must describe the flow diagnosis.');
 check(serviceSource.includes('Liste des points à arbitrer'), 'Plans deliverables must include points for client review.');
-check(faqSource.includes('Quelles informations sont nécessaires pour étudier les flux d’un entrepôt ?'), 'Plans FAQ must explain the information needed to scope a study.');
+check(faqSource.includes('Quels formats de plans pouvez-vous utiliser pour commencer l’étude ?'), 'Plans FAQ must explain the information needed to scope a study.');
 check(faqSource.includes('export const METHODOLOGY_FAQS'), 'Methodology FAQ data must be defined.');
 check(faqSource.includes('Qui valide les plans, les règles et les choix proposés ?'), 'Methodology FAQ must clarify client-side validation responsibilities.');
 check(faqSource.includes('La méthodologie comprend-elle automatiquement le marquage et la pose des panneaux ?'), 'Methodology FAQ must clarify service scope boundaries.');
@@ -324,7 +324,7 @@ check(faqSource.includes('Peut-on regrouper l’étude des flux, le marquage au 
 check(faqSource.includes('Faut-il déjà disposer d’un plan technique pour demander une étude ?'), 'FAQ must clarify the documents needed for a first exchange.');
 check(faqSource.includes('Quels interlocuteurs doivent participer à la validation d’un projet industriel ?'), 'FAQ must identify the stakeholders involved in project validation.');
 check(faqSource.includes('Comment préparer une intervention lorsque l’usine ou l’entrepôt reste en activité ?'), 'FAQ must cover intervention planning at an active site.');
-check(faqSource.includes('Quelles informations sont nécessaires pour étudier les flux d’un entrepôt ? Un plan PDF') === false, 'Plans FAQ must not contain a duplicated question inside its answer.');
+check(faqSource.includes('Quels formats de plans pouvez-vous utiliser pour commencer l’étude ? Un plan PDF') === false, 'Plans FAQ must not contain a duplicated question inside its answer.');
 
 const resourcesMeta = metaSource.split("  '/ressources/': {")[1]?.split("  '/ressources/organiser-allees-entrepot/': {")[0] || '';
 check(resourcesMeta.includes("primaryKeyword: 'guides pratiques site industriel Maroc'"), 'Resources hub must target broad practical-guide intent, not a commercial service keyword.');
