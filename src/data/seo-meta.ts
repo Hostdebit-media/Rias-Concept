@@ -29,12 +29,12 @@ export const ROUTE_META: Record<CanonicalRoute, RouteMeta> = {
     ogImage: '/images/organisation-industrielle-entrepot-maroc.webp',
   },
   '/expertises/': {
-    title: 'Organisation industrielle au Maroc | RIAS Concept SARL',
+    title: 'Expertises en organisation industrielle au Maroc | RIAS',
     description:
-      'Découvrez les expertises RIAS Concept : marquage au sol, signalétique et plans de circulation pour usines et entrepôts industriels au Maroc. Faites le point.',
-    h1: 'Nos expertises en organisation industrielle',
+      'Trois expertises pour usines et entrepôts au Maroc : plans de circulation, marquage au sol et signalétique. Identifiez le bon point de départ.',
+    h1: 'Trois expertises pour organiser les sites industriels',
     primaryKeyword: 'organisation industrielle Maroc',
-    secondaryKeywords: ['marquage au sol industriel', 'signalétique professionnelle', 'plans de circulation'],
+    secondaryKeywords: ['organisation flux usine entrepôt', 'diagnostic circulation industrielle', 'solutions visuelles sites professionnels', 'expertises industrielles Casablanca', 'complémentarité plan marquage signalétique'],
     breadcrumbLabel: 'Expertises',
     indexable: true,
     pageType: 'hub',
