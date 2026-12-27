@@ -130,7 +130,7 @@ export const SERVICE_FAQS: Record<'marquage' | 'signaletique' | 'plans', FAQItem
     },
     {
       q: 'Quels formats de plans pouvez-vous utiliser pour commencer l’étude ?',
-      a: 'Pour savoir quelles informations sont nécessaires pour étudier les flux d’un entrepôt, un plan PDF ou un fichier de dessin exploitable constitue une bonne base. À défaut, un croquis lisible, des photos, la liste des véhicules et des flux, les accès et les quais permettent de préparer un premier échange. La précision du livrable dépendra des données disponibles.',
+      a: 'Quelles informations sont nécessaires pour étudier les flux d’un entrepôt ? Un plan PDF ou un fichier de dessin exploitable constitue une bonne base. À défaut, un croquis lisible, des photos, la liste des véhicules et des flux, les accès et les quais permettent de préparer un premier échange. La précision du livrable dépendra des données disponibles.',
     },
     {
       q: 'Peut-on mettre à jour un plan de circulation existant sans tout refaire ?',
