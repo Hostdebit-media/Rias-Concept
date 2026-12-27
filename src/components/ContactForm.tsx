@@ -318,22 +318,22 @@ export const ContactForm: React.FC<ContactFormProps> = ({ prefill }) => {
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="contact-form rounded-xl border border-[#142737]/12 bg-[#FFFFFF] p-4 sm:p-6 lg:p-8"
+      className="contact-form rounded-[6px] border border-[#0F2233]/12 bg-[#FFFFFF] p-5 sm:p-7 lg:p-8"
       aria-label="Formulaire de demande d’étude ou de devis"
     >
       <div className="mb-7">
-        <h2 className="font-['Manrope'] text-2xl font-bold tracking-tight text-[#142737]">
+        <h2 className="font-['Manrope'] text-2xl font-bold tracking-[-0.025em] text-[#0F2233]">
           Décrire votre projet
         </h2>
-        <p className="mt-2 text-sm leading-relaxed text-[#142737]/75">
+        <p className="mt-2 text-sm leading-relaxed text-[#52616C]">
           Présentez votre site et le besoin à traiter. Une description initiale suffit ; vous
           pourrez compléter les détails lors de l’échange.
         </p>
-        <p className="mt-3 rounded-md bg-[#EEECE5] px-3.5 py-3 text-sm leading-relaxed text-[#142737]/85">
+        <p className="mt-3 rounded-[4px] border border-[#0F2233]/8 bg-[#ECEEEB] px-3.5 py-2.5 text-sm leading-relaxed text-[#0F2233]">
           Pour commencer, précisez votre site, votre ville et l’expertise recherchée.
           Plan et photos facultatifs.
         </p>
-        <p className="mt-2 text-xs leading-relaxed text-[#142737]/70">
+        <p className="mt-2 text-xs leading-relaxed text-[#52616C]">
           Obligatoires : nom, société, e-mail et consentement. Le reste est facultatif.
         </p>
       </div>
@@ -679,21 +679,15 @@ export const ContactForm: React.FC<ContactFormProps> = ({ prefill }) => {
         )}
       </div>
 
-      <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+      <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
         <button
           type="submit"
           disabled={submitState.kind === 'submitting'}
-          className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#142737] px-6 py-3 text-sm font-semibold text-[#F7F6F1] transition-colors hover:bg-[#A64A1D] disabled:cursor-not-allowed disabled:opacity-60"
+          className="inline-flex min-h-11 items-center justify-center gap-2 rounded-[4px] bg-[#0F2233] px-6 py-3 text-sm font-semibold text-[#F6F6F3] transition-colors duration-150 hover:bg-[#B84A14] disabled:cursor-not-allowed disabled:opacity-60"
         >
           <Send className="h-4 w-4" aria-hidden="true" />
           {submitState.kind === 'submitting' ? 'Envoi en cours…' : 'Envoyer ma demande'}
         </button>
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-[#34434E]">
-          <span className="font-medium">Ou directement :</span>
-          <a href={`mailto:${COMPANY.email}`} onClick={() => trackEvent('email_click', { placement: 'form_inline' })} className="font-semibold underline underline-offset-2 hover:text-[#A64A1D]">{COMPANY.email}</a>
-          <a href={COMPANY.phoneHref} onClick={() => trackEvent('phone_click', { placement: 'form_inline' })} className="font-semibold underline underline-offset-2 hover:text-[#A64A1D]">{COMPANY.phoneDisplay}</a>
-          <a href={COMPANY.whatsappHref} target="_blank" rel="noopener noreferrer" onClick={() => trackEvent('whatsapp_click', { placement: 'form_inline' })} className="font-semibold underline underline-offset-2 hover:text-[#A64A1D]">WhatsApp</a>
-        </div>
       </div>
     </form>
   );

@@ -24,11 +24,14 @@ export const OptimizedImage: React.FC<OptimizedImageProps> = ({
 }) => {
   const [failed, setFailed] = useState(false);
 
-  const captionColor = captionTone === 'dark' ? 'text-[#EEECE5]/80' : 'text-[#142737]/72';
+  const captionColor =
+    captionTone === 'dark' ? 'text-[#CBD4DC]' : 'text-[#52616C]';
 
   return (
     <figure className={`m-0 ${wrapperClassName}`}>
-      <div className={`relative w-full overflow-hidden rounded-xl bg-[#142737] ${aspectClass}`}>
+      <div
+        className={`relative w-full overflow-hidden rounded-[4px] border border-[#0F2233]/10 bg-[#0F2233] ${aspectClass}`}
+      >
         {!failed ? (
           <img
             src={asset.src}
@@ -48,22 +51,17 @@ export const OptimizedImage: React.FC<OptimizedImageProps> = ({
           <div
             role="img"
             aria-label={asset.alt}
-            className="flex h-full w-full flex-col items-center justify-center bg-[#142737] p-6 text-center text-[#EEECE5]"
+            className="flex h-full w-full flex-col items-center justify-center bg-[#0F2233] p-6 text-center text-[#F6F6F3]"
           >
-            <div className="mb-3 h-px w-12 bg-[#D98148]" />
-            <p className="max-w-xs text-sm font-medium text-[#F7F6F1]">{asset.alt}</p>
-            <p className="mt-1 text-xs text-[#EEECE5]/70">Visuel temporairement indisponible</p>
+            <div className="mb-3 h-px w-10 bg-[#DC7F43]" />
+            <p className="max-w-xs text-sm font-medium text-[#F6F6F3]">{asset.alt}</p>
+            <p className="mt-1 text-xs text-[#CBD4DC]">Visuel temporairement indisponible</p>
           </div>
         )}
       </div>
-      {asset.isIllustration && (
-        <span className="mt-2 inline-flex items-center border border-[#142737]/15 bg-[#EEECE5] px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.1em] text-[#46545E]">
-          Visuel d’illustration — pas une photo de réalisation
-        </span>
-      )}
       {showCaption && (
-        <figcaption className="mt-1.5 text-xs leading-relaxed text-[#142737]/72">
-          {asset.caption}
+        <figcaption className={`mt-2.5 text-xs leading-relaxed ${captionColor}`}>
+          {asset.caption.replace(/^Illustration visuelle\s*[—–-]\s*/i, '')}
         </figcaption>
       )}
     </figure>

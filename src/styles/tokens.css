@@ -1,35 +1,79 @@
-/* RIAS Concept — canonical semantic design tokens.
-   Brand colours are retained; this file is the single reference for new UI work. */
+/* RIAS Concept — Unified Swiss-Industrial B2B Design Tokens.
+   Single source of truth for palette, typography, spacing, geometry, and motion. */
 :root {
-  --color-midnight: #142737;
-  --color-terracotta: #a64a1d;
-  --color-terracotta-deep: #8c3e17;
-  --color-paper: #f7f6f1;
-  --color-paper-pure: #fffefa;
-  --color-mineral: #eeece5;
-  --color-copper: #d98148;
+  color-scheme: light;
+
+  /* Core brand palette — precision navy, crisp architectural neutrals, controlled industrial copper. */
+  --color-midnight: #0F2233;
+  --color-midnight-elevated: #162E43;
+  --color-midnight-deep: #0A1824;
+  --color-terracotta: #B84A14;
+  --color-terracotta-deep: #963B0F;
+  --color-copper: #DC7F43;
+  --color-copper-soft: #E9A274;
+
+  /* Neutral surfaces (cool architectural mineral tint, < 2% saturation). */
+  --color-paper: #F6F6F3;
+  --color-paper-pure: #FFFFFF;
+  --color-mineral: #ECEEEB;
+  --color-mineral-strong: #DFE3E0;
+
+  /* Ink hierarchy (WCAG AA+ contrast on light and dark surfaces). */
   --color-text: #111820;
-  --color-text-muted: #4d5a63;
-  --color-border: rgb(20 39 55 / 12%);
-  --font-display: "Manrope", system-ui, sans-serif;
-  --font-body: "DM Sans", system-ui, sans-serif;
-  --text-display: clamp(2.5rem, 3.2vw + 1.1rem, 4.75rem);
-  --text-h2: clamp(2rem, 2.4vw + .8rem, 3.25rem);
-  --text-body: 1.0625rem;
+  --color-text-secondary: #3B4954;
+  --color-text-muted: #52616C;
+  --color-text-on-dark: #F6F6F3;
+  --color-text-on-dark-muted: #CBD4DC;
+
+  /* Hairline borders & structural dividers. */
+  --color-border: rgb(15 34 51 / 12%);
+  --color-border-strong: rgb(15 34 51 / 20%);
+  --color-border-on-dark: rgb(246 246 243 / 16%);
+
+  /* Dual-tone accessible focus indicator. */
+  --rias-focus-dark: #0F2233;
+  --rias-focus-light: #FFFFFF;
+
+  /* Typography — 2 families max (Manrope display + DM Sans prose). */
+  --font-display: 'Manrope', system-ui, -apple-system, sans-serif;
+  --font-body: 'DM Sans', system-ui, -apple-system, sans-serif;
+
+  /* Responsive type scale. */
+  --text-display: clamp(2.35rem, 3.4vw + 0.9rem, 4.25rem);
+  --text-h2: clamp(1.85rem, 2.2vw + 0.85rem, 2.85rem);
+  --text-h3: clamp(1.2rem, 1.3vw + 0.45rem, 1.5rem);
+  --text-body: 1rem;
+  --text-lead: 1.0625rem;
+  --text-small: 0.875rem;
+  --text-caption: 0.75rem;
+
+  /* Line heights & measure. */
   --leading-display: 1.04;
+  --leading-heading: 1.12;
   --leading-body: 1.65;
-  --container-max: 88rem;
-  --page-gutter: clamp(1.25rem, 4vw, 3rem);
-  --section-space: clamp(4.5rem, 8vw, 7.5rem);
-  --radius-media: 2px;
+  --reading-width: 70ch;
+
+  /* Spatial rhythm. */
+  --container-max: 80rem;
+  --page-gutter: clamp(1.25rem, 4vw, 2.5rem);
+  --section-space: clamp(4rem, 6.5vw, 6rem);
+
+  /* Unified architectural geometry (no mixed pill / 2xl / 3px inconsistency). */
+  --radius-media: 4px;
   --radius-control: 4px;
   --radius-card: 6px;
-  --radius-shell: 12px;
-  --shadow-tier-2: 0 20px 50px rgb(20 39 55 / 16%), 0 4px 12px rgb(20 39 55 / 8%);
-  --ease-out-expo: cubic-bezier(.22, 1, .36, 1);
-  --duration-fast: 180ms;
-  --duration-base: 280ms;
+  --radius-shell: 6px;
+
+  /* Restrained single-tier elevation (menus & overlays only). */
+  --shadow-menu: 0 18px 42px rgb(15 34 51 / 12%), 0 2px 8px rgb(15 34 51 / 6%);
+
+  /* Motion — snappy compositor-only curves. */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-fast: 160ms;
+  --duration-base: 200ms;
   --tap-min: 44px;
+
+  /* Semantic aliases retained for backward compatibility across modules. */
   --rias-midnight: var(--color-midnight);
   --rias-terracotta: var(--color-terracotta);
   --rias-copper: var(--color-copper);
@@ -39,6 +83,7 @@
   --rias-dark: var(--color-text);
   --rias-muted: var(--color-text-muted);
   --rias-line: var(--color-border);
+  --rias-border-strong: var(--color-border-strong);
   --rias-content: var(--container-max);
   --rias-gutter: var(--page-gutter);
   --rias-section-space: var(--section-space);
