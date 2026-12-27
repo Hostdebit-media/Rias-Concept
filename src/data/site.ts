@@ -23,59 +23,107 @@ export interface ImageAsset {
 const responsiveSrcSet = (src: string, width: number): string =>
   `${src.replace(/\.webp$/, '-640.webp')} 640w, ${src.replace(/\.webp$/, '-960.webp')} 960w, ${src} ${width}w`;
 
-export const IMAGES: Record<'hero' | 'marquage' | 'signaletique' | 'plans' | 'secteurs' | 'methodo', ImageAsset> = {
+export const IMAGES: Record<
+  | 'hero'
+  | 'marquage'
+  | 'signaletique'
+  | 'plans'
+  | 'secteurs'
+  | 'methodo'
+  | 'guideEntrepot'
+  | 'guideSignaletique'
+  | 'guideFlux'
+  | 'guidePrix',
+  ImageAsset
+> = {
   hero: {
-    src: '/images/organisation-industrielle-entrepot-maroc.webp',
-    srcSet: responsiveSrcSet('/images/organisation-industrielle-entrepot-maroc.webp', 1376),
+    src: '/images/hero-industrial-facility.webp',
+    srcSet: responsiveSrcSet('/images/hero-industrial-facility.webp', 1376),
     width: 1376,
     height: 768,
-    alt: 'Illustration d’un entrepôt logistique moderne avec allées de circulation et marquage au sol jaune structuré',
-    caption: 'Illustration visuelle — Organisation des allées et des zones de stockage',
+    alt: 'Entrepôt logistique moderne avec allées de circulation et marquage au sol jaune et blanc structuré',
+    caption: 'Organisation des allées et des zones de stockage',
     isIllustration: true,
   },
   marquage: {
-    src: '/images/marquage-au-sol-industriel-entrepot-maroc.webp',
-    srcSet: responsiveSrcSet('/images/marquage-au-sol-industriel-entrepot-maroc.webp', 1200),
-    width: 1200,
-    height: 670,
-    alt: 'Illustration de marquage au sol industriel jaune délimitant une zone de sécurité sur sol en béton',
-    caption: 'Illustration visuelle — Matérialisation de voies de circulation et zones de sécurité',
+    src: '/images/expertise-floor-marking.webp',
+    srcSet: responsiveSrcSet('/images/expertise-floor-marking.webp', 1376),
+    width: 1376,
+    height: 768,
+    alt: 'Marquage au sol industriel jaune et blanc délimitant les passages piétons et les voies engins sur béton lissé',
+    caption: 'Matérialisation de voies de circulation et zones de sécurité',
     isIllustration: true,
   },
   signaletique: {
-    src: '/images/signaletique-industrielle-usine-maroc.webp',
-    srcSet: responsiveSrcSet('/images/signaletique-industrielle-usine-maroc.webp', 1200),
+    src: '/images/expertise-industrial-signage.webp',
+    srcSet: responsiveSrcSet('/images/expertise-industrial-signage.webp', 1200),
     width: 1200,
-    height: 670,
-    alt: 'Illustration de panneaux de signalétique industrielle et pictogrammes de sécurité dans un entrepôt',
-    caption: 'Illustration visuelle — Panneaux directionnels et affichage de sécurité',
+    height: 896,
+    alt: 'Panneaux de signalétique industrielle minimalistes et pictogrammes de sécurité fixés sur un poteau en béton',
+    caption: 'Panneaux directionnels et affichage de sécurité',
     isIllustration: true,
   },
   plans: {
-    src: '/images/plan-circulation-entrepot-logistique.webp',
-    srcSet: responsiveSrcSet('/images/plan-circulation-entrepot-logistique.webp', 1200),
+    src: '/images/expertise-traffic-plan.webp',
+    srcSet: responsiveSrcSet('/images/expertise-traffic-plan.webp', 1200),
     width: 1200,
-    height: 670,
-    alt: 'Illustration d’un plan de circulation industriel annoté sur un bureau d’ingénierie',
-    caption: 'Illustration visuelle — Étude et conception de plan de circulation',
+    height: 896,
+    alt: 'Plan de circulation industriel détaillé sur table d’étude avec voies engins et cheminements piétons',
+    caption: 'Étude et conception de plan de circulation',
     isIllustration: true,
   },
   secteurs: {
-    src: '/images/cheminement-pieton-zone-industrielle.webp',
-    srcSet: responsiveSrcSet('/images/cheminement-pieton-zone-industrielle.webp', 1200),
-    width: 1200,
-    height: 670,
-    alt: 'Illustration d’une unité de production industrielle avec cheminements piétons et allées identifiées',
-    caption: 'Illustration visuelle — Structuration des déplacements en atelier de production',
+    src: '/images/sector-landscape-hall.webp',
+    srcSet: responsiveSrcSet('/images/sector-landscape-hall.webp', 1376),
+    width: 1376,
+    height: 768,
+    alt: 'Unité de production industrielle avec cheminements piétons et allées identifiées par marquage au sol',
+    caption: 'Structuration des déplacements en atelier de production',
     isIllustration: true,
   },
   methodo: {
-    src: '/images/etude-organisation-flux-industriels.webp',
-    srcSet: responsiveSrcSet('/images/etude-organisation-flux-industriels.webp', 1200),
-    width: 1200,
-    height: 670,
-    alt: 'Illustration d’une revue de plan d’implantation industriel en entrepôt',
-    caption: 'Illustration visuelle — Analyse des flux et validation du zonage sur site',
+    src: '/images/method-site-review.webp',
+    srcSet: responsiveSrcSet('/images/method-site-review.webp', 1376),
+    width: 1376,
+    height: 768,
+    alt: 'Table d’étude industrielle avec plan de circulation, mètre laser et casque de sécurité dans un entrepôt',
+    caption: 'Analyse des flux et validation du zonage sur site',
+    isIllustration: true,
+  },
+  guideEntrepot: {
+    src: '/images/guide-organiser-allees-entrepot-maroc.webp',
+    srcSet: responsiveSrcSet('/images/guide-organiser-allees-entrepot-maroc.webp', 1376),
+    width: 1376,
+    height: 768,
+    alt: 'Allées d’entrepôt logistique organisées avec rayonnages palettes et marquage au sol jaune et blanc délimitant les zones de circulation et de stockage',
+    caption: 'Structuration des allées, quais et zones de stockage en entrepôt',
+    isIllustration: true,
+  },
+  guideSignaletique: {
+    src: '/images/guide-signaletique-site-industriel-maroc.webp',
+    srcSet: responsiveSrcSet('/images/guide-signaletique-site-industriel-maroc.webp', 1376),
+    width: 1376,
+    height: 768,
+    alt: 'Couloir de site industriel équipé de panneaux de signalétique directionnelle suspendus et muraux à repères géométriques',
+    caption: 'Conception et implantation de la signalétique directionnelle en usine',
+    isIllustration: true,
+  },
+  guideFlux: {
+    src: '/images/guide-separer-flux-pietons-engins-maroc.webp',
+    srcSet: responsiveSrcSet('/images/guide-separer-flux-pietons-engins-maroc.webp', 1376),
+    width: 1376,
+    height: 768,
+    alt: 'Cheminement piéton protégé par des barrières et potelets inox avec traversée matérialisée séparé de la voie engins en entrepôt',
+    caption: 'Séparation visuelle et physique des flux piétons et chariots élévateurs',
+    isIllustration: true,
+  },
+  guidePrix: {
+    src: '/images/guide-devis-marquage-au-sol-industriel-maroc.webp',
+    srcSet: responsiveSrcSet('/images/guide-devis-marquage-au-sol-industriel-maroc.webp', 1376),
+    width: 1376,
+    height: 768,
+    alt: 'Relevé technique sur sol béton avec lignes de marquage industriel jaunes et blanches, mètre laser, fiche d’étude et casque de sécurité',
+    caption: 'Relevé de chantier et préparation du périmètre avant chiffrage de marquage',
     isIllustration: true,
   },
 };

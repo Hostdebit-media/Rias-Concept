@@ -44,7 +44,12 @@ function setRouteHead(template, route, meta, siteUrl, getRouteJsonLd) {
   const canonical = `${siteUrl}${route}`;
   const imagePath = meta.ogImage || '/images/organisation-industrielle-entrepot-maroc.webp';
   const imageUrl = `${siteUrl}${imagePath}`;
-  const isHero = imagePath.includes('organisation-industrielle-entrepot-maroc');
+  const isWide1376 =
+    imagePath.includes('organisation-industrielle-entrepot-maroc') ||
+    imagePath.includes('/images/guide-');
+  const imageAlt =
+    meta.ogImageAlt ||
+    'Illustration d’organisation des circulations et du marquage au sol industriel';
   let html = template.replace(/<title>[\s\S]*?<\/title>/i, `<title>${escapeAttribute(meta.title)}</title>`);
   html = updateMeta(html, 'name', 'description', meta.description);
   html = updateMeta(html, 'name', 'robots', meta.indexable ? 'index,follow' : 'noindex,nofollow');
@@ -55,12 +60,14 @@ function setRouteHead(template, route, meta, siteUrl, getRouteJsonLd) {
   html = updateMeta(html, 'property', 'og:description', meta.description);
   html = updateMeta(html, 'property', 'og:url', canonical);
   html = updateMeta(html, 'property', 'og:image', imageUrl);
+  html = updateMeta(html, 'property', 'og:image:alt', imageAlt);
   html = updateMeta(html, 'property', 'og:image:type', 'image/webp');
-  html = updateMeta(html, 'property', 'og:image:width', isHero ? '1376' : '1200');
-  html = updateMeta(html, 'property', 'og:image:height', isHero ? '768' : '670');
+  html = updateMeta(html, 'property', 'og:image:width', isWide1376 ? '1376' : '1200');
+  html = updateMeta(html, 'property', 'og:image:height', isWide1376 ? '768' : '670');
   html = updateMeta(html, 'name', 'twitter:title', meta.title);
   html = updateMeta(html, 'name', 'twitter:description', meta.description);
   html = updateMeta(html, 'name', 'twitter:image', imageUrl);
+  html = updateMeta(html, 'name', 'twitter:image:alt', imageAlt);
   html = updateTag(html, /<link\b(?=[^>]*\brel="canonical")[^>]*>/i, { href: canonical });
 
   const jsonLd = JSON.stringify({

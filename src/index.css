@@ -144,7 +144,7 @@
   letter-spacing: -0.03em;
 }
 
-/* Architectural flat midnight hero used across inner pages and closing CTAs. */
+/* Architectural full-bleed midnight hero system used across all inner pages. */
 .rias-page-hero,
 .page-hero-expertise,
 .page-hero-service,
@@ -155,22 +155,68 @@
 .page-hero-faq,
 .page-hero-contact {
   position: relative;
-  background-color: var(--color-midnight);
+  overflow: hidden;
+  background-color: var(--color-midnight-deep);
   color: var(--color-text-on-dark);
-  border-bottom: 1px solid rgb(246 246 243 / 8%);
+  border-bottom: 1px solid rgb(246 246 243 / 12%);
+}
+
+.rias-page-hero :focus-visible {
+  outline-color: var(--color-copper-soft);
+  box-shadow: 0 0 0 4px rgb(233 162 116 / 22%);
 }
 
 .rias-page-hero h1 {
-  max-width: 22ch;
-  font-size: clamp(2.1rem, 4vw, 3.35rem);
+  max-width: 19ch;
+  font-size: clamp(2.25rem, 3.9vw + 0.35rem, 3.85rem);
   font-weight: 700;
-  line-height: 1.07;
-  letter-spacing: -0.035em;
+  line-height: 1.04;
+  letter-spacing: -0.04em;
   text-wrap: balance;
 }
 
 .rias-page-hero p {
   text-wrap: pretty;
+}
+
+.hero-blueprint-grid {
+  background-image:
+    linear-gradient(to right, rgb(246 246 243 / 4.2%) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(246 246 243 / 4.2%) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 90% 85% at 76% 35%, black 15%, transparent 78%);
+}
+
+.hero-scrim-x,
+.page-hero-scrim-x {
+  background: linear-gradient(
+    90deg,
+    rgb(10 24 36 / 98%) 0%,
+    rgb(10 24 36 / 92%) 42%,
+    rgb(10 24 36 / 60%) 66%,
+    rgb(10 24 36 / 18%) 100%
+  );
+}
+
+.hero-scrim-y,
+.page-hero-scrim-y {
+  background: linear-gradient(
+    180deg,
+    rgb(10 24 36 / 52%) 0%,
+    rgb(10 24 36 / 8%) 26%,
+    rgb(10 24 36 / 12%) 68%,
+    rgb(10 24 36 / 96%) 100%
+  );
+}
+
+.page-hero-scrim-deep {
+  background: linear-gradient(
+    90deg,
+    rgb(10 24 36 / 98%) 0%,
+    rgb(10 24 36 / 94%) 48%,
+    rgb(10 24 36 / 72%) 76%,
+    rgb(10 24 36 / 44%) 100%
+  );
 }
 
 /* Unified single-level hairline card surface. */
@@ -324,7 +370,7 @@
 }
 
 .resource-article-hero {
-  padding-block: clamp(3.5rem, 6vw, 5.5rem);
+  padding-block: 0;
 }
 
 .resource-article-hero-inner {

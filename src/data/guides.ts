@@ -1,6 +1,14 @@
 import type { CanonicalRoute } from './routes';
 
-export type GuideImageKey = 'hero' | 'marquage' | 'signaletique' | 'plans';
+export type GuideImageKey =
+  | 'hero'
+  | 'marquage'
+  | 'signaletique'
+  | 'plans'
+  | 'guideEntrepot'
+  | 'guideSignaletique'
+  | 'guideFlux'
+  | 'guidePrix';
 
 export interface GuideTable {
   caption: string;
@@ -45,7 +53,7 @@ export const GUIDES: GuideArticle[] = [
     excerpt:
       'Un guide pratique pour responsables logistique, production et HSE : affecter les zones de réception, stockage, préparation et expédition, relever les déplacements et préparer un plan d’implantation cohérent avant le marquage.',
     primaryKeyword: 'organiser allées entrepôt',
-    imageKey: 'hero',
+    imageKey: 'guideEntrepot',
     dateModified: '2026-12-27',
     directAnswer:
       'Pour organiser les allées d’un entrepôt, commencez par cartographier les opérations de réception, rangement, préparation et expédition. Affectez une fonction aux zones, représentez séparément les parcours piétons et engins, repérez les croisements puis faites examiner le plan par la logistique, la production et le responsable HSE avant de matérialiser les repères.',
@@ -180,7 +188,7 @@ export const GUIDES: GuideArticle[] = [
     excerpt:
       'Un guide de conception pour responsables HSE, services généraux et exploitation : distinguer orientation, identification et consignes, harmoniser les noms de zones et vérifier chaque panneau depuis le parcours réel de ses utilisateurs.',
     primaryKeyword: 'signalétique site industriel',
-    imageKey: 'signaletique',
+    imageKey: 'guideSignaletique',
     dateModified: '2026-12-27',
     directAnswer:
       'Pour concevoir une signalétique industrielle utile, recensez les décisions prises par les opérateurs, visiteurs et transporteurs. Classez les messages en orientation, identification ou consigne, utilisez une nomenclature commune avec les plans et le marquage, puis validez textes, langues et emplacements avec les responsables du site avant fabrication.',
@@ -312,7 +320,7 @@ export const GUIDES: GuideArticle[] = [
     excerpt:
       'Un guide opérationnel pour responsables HSE/QHSE, logistique et production : cartographier séparément les parcours piétons et engins, analyser les croisements, la visibilité et les traversées, puis préparer les arbitrages à valider par l’exploitant.',
     primaryKeyword: 'circulation piétons chariots',
-    imageKey: 'plans',
+    imageKey: 'guideFlux',
     dateModified: '2026-12-27',
     directAnswer:
       'Pour analyser la coactivité entre piétons et engins, relevez d’abord leurs parcours réels séparément. Localisez ensuite les intersections, sorties de portes, quais et zones de manœuvre, notez les obstacles à la visibilité et les périodes de forte activité, puis faites examiner les mesures possibles par les responsables HSE et exploitation. Le plan ne remplace pas leur validation des règles applicables.',
@@ -445,7 +453,7 @@ export const GUIDES: GuideArticle[] = [
     excerpt:
       'Un guide d’achat B2B pour comparer des devis de marquage au sol industriel au Maroc : vérifier le périmètre, les quantités, la préparation du support, le système proposé, les conditions d’intervention, les exclusions et les modalités de réception. Aucun prix moyen non vérifié n’est avancé.',
     primaryKeyword: 'prix marquage au sol industriel Maroc',
-    imageKey: 'marquage',
+    imageKey: 'guidePrix',
     dateModified: '2026-12-27',
     directAnswer:
       'Le prix d’un marquage au sol industriel dépend du périmètre mesuré, de l’état et de la préparation du support, du système proposé, des quantités et des conditions d’intervention. Pour comparer les offres au Maroc, transmettez le même plan et les mêmes informations à chaque prestataire, puis demandez le détail des postes, hypothèses, exclusions et conditions de réception. Sans relevé de chantier comparable, un prix moyen au mètre carré serait trompeur.',

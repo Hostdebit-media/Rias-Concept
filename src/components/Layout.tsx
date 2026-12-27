@@ -22,24 +22,40 @@ const CONSENT_STORAGE_KEY = 'rias_analytics_consent';
 
 const BrandMark: React.FC<{ inverted?: boolean }> = ({ inverted = false }) => (
   <svg
-    width="28"
-    height="28"
-    viewBox="0 0 32 32"
+    width="30"
+    height="30"
+    viewBox="0 0 64 64"
     fill="none"
     aria-hidden="true"
     className="shrink-0"
   >
     <rect
-      width="32"
-      height="32"
-      rx="4"
-      fill={inverted ? '#F6F6F3' : '#0F2233'}
+      width="64"
+      height="64"
+      rx="14"
+      fill={inverted ? '#F6F6F3' : '#0A1824'}
+    />
+    <rect
+      x="1.5"
+      y="1.5"
+      width="61"
+      height="61"
+      rx="12.5"
+      fill="none"
+      stroke={inverted ? '#0A1824' : '#F6F6F3'}
+      strokeOpacity={inverted ? '0.12' : '0.14'}
+      strokeWidth="1.5"
     />
     <path
-      d="M7 22V10h6.8c2.7 0 4.4 1.4 4.4 3.7 0 1.6-.9 2.8-2.4 3.3L18.6 22h-3.1l-2.4-4.5H10V22H7Zm3-7h3.5c1.1 0 1.7-.5 1.7-1.4 0-.9-.6-1.4-1.7-1.4H10V15Z"
-      fill={inverted ? '#0F2233' : '#F6F6F3'}
+      fill={inverted ? '#0A1824' : '#F6F6F3'}
+      fillRule="evenodd"
+      clipRule="evenodd"
+      d="M16 14h19c8 0 13.4 4.8 13.4 11.6 0 6.8-5.4 11.6-13.4 11.6H24V50h-8V14Zm8 7.2v8.8h10.6c3.8 0 6-1.8 6-4.4s-2.2-4.4-6-4.4H24Z"
     />
-    <rect x="21" y="10" width="4" height="12" fill="#DC7F43" />
+    <path
+      fill={inverted ? '#B84A14' : '#DC7F43'}
+      d="M32 39.8h9.4L48.8 50h-9.4L32 39.8Z"
+    />
   </svg>
 );
 

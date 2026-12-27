@@ -10,6 +10,7 @@ interface OptimizedImageProps {
   aspectClass?: string;
   captionTone?: 'light' | 'dark';
   sizes?: string;
+  frameClassName?: string;
 }
 
 export const OptimizedImage: React.FC<OptimizedImageProps> = ({
@@ -21,16 +22,20 @@ export const OptimizedImage: React.FC<OptimizedImageProps> = ({
   aspectClass = 'aspect-[16/9]',
   captionTone = 'light',
   sizes = '(min-width: 1024px) 50vw, 100vw',
+  frameClassName,
 }) => {
   const [failed, setFailed] = useState(false);
 
   const captionColor =
     captionTone === 'dark' ? 'text-[#CBD4DC]' : 'text-[#52616C]';
+  const frameBorder =
+    captionTone === 'dark' ? 'border-[#F6F6F3]/14' : 'border-[#0F2233]/12';
+  const frameStyles = frameClassName ?? `rounded-[6px] border ${frameBorder}`;
 
   return (
     <figure className={`m-0 ${wrapperClassName}`}>
       <div
-        className={`relative w-full overflow-hidden rounded-[4px] border border-[#0F2233]/10 bg-[#0F2233] ${aspectClass}`}
+        className={`relative w-full overflow-hidden bg-[#0A1824] ${frameStyles} ${aspectClass}`}
       >
         {!failed ? (
           <img

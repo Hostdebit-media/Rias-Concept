@@ -73,20 +73,25 @@ export function applySEO(route: CanonicalRoute | null): void {
   if (!isNotFound) {
     upsertMeta('meta[property="og:url"]', { property: 'og:url', content: canonicalUrl });
   }
+  const defaultImageAlt = 'Illustration d’organisation des circulations et du marquage au sol industriel';
+  const imageAlt = ('ogImageAlt' in meta && meta.ogImageAlt) || defaultImageAlt;
   upsertMeta('meta[property="og:image"]', { property: 'og:image', content: ogImageUrl });
   upsertMeta('meta[property="og:image:alt"]', {
     property: 'og:image:alt',
-    content: 'Illustration d’organisation des circulations et du marquage au sol industriel',
+    content: imageAlt,
   });
   upsertMeta('meta[property="og:image:type"]', { property: 'og:image:type', content: 'image/webp' });
-  const imageIsHero = !meta.ogImage || meta.ogImage.includes('organisation-industrielle-entrepot-maroc');
+  const isWide1376 =
+    !meta.ogImage ||
+    meta.ogImage.includes('organisation-industrielle-entrepot-maroc') ||
+    meta.ogImage.includes('/images/guide-');
   upsertMeta('meta[property="og:image:width"]', {
     property: 'og:image:width',
-    content: imageIsHero ? '1376' : '1200',
+    content: isWide1376 ? '1376' : '1200',
   });
   upsertMeta('meta[property="og:image:height"]', {
     property: 'og:image:height',
-    content: imageIsHero ? '768' : '670',
+    content: isWide1376 ? '768' : '670',
   });
   upsertMeta('meta[name="twitter:card"]', { name: 'twitter:card', content: 'summary_large_image' });
   upsertMeta('meta[name="twitter:title"]', { name: 'twitter:title', content: meta.title });
@@ -94,7 +99,7 @@ export function applySEO(route: CanonicalRoute | null): void {
   upsertMeta('meta[name="twitter:image"]', { name: 'twitter:image', content: ogImageUrl });
   upsertMeta('meta[name="twitter:image:alt"]', {
     name: 'twitter:image:alt',
-    content: 'Illustration d’organisation des circulations et du marquage au sol industriel',
+    content: imageAlt,
   });
 
   if (isNotFound) {

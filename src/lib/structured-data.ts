@@ -26,7 +26,13 @@ function absoluteUrl(siteUrl: string, path: string): string {
   return `${siteBase(siteUrl)}${path.startsWith('/') ? path : `/${path}`}`;
 }
 
-function imageObject(siteUrl: string, path: string, width?: number, height?: number): JsonLdNode {
+function imageObject(
+  siteUrl: string,
+  path: string,
+  width?: number,
+  height?: number,
+  caption?: string
+): JsonLdNode {
   const image: JsonLdNode = {
     '@type': 'ImageObject',
     url: absoluteUrl(siteUrl, path),
@@ -34,6 +40,7 @@ function imageObject(siteUrl: string, path: string, width?: number, height?: num
   };
   if (width !== undefined) image.width = width;
   if (height !== undefined) image.height = height;
+  if (caption) image.caption = caption;
   return image;
 }
 
@@ -129,7 +136,9 @@ export function getRouteJsonLd(route: CanonicalRoute, siteUrl: string): JsonLdNo
       inLanguage: 'fr-MA',
       isPartOf: { '@id': `${base}/#website` },
       about: { '@id': `${base}/#organization` },
-      primaryImageOfPage: imageObject(base, imagePath),
+      primaryImageOfPage: guide
+        ? imageObject(base, imagePath, 1376, 768, meta.ogImageAlt)
+        : imageObject(base, imagePath),
     },
     ...breadcrumbNodes(route, meta, canonical, base),
   ];
@@ -198,7 +207,7 @@ export function getRouteJsonLd(route: CanonicalRoute, siteUrl: string): JsonLdNo
       '@id': `${canonical}#article`,
       headline: guide.title,
       description: guide.excerpt,
-      image: [absoluteUrl(base, imagePath)],
+      image: [imageObject(base, imagePath, 1376, 768, meta.ogImageAlt)],
       mainEntityOfPage: { '@id': `${canonical}#webpage` },
       articleSection: guide.category,
       inLanguage: 'fr-MA',

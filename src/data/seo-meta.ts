@@ -12,6 +12,7 @@ export interface RouteMeta {
   indexable: boolean;
   pageType: 'home' | 'hub' | 'service' | 'editorial' | 'conversion' | 'legal' | 'error';
   ogImage?: string;
+  ogImageAlt?: string;
 }
 
 export const ROUTE_META: Record<CanonicalRoute, RouteMeta> = {
@@ -121,7 +122,8 @@ export const ROUTE_META: Record<CanonicalRoute, RouteMeta> = {
     breadcrumbLabel: 'Ressources',
     indexable: true,
     pageType: 'editorial',
-    ogImage: '/images/plan-circulation-entrepot-logistique.webp',
+    ogImage: '/images/guide-organiser-allees-entrepot-maroc.webp',
+    ogImageAlt: 'Guides techniques RIAS Concept pour l’organisation des allées, de la signalétique et du marquage au sol industriel au Maroc',
   },
   '/ressources/organiser-allees-entrepot/': {
     title: 'Organiser les allées d’un entrepôt | Guide RIAS',
@@ -133,7 +135,8 @@ export const ROUTE_META: Record<CanonicalRoute, RouteMeta> = {
     breadcrumbLabel: 'Organiser les allées d’un entrepôt',
     indexable: true,
     pageType: 'editorial',
-    ogImage: '/images/plan-circulation-entrepot-logistique.webp',
+    ogImage: '/images/guide-organiser-allees-entrepot-maroc.webp',
+    ogImageAlt: 'Allées d’entrepôt logistique organisées avec rayonnages palettes et marquage au sol jaune et blanc délimitant les zones de circulation et de stockage',
   },
   '/ressources/signaletique-site-industriel/': {
     title: 'Signalétique industrielle : concevoir les panneaux',
@@ -145,7 +148,8 @@ export const ROUTE_META: Record<CanonicalRoute, RouteMeta> = {
     breadcrumbLabel: 'Signalétique pour site industriel',
     indexable: true,
     pageType: 'editorial',
-    ogImage: '/images/signaletique-industrielle-usine-maroc.webp',
+    ogImage: '/images/guide-signaletique-site-industriel-maroc.webp',
+    ogImageAlt: 'Couloir de site industriel équipé de panneaux de signalétique directionnelle suspendus et muraux à repères géométriques',
   },
   '/ressources/separer-flux-pietons-engins/': {
     title: 'Séparer piétons et engins en entrepôt : méthode',
@@ -157,7 +161,8 @@ export const ROUTE_META: Record<CanonicalRoute, RouteMeta> = {
     breadcrumbLabel: 'Séparer les flux piétons et engins',
     indexable: true,
     pageType: 'editorial',
-    ogImage: '/images/plan-circulation-entrepot-logistique.webp',
+    ogImage: '/images/guide-separer-flux-pietons-engins-maroc.webp',
+    ogImageAlt: 'Cheminement piéton protégé par des barrières et potelets inox avec traversée matérialisée séparé de la voie engins en entrepôt',
   },
   '/ressources/prix-marquage-au-sol-industriel-maroc/': {
     title: 'Prix du marquage au sol industriel : cadrer un devis',
@@ -169,7 +174,8 @@ export const ROUTE_META: Record<CanonicalRoute, RouteMeta> = {
     breadcrumbLabel: 'Prix du marquage au sol industriel',
     indexable: true,
     pageType: 'editorial',
-    ogImage: '/images/marquage-au-sol-industriel-entrepot-maroc.webp',
+    ogImage: '/images/guide-devis-marquage-au-sol-industriel-maroc.webp',
+    ogImageAlt: 'Relevé technique sur sol béton avec lignes de marquage industriel jaunes et blanches, mètre laser, fiche d’étude et casque de sécurité',
   },
   '/faq/': {
     title: 'Questions fréquentes | Services RIAS Concept Maroc',
