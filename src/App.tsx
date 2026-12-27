@@ -463,6 +463,7 @@ const EditorialImg: React.FC<{
 const HOME_SERVICES_META = [
   {
     index: '01',
+    title: 'Marquage au sol industriel',
     scope: 'Au sol',
     shortDesc: 'Allées engins, cheminements piétons, quais et zones de stockage.',
     cta: 'Découvrir le marquage',
@@ -477,8 +478,9 @@ const HOME_SERVICES_META = [
   },
   {
     index: '02',
+    title: 'Signalétique industrielle pour sites professionnels',
     scope: 'À hauteur de vue',
-    shortDesc: 'Panneaux directionnels, repères de zones et consignes de sécurité.',
+    shortDesc: 'Panneaux directionnels, identification des zones et consignes de sécurité.',
     cta: 'Découvrir la signalétique',
     image: {
       src: '/images/signaletique-industrielle-francaise-maroc.webp',
@@ -491,8 +493,9 @@ const HOME_SERVICES_META = [
   },
   {
     index: '03',
+    title: 'Plans de circulation pour usines et entrepôts',
     scope: 'En plan',
-    shortDesc: 'Analyse des croisements et plans de circulation prêts à valider.',
+    shortDesc: 'Analyse des croisements entre piétons, engins, accès et quais.',
     cta: 'Découvrir les plans',
     image: {
       src: '/images/plan-circulation-industriel-16x9.webp',
@@ -551,7 +554,7 @@ const DIFFERENTIATORS = [
   {
     number: '04',
     title: 'Périmètre cadré en amont',
-    desc: 'Supports, phasages et validations HSE sont définis avant intervention.',
+    desc: 'Supports, phasages et validations HSE sont cadrés en amont avec vos équipes.',
   },
 ];
 
@@ -633,16 +636,16 @@ const HomePage: React.FC<{
               className="mt-6 font-['Manrope'] font-bold tracking-[-0.045em] text-[#F6F6F3]"
             >
               Organisation visuelle{' '}
-              <span className="mt-1 block text-[#E9A274]">industrielle au Maroc</span>
+              <span className="mt-1 block text-[#E9A274]">des sites industriels au Maroc</span>
             </h1>
 
             <p className="mx-auto mt-6 max-w-[44ch] font-['Manrope'] text-[1.125rem] font-normal leading-[1.45] tracking-[-0.015em] text-[#F6F6F3]/95 sm:text-[1.28rem] md:mx-0">
-              Des espaces industriels lisibles. Des circulations mieux organisées.
+              Des espaces lisibles. Des flux piétons et engins mieux organisés.
             </p>
 
             <p className="mx-auto mt-3.5 max-w-[52ch] text-[15px] leading-[1.68] text-[#CBD4DC]/90 md:mx-0">
               RIAS Concept accompagne les usines, entrepôts et plateformes logistiques au Maroc :
-              plans de circulation, marquage au sol industriel et signalétique.
+              diagnostic des flux, plans de circulation, marquage au sol industriel et signalétique.
             </p>
 
             <div className="home-hero-actions mt-9 flex flex-wrap items-center justify-center gap-4 md:justify-start">
@@ -768,7 +771,7 @@ const HomePage: React.FC<{
                 id="domaines-title"
                 className="mt-3.5 font-['Manrope'] font-bold text-[#0F2233]"
               >
-                Six environnements industriels, une lecture claire.
+                Six environnements professionnels, des besoins distincts.
               </h2>
             </div>
             <a
@@ -842,7 +845,7 @@ const HomePage: React.FC<{
                 id="services-title"
                 className="mt-3.5 font-['Manrope'] font-bold text-[#0F2233]"
               >
-                Trois leviers techniques complémentaires.
+                Trois expertises complémentaires pour organiser vos sites.
               </h2>
             </div>
             <a
@@ -879,7 +882,7 @@ const HomePage: React.FC<{
                       <span>{meta.scope}</span>
                     </p>
                     <h3 className="mt-2.5 font-['Manrope'] text-xl font-bold leading-snug tracking-[-0.02em] text-[#0F2233]">
-                      {service.shortTitle}
+                      {meta.title}
                     </h3>
                     <p className="mt-2 text-sm leading-relaxed text-[#3B4954]">
                       {meta.shortDesc}
