@@ -112,6 +112,7 @@ export interface ServiceDetail {
   deliverables: string[];
   technicalNotes: string[];
   benefits: string[];
+  preparationChecklist: string[];
   faqs: { q: string; a: string }[];
   relatedRoutes: { label: string; route: CanonicalRoute }[];
 }
@@ -124,7 +125,7 @@ export const SERVICES: ServiceDetail[] = [
     shortTitle: 'Marquage au sol',
     title: 'Marquage au sol industriel',
     summary:
-      'Traduire l’organisation validée en repères directement visibles au sol : voies de circulation, traversées piétonnes, emplacements de stockage et zones d’intervention. Le système et le phasage sont définis selon l’état du support, le trafic et les contraintes d’exploitation.',
+      'Le marquage au sol industriel rend visibles les voies engins, cheminements piétons, emplacements de stockage, zones de préparation et abords des quais. Nous cadrons les surfaces, l’état du support, le trafic et les contraintes d’exploitation avant de définir le système et le phasage adaptés.',
     image: IMAGES.marquage,
     ctaLabel: 'Définir le périmètre de marquage',
     problems: [
@@ -168,6 +169,12 @@ export const SERVICES: ServiceDetail[] = [
       'Toute spécification de produit, de préparation de surface ou de tenue attendue est validée à l’issue d’un diagnostic sur site.',
       'Les interventions sont planifiées en tenant compte des contraintes d’accès et de continuité d’activité du site.',
     ],
+    preparationChecklist: [
+      'La ville du site et le type d’activité (production, stockage, préparation ou expédition).',
+      'Un plan ou croquis avec les zones à traiter, même annoté à la main.',
+      'Des photos du sol, les surfaces approximatives et les marquages existants à reprendre.',
+      'Les contraintes d’accès, horaires, trafic et continuité d’activité à prendre en compte.',
+    ],
     benefits: [
       'Lecture immédiate des espaces opérationnels.',
       'Meilleure organisation des déplacements internes.',
@@ -190,7 +197,7 @@ export const SERVICES: ServiceDetail[] = [
     shortTitle: 'Signalétique industrielle',
     title: 'Signalétique professionnelle et industrielle',
     summary:
-      'Structurer les informations que les personnes doivent trouver sur le site : direction à suivre, zone à identifier ou consigne à consulter. Les messages, codes internes, formats et emplacements sont préparés avec vos équipes selon les usages et les conditions réelles de lecture.',
+      'La signalétique industrielle aide opérateurs, visiteurs et transporteurs à identifier les zones, trouver leur destination et repérer les consignes utiles. Les messages, langues, codes internes, formats et emplacements sont structurés avec vos équipes puis vérifiés selon les conditions réelles de lecture.',
     image: IMAGES.signaletique,
     ctaLabel: 'Structurer les besoins de signalétique',
     problems: [
@@ -234,6 +241,12 @@ export const SERVICES: ServiceDetail[] = [
       'Les besoins de personnalisation (langues, codes internes, consignes spécifiques) sont précisés lors de la phase de structuration.',
       'Les références normatives applicables aux pictogrammes et aux consignes sont à valider avec le responsable HSE du site.',
     ],
+    preparationChecklist: [
+      'La ville du site, les bâtiments concernés et les publics à orienter.',
+      'La liste des zones, destinations, accès et locaux à identifier.',
+      'Les textes, consignes, pictogrammes et codes internes déjà validés.',
+      'Les langues souhaitées et quelques photos des emplacements envisagés.',
+    ],
     benefits: [
       'Orientation fluide pour les équipes internes et les intervenants externes.',
       'Information visuelle immédiatement perceptible.',
@@ -255,7 +268,7 @@ export const SERVICES: ServiceDetail[] = [
     shortTitle: 'Plans de circulation',
     title: 'Plans de circulation et organisation des flux',
     summary:
-      'Construire une lecture commune des déplacements du site à partir des plans, des usages et des informations disponibles. Les accès, itinéraires, croisements et zones de coactivité sont représentés sur un document de travail à examiner avec les responsables désignés.',
+      'Un plan de circulation d’usine ou d’entrepôt représente les accès, itinéraires piétons et véhicules, intersections, quais et zones de coactivité. L’étude part des plans et usages disponibles, repère les points à examiner et prépare un document de travail à valider par les responsables du site.',
     image: IMAGES.plans,
     ctaLabel: 'Faire étudier les flux de mon site',
     problems: [
@@ -298,6 +311,12 @@ export const SERVICES: ServiceDetail[] = [
       'La précision du plan dépend des plans de masse, cotes ou relevés disponibles lors du cadrage du projet.',
       'Les livrables exacts (formats de fichiers, niveaux de détail, affichage sur site) sont définis ensemble selon le besoin.',
       'Le plan de circulation constitue un outil d’organisation interne et ne remplace pas la validation réglementaire propre à l’exploitant.',
+    ],
+    preparationChecklist: [
+      'Un plan de masse ou plan d’implantation, même provisoire.',
+      'La liste des flux : piétons, chariots, véhicules légers et poids lourds.',
+      'Les accès, quais, intersections, zones de stockage et points de congestion connus.',
+      'Les changements prévus : extension, nouvel équipement ou réorganisation des zones.',
     ],
     benefits: [
       'Vue d’ensemble des déplacements sur le site.',
