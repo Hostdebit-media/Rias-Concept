@@ -20,7 +20,7 @@ Le dépôt contient déjà un socle SEO substantiel : métadonnées par route, c
 
 ### Décision sur les URL
 
-Ne pas remplacer le slug existant `/plans-circulation-industrielle/` par `/plan-de-circulation/` à ce stade. Le dépôt définit déjà le premier comme route canonique et le second comme une variante/alias de route. Conserver le canonique existant protège l'historique, les liens et les tests. Toute migration ultérieure exige un inventaire d'indexation/backlinks, une redirection 301 en un saut et une mise à jour atomique des liens, canonicals, sitemap et tests.
+Ne pas remplacer le slug existant `/plans-circulation-industrielle/` par `/plan-de-circulation/` à ce stade. Le dépôt définit le premier comme route canonique. Le slug recommandé dans le rapport consolidé n'était pas encore déclaré comme alias dans le routeur ni dans `_redirects` : ce correctif l'ajoute comme alias et redirection 301 en un saut vers l'URL canonique existante. Le canonique, les liens internes, le sitemap et les données structurées restent inchangés. Toute migration future du canonique exige un inventaire d'indexation/backlinks et une mise à jour atomique de ces éléments.
 
 ### Règles éditoriales et SEO
 
