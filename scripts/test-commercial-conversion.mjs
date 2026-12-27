@@ -8,7 +8,7 @@ const analytics = readFileSync(new URL('../src/lib/analytics.ts', import.meta.ur
 const guides = readFileSync(new URL('../src/data/guides.ts', import.meta.url), 'utf8');
 
 assert.ok(app.includes("cta_name: `service_${service.id}`"), 'Service CTA event is retained');
-assert.ok(app.includes('Des espaces industriels lisibles.'), 'Homepage leads with one clear industrial-space proposition');
+assert.ok(app.includes('Des espaces lisibles.'), 'Homepage leads with one clear industrial-space proposition');
 assert.ok(app.includes('aspect-[4/3]'), 'Homepage hero image uses the audited landscape composition');
 assert.ok(app.includes('{COMPANY.legalForm}') && app.includes('{COMPANY.foundedYear}') &&
   app.includes('{COMPANY.addressLocality}'), 'Homepage proof row uses verified company facts');

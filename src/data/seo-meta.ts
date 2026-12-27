@@ -17,12 +17,12 @@ export interface RouteMeta {
 
 export const ROUTE_META: Record<CanonicalRoute, RouteMeta> = {
   '/': {
-    title: 'Organisation visuelle industrielle au Maroc | RIAS Concept',
+    title: 'Organisation des sites industriels au Maroc | RIAS Concept',
     description:
-      'RIAS Concept organise les espaces et les flux des usines et entrepôts au Maroc : analyse du site, plans de circulation, marquage au sol et signalétique.',
-    h1: 'Organisation visuelle industrielle au Maroc',
+      'RIAS Concept aide les usines et entrepôts au Maroc à organiser leurs flux : diagnostic, plans de circulation, marquage au sol industriel et signalétique.',
+    h1: 'Organisation visuelle des sites industriels au Maroc',
     primaryKeyword: 'organisation visuelle industrielle Maroc',
-    secondaryKeywords: ['organisation des flux industriels', 'organisation entrepôt logistique', 'marquage au sol industriel', 'signalétique industrielle', 'plan de circulation usine', 'Casablanca-Settat'],
+    secondaryKeywords: ['organisation des flux industriels', 'organisation des espaces industriels', 'diagnostic des flux industriels', 'organisation entrepôt logistique', 'marquage au sol industriel', 'signalétique industrielle', 'plan de circulation usine', 'Casablanca-Settat'],
     breadcrumbLabel: 'Accueil',
     indexable: true,
     pageType: 'home',
