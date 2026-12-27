@@ -77,7 +77,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({ prefill }) => {
     let script = document.querySelector<HTMLScriptElement>('script[data-rias-turnstile]');
     if (!script) {
       script = document.createElement('script');
-      script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&hl=fr';
+      script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
       script.async = true;
       script.defer = true;
       script.dataset.riasTurnstile = 'true';

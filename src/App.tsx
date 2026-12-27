@@ -2200,11 +2200,6 @@ export default function App({ initialRoute }: { initialRoute?: CanonicalRoute | 
 
   useEffect(() => {
     applySEO(currentRoute);
-    trackEvent('page_view', {
-      page_type: currentRoute ? ROUTE_META[currentRoute].pageType : 'error',
-      page_path: currentRoute || window.location.pathname,
-      lang: 'fr-MA',
-    });
   }, [currentRoute]);
 
   const navigate = useCallback((route: CanonicalRoute) => {
