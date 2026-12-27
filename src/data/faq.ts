@@ -56,6 +56,32 @@ export const FAQ_GROUPS: FAQGroup[] = [
       },
     ],
   },
+
+  {
+    group: 'Préparation et validation d’un projet',
+    items: [
+      {
+        q: 'Quelle est la différence entre un plan de circulation, le marquage au sol et la signalétique ?',
+        a: 'Le plan de circulation représente l’organisation des déplacements et les principes retenus. Le marquage au sol matérialise des parcours et des zones sur les surfaces, tandis que la signalétique informe, oriente ou identifie les espaces. Ces éléments sont complémentaires, mais ne répondent pas au même besoin.',
+      },
+      {
+        q: 'Peut-on regrouper l’étude des flux, le marquage au sol et la signalétique dans un même projet ?',
+        a: 'Oui, ces expertises peuvent être coordonnées lorsque le besoin du site le justifie. Le périmètre doit distinguer l’analyse, les plans, les supports de marquage et les panneaux, puis préciser les livrables, les responsabilités et les validations attendues.',
+      },
+      {
+        q: 'Faut-il déjà disposer d’un plan technique pour demander une étude ?',
+        a: 'Non. Un plan existant facilite le cadrage, mais un croquis lisible, des photos, la ville, le type de site et une description des flux peuvent suffire pour un premier échange. Les documents complémentaires nécessaires sont définis ensuite selon le projet.',
+      },
+      {
+        q: 'Quels interlocuteurs doivent participer à la validation d’un projet industriel ?',
+        a: 'Selon le sujet, la revue associe généralement les responsables d’exploitation, de production, de logistique et HSE/QHSE, ainsi que les personnes qui utilisent les zones concernées. Les règles internes et la validation finale relèvent des responsables compétents désignés par l’exploitant.',
+      },
+      {
+        q: 'Comment préparer une intervention lorsque l’usine ou l’entrepôt reste en activité ?',
+        a: 'Il faut identifier les zones accessibles, les flux à maintenir, les horaires possibles, les contraintes de coactivité et les périodes d’intervention. Le phasage est proposé à partir de ces informations puis confirmé avec l’exploitant avant toute intervention.',
+      },
+    ],
+  },
 ];
 
 export const SERVICE_FAQS: Record<'marquage' | 'signaletique' | 'plans', FAQItem[]> = {
@@ -130,7 +156,7 @@ export const SERVICE_FAQS: Record<'marquage' | 'signaletique' | 'plans', FAQItem
     },
     {
       q: 'Quels formats de plans pouvez-vous utiliser pour commencer l’étude ?',
-      a: 'Quelles informations sont nécessaires pour étudier les flux d’un entrepôt ? Un plan PDF ou un fichier de dessin exploitable constitue une bonne base. À défaut, un croquis lisible, des photos, la liste des véhicules et des flux, les accès et les quais permettent de préparer un premier échange. La précision du livrable dépendra des données disponibles.',
+      a: 'Un plan PDF ou un fichier de dessin exploitable constitue une bonne base. À défaut, un croquis lisible, des photos, la liste des véhicules et des flux, les accès et les quais permettent de préparer un premier échange. La précision du livrable dépendra des données disponibles.',
     },
     {
       q: 'Peut-on mettre à jour un plan de circulation existant sans tout refaire ?',
