@@ -162,7 +162,6 @@ export interface ServiceDetail {
   benefits: string[];
   preparationChecklist: string[];
   faqs: { q: string; a: string }[];
-  renovation?: { intro: string; items: string[] };
   relatedRoutes: { label: string; route: CanonicalRoute }[];
 }
 
@@ -174,18 +173,9 @@ export const SERVICES: ServiceDetail[] = [
     shortTitle: 'Marquage au sol',
     title: 'Marquage au sol industriel',
     summary:
-      'RIAS Concept accompagne les usines, ateliers et entrepôts au Maroc dans leurs projets de marquage au sol industriel. Nous étudions les voies de circulation des chariots et véhicules internes, les cheminements piétons, les zones de stockage, les espaces de préparation et les abords des quais. Le périmètre, le support, le trafic et les contraintes d’exploitation sont examinés avant de définir les principes de marquage et le phasage.',
+      'Le marquage au sol industriel rend visibles les voies engins, cheminements piétons, emplacements de stockage, zones de préparation et abords des quais. Nous cadrons les surfaces, l’état du support, le trafic et les contraintes d’exploitation avant de définir le système et le phasage adaptés.',
     image: IMAGES.marquage,
-    ctaLabel: 'Étudier mon projet de marquage',
-    renovation: {
-      intro: 'Un marquage effacé, endommagé ou devenu incohérent avec l’implantation actuelle mérite une évaluation avant toute reprise. Le périmètre et la méthode sont définis selon l’état réel du support, les usages et les contraintes d’exploitation.',
-      items: [
-        'Repérer les lignes et zones dont la lisibilité doit être rétablie.',
-        'Identifier les tracés à conserver, corriger ou supprimer après validation du site.',
-        'Examiner la préparation nécessaire du support et le système de reprise envisageable.',
-        'Organiser le phasage avec l’exploitant pour tenir compte des accès et de la coactivité.',
-      ],
-    },
+    ctaLabel: 'Définir le périmètre de marquage',
     problems: [
       'Allées et zones de stockage difficiles à repérer pour les équipes et les visiteurs.',
       'Parcours piétons et voies des engins qui se croisent sans repères au sol clairs.',
@@ -195,19 +185,19 @@ export const SERVICES: ServiceDetail[] = [
     solutions: [
       {
         title: 'Allées de circulation et voies engins',
-        desc: 'Traçage des allées principales et secondaires utilisées par les chariots élévateurs et les véhicules internes, selon le plan de circulation validé par le site.',
+        desc: 'Marquage des voies principales et secondaires pour guider les chariots élévateurs et les véhicules internes.',
       },
       {
         title: 'Zones et cheminements piétons',
-        desc: 'Matérialisation des cheminements piétons et traversées définis avec les responsables du site, en cohérence avec les voies des engins.',
+        desc: 'Repérage des parcours piétons et des traversées prévues pour les opérateurs et les visiteurs.',
       },
       {
         title: 'Zones de stockage et de picking',
-        desc: 'Délimitation des emplacements palettes, zones tampons, espaces de picking et aires de préparation des commandes.',
+        desc: 'Délimitation des emplacements palettes, zones tampons et espaces de préparation.',
       },
       {
         title: 'Quais de chargement et zones de sécurité',
-        desc: 'Repérage des accès, zones de chargement et déchargement et espaces opérationnels à matérialiser selon les consignes du site.',
+        desc: 'Marquage des accès, zones sensibles, emplacements des équipements de secours et espaces de travail.',
       },
     ],
     applications: [
@@ -224,8 +214,7 @@ export const SERVICES: ServiceDetail[] = [
     ],
     technicalNotes: [
       'Le choix du système de marquage dépend de l’état du support, de la nature du trafic, des contraintes de nettoyage et des conditions d’exploitation.',
-      'Le choix entre peinture, résine, ruban ou autre solution éventuelle ne peut être arrêté sans examiner le support, le trafic, le nettoyage et les conditions d’application.',
-      'Les couleurs et symboles doivent suivre le référentiel interne et les consignes applicables validés par les responsables compétents du site ; aucune couleur universelle n’est présumée ici.',
+      'Toute spécification de produit, de préparation de surface ou de tenue attendue est validée à l’issue d’un diagnostic sur site.',
       'Les interventions sont planifiées en tenant compte des contraintes d’accès et de continuité d’activité du site.',
     ],
     preparationChecklist: [
@@ -238,7 +227,7 @@ export const SERVICES: ServiceDetail[] = [
       'Lecture immédiate des espaces opérationnels.',
       'Meilleure organisation des déplacements internes.',
       'Identification claire des zones de travail et de stockage.',
-      'Support visuel pour rappeler les règles de circulation définies par le site.',
+      'Appui visuel concret pour la sensibilisation HSE et QHSE.',
     ],
     faqs: SERVICE_FAQS.marquage,
     relatedRoutes: [

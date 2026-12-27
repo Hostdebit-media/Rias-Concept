@@ -41,12 +41,12 @@ export const ROUTE_META: Record<CanonicalRoute, RouteMeta> = {
     ogImage: '/images/organisation-industrielle-entrepot-maroc.webp',
   },
   '/marquage-au-sol-industriel/': {
-    title: 'Marquage au sol industriel au Maroc | RIAS Concept',
+    title: 'Marquage au sol industriel Maroc | RIAS Concept',
     description:
-      'RIAS Concept accompagne les usines et entrepôts au Maroc : marquage des voies engins, passages piétons, zones de stockage, quais et rénovation.',
-    h1: 'Marquage au sol industriel pour usines et entrepôts au Maroc',
+      'Marquage au sol d’usine et d’entrepôt au Maroc : allées, voies engins, cheminements piétons, stockage et quais. Cadrons votre périmètre.',
+    h1: 'Marquage au sol industriel et entrepôt au Maroc',
     primaryKeyword: 'marquage au sol industriel Maroc',
-    secondaryKeywords: ['marquage au sol usine', 'marquage au sol entrepôt', 'traçage au sol industriel', 'marquage voies chariots élévateurs', 'marquage zones piétonnes', 'marquage zones de stockage', 'rénovation marquage au sol industriel', 'devis marquage au sol entrepôt', 'marquage au sol industriel Casablanca'],
+    secondaryKeywords: ['marquage au sol entrepôt', 'marquage zones piétonnes', 'marquage zones de stockage', 'marquage entrepôt Casablanca'],
     breadcrumbLabel: 'Marquage au sol industriel',
     indexable: true,
     pageType: 'service',

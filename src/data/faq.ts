@@ -61,32 +61,24 @@ export const FAQ_GROUPS: FAQGroup[] = [
 export const SERVICE_FAQS: Record<'marquage' | 'signaletique' | 'plans', FAQItem[]> = {
   marquage: [
     {
-      q: 'Quels éléments font varier le prix d’un marquage au sol industriel ?',
-      a: 'Le prix dépend notamment des surfaces et linéaires à traiter, du nombre de symboles ou de zones, de l’état du support, de la préparation nécessaire, du système retenu et des conditions d’accès. Un devis comparable doit préciser le périmètre, les hypothèses techniques et le phasage envisagé.',
+      q: 'Quels éléments font varier le budget d’un marquage au sol industriel ?',
+      a: 'Le périmètre à traiter, les quantités, l’état et la préparation du support, le système de marquage retenu ainsi que les conditions d’accès et d’intervention influencent le chiffrage. Un montant fiable nécessite de cadrer ces éléments sur plan, photos ou visite selon le projet.',
     },
     {
-      q: 'Peut-on refaire le marquage au sol d’un entrepôt déjà en activité ?',
-      a: 'C’est à étudier selon les zones, les flux à maintenir, les accès, les règles de coactivité et les périodes disponibles. Le phasage peut être organisé par secteurs si la configuration le permet, après validation des contraintes par l’exploitant.',
+      q: 'Peut-on réaliser le marquage sans interrompre l’activité du site ?',
+      a: 'Le phasage dépend des zones concernées, des flux maintenus, des accès et des règles de sécurité du site. Les contraintes de coactivité et les périodes possibles doivent être précisées avant de définir le calendrier d’intervention.',
     },
     {
-      q: 'Comment choisir un système de marquage adapté au sol d’une usine ?',
-      a: 'Le choix tient compte de la nature et de l’état du support, du trafic piéton et engins, de l’environnement, du nettoyage et des conditions d’application. Une recommandation précise nécessite l’examen du sol et des usages ; aucun système n’est adapté à tous les sites.',
+      q: 'Comment définir le bon type de marquage pour mon entrepôt ?',
+      a: 'Le choix dépend de l’état du sol, du trafic, de l’usage intérieur ou extérieur et des changements prévus dans le site. Un échange sur plan ou une visite permet de préciser le besoin.',
     },
     {
-      q: 'Comment matérialiser les voies des chariots élévateurs et les passages piétons ?',
-      a: 'Les tracés doivent être définis à partir de l’organisation des flux, des accès, des intersections et des zones de travail. Le plan de circulation et les consignes du site servent de base pour positionner les voies, traversées et repères au sol.',
+      q: 'Le marquage au sol suffit-il pour sécuriser la circulation ?',
+      a: 'Le marquage indique les parcours et les limites au sol. Il doit être défini avec le plan de circulation et complété par des panneaux aux accès et aux croisements lorsque c’est nécessaire.',
     },
     {
-      q: 'Quand faut-il rénover un marquage au sol industriel ?',
-      a: 'Une reprise peut être à envisager lorsque les lignes deviennent difficiles à distinguer, que le revêtement est dégradé ou que l’organisation du site a changé. L’état du support et les causes de dégradation doivent être examinés avant de choisir la méthode de rénovation.',
-    },
-    {
-      q: 'Que transmettre pour obtenir un devis de marquage au sol au Maroc ?',
-      a: 'Indiquez la ville, le type de site, les zones concernées et les surfaces ou linéaires approximatifs. Un plan ou croquis, des photos du sol, les marquages existants et les contraintes d’accès facilitent le cadrage. Ces éléments sont utiles, mais ne sont pas indispensables pour un premier contact.',
-    },
-    {
-      q: 'Le marquage au sol suffit-il à organiser la circulation d’un site industriel ?',
-      a: 'Non, il matérialise au sol des parcours et des zones définis en amont. Il doit être cohérent avec le plan de circulation et, lorsque nécessaire, avec la signalétique aux accès, intersections et points de décision. Les règles et validations restent du ressort des responsables compétents du site.',
+      q: 'Que transmettre pour obtenir un devis de marquage au sol industriel ?',
+      a: 'Indiquez la ville, le type de site, les zones à traiter et les surfaces approximatives. Un plan ou croquis, des photos du sol, les marquages existants et les contraintes d’accès aident à préciser le périmètre. Ces pièces sont utiles mais ne sont pas indispensables pour un premier contact.',
     },
   ],
   signaletique: [

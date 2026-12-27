@@ -36,9 +36,6 @@ const marquageMeta = metaSource.match(/^\s*'\/marquage-au-sol-industriel\/':\s*\
 check(homepageMeta.includes("primaryKeyword: " + "'" + "organisation visuelle industrielle Maroc" + "'"), 'Homepage must own the broad industrial visual-organisation keyword.');
 check(!homepageMeta.includes("primaryKeyword: " + "'" + "marquage au sol industriel Maroc" + "'"), 'Homepage must not target the marquage service page primary keyword.');
 check(marquageMeta.includes("primaryKeyword: " + "'" + "marquage au sol industriel Maroc" + "'"), 'Marquage service page must own the marquage au sol primary keyword.');
-check(marquageMeta.includes("h1: 'Marquage au sol industriel pour usines et entrepôts au Maroc'"), 'Marquage H1 must target factory and warehouse service intent.');
-check(marquageMeta.includes("'rénovation marquage au sol industriel'"), 'Marquage metadata must cover renovation intent.');
-check(marquageMeta.includes("'marquage au sol industriel Casablanca'"), 'Marquage metadata must cover local Casablanca intent.');
 
 const signaletiqueMeta = metaSource.split("  '/signaletique-industrielle/': {")[1]?.split("  '/plans-circulation-industrielle/': {")[0] || '';
 const plansMeta = metaSource.split("  '/plans-circulation-industrielle/': {")[1]?.split("  '/secteurs/': {")[0] || '';
@@ -236,12 +233,7 @@ check(serviceSource.includes('preparationChecklist: string[]'), 'Service pages m
 check((serviceSource.match(/preparationChecklist: \[/gu) || []).length === 3, 'Each of the three service pages must define its own preparation checklist.');
 check(appSource.includes('service.preparationChecklist.map'), 'Service template must render the project-preparation checklist.');
 check(appSource.includes('service_checklist'), 'Service checklist CTA must be tracked as a conversion event.');
-check(faqSource.includes('Que transmettre pour obtenir un devis de marquage au sol au Maroc ?'), 'Marquage FAQ must explain what to provide for a quote.');
-check(faqSource.includes('Quand faut-il rénover un marquage au sol industriel ?'), 'Marquage FAQ must cover renovation intent.');
-check(faqSource.includes('Comment choisir un système de marquage adapté au sol d’une usine ?'), 'Marquage FAQ must explain system-selection criteria.');
-check(serviceSource.includes('renovation?: { intro: string; items: string[] }'), 'Service model must support an optional service-specific content section.');
-check(serviceSource.includes('Un marquage effacé, endommagé'), 'Marquage service data must describe renovation scope.');
-check(appSource.includes('Rénover un marquage au sol industriel') && appSource.includes('service.renovation.items.map'), 'Service template must render the marquage-specific renovation section.');
+check(faqSource.includes('Que transmettre pour obtenir un devis de marquage au sol industriel ?'), 'Marquage FAQ must explain what to provide for a quote.');
 check(faqSource.includes('Comment préparer un projet de signalétique pour plusieurs bâtiments ?'), 'Signalétique FAQ must cover multi-building projects.');
 check(faqSource.includes('Quelles informations sont nécessaires pour étudier les flux d’un entrepôt ?'), 'Plans FAQ must explain the information needed to scope a study.');
 check(guideSource.includes('dateModified: \'2026-12-27\''), 'Updated resource guides must carry the content revision date.');

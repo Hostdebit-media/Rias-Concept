@@ -39,8 +39,9 @@ assert.ok(guides.includes('relatedService:'),
   'Guides remain linked to their relevant service pages');
 
 for (const phrase of [
-  'Quels éléments font varier le budget',
-  'Peut-on réaliser le marquage sans interrompre',
+  'Quels éléments font varier le prix',
+  'Peut-on refaire le marquage au sol d’un entrepôt déjà en activité',
+  'Quand faut-il rénover un marquage au sol industriel',
   'Comment déterminer le nombre et l’emplacement des panneaux',
   'Quels formats de plans pouvez-vous utiliser',
   'Un plan de circulation remplace-t-il la validation HSE',
