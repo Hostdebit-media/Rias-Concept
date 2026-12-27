@@ -58,7 +58,7 @@ if (fs.existsSync(path.join(root, 'docs/seo-geo-2027/editorial-calendar-2027.csv
   check(editorialRows.length === 19, `Editorial calendar must contain 18 planned topics plus a header; found ${editorialRows.length - 1}.`);
 }
 if (fs.existsSync(path.join(root, 'docs/seo-geo-2027/geo-prompts.md'))) {
-  const geoPrompts = read('docs/seo-geo-2027/geo-prompts.md').split(String.fromCharCode(10)).filter((line) => /^[0-9]+\\. /.test(line));
+  const geoPrompts = read('docs/seo-geo-2027/geo-prompts.md').split(String.fromCharCode(10)).filter((line) => line.length > 2 && line[0] >= '0' && line[0] <= '9' && line.includes('. '));
   check(geoPrompts.length === 20, `GEO prompt set must contain 20 prompts; found ${geoPrompts.length}.`);
 }
 
