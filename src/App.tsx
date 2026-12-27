@@ -331,36 +331,50 @@ const ClosingCTA: React.FC<{
   description = 'Décrivez votre environnement industriel ou logistique afin de cadrer les besoins de marquage au sol, de signalétique ou de plan de circulation.',
   ctaName = 'closing_cta',
 }) => (
-  <section className="border-t-2 border-t-[#DC7F43] bg-[#0A1824] py-14 text-[#F6F6F3] sm:py-20 lg:py-24">
-    <div className="mx-auto flex max-w-7xl flex-col gap-8 px-5 sm:px-8 lg:flex-row lg:items-end lg:justify-between">
-      <div className="max-w-2xl">
-        <p className="editorial-eyebrow text-[#E9A274]">Étude &amp; devis</p>
-        <h2 className="mt-4 font-['Manrope'] text-3xl font-bold tracking-[-0.03em] text-[#F6F6F3] sm:text-4xl">
-          {title}
-        </h2>
-        <p className="mt-4 max-w-xl text-base leading-[1.68] text-[#CBD4DC]">{description}</p>
-      </div>
-      <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3.5">
-        <a
-          href="/contact/"
-          onClick={(e) =>
-            navigateFromLink(e, '/contact/', onNavigate, () =>
-              trackEvent('cta_click', { cta_name: ctaName, placement: 'closing_band' })
-            )
-          }
-          className="inline-flex min-h-12 max-w-full items-center justify-center gap-2 rounded-[4px] bg-[#DC7F43] px-5 py-3 text-center text-sm font-semibold leading-snug text-[#0A1824] transition-colors duration-150 hover:bg-[#F6F6F3] sm:whitespace-nowrap sm:px-6"
-        >
-          Demander un devis
-          <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
-        </a>
-        <a
-          href={COMPANY.phoneHref}
-          onClick={() => trackEvent('phone_click', { placement: 'closing_band' })}
-          className="inline-flex min-h-12 max-w-full items-center justify-center gap-2 rounded-[4px] border border-[#F6F6F3]/25 px-5 py-3 text-center text-sm font-semibold leading-snug text-[#F6F6F3] transition-colors duration-150 hover:border-[#F6F6F3] hover:bg-[#F6F6F3]/10 sm:whitespace-nowrap"
-        >
-          <Phone className="h-4 w-4 shrink-0 text-[#E9A274]" aria-hidden="true" />
-          <span className="tabular-nums whitespace-nowrap">{COMPANY.phoneDisplay}</span>
-        </a>
+  <section className="bg-[#FFFFFF] py-16 sm:py-24 lg:py-28">
+    <div className="mx-auto max-w-7xl px-4 sm:px-8">
+      <div className="relative overflow-hidden rounded-[6px] border border-[#0F2233]/12 border-t-2 border-t-[#DC7F43] bg-[#0A1824] bg-[radial-gradient(ellipse_at_top,rgba(220,127,67,0.12),transparent_62%)] text-[#F6F6F3]">
+        <div className="mx-auto flex max-w-3xl flex-col items-center px-6 py-14 text-center sm:px-12 sm:py-20 lg:py-24">
+          <div className="flex items-center justify-center gap-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#E9A274]">
+            <span aria-hidden="true" className="h-px w-8 shrink-0 bg-[#E9A274]/70" />
+            <span>Étude &amp; devis</span>
+            <span aria-hidden="true" className="h-px w-8 shrink-0 bg-[#E9A274]/70" />
+          </div>
+
+          <h2 className="mt-5 max-w-[18ch] font-['Manrope'] text-[clamp(2rem,3.6vw,3.1rem)] font-bold leading-[1.06] tracking-[-0.035em] text-[#F6F6F3] [text-wrap:balance]">
+            {title}
+          </h2>
+
+          <p className="mt-5 max-w-[46ch] text-[15.5px] leading-[1.68] text-[#CBD4DC]/90 sm:text-[16.5px]">
+            {description}
+          </p>
+
+          <div className="mt-9 flex w-full flex-col items-center justify-center gap-3.5 sm:w-auto sm:flex-row sm:gap-4">
+            <a
+              href="/contact/"
+              onClick={(e) =>
+                navigateFromLink(e, '/contact/', onNavigate, () =>
+                  trackEvent('cta_click', { cta_name: ctaName, placement: 'closing_band' })
+                )
+              }
+              className="group inline-flex min-h-[54px] w-full items-center justify-center gap-3 rounded-[4px] bg-[#DC7F43] px-8 text-center text-[14.5px] font-semibold leading-snug text-[#0A1824] shadow-[0_14px_34px_-12px_rgba(220,127,67,0.55)] transition-all duration-200 hover:bg-[#F6F6F3] hover:shadow-[0_14px_34px_-12px_rgba(246,246,243,0.3)] sm:w-auto sm:whitespace-nowrap"
+            >
+              Demander un devis
+              <ArrowRight
+                className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5"
+                aria-hidden="true"
+              />
+            </a>
+            <a
+              href={COMPANY.phoneHref}
+              onClick={() => trackEvent('phone_click', { placement: 'closing_band' })}
+              className="inline-flex min-h-[54px] w-full items-center justify-center gap-2.5 rounded-[4px] border border-[#F6F6F3]/25 bg-[#F6F6F3]/[0.05] px-7 text-center text-[14.5px] font-medium leading-snug text-[#F6F6F3] backdrop-blur-[4px] transition-all duration-200 hover:border-[#E9A274]/70 hover:bg-[#F6F6F3]/[0.12] sm:w-auto sm:whitespace-nowrap"
+            >
+              <Phone className="h-4 w-4 shrink-0 text-[#E9A274]" aria-hidden="true" />
+              <span className="tabular-nums whitespace-nowrap">{COMPANY.phoneDisplay}</span>
+            </a>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -543,8 +557,7 @@ const DIFFERENTIATORS = [
 
 const HomePage: React.FC<{
   onNavigate: (route: CanonicalRoute) => void;
-  contactPrefill: ContactPrefill | null;
-}> = ({ onNavigate, contactPrefill }) => {
+}> = ({ onNavigate }) => {
   const [showBackTop, setShowBackTop] = useState(false);
   const [heroImgFailed, setHeroImgFailed] = useState(false);
 
@@ -1066,65 +1079,57 @@ const HomePage: React.FC<{
         </div>
       </section>
 
-      {/* 6. Contact / Conversion Section — Existing Form Preserved */}
+      {/* 6. Contact / Conversion CTA Section */}
       <section
         id="contact-accueil"
         aria-labelledby="contact-home-title"
         className="bg-[#FFFFFF] py-16 sm:py-24 lg:py-28"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-8">
-          <div className="overflow-hidden rounded-[6px] border border-[#0F2233]/12 border-t-2 border-t-[#DC7F43] bg-[#0A1824] text-[#F6F6F3]">
-            <div className="grid items-stretch lg:grid-cols-[0.82fr_1.18fr]">
-              <div className="flex min-w-0 flex-col justify-between p-6 sm:p-10 lg:p-12">
-                <div>
-                  <p className="editorial-eyebrow text-[#E9A274]">Étude &amp; devis</p>
-                  <h2
-                    id="contact-home-title"
-                    className="mt-4 max-w-[15ch] font-['Manrope'] text-[clamp(1.85rem,3vw,2.6rem)] font-bold leading-[1.08] tracking-[-0.03em] text-[#F6F6F3]"
-                  >
-                    Parlons de votre site industriel.
-                  </h2>
-                  <p className="mt-4 max-w-md text-[15px] leading-[1.65] text-[#CBD4DC]">
-                    Ville, type de site et besoin suffisent pour amorcer l’échange.
-                  </p>
-                </div>
-
-                <div className="mt-10 grid gap-3 border-t border-[#F6F6F3]/14 pt-6 text-sm text-[#F6F6F3]">
-                  <a
-                    href={COMPANY.phoneHref}
-                    onClick={() => trackEvent('phone_click', { placement: 'home_contact_panel' })}
-                    className="inline-flex min-h-10 w-fit max-w-full items-center gap-3 transition-colors hover:text-[#E9A274]"
-                  >
-                    <Phone className="h-4 w-4 shrink-0 text-[#DC7F43]" aria-hidden="true" />
-                    <span className="tabular-nums whitespace-nowrap font-medium">{COMPANY.phoneDisplay}</span>
-                  </a>
-                  <a
-                    href={`mailto:${COMPANY.email}`}
-                    onClick={() => trackEvent('email_click', { placement: 'home_contact_panel' })}
-                    className="inline-flex min-h-10 w-fit max-w-full items-center gap-3 break-all transition-colors hover:text-[#E9A274]"
-                  >
-                    <Mail className="h-4 w-4 shrink-0 text-[#DC7F43]" aria-hidden="true" />
-                    <span className="font-medium">{COMPANY.email}</span>
-                  </a>
-                  <a
-                    href={COMPANY.whatsappHref}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={() => trackEvent('whatsapp_click', { placement: 'home_contact_panel' })}
-                    className="inline-flex min-h-10 w-fit max-w-full items-center gap-3 transition-colors hover:text-[#E9A274]"
-                  >
-                    <MessageCircle className="h-4 w-4 shrink-0 text-[#DC7F43]" aria-hidden="true" />
-                    <span className="font-medium">WhatsApp direct</span>
-                  </a>
-                  <p className="inline-flex min-h-10 items-center gap-3 text-[#CBD4DC]">
-                    <MapPin className="h-4 w-4 shrink-0 text-[#DC7F43]" aria-hidden="true" />
-                    <span>{COMPANY.addressLocality} · Casablanca-Settat</span>
-                  </p>
-                </div>
+          <div className="relative overflow-hidden rounded-[6px] border border-[#0F2233]/12 border-t-2 border-t-[#DC7F43] bg-[#0A1824] bg-[radial-gradient(ellipse_at_top,rgba(220,127,67,0.12),transparent_62%)] text-[#F6F6F3]">
+            <div className="mx-auto flex max-w-3xl flex-col items-center px-6 py-14 text-center sm:px-12 sm:py-20 lg:py-24">
+              <div className="flex items-center justify-center gap-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#E9A274]">
+                <span aria-hidden="true" className="h-px w-8 shrink-0 bg-[#E9A274]/70" />
+                <span>Étude &amp; devis</span>
+                <span aria-hidden="true" className="h-px w-8 shrink-0 bg-[#E9A274]/70" />
               </div>
 
-              <div className="min-w-0 bg-[#F6F6F3]/[0.04] p-3 sm:p-8 lg:border-l lg:border-[#F6F6F3]/12 lg:p-10">
-                <ContactForm prefill={contactPrefill} />
+              <h2
+                id="contact-home-title"
+                className="mt-5 max-w-[18ch] font-['Manrope'] text-[clamp(2rem,3.6vw,3.1rem)] font-bold leading-[1.06] tracking-[-0.035em] text-[#F6F6F3] [text-wrap:balance]"
+              >
+                Parlons de votre site industriel.
+              </h2>
+
+              <p className="mt-5 max-w-[46ch] text-[15.5px] leading-[1.68] text-[#CBD4DC]/90 sm:text-[16.5px]">
+                Ville, type de site et besoin suffisent pour amorcer l’échange.
+              </p>
+
+              <div className="mt-9 flex w-full flex-col items-center justify-center gap-3.5 sm:w-auto sm:flex-row sm:gap-4">
+                <a
+                  href="/contact/"
+                  onClick={(e) => {
+                    trackEvent('cta_click', { cta_name: 'home_cta_contact', placement: 'home_contact_panel' });
+                    navigateFromLink(e, '/contact/', onNavigate);
+                  }}
+                  className="group inline-flex min-h-[54px] w-full items-center justify-center gap-3 rounded-[4px] bg-[#DC7F43] px-8 text-center text-[14.5px] font-semibold leading-snug text-[#0A1824] shadow-[0_14px_34px_-12px_rgba(220,127,67,0.55)] transition-all duration-200 hover:bg-[#F6F6F3] hover:shadow-[0_14px_34px_-12px_rgba(246,246,243,0.3)] sm:w-auto sm:whitespace-nowrap"
+                >
+                  Accéder au formulaire de contact
+                  <ArrowRight
+                    className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5"
+                    aria-hidden="true"
+                  />
+                </a>
+                <a
+                  href={COMPANY.whatsappHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => trackEvent('whatsapp_click', { placement: 'home_contact_panel' })}
+                  className="inline-flex min-h-[54px] w-full items-center justify-center gap-2.5 rounded-[4px] border border-[#F6F6F3]/25 bg-[#F6F6F3]/[0.05] px-7 text-center text-[14.5px] font-medium leading-snug text-[#F6F6F3] backdrop-blur-[4px] transition-all duration-200 hover:border-[#E9A274]/70 hover:bg-[#F6F6F3]/[0.12] sm:w-auto sm:whitespace-nowrap"
+                >
+                  <MessageCircle className="h-4 w-4 shrink-0 text-[#E9A274]" aria-hidden="true" />
+                  <span>WhatsApp</span>
+                </a>
               </div>
             </div>
           </div>
@@ -2800,12 +2805,7 @@ export default function App({ initialRoute }: { initialRoute?: CanonicalRoute | 
 
     switch (currentRoute) {
       case '/':
-        return (
-          <HomePage
-            onNavigate={navigate}
-            contactPrefill={contactPrefill}
-          />
-        );
+        return <HomePage onNavigate={navigate} />;
       case '/expertises/':
         return <ExpertisesPage onNavigate={navigate} />;
       case '/marquage-au-sol-industriel/':

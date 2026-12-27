@@ -372,39 +372,51 @@ export const Layout: React.FC<LayoutProps> = ({ currentRoute, onNavigate, childr
         {children}
       </main>
 
-      <footer className="border-t border-[#F6F6F3]/10 bg-[#0F2233] text-[#F6F6F3]">
-        <div className="mx-auto max-w-7xl px-5 py-12 sm:px-8 sm:py-16 lg:py-20">
-          <div className="grid gap-9 sm:gap-12 lg:grid-cols-12">
-            <div className="lg:col-span-4">
+      <footer className="relative border-t border-[#F6F6F3]/10 bg-[#0A1824] text-[#F6F6F3] before:pointer-events-none before:absolute before:inset-x-0 before:top-0 before:h-[2px] before:bg-gradient-to-r before:from-[#DC7F43] before:via-[#E9A274]/40 before:to-transparent">
+        <div className="mx-auto max-w-7xl px-5 pt-12 pb-10 sm:px-8 sm:pt-16 sm:pb-12 lg:pt-16 lg:pb-12">
+          {/* Structured directory grid */}
+          <div className="grid grid-cols-2 gap-x-6 gap-y-10 pb-10 sm:pb-12 lg:grid-cols-12 lg:gap-x-10 lg:pb-14">
+            <div className="col-span-2 lg:col-span-4 lg:pr-6">
               <a
                 href="/"
                 onClick={(e) => handleLinkClick(e, '/')}
-                className="inline-flex min-h-11 items-center gap-2.5 no-underline"
+                className="inline-flex min-h-11 items-center gap-3 no-underline"
               >
                 <BrandMark inverted />
-                <span className="font-['Manrope'] text-lg font-bold tracking-[-0.025em] text-[#F6F6F3]">
+                <span className="font-['Manrope'] text-lg font-bold tracking-[-0.03em] text-[#F6F6F3]">
                   {COMPANY.brandName}
                 </span>
               </a>
-              <p className="mt-4 max-w-sm text-sm leading-relaxed text-[#CBD4DC]">
+              <p className="mt-4 max-w-sm text-[13.5px] leading-[1.7] text-[#CBD4DC]/85">
                 {COMPANY.signature} Marquage au sol industriel, signalétique professionnelle et
                 plans de circulation pour les sites industriels et logistiques au Maroc.
               </p>
-              <p className="mt-4 text-xs text-[#CBD4DC]/80">
-                {COMPANY.brandName} {COMPANY.legalForm} · Casablanca, Maroc · Depuis {COMPANY.foundedYear}
-              </p>
+              <dl className="mt-6 grid max-w-xs grid-cols-2 gap-4 border-t border-[#F6F6F3]/10 pt-5 text-xs">
+                <div>
+                  <dt className="text-[#CBD4DC]/55">Création</dt>
+                  <dd className="mt-1 tabular-nums font-['Manrope'] font-semibold text-[#F6F6F3]">
+                    {COMPANY.foundedYear}
+                  </dd>
+                </div>
+                <div>
+                  <dt className="text-[#CBD4DC]/55">Implantation</dt>
+                  <dd className="mt-1 font-['Manrope'] font-semibold text-[#F6F6F3]">
+                    Casablanca, Maroc
+                  </dd>
+                </div>
+              </dl>
             </div>
 
             <div className="lg:col-span-3">
-              <p className="footer-title text-xs font-semibold tracking-[0.06em] text-[#E9A274]">
+              <p className="footer-title text-[11px] font-semibold uppercase tracking-[0.12em] text-[#E9A274]">
                 Expertises
               </p>
-              <ul className="mt-3 space-y-0 text-sm sm:mt-4 sm:space-y-1">
+              <ul className="mt-3 space-y-0 text-[13.5px] sm:mt-4 sm:space-y-0.5">
                 <li>
                   <a
                     href="/expertises/"
                     onClick={(e) => handleLinkClick(e, '/expertises/')}
-                    className="text-[#CBD4DC] transition-colors hover:text-[#F6F6F3]"
+                    className="text-[#CBD4DC]/85 transition-colors hover:text-[#F6F6F3]"
                   >
                     Toutes nos expertises
                   </a>
@@ -414,7 +426,7 @@ export const Layout: React.FC<LayoutProps> = ({ currentRoute, onNavigate, childr
                     <a
                       href={service.route}
                       onClick={(e) => handleLinkClick(e, service.route)}
-                      className="text-[#CBD4DC] transition-colors hover:text-[#F6F6F3]"
+                      className="text-[#CBD4DC]/85 transition-colors hover:text-[#F6F6F3]"
                     >
                       {service.shortTitle}
                     </a>
@@ -424,7 +436,7 @@ export const Layout: React.FC<LayoutProps> = ({ currentRoute, onNavigate, childr
                   <a
                     href="/methodologie/"
                     onClick={(e) => handleLinkClick(e, '/methodologie/')}
-                    className="text-[#CBD4DC] transition-colors hover:text-[#F6F6F3]"
+                    className="text-[#CBD4DC]/85 transition-colors hover:text-[#F6F6F3]"
                   >
                     Méthodologie
                   </a>
@@ -433,15 +445,15 @@ export const Layout: React.FC<LayoutProps> = ({ currentRoute, onNavigate, childr
             </div>
 
             <div className="lg:col-span-2">
-              <p className="footer-title text-xs font-semibold tracking-[0.06em] text-[#E9A274]">
+              <p className="footer-title text-[11px] font-semibold uppercase tracking-[0.12em] text-[#E9A274]">
                 Navigation
               </p>
-              <ul className="mt-3 space-y-0 text-sm sm:mt-4 sm:space-y-1">
+              <ul className="mt-3 space-y-0 text-[13.5px] sm:mt-4 sm:space-y-0.5">
                 <li>
                   <a
                     href="/secteurs/"
                     onClick={(e) => handleLinkClick(e, '/secteurs/')}
-                    className="text-[#CBD4DC] transition-colors hover:text-[#F6F6F3]"
+                    className="text-[#CBD4DC]/85 transition-colors hover:text-[#F6F6F3]"
                   >
                     Secteurs ciblés
                   </a>
@@ -450,7 +462,7 @@ export const Layout: React.FC<LayoutProps> = ({ currentRoute, onNavigate, childr
                   <a
                     href="/a-propos/"
                     onClick={(e) => handleLinkClick(e, '/a-propos/')}
-                    className="text-[#CBD4DC] transition-colors hover:text-[#F6F6F3]"
+                    className="text-[#CBD4DC]/85 transition-colors hover:text-[#F6F6F3]"
                   >
                     À propos
                   </a>
@@ -459,7 +471,7 @@ export const Layout: React.FC<LayoutProps> = ({ currentRoute, onNavigate, childr
                   <a
                     href="/ressources/"
                     onClick={(e) => handleLinkClick(e, '/ressources/')}
-                    className="text-[#CBD4DC] transition-colors hover:text-[#F6F6F3]"
+                    className="text-[#CBD4DC]/85 transition-colors hover:text-[#F6F6F3]"
                   >
                     Ressources
                   </a>
@@ -468,7 +480,7 @@ export const Layout: React.FC<LayoutProps> = ({ currentRoute, onNavigate, childr
                   <a
                     href="/faq/"
                     onClick={(e) => handleLinkClick(e, '/faq/')}
-                    className="text-[#CBD4DC] transition-colors hover:text-[#F6F6F3]"
+                    className="text-[#CBD4DC]/85 transition-colors hover:text-[#F6F6F3]"
                   >
                     FAQ
                   </a>
@@ -477,7 +489,7 @@ export const Layout: React.FC<LayoutProps> = ({ currentRoute, onNavigate, childr
                   <a
                     href="/contact/"
                     onClick={(e) => handleLinkClick(e, '/contact/')}
-                    className="text-[#CBD4DC] transition-colors hover:text-[#F6F6F3]"
+                    className="text-[#CBD4DC]/85 transition-colors hover:text-[#F6F6F3]"
                   >
                     Contact
                   </a>
@@ -485,26 +497,28 @@ export const Layout: React.FC<LayoutProps> = ({ currentRoute, onNavigate, childr
               </ul>
             </div>
 
-            <div className="lg:col-span-3">
-              <p className="footer-title text-xs font-semibold tracking-[0.06em] text-[#E9A274]">
+            <div className="col-span-2 lg:col-span-3">
+              <p className="footer-title text-[11px] font-semibold uppercase tracking-[0.12em] text-[#E9A274]">
                 Contact direct
               </p>
-              <ul className="mt-3 space-y-0 text-sm text-[#CBD4DC] sm:mt-4 sm:space-y-1.5">
+              <ul className="mt-3 divide-y divide-[#F6F6F3]/8 text-[13.5px] text-[#CBD4DC] sm:mt-4">
                 <li>
                   <a
                     href={COMPANY.phoneHref}
                     onClick={() => trackEvent('phone_click', { placement: 'footer' })}
-                    className="inline-flex items-center gap-2.5 whitespace-nowrap transition-colors hover:text-[#F6F6F3]"
+                    className="group inline-flex w-full items-center gap-3 whitespace-nowrap py-1.5 transition-colors hover:text-[#F6F6F3]"
                   >
                     <Phone className="h-4 w-4 shrink-0 text-[#DC7F43]" aria-hidden="true" />
-                    <span className="tabular-nums">{COMPANY.phoneDisplay}</span>
+                    <span className="tabular-nums font-medium text-[#F6F6F3]/95 group-hover:text-[#F6F6F3]">
+                      {COMPANY.phoneDisplay}
+                    </span>
                   </a>
                 </li>
                 <li>
                   <a
                     href={`mailto:${COMPANY.email}`}
                     onClick={() => trackEvent('email_click', { placement: 'footer' })}
-                    className="inline-flex min-w-0 max-w-full items-center gap-2.5 break-all transition-colors hover:text-[#F6F6F3]"
+                    className="inline-flex min-w-0 max-w-full items-center gap-3 break-all py-1.5 transition-colors hover:text-[#F6F6F3]"
                   >
                     <Mail className="h-4 w-4 shrink-0 text-[#DC7F43]" aria-hidden="true" />
                     <span>{COMPANY.email}</span>
@@ -516,13 +530,13 @@ export const Layout: React.FC<LayoutProps> = ({ currentRoute, onNavigate, childr
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={() => trackEvent('whatsapp_click', { placement: 'footer' })}
-                    className="inline-flex items-center gap-2.5 transition-colors hover:text-[#F6F6F3]"
+                    className="inline-flex w-full items-center gap-3 py-1.5 transition-colors hover:text-[#F6F6F3]"
                   >
                     <MessageCircle className="h-4 w-4 shrink-0 text-[#DC7F43]" aria-hidden="true" />
-                    <span>Échanger sur WhatsApp</span>
+                    <span>WhatsApp</span>
                   </a>
                 </li>
-                <li className="flex items-start gap-2.5 pt-2 text-xs leading-relaxed text-[#CBD4DC]/85">
+                <li className="flex items-start gap-3 py-3 text-[12.5px] leading-relaxed text-[#CBD4DC]/75">
                   <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#DC7F43]" aria-hidden="true" />
                   <span>{COMPANY.address}</span>
                 </li>
@@ -530,7 +544,8 @@ export const Layout: React.FC<LayoutProps> = ({ currentRoute, onNavigate, childr
             </div>
           </div>
 
-          <div className="mt-10 flex flex-col gap-3 border-t border-[#F6F6F3]/12 pt-6 text-xs leading-relaxed text-[#CBD4DC]/80 sm:mt-14 sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:pt-8">
+          {/* Legal bottom bar */}
+          <div className="flex flex-col gap-3 border-t border-[#F6F6F3]/10 pt-6 text-xs leading-relaxed text-[#CBD4DC]/70 sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:pt-7">
             <p className="tabular-nums">
               © {new Date().getFullYear()} {COMPANY.brandName} {COMPANY.legalForm}. RC {COMPANY.rc}{' '}
               · ICE {COMPANY.ice}.
