@@ -36,8 +36,8 @@ check(homepageMeta.includes("primaryKeyword: " + "'" + "organisation visuelle in
 check(!homepageMeta.includes("primaryKeyword: " + "'" + "marquage au sol industriel Maroc" + "'"), 'Homepage must not target the marquage service page primary keyword.');
 check(marquageMeta.includes("primaryKeyword: " + "'" + "marquage au sol industriel Maroc" + "'"), 'Marquage service page must own the marquage au sol primary keyword.');
 
-const signaletiqueMeta = metaSource.match(/^\\s*'\\/signaletique-industrielle\\/':\\s*\\{([\\s\\S]*?)^\\s*\\},/mu)?.[1] || '';
-const plansMeta = metaSource.match(/^\\s*'\\/plans-circulation-industrielle\\/':\\s*\\{([\\s\\S]*?)^\\s*\\},/mu)?.[1] || '';
+const signaletiqueMeta = metaSource.match(/^\s*'\/signaletique-industrielle\/':\s*\{([\s\S]*?)^\s*\},/mu)?.[1] || '';
+const plansMeta = metaSource.match(/^\s*'\/plans-circulation-industrielle\/':\s*\{([\s\S]*?)^\s*\},/mu)?.[1] || '';
 check(signaletiqueMeta.includes("primaryKeyword: 'signalétique industrielle Maroc'"), 'Signalétique service page must own the signalétique industrial primary keyword.');
 check(signaletiqueMeta.includes("'signalétique industrielle Casablanca'"), 'Signalétique metadata must include the local Casablanca cluster.');
 check(plansMeta.includes("primaryKeyword: 'plan de circulation usine'"), 'Plans service page must own the circulation-plan primary keyword.');
@@ -58,7 +58,7 @@ if (fs.existsSync(path.join(root, 'docs/seo-geo-2027/editorial-calendar-2027.csv
   check(editorialRows.length === 19, `Editorial calendar must contain 18 planned topics plus a header; found ${editorialRows.length - 1}.`);
 }
 if (fs.existsSync(path.join(root, 'docs/seo-geo-2027/geo-prompts.md'))) {
-  const geoPrompts = read('docs/seo-geo-2027/geo-prompts.md').match(/^\\d+\\. /gmu) || [];
+  const geoPrompts = read('docs/seo-geo-2027/geo-prompts.md').match(/^\d+\. /gmu) || [];
   check(geoPrompts.length === 20, `GEO prompt set must contain 20 prompts; found ${geoPrompts.length}.`);
 }
 
