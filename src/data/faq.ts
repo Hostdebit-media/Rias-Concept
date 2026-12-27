@@ -155,7 +155,7 @@ export const SERVICE_FAQS: Record<'marquage' | 'signaletique' | 'plans', FAQItem
       a: 'Nous recueillons les parcours, les origines et destinations, les usages et les contraintes d’exploitation communiqués ou observables. Les croisements et zones de coactivité sont repérés pour préparer des principes d’organisation à examiner avec les responsables du site.',
     },
     {
-      q: 'Quels formats de plans pouvez-vous utiliser pour commencer l’étude ?',
+      q: 'Quelles informations sont nécessaires pour étudier les flux d’un entrepôt ?',
       a: 'Un plan PDF ou un fichier de dessin exploitable constitue une bonne base. À défaut, un croquis lisible, des photos, la liste des véhicules et des flux, les accès et les quais permettent de préparer un premier échange. La précision du livrable dépendra des données disponibles.',
     },
     {
