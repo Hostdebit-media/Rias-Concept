@@ -607,8 +607,13 @@ footer ul a {
     min-width: 0;
   }
 
-  main :is(h1, h2, h3, p, li, a, label, legend, button, span, strong),
+  main :is(h1, h2, h3, p, li, a, label, legend, strong),
   footer :is(p, li, a, span) {
+    overflow-wrap: break-word;
+  }
+
+  main :is(a[href^="mailto:"], a[href^="http"]),
+  footer :is(a[href^="mailto:"], a[href^="http"]) {
     overflow-wrap: anywhere;
   }
 
@@ -730,18 +735,22 @@ footer ul a {
   }
 
   #contact-accueil form.contact-form input:not([type="checkbox"]),
-  #contact-accueil form.contact-form select {
+  #contact-accueil form.contact-form select,
+  form.contact-form input:not([type="checkbox"]),
+  form.contact-form select {
     min-height: 3rem;
     padding-block: 0.7rem;
     font-size: 16px;
   }
 
-  #contact-accueil form.contact-form textarea {
+  #contact-accueil form.contact-form textarea,
+  form.contact-form textarea {
     min-height: 7rem;
     font-size: 16px;
   }
 
-  #contact-accueil form.contact-form button[type="submit"] {
+  #contact-accueil form.contact-form button[type="submit"],
+  form.contact-form button[type="submit"] {
     width: 100%;
     min-height: 3.1rem;
     justify-content: center;
@@ -792,13 +801,19 @@ footer ul a {
     font-size: 16px;
   }
 
-  main table,
-  .resource-article-content table {
+  main :not(.table-scroll-wrap) > table {
     display: block;
     width: 100%;
     max-width: 100%;
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
+  }
+
+  .table-scroll-wrap {
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
   }
 
   .rias-page-hero h1 {
@@ -833,8 +848,14 @@ footer ul a {
     --page-gutter: 1rem;
   }
 
+  header > div:first-child {
+    padding-left: max(0.75rem, env(safe-area-inset-left));
+    padding-right: max(0.75rem, env(safe-area-inset-right));
+    gap: 0.375rem;
+  }
+
   #accueil #home-hero-title {
-    font-size: 1.9rem;
+    font-size: 1.85rem;
   }
 }
 

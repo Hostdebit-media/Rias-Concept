@@ -75,8 +75,8 @@ const Breadcrumb: React.FC<{
   const sepClass = tone === 'dark' ? 'text-[#CBD4DC]/45' : 'text-[#0F2233]/35';
 
   return (
-    <nav aria-label="Fil d’Ariane" className="mb-6 text-xs font-medium">
-      <ol className="flex flex-wrap items-center gap-2">
+    <nav aria-label="Fil d’Ariane" className="mb-5 text-xs font-medium sm:mb-6">
+      <ol className="flex flex-wrap items-center gap-x-2 gap-y-1">
         {items.map((item, idx) => (
           <li key={`${item.label}-${idx}`} className="flex items-center gap-2">
             {idx > 0 && (
@@ -152,10 +152,10 @@ const PageHero: React.FC<{
   const objectPos = image?.objectPosition ?? 'object-[72%_center]';
   const scrimXClass = scrim === 'deep' ? 'page-hero-scrim-deep' : 'page-hero-scrim-x';
   const spacingClass = compact
-    ? 'pt-14 pb-12 sm:pt-20 sm:pb-16'
+    ? 'pt-10 pb-10 sm:pt-16 sm:pb-16'
     : bottomRail
-      ? 'pt-14 pb-0 sm:pt-20 lg:min-h-[460px] lg:pt-24'
-      : 'py-14 sm:py-20 lg:min-h-[440px] lg:py-24';
+      ? 'pt-10 pb-0 sm:pt-16 lg:min-h-[460px] lg:pt-24'
+      : 'py-10 sm:py-16 lg:min-h-[440px] lg:py-24';
 
   return (
     <section
@@ -191,7 +191,7 @@ const PageHero: React.FC<{
       >
         <div
           className={`${centered ? 'mx-auto max-w-2xl text-center' : 'max-w-2xl'} ${
-            bottomRail ? 'pb-10 lg:pb-14' : ''
+            bottomRail ? 'pb-8 sm:pb-10 lg:pb-14' : ''
           }`}
         >
           {breadcrumb && (
@@ -287,7 +287,7 @@ const AccordionList: React.FC<{
                 aria-expanded={isOpen}
                 aria-controls={panelId}
                 onClick={() => setOpenIndex(isOpen ? null : idx)}
-                className="flex w-full items-center justify-between gap-6 py-5 text-left transition-colors hover:text-[#B84A14]"
+                className="flex w-full items-center justify-between gap-4 py-4 text-left transition-colors hover:text-[#B84A14] sm:gap-6 sm:py-5"
               >
                 <span className="font-['Manrope'] text-base font-semibold text-[#0F2233] sm:text-[17px]">
                   {item.q}
@@ -305,7 +305,7 @@ const AccordionList: React.FC<{
               role="region"
               aria-labelledby={triggerId}
               hidden={!isOpen}
-              className="pb-5 pr-8 text-sm leading-relaxed text-[#3B4954]"
+              className="pb-5 text-sm leading-relaxed text-[#3B4954] sm:pr-8"
             >
               {item.a}
             </div>
@@ -327,7 +327,7 @@ const ClosingCTA: React.FC<{
   description = 'Décrivez votre environnement industriel ou logistique afin de cadrer les besoins de marquage au sol, de signalétique ou de plan de circulation.',
   ctaName = 'closing_cta',
 }) => (
-  <section className="border-t-2 border-t-[#DC7F43] bg-[#0A1824] py-16 text-[#F6F6F3] sm:py-20 lg:py-24">
+  <section className="border-t-2 border-t-[#DC7F43] bg-[#0A1824] py-14 text-[#F6F6F3] sm:py-20 lg:py-24">
     <div className="mx-auto flex max-w-7xl flex-col gap-8 px-5 sm:px-8 lg:flex-row lg:items-end lg:justify-between">
       <div className="max-w-2xl">
         <p className="editorial-eyebrow text-[#E9A274]">Étude &amp; devis</p>
@@ -336,7 +336,7 @@ const ClosingCTA: React.FC<{
         </h2>
         <p className="mt-4 max-w-xl text-base leading-[1.68] text-[#CBD4DC]">{description}</p>
       </div>
-      <div className="flex flex-wrap items-center gap-3.5">
+      <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3.5">
         <a
           href="/contact/"
           onClick={(e) =>
@@ -344,18 +344,18 @@ const ClosingCTA: React.FC<{
               trackEvent('cta_click', { cta_name: ctaName, placement: 'closing_band' })
             )
           }
-          className="inline-flex min-h-12 items-center gap-2 whitespace-nowrap rounded-[4px] bg-[#DC7F43] px-6 py-3 text-sm font-semibold text-[#0A1824] transition-colors duration-150 hover:bg-[#F6F6F3]"
+          className="inline-flex min-h-12 max-w-full items-center justify-center gap-2 rounded-[4px] bg-[#DC7F43] px-5 py-3 text-center text-sm font-semibold leading-snug text-[#0A1824] transition-colors duration-150 hover:bg-[#F6F6F3] sm:whitespace-nowrap sm:px-6"
         >
           Demander un devis
-          <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
         </a>
         <a
           href={COMPANY.phoneHref}
           onClick={() => trackEvent('phone_click', { placement: 'closing_band' })}
-          className="inline-flex min-h-12 items-center gap-2 whitespace-nowrap rounded-[4px] border border-[#F6F6F3]/25 px-5 py-3 text-sm font-semibold text-[#F6F6F3] transition-colors duration-150 hover:border-[#F6F6F3] hover:bg-[#F6F6F3]/10"
+          className="inline-flex min-h-12 max-w-full items-center justify-center gap-2 rounded-[4px] border border-[#F6F6F3]/25 px-5 py-3 text-center text-sm font-semibold leading-snug text-[#F6F6F3] transition-colors duration-150 hover:border-[#F6F6F3] hover:bg-[#F6F6F3]/10 sm:whitespace-nowrap"
         >
-          <Phone className="h-4 w-4 text-[#E9A274]" aria-hidden="true" />
-          <span className="tabular-nums">{COMPANY.phoneDisplay}</span>
+          <Phone className="h-4 w-4 shrink-0 text-[#E9A274]" aria-hidden="true" />
+          <span className="tabular-nums whitespace-nowrap">{COMPANY.phoneDisplay}</span>
         </a>
       </div>
     </div>
@@ -378,7 +378,7 @@ const RelatedServices: React.FC<{
             key={service.route}
             href={service.route}
             onClick={(e) => navigateFromLink(e, service.route, onNavigate)}
-            className="group flex flex-col justify-between gap-6 bg-[#FFFFFF] p-6 transition-colors duration-150 hover:bg-[#F6F6F3] sm:p-7"
+            className="group flex flex-col justify-between gap-6 bg-[#FFFFFF] p-5 transition-colors duration-150 hover:bg-[#F6F6F3] sm:p-7"
           >
             <div>
               <span className="tabular-nums text-xs font-semibold text-[#B84A14]">
@@ -583,8 +583,8 @@ const HomePage: React.FC<{
           className="pointer-events-none absolute inset-y-0 left-0 right-0 hidden border-b border-[#F6F6F3]/10 lg:block"
         />
 
-        <div className="relative z-10 mx-auto flex max-w-7xl flex-col justify-between px-5 pt-10 pb-0 sm:px-8 sm:pt-14 lg:min-h-[680px] lg:pt-20 xl:min-h-[720px]">
-          <div className="max-w-[650px] pb-10 sm:pb-12 lg:my-auto lg:pb-14">
+        <div className="relative z-10 mx-auto flex max-w-7xl flex-col justify-between px-5 pt-9 pb-0 sm:px-8 sm:pt-14 lg:min-h-[680px] lg:pt-20 xl:min-h-[720px]">
+          <div className="max-w-[650px] pb-8 sm:pb-12 lg:my-auto lg:pb-14">
             <p className="editorial-eyebrow text-[#E9A274]">
               RIAS Concept · Organisation visuelle industrielle
             </p>
@@ -616,10 +616,10 @@ const HomePage: React.FC<{
                   trackEvent('cta_click', { cta_name: 'hero_project', placement: 'hero' });
                   scrollToSection('contact-accueil')(e);
                 }}
-                className="home-hero-cta inline-flex min-h-12 items-center justify-center gap-2.5 whitespace-nowrap rounded-[4px] bg-[#DC7F43] px-6 text-sm font-semibold text-[#0A1824] hover:bg-[#F6F6F3]"
+                className="home-hero-cta inline-flex min-h-12 max-w-full items-center justify-center gap-2.5 rounded-[4px] bg-[#DC7F43] px-5 text-center text-sm font-semibold leading-snug text-[#0A1824] hover:bg-[#F6F6F3] sm:whitespace-nowrap sm:px-6"
               >
                 Étudier mon site industriel
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
               </a>
               <a
                 href="#expertises"
@@ -627,10 +627,10 @@ const HomePage: React.FC<{
                   trackEvent('cta_click', { cta_name: 'hero_expertises', placement: 'hero' });
                   scrollToSection('expertises')(e);
                 }}
-                className="home-hero-cta inline-flex min-h-12 items-center justify-center gap-2 whitespace-nowrap rounded-[4px] border border-[#F6F6F3]/28 bg-[#0A1824]/35 px-5 text-sm font-semibold text-[#F6F6F3] backdrop-blur-[2px] hover:border-[#F6F6F3] hover:bg-[#F6F6F3]/12"
+                className="home-hero-cta inline-flex min-h-12 max-w-full items-center justify-center gap-2 rounded-[4px] border border-[#F6F6F3]/28 bg-[#0A1824]/35 px-5 text-center text-sm font-semibold leading-snug text-[#F6F6F3] backdrop-blur-[2px] hover:border-[#F6F6F3] hover:bg-[#F6F6F3]/12 sm:whitespace-nowrap"
               >
                 Découvrir nos expertises
-                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                <ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden="true" />
               </a>
             </div>
 
@@ -683,12 +683,12 @@ const HomePage: React.FC<{
 
           {/* Integrated verified identity & expertise shortcut rail */}
           <div className="grid border-t border-[#F6F6F3]/15 lg:grid-cols-12 lg:items-center">
-            <dl className="grid grid-cols-2 gap-x-6 gap-y-4 py-5 sm:grid-cols-4 sm:gap-x-8 lg:col-span-7 lg:py-6 xl:col-span-8">
+            <dl className="grid grid-cols-2 gap-x-4 gap-y-4 py-5 sm:grid-cols-4 sm:gap-x-8 lg:col-span-7 lg:py-6 xl:col-span-8">
               <div>
                 <dt className="text-[11px] font-medium tracking-[0.02em] text-[#CBD4DC]/75">
                   Structure juridique
                 </dt>
-                <dd className="mt-1 font-['Manrope'] text-[15px] font-semibold text-[#F6F6F3]">
+                <dd className="mt-1 font-['Manrope'] text-sm font-semibold text-[#F6F6F3] sm:text-[15px]">
                   {COMPANY.legalForm}
                 </dd>
               </div>
@@ -696,7 +696,7 @@ const HomePage: React.FC<{
                 <dt className="text-[11px] font-medium tracking-[0.02em] text-[#CBD4DC]/75">
                   Année de création
                 </dt>
-                <dd className="mt-1 tabular-nums font-['Manrope'] text-[15px] font-semibold text-[#F6F6F3]">
+                <dd className="mt-1 tabular-nums font-['Manrope'] text-sm font-semibold text-[#F6F6F3] sm:text-[15px]">
                   {COMPANY.foundedYear}
                 </dd>
               </div>
@@ -704,7 +704,7 @@ const HomePage: React.FC<{
                 <dt className="text-[11px] font-medium tracking-[0.02em] text-[#CBD4DC]/75">
                   Implantation
                 </dt>
-                <dd className="mt-1 font-['Manrope'] text-[15px] font-semibold text-[#F6F6F3]">
+                <dd className="mt-1 font-['Manrope'] text-sm font-semibold text-[#F6F6F3] sm:text-[15px]">
                   {COMPANY.addressLocality}
                 </dd>
               </div>
@@ -712,7 +712,7 @@ const HomePage: React.FC<{
                 <dt className="text-[11px] font-medium tracking-[0.02em] text-[#CBD4DC]/75">
                   Zone prioritaire
                 </dt>
-                <dd className="mt-1 font-['Manrope'] text-[15px] font-semibold text-[#F6F6F3]">
+                <dd className="mt-1 font-['Manrope'] text-sm font-semibold text-[#F6F6F3] sm:text-[15px]">
                   Casablanca-Settat
                 </dd>
               </div>
@@ -750,7 +750,7 @@ const HomePage: React.FC<{
       <section
         id="expertises"
         aria-labelledby="services-title"
-        className="bg-[#FFFFFF] py-20 sm:py-24 lg:py-28"
+        className="bg-[#FFFFFF] py-14 sm:py-24 lg:py-28"
       >
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <div className="mb-10 grid gap-6 border-b border-[#0F2233]/12 pb-10 lg:mb-12 lg:grid-cols-12 lg:items-end lg:gap-12">
@@ -793,7 +793,7 @@ const HomePage: React.FC<{
                   />
                 </figure>
 
-                <div className="flex flex-col justify-between p-7 sm:p-9 lg:p-11">
+                <div className="flex flex-col justify-between p-5 sm:p-9 lg:p-11">
                   <div>
                     <div className="flex items-baseline gap-2 text-xs font-medium text-[#52616C]">
                       <span className="tabular-nums font-semibold text-[#B84A14]">
@@ -866,7 +866,7 @@ const HomePage: React.FC<{
                     />
                   </figure>
 
-                  <div className="flex flex-1 flex-col p-7 sm:p-8">
+                  <div className="flex flex-1 flex-col p-5 sm:p-8">
                     <div className="flex items-baseline gap-2 text-xs font-medium text-[#52616C]">
                       <span className="tabular-nums font-semibold text-[#B84A14]">
                         {meta.index}
@@ -922,7 +922,7 @@ const HomePage: React.FC<{
           </div>
 
           {/* Anchored Midnight-Steel Continuity Band */}
-          <div className="mt-6 flex flex-col gap-6 rounded-[6px] bg-[#0F2233] px-7 py-7 text-[#F6F6F3] sm:px-9 sm:py-8 lg:flex-row lg:items-center lg:justify-between">
+          <div className="mt-6 flex flex-col gap-6 rounded-[6px] bg-[#0F2233] px-5 py-6 text-[#F6F6F3] sm:px-9 sm:py-8 lg:flex-row lg:items-center lg:justify-between">
             <div className="max-w-2xl">
               <p className="editorial-eyebrow text-[#E9A274]">Suivi &amp; remise en état</p>
               <h3 className="mt-3 font-['Manrope'] text-xl font-bold tracking-[-0.02em] text-[#F6F6F3] sm:text-[1.45rem]">
@@ -936,10 +936,10 @@ const HomePage: React.FC<{
             <a
               href="#contact-accueil"
               onClick={scrollToSection('contact-accueil')}
-              className="inline-flex min-h-12 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-[4px] bg-[#DC7F43] px-6 py-3 text-sm font-semibold text-[#0A1824] transition-colors duration-150 hover:bg-[#F6F6F3]"
+              className="inline-flex min-h-12 w-full shrink-0 items-center justify-center gap-2 rounded-[4px] bg-[#DC7F43] px-5 py-3 text-center text-sm font-semibold leading-snug text-[#0A1824] transition-colors duration-150 hover:bg-[#F6F6F3] sm:w-auto sm:whitespace-nowrap sm:px-6"
             >
               Demander un devis
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
             </a>
           </div>
         </div>
@@ -949,7 +949,7 @@ const HomePage: React.FC<{
       <section
         id="secteurs"
         aria-labelledby="sectors-title"
-        className="border-t border-[#0F2233]/10 bg-[#F6F6F3] py-20 sm:py-24 lg:py-28"
+        className="border-t border-[#0F2233]/10 bg-[#F6F6F3] py-14 sm:py-24 lg:py-28"
       >
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <div className="mb-10 grid gap-6 border-b border-[#0F2233]/12 pb-10 lg:mb-12 lg:grid-cols-12 lg:items-end lg:gap-12">
@@ -1032,7 +1032,7 @@ const HomePage: React.FC<{
       <section
         id="methode"
         aria-labelledby="method-title"
-        className="bg-[#0A1824] py-20 text-[#F6F6F3] sm:py-24 lg:py-28"
+        className="bg-[#0A1824] py-14 text-[#F6F6F3] sm:py-24 lg:py-28"
       >
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <div className="mb-10 grid gap-6 lg:mb-12 lg:grid-cols-12 lg:items-end lg:gap-12">
@@ -1119,7 +1119,7 @@ const HomePage: React.FC<{
       {/* 5. Factual Differentiators — Asymmetric 2×2 Architectural Matrix */}
       <section
         aria-labelledby="differentiators-title"
-        className="border-b border-[#0F2233]/10 bg-[#ECEEEB] py-20 sm:py-24"
+        className="border-b border-[#0F2233]/10 bg-[#ECEEEB] py-14 sm:py-24"
       >
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
@@ -1145,7 +1145,7 @@ const HomePage: React.FC<{
               {DIFFERENTIATORS.map((item) => (
                 <div
                   key={item.number}
-                  className="flex flex-col bg-[#FFFFFF] p-7 sm:p-8"
+                  className="flex flex-col bg-[#FFFFFF] p-5 sm:p-8"
                 >
                   <span className="tabular-nums font-['Manrope'] text-sm font-bold text-[#B84A14]">
                     {item.number}
@@ -1167,12 +1167,12 @@ const HomePage: React.FC<{
       <section
         id="contact-accueil"
         aria-labelledby="contact-home-title"
-        className="bg-[#FFFFFF] py-20 sm:py-24 lg:py-28"
+        className="bg-[#FFFFFF] py-14 sm:py-24 lg:py-28"
       >
-        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+        <div className="mx-auto max-w-7xl px-4 sm:px-8">
           <div className="overflow-hidden rounded-[6px] border border-[#0F2233]/12 border-t-2 border-t-[#DC7F43] bg-[#0A1824] text-[#F6F6F3]">
             <div className="grid items-stretch lg:grid-cols-[0.86fr_1.14fr]">
-              <div className="flex min-w-0 flex-col justify-between p-7 sm:p-10 lg:p-12">
+              <div className="flex min-w-0 flex-col justify-between p-5 sm:p-10 lg:p-12">
                 <div>
                   <p className="editorial-eyebrow text-[#E9A274]">
                     Parlons de votre espace
@@ -1202,15 +1202,15 @@ const HomePage: React.FC<{
                   <a
                     href={COMPANY.phoneHref}
                     onClick={() => trackEvent('phone_click', { placement: 'home_contact_panel' })}
-                    className="inline-flex min-h-10 w-fit items-center gap-3 transition-colors hover:text-[#E9A274]"
+                    className="inline-flex min-h-10 w-fit max-w-full items-center gap-3 transition-colors hover:text-[#E9A274]"
                   >
                     <Phone className="h-4 w-4 shrink-0 text-[#DC7F43]" aria-hidden="true" />
-                    <span className="tabular-nums font-medium">{COMPANY.phoneDisplay}</span>
+                    <span className="tabular-nums whitespace-nowrap font-medium">{COMPANY.phoneDisplay}</span>
                   </a>
                   <a
                     href={`mailto:${COMPANY.email}`}
                     onClick={() => trackEvent('email_click', { placement: 'home_contact_panel' })}
-                    className="inline-flex min-h-10 w-fit items-center gap-3 transition-colors hover:text-[#E9A274]"
+                    className="inline-flex min-h-10 w-fit max-w-full items-center gap-3 break-all transition-colors hover:text-[#E9A274]"
                   >
                     <Mail className="h-4 w-4 shrink-0 text-[#DC7F43]" aria-hidden="true" />
                     <span className="font-medium">{COMPANY.email}</span>
@@ -1220,7 +1220,7 @@ const HomePage: React.FC<{
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={() => trackEvent('whatsapp_click', { placement: 'home_contact_panel' })}
-                    className="inline-flex min-h-10 w-fit items-center gap-3 transition-colors hover:text-[#E9A274]"
+                    className="inline-flex min-h-10 w-fit max-w-full items-center gap-3 transition-colors hover:text-[#E9A274]"
                   >
                     <MessageCircle className="h-4 w-4 shrink-0 text-[#DC7F43]" aria-hidden="true" />
                     <span className="font-medium">WhatsApp direct</span>
@@ -1232,7 +1232,7 @@ const HomePage: React.FC<{
                 </div>
               </div>
 
-              <div className="min-w-0 bg-[#F6F6F3]/[0.04] p-4 sm:p-8 lg:border-l lg:border-[#F6F6F3]/12 lg:p-10">
+              <div className="min-w-0 bg-[#F6F6F3]/[0.04] p-3 sm:p-8 lg:border-l lg:border-[#F6F6F3]/12 lg:p-10">
                 <ContactForm prefill={contactPrefill} />
               </div>
             </div>
@@ -1244,7 +1244,7 @@ const HomePage: React.FC<{
       <section
         id="questions"
         aria-labelledby="faq-title"
-        className="border-t border-[#0F2233]/10 bg-[#F6F6F3] py-20 sm:py-24 lg:py-28"
+        className="border-t border-[#0F2233]/10 bg-[#F6F6F3] py-14 sm:py-24 lg:py-28"
       >
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <div className="grid items-start gap-12 lg:grid-cols-12 lg:gap-14">
@@ -1275,7 +1275,7 @@ const HomePage: React.FC<{
             </div>
           </div>
 
-          <div className="mt-20 border-t border-[#0F2233]/12 pt-16 sm:mt-24 sm:pt-20">
+          <div className="mt-14 border-t border-[#0F2233]/12 pt-12 sm:mt-24 sm:pt-20">
             <div className="mb-10 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
               <div>
                 <p className="editorial-eyebrow text-[#B84A14]">Ressources pratiques</p>
@@ -1299,7 +1299,7 @@ const HomePage: React.FC<{
                   key={guide.id}
                   href={guide.route}
                   onClick={linkTo(guide.route)}
-                  className="group flex flex-col rounded-[6px] border border-[#0F2233]/12 bg-[#FFFFFF] p-7 transition-colors duration-200 hover:border-[#B84A14]/55 sm:p-8"
+                  className="group flex flex-col rounded-[6px] border border-[#0F2233]/12 bg-[#FFFFFF] p-5 transition-colors duration-200 hover:border-[#B84A14]/55 sm:p-8"
                 >
                   <p className="flex flex-wrap items-center gap-2 text-xs font-medium text-[#52616C]">
                     <span className="font-semibold text-[#B84A14]">{guide.category}</span>
@@ -1331,7 +1331,7 @@ const HomePage: React.FC<{
           type="button"
           onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
           aria-label="Retour en haut de page"
-          className="fixed right-5 bottom-5 z-40 grid h-11 w-11 place-items-center rounded-[4px] border border-[#F6F6F3]/20 bg-[#0F2233] text-[#F6F6F3] transition-colors duration-150 hover:bg-[#B84A14]"
+          className="fixed right-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-40 grid h-11 w-11 place-items-center rounded-[4px] border border-[#F6F6F3]/20 bg-[#0F2233] text-[#F6F6F3] shadow-[0_6px_18px_rgba(10,24,36,0.22)] transition-colors duration-150 hover:bg-[#B84A14] sm:right-5 sm:bottom-5"
         >
           <ArrowUp className="h-4 w-4" aria-hidden="true" />
         </button>
@@ -1367,15 +1367,15 @@ const ExpertisesPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> 
               trackEvent('cta_click', { cta_name: 'expertises_hero_contact', placement: 'page_hero' });
               navigateFromLink(e, '/contact/', onNavigate);
             }}
-            className="inline-flex min-h-12 items-center gap-2 whitespace-nowrap rounded-[4px] bg-[#DC7F43] px-6 py-3 text-sm font-bold text-[#0A1824] transition-colors hover:bg-[#E9A274]"
+            className="inline-flex min-h-12 max-w-full items-center justify-center gap-2 rounded-[4px] bg-[#DC7F43] px-5 py-3 text-center text-sm font-bold leading-snug text-[#0A1824] transition-colors hover:bg-[#E9A274] sm:whitespace-nowrap sm:px-6"
           >
             Demander une étude
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
           </a>
           <a
             href="/methodologie/"
             onClick={(e) => navigateFromLink(e, '/methodologie/', onNavigate)}
-            className="inline-flex min-h-12 items-center gap-2 whitespace-nowrap rounded-[4px] border border-[#F6F6F3]/28 px-5 py-3 text-sm font-semibold text-[#F6F6F3] transition-colors hover:border-[#F6F6F3] hover:bg-[#F6F6F3]/10"
+            className="inline-flex min-h-12 max-w-full items-center justify-center gap-2 rounded-[4px] border border-[#F6F6F3]/28 px-5 py-3 text-center text-sm font-semibold leading-snug text-[#F6F6F3] transition-colors hover:border-[#F6F6F3] hover:bg-[#F6F6F3]/10 sm:whitespace-nowrap"
           >
             Notre méthodologie
           </a>
@@ -1510,14 +1510,14 @@ const ServicePage: React.FC<{
                 `Je souhaite échanger sur ${service.shortTitle.toLowerCase()} pour mon site. Je peux préciser la ville, la surface et les contraintes d’exploitation.`
               );
             }}
-            className="inline-flex min-h-12 items-center gap-2 whitespace-nowrap rounded-[4px] bg-[#DC7F43] px-6 py-3 text-sm font-bold text-[#0A1824] transition-colors duration-150 hover:bg-[#E9A274]"
+            className="inline-flex min-h-12 max-w-full items-center justify-center gap-2 rounded-[4px] bg-[#DC7F43] px-5 py-3 text-center text-sm font-bold leading-snug text-[#0A1824] transition-colors duration-150 hover:bg-[#E9A274] sm:whitespace-nowrap sm:px-6"
           >
-            {service.ctaLabel}
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            <span>{service.ctaLabel}</span>
+            <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
           </a>
           <a
             href="#enjeux-service"
-            className="inline-flex min-h-12 items-center gap-2 whitespace-nowrap rounded-[4px] border border-[#F6F6F3]/28 px-5 py-3 text-sm font-semibold text-[#F6F6F3] transition-colors duration-150 hover:border-[#F6F6F3] hover:bg-[#F6F6F3]/10"
+            className="inline-flex min-h-12 max-w-full items-center justify-center gap-2 rounded-[4px] border border-[#F6F6F3]/28 px-5 py-3 text-center text-sm font-semibold leading-snug text-[#F6F6F3] transition-colors duration-150 hover:border-[#F6F6F3] hover:bg-[#F6F6F3]/10 sm:whitespace-nowrap"
           >
             Enjeux &amp; livrables
           </a>
@@ -1554,7 +1554,7 @@ const ServicePage: React.FC<{
         </div>
         <div className="grid gap-px overflow-hidden rounded-[6px] border border-[#0F2233]/12 bg-[#0F2233]/12 sm:grid-cols-2 lg:col-span-8">
           {service.problems.map((problem, idx) => (
-            <div key={problem} className="bg-[#FFFFFF] p-7">
+            <div key={problem} className="bg-[#FFFFFF] p-5 sm:p-7">
               <span className="tabular-nums font-['Manrope'] text-sm font-bold text-[#B84A14]">
                 0{idx + 1}
               </span>
@@ -1578,7 +1578,7 @@ const ServicePage: React.FC<{
           {service.solutions.map((sol, idx) => (
             <div
               key={sol.title}
-              className="rounded-[6px] border border-[#0F2233]/12 bg-[#F6F6F3] p-7 sm:p-8"
+              className="rounded-[6px] border border-[#0F2233]/12 bg-[#F6F6F3] p-5 sm:p-8"
             >
               <span className="tabular-nums text-xs font-semibold text-[#B84A14]">
                 0{idx + 1}
@@ -1591,7 +1591,7 @@ const ServicePage: React.FC<{
           ))}
         </div>
 
-        <div className="mt-10 rounded-[6px] border border-[#0F2233]/12 bg-[#0A1824] p-7 text-[#F6F6F3] sm:p-10">
+        <div className="mt-10 rounded-[6px] border border-[#0F2233]/12 bg-[#0A1824] p-5 text-[#F6F6F3] sm:p-10">
           <div className="max-w-3xl">
             <p className="editorial-eyebrow text-[#E9A274]">Supports &amp; documents</p>
             <h3 className="mt-3 font-['Manrope'] text-2xl font-bold tracking-[-0.025em] text-[#F6F6F3]">
@@ -1617,7 +1617,7 @@ const ServicePage: React.FC<{
         </div>
 
         <div className="mt-10 grid gap-px overflow-hidden rounded-[6px] border border-[#0F2233]/12 bg-[#0F2233]/12 lg:grid-cols-3">
-          <div className="bg-[#FFFFFF] p-7">
+          <div className="bg-[#FFFFFF] p-5 sm:p-7">
             <h3 className="text-xs font-semibold tracking-[0.04em] text-[#B84A14]">
               Zones d’application
             </h3>
@@ -1629,7 +1629,7 @@ const ServicePage: React.FC<{
               ))}
             </ul>
           </div>
-          <div className="bg-[#FFFFFF] p-7">
+          <div className="bg-[#FFFFFF] p-5 sm:p-7">
             <h3 className="text-xs font-semibold tracking-[0.04em] text-[#B84A14]">
               Précisions techniques
             </h3>
@@ -1641,7 +1641,7 @@ const ServicePage: React.FC<{
               ))}
             </ul>
           </div>
-          <div className="bg-[#F6F6F3] p-7">
+          <div className="bg-[#F6F6F3] p-5 sm:p-7">
             <h3 className="text-xs font-semibold tracking-[0.04em] text-[#B84A14]">
               Bénéfices recherchés
             </h3>
@@ -1684,7 +1684,7 @@ const ServicePage: React.FC<{
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </a>
         </div>
-        <div className="rounded-[6px] border border-[#0F2233]/12 bg-[#FFFFFF] p-7 sm:p-9 lg:col-span-7">
+        <div className="rounded-[6px] border border-[#0F2233]/12 bg-[#FFFFFF] p-5 sm:p-9 lg:col-span-7">
           <h3 className="font-['Manrope'] text-lg font-bold text-[#0F2233]">
             Pour un premier échange, rassemblez si possible :
           </h3>
@@ -1773,10 +1773,10 @@ const SectorsPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> = (
             trackEvent('cta_click', { cta_name: 'secteurs_hero_contact', placement: 'page_hero' });
             navigateFromLink(e, '/contact/', onNavigate);
           }}
-          className="inline-flex min-h-12 items-center gap-2 whitespace-nowrap rounded-[4px] bg-[#DC7F43] px-6 py-3 text-sm font-bold text-[#0A1824] transition-colors hover:bg-[#E9A274]"
+          className="inline-flex min-h-12 max-w-full items-center justify-center gap-2 rounded-[4px] bg-[#DC7F43] px-5 py-3 text-center text-sm font-bold leading-snug text-[#0A1824] transition-colors hover:bg-[#E9A274] sm:whitespace-nowrap sm:px-6"
         >
           Présenter votre secteur
-          <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
         </a>
       }
       bottomRail={
@@ -1799,7 +1799,7 @@ const SectorsPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> = (
           {SECTORS.map((sector) => (
             <article
               key={sector.number}
-              className="flex flex-col bg-[#F6F6F3] p-7 transition-colors duration-150 hover:bg-[#FFFFFF] sm:p-8"
+              className="flex flex-col bg-[#F6F6F3] p-5 transition-colors duration-150 hover:bg-[#FFFFFF] sm:p-8"
             >
               <span className="tabular-nums font-['Manrope'] text-sm font-bold text-[#B84A14]">
                 {sector.number}
@@ -1851,10 +1851,10 @@ const MethodologyPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }>
             trackEvent('cta_click', { cta_name: 'methodo_hero_contact', placement: 'page_hero' });
             navigateFromLink(e, '/contact/', onNavigate);
           }}
-          className="inline-flex min-h-12 items-center gap-2 whitespace-nowrap rounded-[4px] bg-[#DC7F43] px-6 py-3 text-sm font-bold text-[#0A1824] transition-colors hover:bg-[#E9A274]"
+          className="inline-flex min-h-12 max-w-full items-center justify-center gap-2 rounded-[4px] bg-[#DC7F43] px-5 py-3 text-center text-sm font-bold leading-snug text-[#0A1824] transition-colors hover:bg-[#E9A274] sm:whitespace-nowrap sm:px-6"
         >
           Présenter votre site
-          <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
         </a>
       }
       bottomRail={
@@ -1866,7 +1866,7 @@ const MethodologyPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }>
             <a
               key={item.step}
               href={`#etape-${item.step}`}
-              className="group flex items-baseline gap-2.5 border-b border-[#F6F6F3]/12 px-2 py-4 text-sm transition-colors hover:text-[#E9A274] sm:border-b-0 sm:px-4"
+              className="group flex items-baseline gap-2 border-[#F6F6F3]/12 px-2 py-3.5 text-sm transition-colors hover:text-[#E9A274] odd:border-r odd:pr-3 even:pl-3 [&:nth-child(-n+2)]:border-b sm:gap-2.5 sm:border-b-0 sm:border-l sm:px-4 sm:py-4 sm:first:border-l-0 sm:odd:border-r-0"
             >
               <span className="tabular-nums font-['Manrope'] text-xs font-bold text-[#E9A274]">
                 {item.step}
@@ -1895,7 +1895,7 @@ const MethodologyPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }>
               <article
                 id={`etape-${item.step}`}
                 key={item.step}
-                className="scroll-mt-24 grid gap-8 bg-[#FFFFFF] p-7 sm:p-10 lg:grid-cols-12 lg:gap-12"
+                className="scroll-mt-24 grid gap-6 bg-[#FFFFFF] p-5 sm:gap-8 sm:p-10 lg:grid-cols-12 lg:gap-12"
               >
                 <div className="lg:col-span-4">
                   <span className="tabular-nums font-['Manrope'] text-3xl font-bold text-[#B84A14]">
@@ -1963,35 +1963,35 @@ const AboutPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> = ({ 
             trackEvent('cta_click', { cta_name: 'apropos_hero_contact', placement: 'page_hero' });
             navigateFromLink(e, '/contact/', onNavigate);
           }}
-          className="inline-flex min-h-12 items-center gap-2 whitespace-nowrap rounded-[4px] bg-[#DC7F43] px-6 py-3 text-sm font-bold text-[#0A1824] transition-colors hover:bg-[#E9A274]"
+          className="inline-flex min-h-12 max-w-full items-center justify-center gap-2 rounded-[4px] bg-[#DC7F43] px-5 py-3 text-center text-sm font-bold leading-snug text-[#0A1824] transition-colors hover:bg-[#E9A274] sm:whitespace-nowrap sm:px-6"
         >
           Échanger avec nous
-          <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
         </a>
       }
       bottomRail={
-        <dl className="grid grid-cols-2 gap-x-6 gap-y-4 border-t border-[#F6F6F3]/14 py-5 sm:grid-cols-4 sm:gap-x-8">
+        <dl className="grid grid-cols-2 gap-x-4 gap-y-4 border-t border-[#F6F6F3]/14 py-5 sm:grid-cols-4 sm:gap-x-8">
           <div>
             <dt className="text-[11px] font-medium text-[#CBD4DC]/75">Structure juridique</dt>
-            <dd className="mt-1 font-['Manrope'] text-[15px] font-semibold text-[#F6F6F3]">
+            <dd className="mt-1 font-['Manrope'] text-sm font-semibold text-[#F6F6F3] sm:text-[15px]">
               {COMPANY.legalForm}
             </dd>
           </div>
           <div>
             <dt className="text-[11px] font-medium text-[#CBD4DC]/75">Création</dt>
-            <dd className="mt-1 tabular-nums font-['Manrope'] text-[15px] font-semibold text-[#F6F6F3]">
+            <dd className="mt-1 tabular-nums font-['Manrope'] text-sm font-semibold text-[#F6F6F3] sm:text-[15px]">
               {COMPANY.foundedYear}
             </dd>
           </div>
           <div>
             <dt className="text-[11px] font-medium text-[#CBD4DC]/75">Capital social</dt>
-            <dd className="mt-1 tabular-nums font-['Manrope'] text-[15px] font-semibold text-[#F6F6F3]">
+            <dd className="mt-1 tabular-nums font-['Manrope'] text-sm font-semibold text-[#F6F6F3] sm:text-[15px]">
               {COMPANY.shareCapital}
             </dd>
           </div>
           <div>
             <dt className="text-[11px] font-medium text-[#CBD4DC]/75">Implantation</dt>
-            <dd className="mt-1 font-['Manrope'] text-[15px] font-semibold text-[#F6F6F3]">
+            <dd className="mt-1 font-['Manrope'] text-sm font-semibold text-[#F6F6F3] sm:text-[15px]">
               {COMPANY.addressLocality}
             </dd>
           </div>
@@ -2048,30 +2048,30 @@ const AboutPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> = ({ 
           </p>
         </div>
 
-        <aside className="h-fit rounded-[6px] border border-[#0F2233]/12 bg-[#F6F6F3] p-7 sm:p-8 lg:sticky lg:top-24 lg:col-span-5">
+        <aside className="h-fit rounded-[6px] border border-[#0F2233]/12 bg-[#F6F6F3] p-5 sm:p-8 lg:sticky lg:top-24 lg:col-span-5">
           <h2 className="editorial-eyebrow text-[#B84A14]">
             Informations d’entreprise publiées
           </h2>
           <dl className="mt-6 divide-y divide-[#0F2233]/10 text-sm">
-            <div className="flex items-baseline justify-between gap-4 py-3.5">
+            <div className="flex flex-col gap-0.5 py-3.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
               <dt className="text-[#52616C]">Dénomination</dt>
-              <dd className="text-right font-semibold text-[#0F2233]">
+              <dd className="font-semibold text-[#0F2233] sm:text-right">
                 {COMPANY.brandName} {COMPANY.legalForm}
               </dd>
             </div>
-            <div className="flex items-baseline justify-between gap-4 py-3.5">
+            <div className="flex flex-col gap-0.5 py-3.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
               <dt className="text-[#52616C]">Création</dt>
               <dd className="tabular-nums font-semibold text-[#0F2233]">{COMPANY.foundedYear}</dd>
             </div>
-            <div className="flex items-baseline justify-between gap-4 py-3.5">
+            <div className="flex flex-col gap-0.5 py-3.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
               <dt className="text-[#52616C]">Capital social</dt>
               <dd className="tabular-nums font-semibold text-[#0F2233]">{COMPANY.shareCapital}</dd>
             </div>
-            <div className="flex items-baseline justify-between gap-4 py-3.5">
+            <div className="flex flex-col gap-0.5 py-3.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
               <dt className="text-[#52616C]">RC</dt>
               <dd className="tabular-nums font-semibold text-[#0F2233]">{COMPANY.rc}</dd>
             </div>
-            <div className="flex items-baseline justify-between gap-4 py-3.5">
+            <div className="flex flex-col gap-0.5 py-3.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
               <dt className="text-[#52616C]">ICE</dt>
               <dd className="tabular-nums font-semibold text-[#0F2233]">{COMPANY.ice}</dd>
             </div>
@@ -2104,7 +2104,7 @@ const AboutPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> = ({ 
 
           <div className="grid gap-px overflow-hidden rounded-[6px] border border-[#0F2233]/12 bg-[#0F2233]/12 sm:grid-cols-2 lg:col-span-8">
             {DIFFERENTIATORS.map((item) => (
-              <div key={item.number} className="flex flex-col bg-[#FFFFFF] p-7 sm:p-8">
+              <div key={item.number} className="flex flex-col bg-[#FFFFFF] p-5 sm:p-8">
                 <span className="tabular-nums font-['Manrope'] text-sm font-bold text-[#B84A14]">
                   {item.number}
                 </span>
@@ -2189,8 +2189,8 @@ const ResourcesPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> =
                   frameClassName="rounded-none border-0"
                 />
               </a>
-              <div className="flex flex-1 flex-col p-6 sm:p-8">
-                <div className="flex items-center justify-between gap-3 text-xs font-medium text-[#52616C]">
+              <div className="flex flex-1 flex-col p-5 sm:p-8">
+                <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-xs font-medium text-[#52616C]">
                   <div className="flex items-center gap-2">
                     <span className="font-semibold text-[#B84A14]">{guide.category}</span>
                     <span aria-hidden="true">·</span>
@@ -2382,8 +2382,8 @@ const ResourceArticlePage: React.FC<{
                   </ul>
                 )}
                 {section.table && (
-                  <div className="mt-5 overflow-x-auto rounded-[6px] border border-[#0F2233]/12 bg-[#FFFFFF]">
-                    <table className="w-full min-w-[560px] border-collapse text-left text-sm">
+                  <div className="table-scroll-wrap mt-5 overflow-x-auto rounded-[6px] border border-[#0F2233]/12 bg-[#FFFFFF]">
+                    <table className="w-full min-w-[520px] border-collapse text-left text-sm">
                       <caption className="px-4 py-3 text-left font-semibold text-[#0F2233]">
                         {section.table.caption}
                       </caption>
@@ -2637,23 +2637,23 @@ const ContactPage: React.FC<{
           <a
             href={`mailto:${COMPANY.email}`}
             onClick={() => trackEvent('email_click', { placement: 'contact_hero' })}
-            className="inline-flex min-h-9 items-center gap-2 font-semibold text-[#F6F6F3] transition-colors hover:text-[#E9A274]"
+            className="inline-flex min-h-9 max-w-full items-center gap-2 break-all font-semibold text-[#F6F6F3] transition-colors hover:text-[#E9A274]"
           >
-            <Mail className="h-3.5 w-3.5 text-[#E9A274]" aria-hidden="true" />
+            <Mail className="h-3.5 w-3.5 shrink-0 text-[#E9A274]" aria-hidden="true" />
             <span>{COMPANY.email}</span>
           </a>
           <span className="inline-flex min-h-9 items-center gap-2 text-[#CBD4DC]">
-            <MapPin className="h-3.5 w-3.5 text-[#E9A274]" aria-hidden="true" />
+            <MapPin className="h-3.5 w-3.5 shrink-0 text-[#E9A274]" aria-hidden="true" />
             <span>{COMPANY.addressLocality}, Maroc</span>
           </span>
         </div>
       }
     />
 
-    <section className="bg-[#F6F6F3] py-16 sm:py-24">
-      <div className="mx-auto grid max-w-7xl gap-8 px-5 sm:px-8 lg:grid-cols-12 lg:items-start lg:gap-10">
+    <section className="bg-[#F6F6F3] py-14 sm:py-24">
+      <div className="mx-auto grid max-w-7xl gap-8 px-4 sm:px-8 lg:grid-cols-12 lg:items-start lg:gap-10">
         <div className="space-y-5 lg:col-span-4">
-          <div className="rounded-[6px] border-t-2 border-t-[#DC7F43] bg-[#0A1824] p-7 text-[#F6F6F3]">
+          <div className="rounded-[6px] border-t-2 border-t-[#DC7F43] bg-[#0A1824] p-5 text-[#F6F6F3] sm:p-7">
             <h2 className="editorial-eyebrow text-[#E9A274]">
               Coordonnées directes
             </h2>
@@ -2709,7 +2709,7 @@ const ContactPage: React.FC<{
             </ul>
           </div>
 
-          <div className="rounded-[6px] border border-[#0F2233]/12 bg-[#FFFFFF] p-7 text-sm leading-relaxed text-[#3B4954]">
+          <div className="rounded-[6px] border border-[#0F2233]/12 bg-[#FFFFFF] p-5 text-sm leading-relaxed text-[#3B4954] sm:p-7">
             <h2 className="font-['Manrope'] text-base font-bold text-[#0F2233]">
               Informations utiles pour cadrer le besoin
             </h2>
@@ -2726,7 +2726,7 @@ const ContactPage: React.FC<{
             </p>
           </div>
 
-          <div className="rounded-[6px] border border-[#0F2233]/12 bg-[#FFFFFF] p-7">
+          <div className="rounded-[6px] border border-[#0F2233]/12 bg-[#FFFFFF] p-5 sm:p-7">
             <h2 className="font-['Manrope'] text-base font-bold text-[#0F2233]">
               Après l’envoi de votre demande
             </h2>
@@ -2769,9 +2769,9 @@ const LegalPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> = ({ 
       title="Mentions légales"
     />
 
-    <section className="bg-[#F6F6F3] py-16 sm:py-24">
+    <section className="bg-[#F6F6F3] py-14 sm:py-24">
       <div className="mx-auto max-w-4xl px-5 sm:px-8">
-        <div className="divide-y divide-[#0F2233]/10 rounded-[6px] border border-[#0F2233]/12 bg-[#FFFFFF] px-7 py-2 text-sm leading-relaxed text-[#3B4954] sm:px-10 sm:py-4">
+        <div className="divide-y divide-[#0F2233]/10 rounded-[6px] border border-[#0F2233]/12 bg-[#FFFFFF] px-5 py-2 text-sm leading-relaxed text-[#3B4954] sm:px-10 sm:py-4">
           <div className="py-7">
             <h2 className="font-['Manrope'] text-lg font-bold text-[#0F2233]">1. Éditeur du site</h2>
             <p className="mt-2.5">
@@ -2813,7 +2813,7 @@ const LegalPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> = ({ 
                 href={COMPANY.hostingWebsite}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-medium text-[#B84A14] underline underline-offset-4 hover:text-[#0F2233]"
+                className="break-all font-medium text-[#B84A14] underline underline-offset-4 hover:text-[#0F2233]"
               >
                 {COMPANY.hostingWebsite}
               </a>
@@ -2846,9 +2846,9 @@ const PrivacyPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> = (
       title="Politique de confidentialité"
     />
 
-    <section className="bg-[#F6F6F3] py-16 sm:py-24">
+    <section className="bg-[#F6F6F3] py-14 sm:py-24">
       <div className="mx-auto max-w-4xl px-5 sm:px-8">
-        <div className="divide-y divide-[#0F2233]/10 rounded-[6px] border border-[#0F2233]/12 bg-[#FFFFFF] px-7 py-2 text-sm leading-relaxed text-[#3B4954] sm:px-10 sm:py-4">
+        <div className="divide-y divide-[#0F2233]/10 rounded-[6px] border border-[#0F2233]/12 bg-[#FFFFFF] px-5 py-2 text-sm leading-relaxed text-[#3B4954] sm:px-10 sm:py-4">
           <div className="py-7">
             <h2 className="font-['Manrope'] text-lg font-bold text-[#0F2233]">
               1. Responsable du traitement
@@ -2856,7 +2856,7 @@ const PrivacyPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> = (
             <p className="mt-2.5">
               Le responsable du traitement des données collectées via ce site est{' '}
               <strong>{COMPANY.brandName} {COMPANY.legalForm}</strong>, {COMPANY.address}. Contact :{' '}
-              <a href={`mailto:${COMPANY.email}`} className="font-medium text-[#B84A14] underline underline-offset-4 hover:text-[#0F2233]">
+              <a href={`mailto:${COMPANY.email}`} className="break-all font-medium text-[#B84A14] underline underline-offset-4 hover:text-[#0F2233]">
                 {COMPANY.email}
               </a>
               .
@@ -2936,15 +2936,15 @@ const NotFoundPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> = 
         <a
           href="/"
           onClick={(e) => navigateFromLink(e, '/', onNavigate)}
-          className="inline-flex min-h-12 items-center gap-2 rounded-[4px] bg-[#DC7F43] px-6 py-3 text-sm font-bold text-[#0A1824] transition-colors hover:bg-[#E9A274]"
+          className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-[4px] bg-[#DC7F43] px-6 py-3 text-center text-sm font-bold text-[#0A1824] transition-colors hover:bg-[#E9A274] sm:w-auto"
         >
-          <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+          <ArrowLeft className="h-4 w-4 shrink-0" aria-hidden="true" />
           Retour à l’accueil
         </a>
         <a
           href="/expertises/"
           onClick={(e) => navigateFromLink(e, '/expertises/', onNavigate)}
-          className="inline-flex min-h-12 items-center gap-2 rounded-[4px] border border-[#F6F6F3]/28 px-6 py-3 text-sm font-semibold text-[#F6F6F3] transition-colors hover:border-[#F6F6F3]/60 hover:bg-[#F6F6F3]/10"
+          className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-[4px] border border-[#F6F6F3]/28 px-6 py-3 text-center text-sm font-semibold text-[#F6F6F3] transition-colors hover:border-[#F6F6F3]/60 hover:bg-[#F6F6F3]/10 sm:w-auto"
         >
           Voir nos expertises
         </a>

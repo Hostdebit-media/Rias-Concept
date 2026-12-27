@@ -150,16 +150,16 @@ export const Layout: React.FC<LayoutProps> = ({ currentRoute, onNavigate, childr
       </a>
 
       <header className="sticky top-0 z-50 border-b border-[#0F2233]/10 bg-[#F6F6F3]">
-        <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between gap-8 px-5 sm:px-8">
+        <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between gap-3 px-4 sm:gap-8 sm:px-8">
           {/* Zone 1: Single-line brand mark & wordmark */}
           <a
             href="/"
             onClick={(e) => handleLinkClick(e, '/')}
-            className="flex shrink-0 items-center gap-2.5 whitespace-nowrap text-[#0F2233] no-underline"
+            className="flex shrink-0 items-center gap-2 whitespace-nowrap text-[#0F2233] no-underline sm:gap-2.5"
             aria-label="RIAS Concept — Accueil"
           >
             <BrandMark />
-            <span className="font-['Manrope'] text-[17px] font-bold tracking-[-0.025em] text-[#0F2233]">
+            <span className="font-['Manrope'] text-[15.5px] font-bold tracking-[-0.025em] text-[#0F2233] sm:text-[17px]">
               RIAS Concept
             </span>
           </a>
@@ -248,18 +248,18 @@ export const Layout: React.FC<LayoutProps> = ({ currentRoute, onNavigate, childr
           </nav>
 
           {/* Zone 3: Single primary action + mobile menu button */}
-          <div className="flex shrink-0 items-center gap-2">
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
             <a
               href="/contact/"
               onClick={(e) => {
                 trackEvent('cta_click', { cta_name: 'header_devis', placement: 'header' });
                 handleLinkClick(e, '/contact/');
               }}
-              className="inline-flex min-h-[42px] shrink-0 items-center gap-2 rounded-[4px] bg-[#0F2233] px-3.5 py-2 text-xs font-semibold whitespace-nowrap text-[#F6F6F3] transition-colors duration-150 hover:bg-[#B84A14] sm:px-4 sm:text-sm"
+              className="inline-flex min-h-[42px] shrink-0 items-center gap-1.5 rounded-[4px] bg-[#0F2233] px-3 py-2 text-xs font-semibold whitespace-nowrap text-[#F6F6F3] transition-colors duration-150 hover:bg-[#B84A14] sm:gap-2 sm:px-4 sm:text-sm"
             >
               <span className="sm:hidden">Devis</span>
               <span className="hidden sm:inline">Demander un devis</span>
-              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              <ArrowRight className="hidden h-3.5 w-3.5 min-[380px]:block" aria-hidden="true" />
             </a>
 
             <div ref={mobileMenuRef} className="mobile-menu relative lg:hidden">
@@ -344,13 +344,13 @@ export const Layout: React.FC<LayoutProps> = ({ currentRoute, onNavigate, childr
               Demander un devis
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </a>
-            <div className="mt-3 flex flex-wrap items-center gap-4 text-sm">
+            <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-1 text-sm">
               <a
                 href={COMPANY.phoneHref}
                 onClick={() => trackEvent('phone_click', { placement: 'mobile_menu' })}
-                className="inline-flex min-h-11 items-center gap-1.5 text-[#0F2233] hover:text-[#B84A14]"
+                className="inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap text-[#0F2233] hover:text-[#B84A14]"
               >
-                <Phone className="h-4 w-4 text-[#B84A14]" aria-hidden="true" />
+                <Phone className="h-4 w-4 shrink-0 text-[#B84A14]" aria-hidden="true" />
                 <span className="tabular-nums">{COMPANY.phoneDisplay}</span>
               </a>
               <a
@@ -358,9 +358,9 @@ export const Layout: React.FC<LayoutProps> = ({ currentRoute, onNavigate, childr
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => trackEvent('whatsapp_click', { placement: 'mobile_menu' })}
-                className="inline-flex min-h-11 items-center gap-1.5 text-[#0F2233] hover:text-[#B84A14]"
+                className="inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap text-[#0F2233] hover:text-[#B84A14]"
               >
-                <MessageCircle className="h-4 w-4 text-[#B84A14]" aria-hidden="true" />
+                <MessageCircle className="h-4 w-4 shrink-0 text-[#B84A14]" aria-hidden="true" />
                 <span>WhatsApp</span>
               </a>
             </div>
@@ -373,8 +373,8 @@ export const Layout: React.FC<LayoutProps> = ({ currentRoute, onNavigate, childr
       </main>
 
       <footer className="border-t border-[#F6F6F3]/10 bg-[#0F2233] text-[#F6F6F3]">
-        <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-20">
-          <div className="grid gap-12 lg:grid-cols-12">
+        <div className="mx-auto max-w-7xl px-5 py-12 sm:px-8 sm:py-16 lg:py-20">
+          <div className="grid gap-9 sm:gap-12 lg:grid-cols-12">
             <div className="lg:col-span-4">
               <a
                 href="/"
@@ -399,7 +399,7 @@ export const Layout: React.FC<LayoutProps> = ({ currentRoute, onNavigate, childr
               <p className="footer-title text-xs font-semibold tracking-[0.06em] text-[#E9A274]">
                 Expertises
               </p>
-              <ul className="mt-4 space-y-1 text-sm">
+              <ul className="mt-3 space-y-0 text-sm sm:mt-4 sm:space-y-1">
                 <li>
                   <a
                     href="/expertises/"
@@ -436,7 +436,7 @@ export const Layout: React.FC<LayoutProps> = ({ currentRoute, onNavigate, childr
               <p className="footer-title text-xs font-semibold tracking-[0.06em] text-[#E9A274]">
                 Navigation
               </p>
-              <ul className="mt-4 space-y-1 text-sm">
+              <ul className="mt-3 space-y-0 text-sm sm:mt-4 sm:space-y-1">
                 <li>
                   <a
                     href="/secteurs/"
@@ -489,12 +489,12 @@ export const Layout: React.FC<LayoutProps> = ({ currentRoute, onNavigate, childr
               <p className="footer-title text-xs font-semibold tracking-[0.06em] text-[#E9A274]">
                 Contact direct
               </p>
-              <ul className="mt-4 space-y-1.5 text-sm text-[#CBD4DC]">
+              <ul className="mt-3 space-y-0 text-sm text-[#CBD4DC] sm:mt-4 sm:space-y-1.5">
                 <li>
                   <a
                     href={COMPANY.phoneHref}
                     onClick={() => trackEvent('phone_click', { placement: 'footer' })}
-                    className="inline-flex items-center gap-2.5 transition-colors hover:text-[#F6F6F3]"
+                    className="inline-flex items-center gap-2.5 whitespace-nowrap transition-colors hover:text-[#F6F6F3]"
                   >
                     <Phone className="h-4 w-4 shrink-0 text-[#DC7F43]" aria-hidden="true" />
                     <span className="tabular-nums">{COMPANY.phoneDisplay}</span>
@@ -504,7 +504,7 @@ export const Layout: React.FC<LayoutProps> = ({ currentRoute, onNavigate, childr
                   <a
                     href={`mailto:${COMPANY.email}`}
                     onClick={() => trackEvent('email_click', { placement: 'footer' })}
-                    className="inline-flex items-center gap-2.5 break-all transition-colors hover:text-[#F6F6F3]"
+                    className="inline-flex min-w-0 max-w-full items-center gap-2.5 break-all transition-colors hover:text-[#F6F6F3]"
                   >
                     <Mail className="h-4 w-4 shrink-0 text-[#DC7F43]" aria-hidden="true" />
                     <span>{COMPANY.email}</span>
@@ -530,12 +530,12 @@ export const Layout: React.FC<LayoutProps> = ({ currentRoute, onNavigate, childr
             </div>
           </div>
 
-          <div className="mt-14 flex flex-col gap-4 border-t border-[#F6F6F3]/12 pt-8 text-xs text-[#CBD4DC]/80 sm:flex-row sm:items-center sm:justify-between">
+          <div className="mt-10 flex flex-col gap-3 border-t border-[#F6F6F3]/12 pt-6 text-xs leading-relaxed text-[#CBD4DC]/80 sm:mt-14 sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:pt-8">
             <p className="tabular-nums">
               © {new Date().getFullYear()} {COMPANY.brandName} {COMPANY.legalForm}. RC {COMPANY.rc}{' '}
               · ICE {COMPANY.ice}.
             </p>
-            <div className="flex flex-wrap items-center gap-6">
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-1">
               <a
                 href="/mentions-legales/"
                 onClick={(e) => handleLinkClick(e, '/mentions-legales/')}
@@ -559,23 +559,23 @@ export const Layout: React.FC<LayoutProps> = ({ currentRoute, onNavigate, childr
         <div
           role="region"
           aria-label="Préférences de mesure d’audience"
-          className="fixed bottom-4 left-4 z-40 w-[min(22rem,calc(100vw-2rem))] rounded-[6px] border border-[#F6F6F3]/15 bg-[#0F2233] p-4 text-[#F6F6F3] shadow-[0_18px_42px_rgba(10,24,36,0.3)] sm:bottom-5 sm:left-5"
+          className="fixed bottom-[max(1rem,env(safe-area-inset-bottom))] left-4 z-50 w-[min(22rem,calc(100vw-2rem))] rounded-[6px] border border-[#F6F6F3]/15 bg-[#0F2233] p-4 text-[#F6F6F3] shadow-[0_18px_42px_rgba(10,24,36,0.3)] sm:bottom-5 sm:left-5"
         >
           <p className="text-sm leading-relaxed text-[#F6F6F3]/90">
             Mesure d’audience anonyme pour améliorer le site. Vous pouvez accepter ou refuser.
           </p>
-          <div className="mt-3 flex flex-wrap gap-2">
+          <div className="mt-3 flex gap-2">
             <button
               type="button"
               onClick={() => handleConsent(true)}
-              className="min-h-10 rounded-[4px] bg-[#DC7F43] px-4 py-2 text-xs font-semibold text-[#0A1824] transition-colors hover:bg-[#F6F6F3]"
+              className="min-h-11 flex-1 rounded-[4px] bg-[#DC7F43] px-4 py-2 text-xs font-semibold text-[#0A1824] transition-colors hover:bg-[#F6F6F3] sm:flex-none"
             >
               Accepter
             </button>
             <button
               type="button"
               onClick={() => handleConsent(false)}
-              className="min-h-10 rounded-[4px] border border-[#F6F6F3]/30 px-4 py-2 text-xs font-semibold text-[#F6F6F3] transition-colors hover:bg-[#F6F6F3]/10"
+              className="min-h-11 flex-1 rounded-[4px] border border-[#F6F6F3]/30 px-4 py-2 text-xs font-semibold text-[#F6F6F3] transition-colors hover:bg-[#F6F6F3]/10 sm:flex-none"
             >
               Refuser
             </button>

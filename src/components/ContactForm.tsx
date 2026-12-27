@@ -81,10 +81,12 @@ export const ContactForm: React.FC<ContactFormProps> = ({ prefill }) => {
 
     const renderWidget = () => {
       if (!window.turnstile || !turnstileContainerRef.current || turnstileWidgetIdRef.current) return;
+      const containerWidth = turnstileContainerRef.current.clientWidth;
+      const useCompact = containerWidth > 0 && containerWidth < 304;
       turnstileWidgetIdRef.current = window.turnstile.render(turnstileContainerRef.current, {
         sitekey: TURNSTILE_SITE_KEY,
         theme: 'light',
-        size: 'flexible',
+        size: useCompact ? 'compact' : 'flexible',
         action: 'contact_form',
         callback: (token) => {
           setTurnstileToken(token);
@@ -318,10 +320,10 @@ export const ContactForm: React.FC<ContactFormProps> = ({ prefill }) => {
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="contact-form rounded-[6px] border border-[#0F2233]/12 bg-[#FFFFFF] p-5 sm:p-7 lg:p-8"
+      className="contact-form rounded-[6px] border border-[#0F2233]/12 bg-[#FFFFFF] p-4 sm:p-7 lg:p-8"
       aria-label="Formulaire de demande d’étude ou de devis"
     >
-      <div className="mb-7">
+      <div className="mb-6 sm:mb-7">
         <h2 className="font-['Manrope'] text-2xl font-bold tracking-[-0.025em] text-[#0F2233]">
           Décrire votre projet
         </h2>
@@ -558,7 +560,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({ prefill }) => {
               setConsent(e.target.checked);
               if (errors.consent) setErrors((prev) => ({ ...prev, consent: '' }));
             }}
-            className="mt-1 h-4 w-4 rounded border-[#142737]/30 accent-[#142737]"
+            className="mt-0.5 h-5 w-5 shrink-0 rounded border-[#142737]/30 accent-[#142737]"
           />
           <label htmlFor="contact-consent" className="text-xs leading-relaxed text-[#142737]/80">
             J’accepte que les informations saisies soient utilisées par {COMPANY.brandName} pour
@@ -583,7 +585,12 @@ export const ContactForm: React.FC<ContactFormProps> = ({ prefill }) => {
 
       <div className="mt-5">
         <p className="mb-2 text-sm font-medium text-[#142737]">Vérification de sécurité *</p>
-        <div ref={turnstileContainerRef} role="group" aria-label="Vérification anti-robot Cloudflare" />
+        <div
+          ref={turnstileContainerRef}
+          role="group"
+          aria-label="Vérification anti-robot Cloudflare"
+          className="max-w-full overflow-x-auto"
+        />
         {turnstileError && <p role="alert" className="mt-2 text-xs font-medium text-[#A64A1D]">{turnstileError}</p>}
       </div>
 
@@ -610,31 +617,31 @@ export const ContactForm: React.FC<ContactFormProps> = ({ prefill }) => {
                 <p className="mt-1 leading-relaxed text-[#142737]/85">{submitState.message}</p>
               </div>
             </div>
-            <div className="mt-4 flex flex-wrap gap-2.5">
+            <div className="mt-4 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap">
               <a
                 href={buildMailtoHref()}
                 onClick={() => trackEvent('email_click', { placement: 'form_fallback' })}
-                className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-[#142737] px-4 py-3 text-xs font-semibold text-[#F7F6F1] hover:bg-[#A64A1D]"
+                className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg bg-[#142737] px-4 py-3 text-center text-xs font-semibold text-[#F7F6F1] hover:bg-[#A64A1D] sm:w-auto"
               >
-                <Mail className="h-3.5 w-3.5" aria-hidden="true" />
+                <Mail className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                 Envoyer par e-mail prérempli
               </a>
               <a
                 href={COMPANY.phoneHref}
                 onClick={() => trackEvent('phone_click', { placement: 'form_fallback' })}
-                className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-[#142737]/25 bg-[#FFFFFF] px-4 py-3 text-xs font-semibold text-[#142737] hover:bg-[#EEECE5]"
+                className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg border border-[#142737]/25 bg-[#FFFFFF] px-4 py-3 text-center text-xs font-semibold text-[#142737] hover:bg-[#EEECE5] sm:w-auto"
               >
-                <Phone className="h-3.5 w-3.5 text-[#A64A1D]" aria-hidden="true" />
-                Appeler {COMPANY.phoneDisplay}
+                <Phone className="h-3.5 w-3.5 shrink-0 text-[#A64A1D]" aria-hidden="true" />
+                <span className="tabular-nums">Appeler {COMPANY.phoneDisplay}</span>
               </a>
               <a
                 href={COMPANY.whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => trackEvent('whatsapp_click', { placement: 'form_fallback' })}
-                className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-[#142737]/25 bg-[#FFFFFF] px-4 py-3 text-xs font-semibold text-[#142737] hover:bg-[#EEECE5]"
+                className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg border border-[#142737]/25 bg-[#FFFFFF] px-4 py-3 text-center text-xs font-semibold text-[#142737] hover:bg-[#EEECE5] sm:w-auto"
               >
-                <MessageCircle className="h-3.5 w-3.5 text-[#A64A1D]" aria-hidden="true" />
+                <MessageCircle className="h-3.5 w-3.5 shrink-0 text-[#A64A1D]" aria-hidden="true" />
                 WhatsApp
               </a>
             </div>
