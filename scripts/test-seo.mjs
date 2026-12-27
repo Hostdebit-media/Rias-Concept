@@ -52,6 +52,10 @@ check(signaletiqueMeta.includes("'signalétique logistique'"), 'Signalétique me
 check(plansMeta.includes("h1: 'Plan de circulation d’usine et d’entrepôt au Maroc'"), 'Plans H1 must explicitly match the factory/warehouse circulation-plan intent.');
 check(plansMeta.includes("primaryKeyword: 'plan de circulation usine Maroc'"), 'Plans page must own the Morocco-specific factory circulation-plan keyword.');
 check(plansMeta.includes("'diagnostic flux entrepôt'") && plansMeta.includes("'plan de circulation Casablanca'"), 'Plans metadata must cover warehouse diagnosis and local Casablanca intent.');
+const methodologyMeta = metaSource.split("  '/methodologie/': {")[1]?.split("  '/a-propos/': {")[0] || '';
+check(methodologyMeta.includes("primaryKeyword: 'méthodologie organisation industrielle Maroc'"), 'Methodology page must own the industrial-methodology Morocco keyword.');
+check(methodologyMeta.includes("'diagnostic organisation site industriel'"), 'Methodology metadata must cover site-diagnosis intent.');
+check(methodologyMeta.includes("h1: 'Notre méthodologie pour organiser un site industriel'"), 'Methodology H1 must clearly explain the page subject.');
 
 const strategyFiles = [
   'docs/seo-geo-2027/STRATEGY.md',
@@ -62,7 +66,7 @@ const strategyFiles = [
 for (const file of strategyFiles) check(fs.existsSync(path.join(root, file)), `Missing 2027 SEO/GEO strategy asset: ${file}`);
 if (fs.existsSync(path.join(root, 'docs/seo-geo-2027/keyword-clusters.csv'))) {
   const keywordRows = read('docs/seo-geo-2027/keyword-clusters.csv').trim().split(String.fromCharCode(10));
-  check(keywordRows.length === 123, `Keyword cluster file must contain 122 candidates plus a header; found ${keywordRows.length - 1}.`);
+  check(keywordRows.length === 129, `Keyword cluster file must contain 128 candidates plus a header; found ${keywordRows.length - 1}.`);
   const homepageKeyword = keywordRows.find((line) => line.includes('"organisation visuelle industrielle"'));
   check(homepageKeyword?.includes('"Organisation visuelle / management visuel","/","organisation visuelle industrielle"'), 'The broad visual-organisation keyword must belong to the homepage URL.');
 }
@@ -258,6 +262,12 @@ check(faqSource.includes('Le plan inclut-il automatiquement le marquage au sol e
 check(serviceSource.includes('origines et destinations') && serviceSource.includes('zones de congestion'), 'Plans service content must describe the flow diagnosis.');
 check(serviceSource.includes('Liste des points à arbitrer'), 'Plans deliverables must include points for client review.');
 check(faqSource.includes('Quelles informations sont nécessaires pour étudier les flux d’un entrepôt ?'), 'Plans FAQ must explain the information needed to scope a study.');
+check(faqSource.includes('export const METHODOLOGY_FAQS'), 'Methodology FAQ data must be defined.');
+check(faqSource.includes('Qui valide les plans, les règles et les choix proposés ?'), 'Methodology FAQ must clarify client-side validation responsibilities.');
+check(faqSource.includes('La méthodologie comprend-elle automatiquement le marquage et la pose des panneaux ?'), 'Methodology FAQ must clarify service scope boundaries.');
+check(siteSource.includes('Diagnostiquer le site et ses usages') && siteSource.includes('Contrôler et transmettre les éléments de clôture'), 'Methodology steps must cover diagnosis through project close-out.');
+check(appSource.includes('AccordionList items={METHODOLOGY_FAQS}'), 'Methodology page must render its dedicated FAQ.');
+check(appSource.includes('Éléments utiles au cadrage') && appSource.includes('Ce qui est précisé dans la proposition'), 'Methodology page must explain project inputs and proposal scope.');
 check(guideSource.includes('dateModified: \'2026-12-27\''), 'Updated resource guides must carry the content revision date.');
 check(guideSource.includes('responsables logistique, production et HSE'), 'Priority warehouse guide must identify its professional audience.');
 
