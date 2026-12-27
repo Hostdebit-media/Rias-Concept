@@ -70,7 +70,7 @@ const strategyFiles = [
 for (const file of strategyFiles) check(fs.existsSync(path.join(root, file)), `Missing 2027 SEO/GEO strategy asset: ${file}`);
 if (fs.existsSync(path.join(root, 'docs/seo-geo-2027/keyword-clusters.csv'))) {
   const keywordRows = read('docs/seo-geo-2027/keyword-clusters.csv').trim().split(String.fromCharCode(10));
-  check(keywordRows.length === 140, `Keyword cluster file must contain 139 candidates plus a header; found ${keywordRows.length - 1}.`);
+  check(keywordRows.length === 143, `Keyword cluster file must contain 142 candidates plus a header; found ${keywordRows.length - 1}.`);
   const homepageKeyword = keywordRows.find((line) => line.includes('"organisation visuelle industrielle"'));
   check(homepageKeyword?.includes('"Organisation visuelle / management visuel","/","organisation visuelle industrielle"'), 'The broad visual-organisation keyword must belong to the homepage URL.');
 }
@@ -279,6 +279,12 @@ check(appSource.includes('Partir des usages réels du site') && appSource.includ
 check(appSource.includes('Éléments utiles au cadrage') && appSource.includes('Ce qui est précisé dans la proposition'), 'Methodology page must explain project inputs and proposal scope.');
 check(guideSource.includes('dateModified: \'2026-12-27\''), 'Updated resource guides must carry the content revision date.');
 check(guideSource.includes('responsables logistique, production et HSE'), 'Priority warehouse guide must identify its professional audience.');
+const warehouseGuideMeta = metaSource.split("  '/ressources/organiser-allees-entrepot/': {")[1]?.split("  '/ressources/signaletique-site-industriel/': {")[0] || '';
+check(warehouseGuideMeta.includes("primaryKeyword: 'organiser allées entrepôt Maroc'"), 'Warehouse guide must target its localized editorial keyword.');
+check(warehouseGuideMeta.includes("title: 'Organiser les allées d’un entrepôt au Maroc | Guide RIAS'"), 'Warehouse guide title must include its local context.');
+check(guideSource.includes('Comment adapter le plan des allées à une extension ou à un nouvel agencement ?'), 'Warehouse guide FAQ must address layout changes and extensions.');
+check(guideSource.includes('Qui doit valider l’organisation des allées et des zones de stockage ?'), 'Warehouse guide FAQ must clarify operational validation responsibilities.');
+
 const resourcesMeta = metaSource.split("  '/ressources/': {")[1]?.split("  '/ressources/organiser-allees-entrepot/': {")[0] || '';
 check(resourcesMeta.includes("primaryKeyword: 'guides pratiques site industriel Maroc'"), 'Resources hub must target broad practical-guide intent, not a commercial service keyword.');
 check(resourcesMeta.includes("title: 'Guides pratiques industriels au Maroc | RIAS Concept'"), 'Resources hub title must reflect editorial intent.');

@@ -172,6 +172,14 @@ export const GUIDES: GuideArticle[] = [
         q: 'Que faut-il préparer avant de demander un devis de marquage ?',
         a: 'Préparez un plan ou un croquis, des photos du support, les zones prioritaires, une estimation des surfaces et les contraintes d’accès ou d’exploitation. Indiquez aussi les changements d’implantation déjà prévus.',
       },
+      {
+        q: 'Comment adapter le plan des allées à une extension ou à un nouvel agencement ?',
+        a: 'Mettez à jour le plan de base avec les nouveaux racks, postes, portes, quais et zones de stockage, puis relevez les parcours qui changent. Faites examiner les impacts sur les circulations et les zones partagées avec les équipes logistique, production et HSE avant de valider la nouvelle implantation.',
+      },
+      {
+        q: 'Qui doit valider l’organisation des allées et des zones de stockage ?',
+        a: 'La validation associe les responsables qui connaissent les opérations et les règles du site : logistique, production, exploitation et HSE selon les sujets concernés. Les arbitrages sur les usages, les accès et les parcours doivent être confirmés par les personnes habilitées dans l’entreprise.',
+      },
     ],
     relatedService: { label: 'Découvrir le marquage au sol industriel', route: '/marquage-au-sol-industriel/' },
     relatedGuides: [

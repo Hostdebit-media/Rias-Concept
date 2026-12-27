@@ -126,12 +126,12 @@ export const ROUTE_META: Record<CanonicalRoute, RouteMeta> = {
     ogImageAlt: 'Guides pratiques RIAS Concept sur l’organisation des entrepôts, les flux et la signalétique industrielle au Maroc',
   },
   '/ressources/organiser-allees-entrepot/': {
-    title: 'Organiser les allées d’un entrepôt | Guide RIAS',
+    title: 'Organiser les allées d’un entrepôt au Maroc | Guide RIAS',
     description:
-      'Méthode pour organiser les allées d’un entrepôt : relever les flux, distinguer les zones et valider le plan avant le marquage au sol et les panneaux.',
+      'Guide pratique pour organiser les allées d’un entrepôt au Maroc : relever les flux, définir les zones et valider le plan avec les équipes du site.',
     h1: 'Comment structurer les allées et zones d’un entrepôt ?',
-    primaryKeyword: 'organiser allées entrepôt',
-    secondaryKeywords: ['marquage au sol entrepôt', 'zones de stockage', 'circulation logistique'],
+    primaryKeyword: 'organiser allées entrepôt Maroc',
+    secondaryKeywords: ['organisation allées entrepôt', 'zones de stockage logistique', 'circulation chariots entrepôt', 'plan implantation entrepôt', 'marquage allées entrepôt'],
     breadcrumbLabel: 'Organiser les allées d’un entrepôt',
     indexable: true,
     pageType: 'editorial',
