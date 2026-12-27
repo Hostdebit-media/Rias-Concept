@@ -192,14 +192,14 @@ export const GUIDES: GuideArticle[] = [
     route: '/ressources/signaletique-site-industriel/',
     category: 'Signalétique',
     formatLabel: 'Guide pratique',
-    title: 'Concevoir une signalétique claire pour un site industriel',
+    title: 'Comment concevoir la signalétique d’un site industriel ?',
     excerpt:
-      'Un guide de conception pour responsables HSE, services généraux et exploitation : distinguer orientation, identification et consignes, harmoniser les noms de zones et vérifier chaque panneau depuis le parcours réel de ses utilisateurs.',
-    primaryKeyword: 'signalétique site industriel',
+      'Une méthode pratique pour responsables HSE, services généraux et exploitation : inventorier les panneaux, préparer un plan de signalétique, organiser les messages par parcours et vérifier chaque emplacement avant fabrication.',
+    primaryKeyword: 'concevoir signalétique site industriel',
     imageKey: 'guideSignaletique',
     dateModified: '2026-12-27',
     directAnswer:
-      'Pour concevoir une signalétique industrielle utile, recensez les décisions prises par les opérateurs, visiteurs et transporteurs. Classez les messages en orientation, identification ou consigne, utilisez une nomenclature commune avec les plans et le marquage, puis validez textes, langues et emplacements avec les responsables du site avant fabrication.',
+      'Pour concevoir la signalétique d’un site industriel, commencez par inventorier les panneaux et les points où les utilisateurs doivent s’orienter, identifier une zone ou appliquer une consigne. Construisez un plan qui associe à chaque emplacement un public, un message et un responsable de validation. Vérifiez ensuite les textes, les langues, la visibilité et la cohérence avec les plans et le marquage avant fabrication.',
     takeaways: [
       'Séparez les messages d’orientation, d’identification et de consigne.',
       'Employez une nomenclature commune pour les bâtiments, ateliers, allées et zones.',
@@ -279,6 +279,28 @@ export const GUIDES: GuideArticle[] = [
         ],
       },
       {
+        id: 'construire-plan-signaletique',
+        heading: 'Comment construire un plan de signalétique exploitable ?',
+        answer:
+          'Associez chaque panneau à un emplacement précis, un public, un message et une personne chargée de valider son contenu. Utilisez un identifiant unique qui permet de retrouver le panneau sur le plan, dans la liste de fabrication et lors du contrôle après pose.',
+        paragraphs: [
+          'Commencez par les accès, intersections, changements de direction, entrées de bâtiments, zones de stockage et espaces soumis à des consignes particulières. Pour chaque point, notez ce que l’utilisateur doit comprendre ou décider. Évitez d’ajouter un panneau si le message est déjà donné clairement à proximité.',
+          'Le plan peut être tenu dans un tableau partagé : identifiant, bâtiment ou zone, emplacement, public concerné, texte approuvé, langue, type de support envisagé, responsable de validation et statut. Les dimensions et fixations restent à confirmer selon le support et les conditions réelles de pose.',
+          'Faites relire le plan par les équipes qui connaissent les usages du site. Les messages de sécurité doivent être validés par les responsables compétents; les noms de zones et destinations doivent correspondre aux plans, procédures et repères déjà utilisés.',
+        ],
+        table: {
+          caption: 'Champs utiles pour suivre chaque panneau dans le plan',
+          columns: ['Champ', 'Information à consigner', 'Contrôle avant fabrication'],
+          rows: [
+            ['Repère', 'Identifiant unique et zone du site', 'Le panneau est retrouvable sur le plan et sur place'],
+            ['Public', 'Opérateurs, visiteurs, chauffeurs ou prestataires', 'Le message correspond à l’utilisateur visé'],
+            ['Message', 'Texte, direction, code ou pictogramme', 'Le contenu est relu et approuvé par le responsable'],
+            ['Implantation', 'Position, orientation et conditions de lecture', 'La visibilité est vérifiée depuis le parcours réel'],
+            ['Support', 'Type de panneau et principe de fixation envisagé', 'La faisabilité est confirmée après examen du site'],
+          ],
+        },
+      },
+      {
         id: 'preparer-le-chiffrage-signaletique',
         heading: 'Quelles informations transmettre pour chiffrer les panneaux ?',
         answer:
@@ -312,6 +334,18 @@ export const GUIDES: GuideArticle[] = [
       {
         q: 'Qui doit valider les consignes affichées sur les panneaux ?',
         a: 'Les responsables du site qui portent les règles concernées doivent valider les textes, pictogrammes et traductions avant fabrication. Cela inclut notamment les consignes internes et les références de sécurité applicables.',
+      },
+      {
+        q: 'Comment préparer un plan de signalétique avant de commander les panneaux ?',
+        a: 'Inventoriez les emplacements, attribuez un identifiant à chaque panneau et consignez le public visé, le message, la langue, le support envisagé et le responsable de validation. Faites ensuite relire le plan sur site et corrigez les incohérences avant de lancer la fabrication.',
+      },
+      {
+        q: 'Comment vérifier qu’un panneau sera compris par ses utilisateurs ?',
+        a: 'Faites relire le message par les personnes concernées, puis vérifiez le panneau depuis le trajet réel : distance, angle d’approche, éclairage, obstacles et autres affichages. Un contrôle après pose permet de confirmer que le repère reste visible dans les conditions habituelles d’exploitation.',
+      },
+      {
+        q: 'Quels panneaux prévoir pour les visiteurs et les chauffeurs ?',
+        a: 'Repérez les étapes de leur parcours : entrée, accueil, enregistrement, destination, quai et sortie selon l’organisation du site. Préparez des indications limitées aux décisions qu’ils doivent prendre et faites confirmer les accès autorisés et les consignes par les responsables de l’entreprise.',
       },
     ],
     relatedService: { label: 'Découvrir la signalétique industrielle', route: '/signaletique-industrielle/' },
