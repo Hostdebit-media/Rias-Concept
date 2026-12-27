@@ -47,6 +47,14 @@ jobs:
       - name: Production build
         run: npm run build
 
+      - name: Upload production static assets
+        uses: actions/upload-artifact@v4
+        with:
+          name: rias-production-dist
+          path: dist/
+          if-no-files-found: error
+          retention-days: 7
+
       - name: Install Chromium for responsive QA
         run: npx playwright install --with-deps chromium
 
