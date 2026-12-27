@@ -121,24 +121,32 @@ export const SERVICE_FAQS: Record<'marquage' | 'signaletique' | 'plans', FAQItem
   ],
   plans: [
     {
-      q: 'Quels formats de plans pouvez-vous utiliser pour commencer l’étude ?',
-      a: 'Un plan PDF ou un fichier de dessin exploitable peut servir de base. À défaut, un croquis lisible accompagné de photos et d’informations sur les principaux flux permet de préparer un premier échange. La précision du livrable dépendra des données disponibles.',
+      q: 'Que comprend une étude de plan de circulation pour une usine ou un entrepôt ?',
+      a: 'L’étude peut couvrir les flux piétons et véhicules, les accès, les voies internes, les intersections, les zones de manœuvre, les quais et les espaces de stockage. Le périmètre exact dépend des informations disponibles et du besoin défini avec le site.',
     },
     {
-      q: 'Un plan de circulation remplace-t-il la validation HSE du site ?',
-      a: 'Non. Le plan est un support d’organisation et de coordination. Les règles applicables, les choix de circulation et leur validation restent à confirmer par les responsables compétents de l’exploitant, selon la configuration réelle du site.',
+      q: 'Comment analysez-vous les flux de piétons et de chariots élévateurs ?',
+      a: 'Nous recueillons les parcours, les origines et destinations, les usages et les contraintes d’exploitation communiqués ou observables. Les croisements et zones de coactivité sont repérés pour préparer des principes d’organisation à examiner avec les responsables du site.',
     },
     {
-      q: 'Quels éléments faut-il préparer pour initier une étude de circulation ?',
-      a: 'Un plan existant du site (même simple), des photos des zones clés, une indication de la superficie et la liste des flux principaux (piétons, chariots, camions) suffisent pour un premier échange.',
+      q: 'Quels documents faut-il transmettre pour commencer ?',
+      a: 'Un plan PDF ou un fichier de dessin exploitable constitue une bonne base. À défaut, un croquis lisible, des photos, la liste des véhicules et des flux, les accès et les quais permettent de préparer un premier échange. La précision du livrable dépendra des données disponibles.',
     },
     {
-      q: 'Peut-on faire évoluer un plan de circulation existant sans tout refaire ?',
-      a: 'Oui, l’étude permet justement d’identifier les corrections prioritaires à intégrer de manière cohérente avec l’existant et les contraintes de production.',
+      q: 'Peut-on mettre à jour un plan de circulation existant sans tout refaire ?',
+      a: 'Oui. L’analyse peut porter sur les zones modifiées, les nouveaux équipements, les changements de flux et les points de conflit identifiés. Les adaptations sont ensuite présentées dans une version de travail cohérente avec l’existant.',
     },
     {
-      q: 'Quelles informations sont nécessaires pour étudier les flux d’un entrepôt ?',
-      a: 'Un plan d’implantation même provisoire, les accès et quais, les principaux flux (piétons, chariots, camions), les zones de stockage et les changements prévus constituent une bonne base. Des photos des croisements ou points de congestion connus complètent utilement le dossier.',
+      q: 'L’étude peut-elle concerner un entrepôt en extension ou en réorganisation ?',
+      a: 'Oui. Le cadrage peut intégrer l’implantation actuelle et les changements prévus : nouvelles zones de stockage, quais, accès, équipements ou parcours. Il est important de distinguer les flux actuels des flux projetés.',
+    },
+    {
+      q: 'Le plan de circulation remplace-t-il la validation HSE du site ?',
+      a: 'Non. Le plan est un support d’étude, d’organisation et de coordination. Les règles applicables, les arbitrages opérationnels et la validation finale restent à confirmer par les responsables compétents de l’exploitant, selon la configuration réelle du site.',
+    },
+    {
+      q: 'Le plan inclut-il automatiquement le marquage au sol et les panneaux ?',
+      a: 'Pas nécessairement. Le plan définit d’abord les principes d’organisation des déplacements. Le marquage et la signalétique peuvent être étudiés en complément, dans un périmètre distinct et après validation des choix par le site.',
     },
   ],
 };
