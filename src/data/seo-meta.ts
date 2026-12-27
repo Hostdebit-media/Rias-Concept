@@ -56,7 +56,7 @@ export const ROUTE_META: Record<CanonicalRoute, RouteMeta> = {
     title: 'Signalétique industrielle Maroc | RIAS Concept',
     description:
       'Signalétique pour usines et entrepôts au Maroc : panneaux directionnels, identification des zones et consignes. Préparons votre projet.',
-    h1: 'Signalétique industrielle et professionnelle',
+    h1: 'Signalétique industrielle pour usines et entrepôts au Maroc',
     primaryKeyword: 'signalétique industrielle Maroc',
     secondaryKeywords: ['signalétique industrielle Casablanca', 'signalétique entrepôt', 'panneaux sécurité usine', 'panneaux directionnels entrepôt', 'signalétique HSE entreprise'], 
     breadcrumbLabel: 'Signalétique industrielle',
@@ -68,7 +68,7 @@ export const ROUTE_META: Record<CanonicalRoute, RouteMeta> = {
     title: 'Plan de circulation usine Maroc | RIAS Concept',
     description:
       'Plan de circulation d’usine ou d’entrepôt au Maroc : accès, flux piétons et engins, croisements, quais et zones logistiques à examiner.',
-    h1: 'Plans de circulation et organisation des flux',
+    h1: 'Plan de circulation d’usine et d’entrepôt au Maroc',
     primaryKeyword: 'plan de circulation usine',
     secondaryKeywords: ['plan de circulation entrepôt', 'plan de circulation site industriel', 'séparation piétons chariots élévateurs', 'diagnostic flux entrepôt', 'plan de circulation logistique'], 
     breadcrumbLabel: 'Plans de circulation',
