@@ -2674,7 +2674,7 @@ const ContactPage: React.FC<{
       breadcrumb={[{ label: 'Accueil', route: '/' }, { label: 'Contact' }]}
       eyebrow="Demande d’échange · Maroc"
       title={ROUTE_META['/contact/'].h1}
-      lead="Présentez simplement votre site et le besoin à étudier : organisation des circulations, marquage au sol, signalétique ou démarche combinée. La ville et les zones concernées nous aident à orienter le premier échange. Les premiers éléments suffisent pour engager l’échange. Un plan ou des photos peuvent être ajoutés si vous les avez, mais ne sont pas nécessaires pour prendre contact."
+      lead="Vous recherchez un devis de marquage au sol industriel, de signalétique ou de plan de circulation au Maroc ? Décrivez votre site, sa ville et le besoin prioritaire. Ces premiers éléments permettent de préparer un échange utile ; un plan ou des photos restent facultatifs pour prendre contact."
       scrim="deep"
       image={{
         src: '/images/about-industrial-campus.webp',
@@ -2809,6 +2809,15 @@ const ContactPage: React.FC<{
         </div>
 
         <div className="lg:col-span-8">
+          <div className="mb-6 max-w-2xl">
+            <p className="editorial-eyebrow text-[#B84A14]">Votre projet industriel</p>
+            <h2 className="mt-2 font-['Manrope'] text-2xl font-bold tracking-[-0.03em] text-[#0F2233] sm:text-3xl">
+              Décrivez votre besoin pour préparer l’étude
+            </h2>
+            <p className="mt-3 text-sm leading-[1.75] text-[#3B4954]">
+              Sélectionnez la prestation concernée — marquage au sol, signalétique industrielle, plan de circulation ou démarche combinée — puis indiquez le contexte du site. Les informations facultatives peuvent être précisées plus tard avec les équipes concernées.
+            </p>
+          </div>
           <ContactForm prefill={prefill} />
         </div>
       </div>
