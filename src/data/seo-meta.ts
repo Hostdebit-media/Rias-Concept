@@ -65,12 +65,12 @@ export const ROUTE_META: Record<CanonicalRoute, RouteMeta> = {
     ogImage: '/images/signaletique-industrielle-usine-maroc.webp',
   },
   '/plans-circulation-industrielle/': {
-    title: 'Plan de circulation usine Maroc | RIAS Concept',
+    title: 'Plan de circulation industrielle au Maroc | RIAS Concept',
     description:
-      'Plan de circulation d’usine ou d’entrepôt au Maroc : accès, flux piétons et engins, croisements, quais et zones logistiques à examiner.',
+      'RIAS Concept étudie les flux des usines et entrepôts au Maroc : parcours piétons, circulation des engins, accès, quais et organisation logistique.',
     h1: 'Plan de circulation d’usine et d’entrepôt au Maroc',
-    primaryKeyword: 'plan de circulation usine',
-    secondaryKeywords: ['plan de circulation entrepôt', 'plan de circulation site industriel', 'séparation piétons chariots élévateurs', 'diagnostic flux entrepôt', 'plan de circulation logistique'], 
+    primaryKeyword: 'plan de circulation usine Maroc',
+    secondaryKeywords: ['plan de circulation entrepôt', 'plan de circulation site industriel', 'séparation piétons chariots élévateurs', 'diagnostic flux entrepôt', 'étude circulation site industriel', 'plan de circulation logistique', 'organisation circulation entrepôt', 'plan de circulation Casablanca'], 
     breadcrumbLabel: 'Plans de circulation',
     indexable: true,
     pageType: 'service',

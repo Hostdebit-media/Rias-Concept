@@ -44,12 +44,15 @@ const signaletiqueMeta = metaSource.split("  '/signaletique-industrielle/': {")[
 const plansMeta = metaSource.split("  '/plans-circulation-industrielle/': {")[1]?.split("  '/secteurs/': {")[0] || '';
 check(signaletiqueMeta.includes("primaryKeyword: 'signalétique industrielle Maroc'"), 'Signalétique service page must own the signalétique industrial primary keyword.');
 check(signaletiqueMeta.includes("'signalétique industrielle Casablanca'"), 'Signalétique metadata must include the local Casablanca cluster.');
-check(plansMeta.includes("primaryKeyword: 'plan de circulation usine'"), 'Plans service page must own the circulation-plan primary keyword.');
+check(plansMeta.includes("primaryKeyword: 'plan de circulation usine Maroc'"), 'Plans service page must own the Morocco-specific circulation-plan primary keyword.');
 check(plansMeta.includes("'séparation piétons chariots élévateurs'"), 'Plans metadata must include the pedestrian/industrial-vehicle cluster.');
 check(signaletiqueMeta.includes("h1: 'Signalétique industrielle pour usines et entrepôts au Maroc'"), 'Signalétique H1 must clearly match its industrial Morocco service intent.');
 check(signaletiqueMeta.includes("'signalétique en arabe et français usine'"), 'Signalétique metadata must cover multilingual signage intent.');
 check(signaletiqueMeta.includes("'signalétique logistique'"), 'Signalétique metadata must cover logistics signage intent.');
 check(plansMeta.includes("h1: 'Plan de circulation d’usine et d’entrepôt au Maroc'"), 'Plans H1 must explicitly match the factory/warehouse circulation-plan intent.');
+check(plansMeta.includes("primaryKeyword: 'plan de circulation usine Maroc'"), 'Plans page must own the Morocco-specific factory circulation-plan keyword.');
+check(plansMeta.includes("'diagnostic flux entrepôt'") && plansMeta.includes("'plan de circulation Casablanca'"), 'Plans metadata must cover warehouse diagnosis and local Casablanca intent.');
+
 const strategyFiles = [
   'docs/seo-geo-2027/STRATEGY.md',
   'docs/seo-geo-2027/keyword-clusters.csv',
@@ -249,6 +252,11 @@ check(faqSource.includes('Peut-on créer des panneaux en français et en arabe ?
 check(faqSource.includes('Comment vérifier la lisibilité d’un panneau avant son installation ?'), 'Signalétique FAQ must cover real-world sign legibility.');
 check(serviceSource.includes('RIAS Concept accompagne les sites industriels et logistiques au Maroc dans la structuration de leur signalétique'), 'Signalétique service introduction must explain its industrial/logistics scope.');
 check(serviceSource.includes('Hiérarchie des informations et proposition de libellés'), 'Signalétique deliverables must cover message hierarchy and wording.');
+check(faqSource.includes('Comment analysez-vous les flux de piétons et de chariots élévateurs ?'), 'Plans FAQ must explain pedestrian and forklift flow analysis.');
+check(faqSource.includes('L’étude peut-elle concerner un entrepôt en extension ou en réorganisation ?'), 'Plans FAQ must cover warehouse extension and reorganization intent.');
+check(faqSource.includes('Le plan inclut-il automatiquement le marquage au sol et les panneaux ?'), 'Plans FAQ must clarify scope boundaries with marking and signage.');
+check(serviceSource.includes('origines et destinations') && serviceSource.includes('zones de congestion'), 'Plans service content must describe the flow diagnosis.');
+check(serviceSource.includes('Liste des points à arbitrer'), 'Plans deliverables must include points for client review.');
 check(faqSource.includes('Quelles informations sont nécessaires pour étudier les flux d’un entrepôt ?'), 'Plans FAQ must explain the information needed to scope a study.');
 check(guideSource.includes('dateModified: \'2026-12-27\''), 'Updated resource guides must carry the content revision date.');
 check(guideSource.includes('responsables logistique, production et HSE'), 'Priority warehouse guide must identify its professional audience.');
