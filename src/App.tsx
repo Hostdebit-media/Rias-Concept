@@ -1155,7 +1155,7 @@ const ServicePage: React.FC<{
             onClick={(event) => {
               if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
               event.preventDefault();
-              trackEvent('cta_click', { cta_name: `service_${service.id}_project_brief`, placement: 'service_checklist' });
+              trackEvent('cta_click', { cta_name: 'service_checklist', service_id: service.id, placement: 'service_checklist' });
               onContactRequest(
                 service.title,
                 `Je souhaite cadrer un projet de ${service.title.toLowerCase()}. Voici les éléments que je peux partager : ville et type de site, zones concernées, plans ou croquis, photos et contraintes d’exploitation. Je souhaite être accompagné pour préciser le périmètre.`
