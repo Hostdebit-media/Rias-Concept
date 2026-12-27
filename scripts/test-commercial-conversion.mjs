@@ -28,7 +28,8 @@ assert.ok(app.includes('Aucun délai de réponse standard n’est annoncé sur l
 assert.ok(app.includes('Flux à organiser : piétons, chariots, camions ou visiteurs'),
   'Contact guidance identifies useful operational project details');
 assert.ok(form.includes('Une description initiale suffit') &&
-  form.includes('ne sont pas obligatoires pour envoyer votre demande'),
+  form.includes('Plan et photos facultatifs.') &&
+  form.includes('Le reste est facultatif.'),
   'Contact form explains that optional project details are not blockers');
 assert.ok(analytics.includes("| 'form_submit'") &&
   analytics.includes("| 'phone_click'") &&
