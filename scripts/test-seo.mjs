@@ -44,7 +44,7 @@ const signaletiqueMeta = metaSource.split("  '/signaletique-industrielle/': {")[
 const plansMeta = metaSource.split("  '/plans-circulation-industrielle/': {")[1]?.split("  '/secteurs/': {")[0] || '';
 check(signaletiqueMeta.includes("primaryKeyword: 'signalétique industrielle Maroc'"), 'Signalétique service page must own the signalétique industrial primary keyword.');
 check(signaletiqueMeta.includes("'signalétique industrielle Casablanca'"), 'Signalétique metadata must include the local Casablanca cluster.');
-check(plansMeta.includes("primaryKeyword: 'plan de circulation usine'"), 'Plans service page must own the circulation-plan primary keyword.');
+check(plansMeta.includes("primaryKeyword: 'plan de circulation usine Maroc'"), 'Plans service page must own the Morocco-specific circulation-plan primary keyword.');
 check(plansMeta.includes("'séparation piétons chariots élévateurs'"), 'Plans metadata must include the pedestrian/industrial-vehicle cluster.');
 check(signaletiqueMeta.includes("h1: 'Signalétique industrielle pour usines et entrepôts au Maroc'"), 'Signalétique H1 must clearly match its industrial Morocco service intent.');
 check(signaletiqueMeta.includes("'signalétique en arabe et français usine'"), 'Signalétique metadata must cover multilingual signage intent.');
