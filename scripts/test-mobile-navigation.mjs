@@ -35,16 +35,16 @@ try {
 
   const layout = readFileSync(new URL('../src/components/Layout.tsx', import.meta.url), 'utf8');
   const css = readFileSync(new URL('../src/index.css', import.meta.url), 'utf8');
-  assert.match(layout, /<span className="sm:hidden">Devis<\\/span>/,
+  assert.ok(layout.includes('<span className="sm:hidden">Devis</span>'),
     'The compact quote CTA must remain visible in the mobile header.');
-  assert.match(css, /#mobile-navigation:not\\(\\[hidden\\]\\)\\s*\\{[\\s\\S]*?display:\\s*block\\s*!important/,
+  assert.ok(css.includes('#mobile-navigation:not([hidden])') && css.includes('display: block !important'),
     'The React-controlled mobile navigation panel must become visible when unhidden.');
-  assert.match(css, /#accueil \\.home-hero-actions \\.home-hero-cta \\+ \\.home-hero-cta/,
+  assert.ok(css.includes('#accueil .home-hero-actions .home-hero-cta + .home-hero-cta'),
     'The secondary hero action must use a quieter mobile treatment.');
-  assert.match(css, /#contact-accueil form\\.contact-form input:not\\(\\[type="checkbox"\\]\\)/,
+  assert.ok(css.includes('#contact-accueil form.contact-form input:not([type="checkbox"])'),
     'Mobile form controls must receive a comfortable touch size.');
 
-  process.stdout.write('Mobile navigation and conversion regression checks passed.\\n');
+  process.stdout.write('Mobile navigation and conversion regression checks passed.\n');
 } finally {
   await vite.close();
 }
