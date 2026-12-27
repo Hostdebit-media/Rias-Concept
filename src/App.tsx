@@ -1275,6 +1275,54 @@ const ExpertisesPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> 
       </section>
     ))}
 
+    <section className="border-t border-[#0F2233]/10 bg-[#F6F6F3] py-16 sm:py-24">
+      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+        <div className="max-w-3xl">
+          <p className="editorial-eyebrow text-[#B84A14]">Choisir le bon point de départ</p>
+          <h2 className="mt-3 font-['Manrope'] text-[clamp(1.75rem,2.6vw,2.35rem)] font-bold leading-[1.12] tracking-[-0.03em] text-[#0F2233]">
+            Quelle expertise correspond à votre besoin actuel ?
+          </h2>
+          <p className="mt-4 text-base leading-[1.7] text-[#3B4954]">
+            Le choix dépend de la question à traiter sur votre site. Ces trois entrées permettent de préciser le besoin avant de définir les prestations et les validations nécessaires.
+          </p>
+        </div>
+        <div className="mt-9 grid gap-4 md:grid-cols-3">
+          <article className="flex flex-col border border-[#0F2233]/12 bg-[#FFFFFF] p-6 sm:p-7">
+            <h3 className="font-['Manrope'] text-lg font-bold text-[#0F2233]">Les déplacements sont à clarifier</h3>
+            <p className="mt-3 flex-1 text-sm leading-[1.7] text-[#3B4954]">
+              Vous devez représenter les accès, les parcours, les croisements ou les interactions entre piétons et véhicules.
+            </p>
+            <a href="/plans-circulation-industrielle/" onClick={(e) => navigateFromLink(e, '/plans-circulation-industrielle/', onNavigate)} className="mt-5 inline-flex min-h-10 items-center gap-2 border-t border-[#0F2233]/10 pt-4 text-sm font-semibold text-[#B84A14] hover:text-[#0F2233]">
+              Explorer les plans de circulation <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </a>
+          </article>
+          <article className="flex flex-col border border-[#0F2233]/12 bg-[#FFFFFF] p-6 sm:p-7">
+            <h3 className="font-['Manrope'] text-lg font-bold text-[#0F2233]">Les parcours doivent être matérialisés</h3>
+            <p className="mt-3 flex-1 text-sm leading-[1.7] text-[#3B4954]">
+              Vous souhaitez rendre visibles les voies, traversées, zones de stockage ou emplacements déjà définis.
+            </p>
+            <a href="/marquage-au-sol-industriel/" onClick={(e) => navigateFromLink(e, '/marquage-au-sol-industriel/', onNavigate)} className="mt-5 inline-flex min-h-10 items-center gap-2 border-t border-[#0F2233]/10 pt-4 text-sm font-semibold text-[#B84A14] hover:text-[#0F2233]">
+              Explorer le marquage au sol <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </a>
+          </article>
+          <article className="flex flex-col border border-[#0F2233]/12 bg-[#FFFFFF] p-6 sm:p-7">
+            <h3 className="font-['Manrope'] text-lg font-bold text-[#0F2233]">Les espaces doivent être identifiés</h3>
+            <p className="mt-3 flex-1 text-sm leading-[1.7] text-[#3B4954]">
+              Vous devez orienter les personnes, identifier les zones ou rendre les informations visibles aux bons endroits.
+            </p>
+            <a href="/signaletique-industrielle/" onClick={(e) => navigateFromLink(e, '/signaletique-industrielle/', onNavigate)} className="mt-5 inline-flex min-h-10 items-center gap-2 border-t border-[#0F2233]/10 pt-4 text-sm font-semibold text-[#B84A14] hover:text-[#0F2233]">
+              Explorer la signalétique <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </a>
+          </article>
+        </div>
+        <div className="mt-8 border-l-2 border-[#DC7F43] bg-[#FFFFFF] px-5 py-4 sm:px-6">
+          <p className="text-sm leading-[1.7] text-[#3B4954]">
+            <strong className="text-[#0F2233]">Un projet peut associer plusieurs expertises.</strong> Le plan, le marquage et la signalétique sont complémentaires, mais leurs livrables, responsabilités et conditions d’intervention sont cadrés séparément selon le besoin réel du site.
+          </p>
+        </div>
+      </div>
+    </section>
+
     <ClosingCTA onNavigate={onNavigate} ctaName="expertises_closing" />
   </>
 );
