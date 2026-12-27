@@ -150,3 +150,34 @@ export const SERVICE_FAQS: Record<'marquage' | 'signaletique' | 'plans', FAQItem
     },
   ],
 };
+
+export const METHODOLOGY_FAQS: FAQItem[] = [
+  {
+    q: 'Par quoi commence un projet d’organisation visuelle industrielle ?',
+    a: 'Le cadrage commence par un échange sur l’activité, les zones concernées, les usages et les objectifs du site. Les plans, photos, parcours et contraintes disponibles sont ensuite examinés pour préciser les besoins et les informations à compléter.',
+  },
+  {
+    q: 'Quelles informations faut-il préparer avant le premier échange ?',
+    a: 'Vous pouvez partager la ville, le type de site, les zones concernées, le besoin principal et les contraintes connues. Un plan, un croquis ou quelques photos sont utiles, mais ne sont pas indispensables pour prendre contact.',
+  },
+  {
+    q: 'Une visite sur site est-elle toujours nécessaire ?',
+    a: 'Cela dépend de la complexité du projet, de la qualité des plans et des informations disponibles. Le besoin d’un relevé ou d’une visite est défini au cadrage ; il ne doit pas être supposé inclus avant confirmation du périmètre.',
+  },
+  {
+    q: 'Qui valide les plans, les règles et les choix proposés ?',
+    a: 'Les propositions sont examinées avec les interlocuteurs désignés par le client, notamment les responsables d’exploitation, de production, de logistique et HSE selon le sujet. Les règles internes et validations finales relèvent des responsables compétents du site.',
+  },
+  {
+    q: 'La méthodologie comprend-elle automatiquement le marquage et la pose des panneaux ?',
+    a: 'Non. L’analyse, la conception, la fourniture et la pose sont des composantes qui peuvent être associées, mais leur inclusion dépend du besoin et du périmètre accepté. La proposition commerciale précise les prestations retenues.',
+  },
+  {
+    q: 'Comment adaptez-vous les interventions à un site qui reste en activité ?',
+    a: 'Les accès, horaires, zones disponibles, flux à maintenir et règles de coactivité sont intégrés au cadrage. Le phasage et les modalités d’intervention sont ensuite définis avec l’exploitant et soumis à validation.',
+  },
+  {
+    q: 'Quels documents sont remis à la fin du projet ?',
+    a: 'Les documents dépendent des prestations retenues : plans ou schémas, repérages, maquettes, listes de zones ou éléments de clôture peuvent être prévus. Leur format, leur niveau de détail et les critères de réception sont précisés dans la proposition.',
+  },
+];
