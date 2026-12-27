@@ -40,7 +40,7 @@
   - `public/images/plan-circulation-entrepot-logistique.webp` : intitulé anglais « CASABLANCA INDUSTRIAL HUB - TRAFFIC FLOW PLAN - PHASE 1 » et mention « ZONE INDUSTRIELLE AIN SEBAA » pouvant suggérer un site client fictif, en contradiction avec les mentions « illustration non issue d’un site client ».
   - À régénérer en visuels français/arabe neutres sans texte anglais ni identifiant client (ou remplacer par des photographies autorisées), puis mettre à jour `src/data/site.ts` (src/srcSet/alt), `src/data/seo-meta.ts` (ogImage) et `docs/RIAS_HOMEPAGE_IMAGE_REVIEW.md`.
   - *Tentative de régénération photoréaliste suspendue : solde OpenCode insuffisant.*
-- **Publication / déploiement** : vérifier que la version en ligne reflète le build validé après fusion et déploiement.
+- **Publication / déploiement — TERMINÉ le 27 décembre 2026** : correctifs complémentaires poussés sur la branche PR #67 (`ea5631f`), PR #67 fusionnée dans `main` (`c53f12d`), tous les check-runs verts (`Workers Builds: rias` et les deux `validate`), et déploiement production vérifié sur `https://riasconcept.sarl/` (H1, title, en-têtes et console sans erreur).
 
 ### À confirmer avec le propriétaire / hors périmètre code
 - **Redirection `http://www.riasconcept.sarl/*`** : 2 sauts observés (`http://www` → `https://www` par Cloudflare edge, puis `https://www` → apex par le Worker), alors que `docs/redirects.md` documente un saut unique. Vérifier l’ordre des règles Cloudflare (Always Use HTTPS / Bulk Redirects).
