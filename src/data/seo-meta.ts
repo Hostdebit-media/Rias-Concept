@@ -91,7 +91,7 @@ export const ROUTE_META: Record<CanonicalRoute, RouteMeta> = {
   '/methodologie/': {
     title: 'Méthodologie industrielle au Maroc | RIAS Concept',
     description:
-      'Découvrez la méthodologie RIAS Concept : diagnostic du site, conception des repères visuels, préparation des interventions et vérification avec vos équipes au Maroc.',
+      'Découvrez la méthode RIAS Concept : diagnostic du site, conception des repères visuels, préparation et vérification des interventions au Maroc.',
     h1: 'Notre méthodologie pour organiser un site industriel',
     primaryKeyword: 'méthodologie organisation industrielle Maroc',
     secondaryKeywords: ['méthode organisation visuelle industrielle', 'diagnostic organisation site industriel', 'étapes projet marquage signalétique', 'audit organisation visuelle usine', 'préparation projet industriel', 'coordination intervention site occupé', 'validation plan circulation usine'],
