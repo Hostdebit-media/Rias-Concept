@@ -89,12 +89,12 @@ export const ROUTE_META: Record<CanonicalRoute, RouteMeta> = {
     ogImage: '/images/cheminement-pieton-zone-industrielle.webp',
   },
   '/methodologie/': {
-    title: 'Méthode d’organisation industrielle | RIAS Concept',
+    title: 'Méthodologie industrielle au Maroc | RIAS Concept',
     description:
-      'Comprenez la méthode RIAS Concept en quatre étapes : analyse du site, structuration de la réponse, déploiement précis et vérification de la lisibilité.',
-    h1: 'Notre méthode d’organisation industrielle',
-    primaryKeyword: 'méthode organisation visuelle industrielle',
-    secondaryKeywords: ['diagnostic circulation usine', 'audit circulation site industriel', 'déploiement marquage au sol industriel'], 
+      'Découvrez la méthodologie RIAS Concept : diagnostic du site, conception des repères visuels, préparation des interventions et vérification avec vos équipes au Maroc.',
+    h1: 'Notre méthodologie pour organiser un site industriel',
+    primaryKeyword: 'méthodologie organisation industrielle Maroc',
+    secondaryKeywords: ['méthode organisation visuelle industrielle', 'diagnostic organisation site industriel', 'étapes projet marquage signalétique', 'audit organisation visuelle usine', 'préparation projet industriel', 'coordination intervention site occupé', 'validation plan circulation usine'],
     breadcrumbLabel: 'Méthodologie',
     indexable: true,
     pageType: 'hub',
