@@ -70,7 +70,7 @@ const strategyFiles = [
 for (const file of strategyFiles) check(fs.existsSync(path.join(root, file)), `Missing 2027 SEO/GEO strategy asset: ${file}`);
 if (fs.existsSync(path.join(root, 'docs/seo-geo-2027/keyword-clusters.csv'))) {
   const keywordRows = read('docs/seo-geo-2027/keyword-clusters.csv').trim().split(String.fromCharCode(10));
-  check(keywordRows.length === 154, `Keyword cluster file must contain 153 candidates plus a header; found ${keywordRows.length - 1}.`);
+  check(keywordRows.length === 160, `Keyword cluster file must contain 159 candidates plus a header; found ${keywordRows.length - 1}.`);
   const homepageKeyword = keywordRows.find((line) => line.includes('"organisation visuelle industrielle"'));
   check(homepageKeyword?.includes('"Organisation visuelle / management visuel","/","organisation visuelle industrielle"'), 'The broad visual-organisation keyword must belong to the homepage URL.');
 }
@@ -304,6 +304,15 @@ check(!separationGuideMeta.includes("primaryKeyword: 'plan de circulation usine 
 check(guideSource.includes('documenter-points-conflit') && guideSource.includes('Fiche de revue à compléter pendant l’observation terrain'), 'Pedestrian/vehicle guide must provide a practical conflict-review worksheet.');
 check(guideSource.includes('Quels éléments faut-il observer avant de séparer les flux ?'), 'Pedestrian/vehicle guide FAQ must cover site observation.');
 check(guideSource.includes('Qui doit valider les mesures de séparation piétons-engins ?'), 'Pedestrian/vehicle guide FAQ must clarify validation responsibilities.');
+
+const priceGuideMeta = metaSource.split("  '/ressources/prix-marquage-au-sol-industriel-maroc/': {")[1]?.split("  }")[0] || '';
+check(priceGuideMeta.includes("primaryKeyword: 'prix marquage au sol industriel Maroc'"), 'Price guide must own the pricing-specific informational keyword.');
+check(priceGuideMeta.includes("title: 'Prix du marquage au sol industriel au Maroc | Guide RIAS'"), 'Price guide title must include Morocco and editorial intent.');
+check(priceGuideMeta.includes("'devis marquage au sol industriel Maroc'") && priceGuideMeta.includes("'comparaison devis marquage industriel'"), 'Price guide metadata must cover quote comparison intent.');
+check(guideSource.includes('grille-comparaison-devis') && guideSource.includes('Grille de lecture pour rapprocher plusieurs offres'), 'Price guide must provide a practical quote-comparison grid.');
+check(guideSource.includes('Que doit contenir un devis de marquage au sol industriel ?'), 'Price guide FAQ must explain quote contents.');
+check(guideSource.includes('Peut-on comparer les tarifs au mètre carré entre prestataires ?'), 'Price guide FAQ must qualify per-square-metre comparisons.');
+check(guideSource.includes('Aucun prix moyen non vérifié') || guideSource.includes('Un tarif au mètre carré isolé'), 'Price guide must avoid unsupported price claims.');
 
 const resourcesMeta = metaSource.split("  '/ressources/': {")[1]?.split("  '/ressources/organiser-allees-entrepot/': {")[0] || '';
 check(resourcesMeta.includes("primaryKeyword: 'guides pratiques site industriel Maroc'"), 'Resources hub must target broad practical-guide intent, not a commercial service keyword.');
