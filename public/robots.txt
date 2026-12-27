@@ -5,7 +5,9 @@ User-agent: *
 Allow: /
 Disallow: /api/
 
-# Search crawlers used by AI-assisted discovery. Keep public service and resource pages accessible.
+# Discovery crawlers: OAI-SearchBot is used for ChatGPT Search retrieval.
+# GPTBot is a separate crawler for model-training uses; its access is a distinct publishing-policy choice.
+# Keep public service and resource pages accessible to the agents explicitly allowed below.
 User-agent: OAI-SearchBot
 Allow: /
 Disallow: /api/
