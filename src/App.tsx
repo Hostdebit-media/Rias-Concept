@@ -1987,6 +1987,59 @@ const AboutPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> = ({ 
       </div>
     </section>
 
+    <section className="bg-[#F6F6F3] py-16 sm:py-20 lg:py-24">
+      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+        <div className="max-w-3xl">
+          <p className="editorial-eyebrow text-[#B84A14]">Trois expertises complémentaires</p>
+          <h2 className="mt-3 font-['Manrope'] text-[clamp(1.75rem,2.6vw,2.35rem)] font-bold leading-[1.12] tracking-[-0.03em] text-[#0F2233]">
+            Du diagnostic des flux à leur matérialisation sur le site
+          </h2>
+          <p className="mt-4 max-w-2xl text-base leading-[1.75] text-[#3B4954]">
+            Selon le besoin exprimé, le projet peut porter sur une seule expertise ou associer plusieurs volets.
+            Le périmètre, les documents attendus et les validations sont précisés avec les interlocuteurs du site.
+          </p>
+        </div>
+        <div className="mt-9 grid gap-4 md:grid-cols-3">
+          <article className="flex flex-col border border-[#0F2233]/12 bg-[#FFFFFF] p-6 sm:p-7">
+            <span className="text-xs font-bold tracking-[0.08em] text-[#B84A14]">01 · ÉTUDE</span>
+            <h3 className="mt-3 font-['Manrope'] text-lg font-bold text-[#0F2233]">Plans de circulation industrielle</h3>
+            <p className="mt-3 flex-1 text-sm leading-[1.7] text-[#3B4954]">
+              Représenter les accès, parcours piétons et engins, intersections et zones d’activité à partir des informations disponibles sur le site.
+            </p>
+            <a href="/plans-circulation-industrielle/" onClick={(e) => navigateFromLink(e, '/plans-circulation-industrielle/', onNavigate)} className="mt-5 inline-flex min-h-10 items-center gap-2 border-t border-[#0F2233]/10 pt-4 text-sm font-semibold text-[#B84A14] hover:text-[#0F2233]">
+              Découvrir les plans de circulation <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </a>
+          </article>
+          <article className="flex flex-col border border-[#0F2233]/12 bg-[#FFFFFF] p-6 sm:p-7">
+            <span className="text-xs font-bold tracking-[0.08em] text-[#B84A14]">02 · MARQUAGE</span>
+            <h3 className="mt-3 font-['Manrope'] text-lg font-bold text-[#0F2233]">Marquage au sol industriel</h3>
+            <p className="mt-3 flex-1 text-sm leading-[1.7] text-[#3B4954]">
+              Matérialiser les parcours, zones et emplacements définis pour les usages de l’usine, de l’atelier ou de l’entrepôt.
+            </p>
+            <a href="/marquage-au-sol-industriel/" onClick={(e) => navigateFromLink(e, '/marquage-au-sol-industriel/', onNavigate)} className="mt-5 inline-flex min-h-10 items-center gap-2 border-t border-[#0F2233]/10 pt-4 text-sm font-semibold text-[#B84A14] hover:text-[#0F2233]">
+              Découvrir le marquage au sol <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </a>
+          </article>
+          <article className="flex flex-col border border-[#0F2233]/12 bg-[#FFFFFF] p-6 sm:p-7">
+            <span className="text-xs font-bold tracking-[0.08em] text-[#B84A14]">03 · SIGNALÉTIQUE</span>
+            <h3 className="mt-3 font-['Manrope'] text-lg font-bold text-[#0F2233]">Signalétique industrielle</h3>
+            <p className="mt-3 flex-1 text-sm leading-[1.7] text-[#3B4954]">
+              Identifier les espaces et faciliter l’orientation grâce aux informations et panneaux définis selon les besoins du site.
+            </p>
+            <a href="/signaletique-industrielle/" onClick={(e) => navigateFromLink(e, '/signaletique-industrielle/', onNavigate)} className="mt-5 inline-flex min-h-10 items-center gap-2 border-t border-[#0F2233]/10 pt-4 text-sm font-semibold text-[#B84A14] hover:text-[#0F2233]">
+              Découvrir la signalétique <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </a>
+          </article>
+        </div>
+        <div className="mt-8 border-l-2 border-[#DC7F43] bg-[#FFFFFF] px-5 py-4 sm:px-6">
+          <p className="text-sm leading-[1.7] text-[#3B4954]">
+            <strong className="text-[#0F2233]">Implantation :</strong> RIAS Concept est basée à {COMPANY.addressLocality}.
+            La zone prioritaire annoncée est {COMPANY.serviceArea}. Les demandes hors de cette zone sont examinées selon leur localisation et leur périmètre.
+          </p>
+        </div>
+      </div>
+    </section>
+
     <section className="bg-[#ECEEEB] py-20 sm:py-24">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="grid gap-12 lg:grid-cols-12 lg:items-start lg:gap-16">
