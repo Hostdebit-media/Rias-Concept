@@ -76,6 +76,10 @@ export const SERVICE_FAQS: Record<'marquage' | 'signaletique' | 'plans', FAQItem
       q: 'Le marquage au sol suffit-il pour sécuriser la circulation ?',
       a: 'Le marquage indique les parcours et les limites au sol. Il doit être défini avec le plan de circulation et complété par des panneaux aux accès et aux croisements lorsque c’est nécessaire.',
     },
+    {
+      q: 'Que transmettre pour obtenir un devis de marquage au sol industriel ?',
+      a: 'Indiquez la ville, le type de site, les zones à traiter et les surfaces approximatives. Un plan ou croquis, des photos du sol, les marquages existants et les contraintes d’accès aident à préciser le périmètre. Ces pièces sont utiles mais ne sont pas indispensables pour un premier contact.',
+    },
   ],
   signaletique: [
     {
@@ -94,6 +98,10 @@ export const SERVICE_FAQS: Record<'marquage' | 'signaletique' | 'plans', FAQItem
       q: 'Pouvez-vous intégrer nos codes internes et nos consignes spécifiques ?',
       a: 'Oui, le contenu des panneaux d’identification et de consignes est structuré à partir des informations et règles validées par vos équipes.',
     },
+    {
+      q: 'Comment préparer un projet de signalétique pour plusieurs bâtiments ?',
+      a: 'Commencez par dresser la liste des bâtiments, zones, destinations et publics concernés. Regroupez les messages récurrents, identifiez les besoins propres à chaque bâtiment et faites valider une nomenclature commune avant de préparer les formats et emplacements.',
+    },
   ],
   plans: [
     {
@@ -111,6 +119,10 @@ export const SERVICE_FAQS: Record<'marquage' | 'signaletique' | 'plans', FAQItem
     {
       q: 'Peut-on faire évoluer un plan de circulation existant sans tout refaire ?',
       a: 'Oui, l’étude permet justement d’identifier les corrections prioritaires à intégrer de manière cohérente avec l’existant et les contraintes de production.',
+    },
+    {
+      q: 'Quelles informations sont nécessaires pour étudier les flux d’un entrepôt ?',
+      a: 'Un plan d’implantation même provisoire, les accès et quais, les principaux flux (piétons, chariots, camions), les zones de stockage et les changements prévus constituent une bonne base. Des photos des croisements ou points de congestion connus complètent utilement le dossier.',
     },
   ],
 };

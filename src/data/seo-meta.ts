@@ -40,9 +40,9 @@ export const ROUTE_META: Record<CanonicalRoute, RouteMeta> = {
     ogImage: '/images/organisation-industrielle-entrepot-maroc.webp',
   },
   '/marquage-au-sol-industriel/': {
-    title: 'Marquage au sol industriel au Maroc | RIAS Concept',
+    title: 'Marquage au sol industriel Maroc | RIAS Concept',
     description:
-      'Délimitez allées, zones piétonnes, voies engins, stockages et quais avec un marquage au sol adapté à votre usine ou entrepôt au Maroc. Demandez une étude.',
+      'Marquage au sol d’usine et d’entrepôt au Maroc : allées, voies engins, cheminements piétons, stockage et quais. Cadrons votre périmètre.',
     h1: 'Marquage au sol industriel et entrepôt au Maroc',
     primaryKeyword: 'marquage au sol industriel Maroc',
     secondaryKeywords: ['marquage au sol entrepôt', 'marquage zones piétonnes', 'marquage zones de stockage', 'marquage entrepôt Casablanca'],
@@ -52,9 +52,9 @@ export const ROUTE_META: Record<CanonicalRoute, RouteMeta> = {
     ogImage: '/images/marquage-au-sol-industriel-entrepot-maroc.webp',
   },
   '/signaletique-industrielle/': {
-    title: 'Signalétique industrielle au Maroc | RIAS Concept',
+    title: 'Signalétique industrielle Maroc | RIAS Concept',
     description:
-      'Concevez une signalétique industrielle au Maroc pour identifier les zones, orienter les équipes et rendre les consignes lisibles dans vos usines et entrepôts.',
+      'Signalétique pour usines et entrepôts au Maroc : panneaux directionnels, identification des zones et consignes. Préparons votre projet.',
     h1: 'Signalétique industrielle et professionnelle',
     primaryKeyword: 'signalétique industrielle Maroc',
     secondaryKeywords: ['signalétique industrielle Casablanca', 'signalétique entrepôt', 'panneaux sécurité usine', 'panneaux directionnels entrepôt', 'signalétique HSE entreprise'], 
@@ -64,9 +64,9 @@ export const ROUTE_META: Record<CanonicalRoute, RouteMeta> = {
     ogImage: '/images/signaletique-industrielle-usine-maroc.webp',
   },
   '/plans-circulation-industrielle/': {
-    title: 'Plan de circulation usine et entrepôt au Maroc | RIAS',
+    title: 'Plan de circulation usine Maroc | RIAS Concept',
     description:
-      'Préparez un plan de circulation pour votre usine ou entrepôt au Maroc : analyse des parcours, flux piétons et engins, accès, quais et zones logistiques.',
+      'Plan de circulation d’usine ou d’entrepôt au Maroc : accès, flux piétons et engins, croisements, quais et zones logistiques à examiner.',
     h1: 'Plans de circulation et organisation des flux',
     primaryKeyword: 'plan de circulation usine',
     secondaryKeywords: ['plan de circulation entrepôt', 'plan de circulation site industriel', 'séparation piétons chariots élévateurs', 'diagnostic flux entrepôt', 'plan de circulation logistique'], 
