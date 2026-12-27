@@ -199,7 +199,7 @@ check(responsiveCss.includes('env(safe-area-inset-bottom)'), 'Mobile layout must
 check(responsiveCss.includes('min-width: 0'), 'Responsive grid and flex children must be allowed to shrink.');
 
 const appSource = read('src/App.tsx');
-const homepageHero = appSource.match(/<section\\s+id="accueil"[\\s\\S]*?<\\/section>/u)?.[0] || '';
+const homepageHero = appSource.match(/<section\s+id="accueil"[\s\S]*?<\/section>/u)?.[0] || '';
 check(homepageHero.includes('Organisation visuelle') && homepageHero.includes('industrielle au Maroc'), 'Visible homepage H1 must match the primary industrial visual-organisation intent.');
 check(homepageHero.includes('Des espaces industriels lisibles. Des circulations mieux organisées.'), 'Homepage hero must retain the supporting editorial promise.');
 check(homepageHero.includes('RIAS Concept accompagne les usines, entrepôts et plateformes logistiques au Maroc'), 'Homepage introduction must identify the target sites and country.');
