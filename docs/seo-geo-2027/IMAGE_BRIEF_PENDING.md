@@ -10,7 +10,7 @@
 | `public/images/cheminement-pieton-zone-industrielle.webp` (+ `-640`, `-960`) | Panneaux anglais : « ROBOTIC ASSEMBLY », « QC STATION », « RACK 04 » | `/secteurs/` |
 | `public/images/plan-circulation-entrepot-logistique.webp` (+ `-640`, `-960`) | Titre anglais « CASABLANCA INDUSTRIAL HUB - TRAFFIC FLOW PLAN - PHASE 1 » et zone « AIN SEBAA » suggérant un site client fictif | Carte service plans, guides, `/ressources/`, OG associés |
 
-Les visuels `organisation-industrielle-entrepot-maroc.webp`, `marquage-au-sol-industriel-entrepot-maroc.webp` et `etude-organisation-flux-industriels.webp` sont conservés (revue du 27 décembre 2026).
+Les visuels `organisation-industrielle-entrepot-maroc.webp`, `marquage-au-sol-industriel-entrepot-maroc.webp` et `etude-organisation-flux-industriels.webp` sont conservés (revue du 27 décembre 2026). À vérifier lors d’une prochaine revue : le petit marquage « INDUSTRIAL ENG » visible sur la chaussette de sécurité orange de `etude-organisation-flux-industriels.webp` ; il est peu lisible mais devra être supprimé si ce visuel est régénéré ou repris.
 
 ## Direction visuelle
 

@@ -41,3 +41,11 @@ The source audit scored the production homepage **6.5/10**. Its highest-priority
 ## Verification gates
 
 The pull-request workflow must pass TypeScript validation, public SEO tests, mocked contact delivery tests, mobile-navigation tests, commercial conversion tests and the production asset build. Passing CI does not replace the outstanding visual, legal, real-world form and performance checks listed above.
+
+## Mise à jour de clôture — 27 décembre 2026
+
+- **Turnstile / livraison du formulaire** : envoi réel de bout en bout effectué le 27 décembre 2026 vers la boîte configurée (`CONTACT_TO_EMAIL`) avec un message marqué `[TEST TECHNIQUE]` ; l’API a répondu « Votre demande a bien été transmise à RIAS Concept ». Un second envoi après déploiement (CSP appliquée et chargement différé de Turnstile) a également réussi. La réception effective dans la boîte destinataire reste à confirmer par le propriétaire.
+- **QA visuelle et accessibilité** : campagne Playwright (Chrome), axe-core et Lighthouse du 27 décembre 2026 — voir le détail et les résultats dans `docs/seo-geo-2027/RELEASE_AUDIT_2027.md` et `docs/seo-geo-2027/QA_RELEASE_2027.md`. Les violations axe détectées (nom accessible du logo, attribut `aria-label` sur un conteneur sans rôle, zone de tableau défilante non focusable) ont été corrigées et revérifiées.
+- **Performance** : après chargement différé du widget Turnstile à l’approche du formulaire, l’audit Lighthouse mobile de l’accueil mesure un TBT en laboratoire en forte baisse (voir `QA_RELEASE_2027.md`). L’INP terrain nécessite des données CrUX ou un suivi RUM après mise en production.
+- **Sécurité** : la CSP est passée de `Report-Only` à un mode appliqué (`Content-Security-Policy`) dans `public/_headers` et `worker/index.ts`, avec les sources GTM/GA4 et pixels publicitaires observés. La recette en ligne ne relève aucune violation.
+- **Points toujours ouverts** : remplacement des visuels non conformes (en attente, voir `IMAGE_BRIEF_PENDING.md`), confirmation des données légales par le propriétaire, correction du double saut `http://www` côté réglages de zone Cloudflare, et collecte de la baseline Search Console / Keyword Planner / GEO.

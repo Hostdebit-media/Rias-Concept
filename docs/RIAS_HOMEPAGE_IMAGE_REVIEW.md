@@ -7,6 +7,10 @@ This review covers the image assets currently used in the homepage hero and serv
 | `organisation-industrielle-entrepot-maroc.webp` | Hero | No clearly readable English signage identified; visible distant signage appears French/Arabic. | Keep with the visible illustration caption. |
 | `marquage-au-sol-industriel-entrepot-maroc.webp` | Marquage au sol service card | No English signage identified; visible signs appear Arabic. | Keep with the illustration disclaimer. |
 | `signaletique-industrielle-usine-maroc.webp` | Signalétique service card | **English signage is prominent**, including “SAFETY FIRST”, “MANDATORY PPE”, “EMERGENCY EXIT” and “FORKLIFT TRAFFIC”. | **Replace this asset before publication** with a French/Arabic-neutral visual or a real approved RIAS photograph. |
-| `plan-circulation-entrepot-logistique.webp` | Plans de circulation service card | Visible plan labels appear French; no prominent English signage identified. | Keep with the illustration disclaimer. |
+| `plan-circulation-entrepot-logistique.webp` | Plans de circulation service card | **English title and fictitious site label** are legible: “CASABLANCA INDUSTRIAL HUB - TRAFFIC FLOW PLAN - PHASE 1” and “ZONE INDUSTRIELLE AÏN SEBAÂ” (the right-hand sheet is partly French). | **Replace this asset before publication** with a neutral French/Arabic visual or a real approved RIAS photograph without client/site identifiers. |
 
 No client project, client identity, certification, testimonial or performance claim is inferred from these illustrative images.
+
+## Extended review (publication set, 27 December 2026)
+
+`public/images/cheminement-pieton-zone-industrielle.webp` (used on `/secteurs/`, not on the homepage) also shows English signage: “ZONE 3 ROBOTIC ASSEMBLY”, “QC STATION” and “RACK 04”. **Replacement is required**; it is tracked with the assets above in `docs/seo-geo-2027/IMAGE_BRIEF_PENDING.md`. No replacement has been applied yet: the regeneration is on hold pending image-generation capacity and owner validation.
