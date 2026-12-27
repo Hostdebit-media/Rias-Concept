@@ -165,12 +165,12 @@ export const ROUTE_META: Record<CanonicalRoute, RouteMeta> = {
     ogImageAlt: 'Cheminement piéton protégé par des barrières et potelets inox avec traversée matérialisée séparé de la voie engins en entrepôt',
   },
   '/ressources/prix-marquage-au-sol-industriel-maroc/': {
-    title: 'Prix du marquage au sol industriel : cadrer un devis',
+    title: 'Prix du marquage au sol industriel au Maroc | Guide RIAS',
     description:
-      'Prix du marquage au sol industriel au Maroc : comparez des devis à périmètre égal et vérifiez les postes de préparation, d’intervention et de réception.',
+      'Prix du marquage au sol industriel au Maroc : comparez les postes, quantités, préparation, exclusions et conditions de réception avant de retenir un devis.',
     h1: 'Prix du marquage au sol industriel au Maroc : comment cadrer un devis ?',
     primaryKeyword: 'prix marquage au sol industriel Maroc',
-    secondaryKeywords: ['devis marquage sol industriel', 'coût signalétique entrepôt', 'préparation support marquage'],
+    secondaryKeywords: ['devis marquage au sol industriel Maroc', 'prix marquage sol usine', 'coût marquage sol entrepôt', 'tarif marquage au sol au mètre carré', 'comparaison devis marquage industriel', 'préparation support marquage'],
     breadcrumbLabel: 'Prix du marquage au sol industriel',
     indexable: true,
     pageType: 'editorial',
