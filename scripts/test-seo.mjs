@@ -21,6 +21,7 @@ const h1s = [...metaSource.matchAll(/^\s*h1:\s*'([^']+)'/gmu)].map((match) => ma
 const sitemap = read('public/sitemap.xml');
 const sitemapUrls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/gu)].map((match) => new URL(match[1]));
 const knownRoutes = new Set(routes);
+const aliasesSource = routesSource;
 
 check(routes.length > 0, 'CanonicalRoute must contain at least one route.');
 check(routes.length === metaRoutes.length, `Route metadata mismatch: ${routes.length} routes vs ${metaRoutes.length} metadata entries.`);
@@ -169,6 +170,10 @@ check(wrangler.includes('"workers_dev": true'), 'The production workers.dev host
 check(wrangler.includes('"pattern": "riasconcept.sarl"') && wrangler.includes('"pattern": "www.riasconcept.sarl"'), 'Wrangler must declare both custom domains.');
 check(wrangler.includes('"previews"') && wrangler.includes('preview-disabled@invalid.example'), 'Previews must use a non-production email destination.');
 const redirects = read('public/_redirects');
+check(aliasesSource.includes("'/plan-de-circulation': '/plans-circulation-industrielle/'"), 'The report-recommended singular circulation slug must resolve to the existing canonical route.');
+check(aliasesSource.includes("'/plan-de-circulation/': '/plans-circulation-industrielle/'"), 'The report-recommended trailing-slash circulation slug must resolve to the existing canonical route.');
+check(redirects.includes('/plan-de-circulation/ /plans-circulation-industrielle/ 301'), 'The report-recommended singular circulation URL must permanently redirect to the canonical route.');
+check(redirects.includes('/plan-de-circulation /plans-circulation-industrielle/ 301'), 'The report-recommended no-slash circulation URL must permanently redirect to the canonical route.');
 for (const route of routes.filter((route) => route !== '/')) {
   check(redirects.includes(`${route.slice(0, -1)} ${route} 301`), `Missing permanent trailing-slash redirect for ${route}`);
 }

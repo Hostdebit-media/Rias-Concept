@@ -22,6 +22,8 @@ export const ROUTE_ALIASES: Record<string, CanonicalRoute> = {
   '/signaletique-professionnelle/': '/signaletique-industrielle/',
   '/plans-circulation': '/plans-circulation-industrielle/',
   '/plans-circulation/': '/plans-circulation-industrielle/',
+  '/plan-de-circulation': '/plans-circulation-industrielle/',
+  '/plan-de-circulation/': '/plans-circulation-industrielle/',
   '/politique-confidentialite': '/confidentialite/',
   '/politique-confidentialite/': '/confidentialite/',
   '/services': '/expertises/',
