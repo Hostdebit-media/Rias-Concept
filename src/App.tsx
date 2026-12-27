@@ -1404,6 +1404,26 @@ const ServicePage: React.FC<{
           ))}
         </div>
 
+        {service.renovation && (
+          <div className="mt-10 rounded-[6px] border border-[#0F2233]/12 bg-[#F6F6F3] p-5 sm:p-8">
+            <p className="editorial-eyebrow text-[#B84A14]">Reprise &amp; rénovation</p>
+            <h3 className="mt-3 font-['Manrope'] text-xl font-bold tracking-[-0.02em] text-[#0F2233] sm:text-2xl">
+              Rénover un marquage au sol industriel
+            </h3>
+            <p className="mt-3 max-w-3xl text-sm leading-[1.68] text-[#3B4954]">
+              {service.renovation.intro}
+            </p>
+            <ul className="mt-6 grid gap-3 sm:grid-cols-2">
+              {service.renovation.items.map((item) => (
+                <li key={item} className="flex items-start gap-3 text-sm leading-relaxed text-[#0F2233]">
+                  <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#B84A14]" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+
         <div className="mt-10 rounded-[6px] border border-[#0F2233]/12 bg-[#0A1824] p-5 text-[#F6F6F3] sm:p-10">
           <div className="max-w-3xl">
             <p className="editorial-eyebrow text-[#E9A274]">Supports &amp; documents</p>
