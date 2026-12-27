@@ -70,7 +70,7 @@ const strategyFiles = [
 for (const file of strategyFiles) check(fs.existsSync(path.join(root, file)), `Missing 2027 SEO/GEO strategy asset: ${file}`);
 if (fs.existsSync(path.join(root, 'docs/seo-geo-2027/keyword-clusters.csv'))) {
   const keywordRows = read('docs/seo-geo-2027/keyword-clusters.csv').trim().split(String.fromCharCode(10));
-  check(keywordRows.length === 171, `Keyword cluster file must contain 170 candidates plus a header; found ${keywordRows.length - 1}.`);
+  check(keywordRows.length === 175, `Keyword cluster file must contain 174 candidates plus a header; found ${keywordRows.length - 1}.`);
   const homepageKeyword = keywordRows.find((line) => line.includes('"organisation visuelle industrielle"'));
   check(homepageKeyword?.includes('"Organisation visuelle / management visuel","/","organisation visuelle industrielle"'), 'The broad visual-organisation keyword must belong to the homepage URL.');
 }
@@ -326,6 +326,15 @@ check(faqSource.includes('Quels interlocuteurs doivent participer à la validati
 check(faqSource.includes('Comment préparer une intervention lorsque l’usine ou l’entrepôt reste en activité ?'), 'FAQ must cover intervention planning at an active site.');
 check(faqSource.includes('Quels formats de plans pouvez-vous utiliser pour commencer l’étude ? Un plan PDF') === false, 'Plans FAQ must not contain a duplicated question inside its answer.');
 
+
+
+const expertisesMeta = metaSource.split("  '/expertises/': {")[1]?.split("  '/marquage-au-sol-industriel/': {")[0] || '';
+check(expertisesMeta.includes("primaryKeyword: 'organisation industrielle Maroc'"), 'Expertises hub must own the broad organisation-industrielle keyword.');
+check(expertisesMeta.includes("title: 'Expertises en organisation industrielle au Maroc | RIAS'"), 'Expertises hub title must express its broad hub intent and Morocco.');
+check(expertisesMeta.includes("'organisation flux usine entrepôt'") && expertisesMeta.includes("'expertises industrielles Casablanca'"), 'Expertises hub must cover the cross-service and local semantic cluster.');
+check(appSource.includes('Quelle expertise correspond à votre besoin actuel ?'), 'Expertises hub must help visitors identify the right service starting point.');
+check(appSource.includes('Les déplacements sont à clarifier') && appSource.includes('Les parcours doivent être matérialisés') && appSource.includes('Les espaces doivent être identifiés'), 'Expertises hub must distinguish the three user needs.');
+check(appSource.includes('Le plan, le marquage et la signalétique sont complémentaires'), 'Expertises hub must explain the complementary but distinct scope of each service.');
 
 const aboutMeta = metaSource.split("  '/a-propos/': {")[1]?.split("  '/ressources/': {")[0] || '';
 check(aboutMeta.includes("primaryKeyword: 'RIAS Concept Casablanca'"), 'About page must own the brand and local entity query.');
