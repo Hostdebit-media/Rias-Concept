@@ -190,12 +190,12 @@ export const ROUTE_META: Record<CanonicalRoute, RouteMeta> = {
     ogImage: '/images/organisation-industrielle-entrepot-maroc.webp',
   },
   '/contact/': {
-    title: 'Contacter RIAS Concept au Maroc | Étude de site',
+    title: 'Contact & devis industriel au Maroc | RIAS Concept',
     description:
-      'Présentez votre besoin en marquage au sol, signalétique ou plan de circulation. Contactez RIAS Concept pour cadrer une étude adaptée à votre site au Maroc.',
+      'Demandez un devis pour le marquage au sol, la signalétique industrielle ou un plan de circulation. Présentez votre site à RIAS Concept au Maroc.',
     h1: 'Demandez une étude de votre site industriel',
-    primaryKeyword: 'contact RIAS Concept Maroc',
-    secondaryKeywords: ['contact RIAS Concept Casablanca', 'étude plan de circulation'],
+    primaryKeyword: 'devis marquage signalétique industrielle Maroc',
+    secondaryKeywords: ['devis marquage au sol industriel Maroc', 'devis signalétique industrielle Maroc', 'étude plan de circulation usine', 'contact RIAS Concept Casablanca'],
     breadcrumbLabel: 'Contact',
     indexable: true,
     pageType: 'conversion',

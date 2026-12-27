@@ -70,7 +70,7 @@ const strategyFiles = [
 for (const file of strategyFiles) check(fs.existsSync(path.join(root, file)), `Missing 2027 SEO/GEO strategy asset: ${file}`);
 if (fs.existsSync(path.join(root, 'docs/seo-geo-2027/keyword-clusters.csv'))) {
   const keywordRows = read('docs/seo-geo-2027/keyword-clusters.csv').trim().split(String.fromCharCode(10));
-  check(keywordRows.length === 175, `Keyword cluster file must contain 174 candidates plus a header; found ${keywordRows.length - 1}.`);
+  check(keywordRows.length === 179, `Keyword cluster file must contain 178 candidates plus a header; found ${keywordRows.length - 1}.`);
   const homepageKeyword = keywordRows.find((line) => line.includes('"organisation visuelle industrielle"'));
   check(homepageKeyword?.includes('"Organisation visuelle / management visuel","/","organisation visuelle industrielle"'), 'The broad visual-organisation keyword must belong to the homepage URL.');
 }
@@ -335,6 +335,14 @@ check(expertisesMeta.includes("'organisation flux usine entrepôt'") && expertis
 check(appSource.includes('Quelle expertise correspond à votre besoin actuel ?'), 'Expertises hub must help visitors identify the right service starting point.');
 check(appSource.includes('Les déplacements sont à clarifier') && appSource.includes('Les parcours doivent être matérialisés') && appSource.includes('Les espaces doivent être identifiés'), 'Expertises hub must distinguish the three user needs.');
 check(appSource.includes('Le plan, le marquage et la signalétique sont complémentaires'), 'Expertises hub must explain the complementary but distinct scope of each service.');
+
+const contactMeta = metaSource.split("  '/contact/': {")[1]?.split("  '/mentions-legales/': {")[0] || '';
+check(contactMeta.includes("primaryKeyword: 'devis marquage signalétique industrielle Maroc'"), 'Contact page must own the commercial quote/contact intent.');
+check(contactMeta.includes("title: 'Contact & devis industriel au Maroc | RIAS Concept'"), 'Contact title must state quote intent and Morocco.');
+check(contactMeta.includes("'devis marquage au sol industriel Maroc'") && contactMeta.includes("'devis signalétique industrielle Maroc'"), 'Contact metadata must cover quote intent for the main service families.');
+check(appSource.includes('Vous recherchez un devis de marquage au sol industriel, de signalétique ou de plan de circulation au Maroc ?'), 'Contact hero must state the three commercial request types and Moroccan scope.');
+check(appSource.includes('Décrivez votre besoin pour préparer l’étude'), 'Contact page must provide a clear form introduction.');
+check(appSource.includes('Les informations facultatives peuvent être précisées plus tard'), 'Contact page must clarify that optional project details can be supplied later.');
 
 const aboutMeta = metaSource.split("  '/a-propos/': {")[1]?.split("  '/ressources/': {")[0] || '';
 check(aboutMeta.includes("primaryKeyword: 'RIAS Concept Casablanca'"), 'About page must own the brand and local entity query.');
