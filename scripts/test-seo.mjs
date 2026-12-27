@@ -296,6 +296,15 @@ check(guideSource.includes('Comment préparer un plan de signalétique avant de 
 check(guideSource.includes('Comment vérifier qu’un panneau sera compris par ses utilisateurs ?'), 'Signage guide FAQ must cover user-based legibility checks.');
 check(guideSource.includes('Quels panneaux prévoir pour les visiteurs et les chauffeurs ?'), 'Signage guide FAQ must cover visitor and driver wayfinding.');
 
+const separationGuideMeta = metaSource.split("  '/ressources/separer-flux-pietons-engins/': {")[1]?.split("  '/ressources/prix-marquage-au-sol-industriel-maroc/': {")[0] || '';
+check(separationGuideMeta.includes("primaryKeyword: 'séparer piétons et engins en entrepôt'"), 'Pedestrian/vehicle guide must target informational separation intent.');
+check(separationGuideMeta.includes("title: 'Séparer piétons et engins en entrepôt | Guide RIAS'"), 'Pedestrian/vehicle guide title must distinguish its editorial intent.');
+check(separationGuideMeta.includes("'analyse coactivité piétons chariots'") && separationGuideMeta.includes("'points de croisement piétons engins'"), 'Pedestrian/vehicle guide metadata must cover coactivity and crossing analysis.');
+check(!separationGuideMeta.includes("primaryKeyword: 'plan de circulation usine Maroc'"), 'Pedestrian/vehicle guide must not take the commercial circulation-plan primary keyword.');
+check(guideSource.includes('documenter-points-conflit') && guideSource.includes('Fiche de revue à compléter pendant l’observation terrain'), 'Pedestrian/vehicle guide must provide a practical conflict-review worksheet.');
+check(guideSource.includes('Quels éléments faut-il observer avant de séparer les flux ?'), 'Pedestrian/vehicle guide FAQ must cover site observation.');
+check(guideSource.includes('Qui doit valider les mesures de séparation piétons-engins ?'), 'Pedestrian/vehicle guide FAQ must clarify validation responsibilities.');
+
 const resourcesMeta = metaSource.split("  '/ressources/': {")[1]?.split("  '/ressources/organiser-allees-entrepot/': {")[0] || '';
 check(resourcesMeta.includes("primaryKeyword: 'guides pratiques site industriel Maroc'"), 'Resources hub must target broad practical-guide intent, not a commercial service keyword.');
 check(resourcesMeta.includes("title: 'Guides pratiques industriels au Maroc | RIAS Concept'"), 'Resources hub title must reflect editorial intent.');
