@@ -70,7 +70,7 @@ const strategyFiles = [
 for (const file of strategyFiles) check(fs.existsSync(path.join(root, file)), `Missing 2027 SEO/GEO strategy asset: ${file}`);
 if (fs.existsSync(path.join(root, 'docs/seo-geo-2027/keyword-clusters.csv'))) {
   const keywordRows = read('docs/seo-geo-2027/keyword-clusters.csv').trim().split(String.fromCharCode(10));
-  check(keywordRows.length === 148, `Keyword cluster file must contain 147 candidates plus a header; found ${keywordRows.length - 1}.`);
+  check(keywordRows.length === 154, `Keyword cluster file must contain 153 candidates plus a header; found ${keywordRows.length - 1}.`);
   const homepageKeyword = keywordRows.find((line) => line.includes('"organisation visuelle industrielle"'));
   check(homepageKeyword?.includes('"Organisation visuelle / management visuel","/","organisation visuelle industrielle"'), 'The broad visual-organisation keyword must belong to the homepage URL.');
 }
@@ -295,6 +295,15 @@ check(guideSource.includes('construire-plan-signaletique') && guideSource.includ
 check(guideSource.includes('Comment préparer un plan de signalétique avant de commander les panneaux ?'), 'Signage guide FAQ must cover preparation of a signage plan.');
 check(guideSource.includes('Comment vérifier qu’un panneau sera compris par ses utilisateurs ?'), 'Signage guide FAQ must cover user-based legibility checks.');
 check(guideSource.includes('Quels panneaux prévoir pour les visiteurs et les chauffeurs ?'), 'Signage guide FAQ must cover visitor and driver wayfinding.');
+
+const separationGuideMeta = metaSource.split("  '/ressources/separer-flux-pietons-engins/': {")[1]?.split("  '/ressources/prix-marquage-au-sol-industriel-maroc/': {")[0] || '';
+check(separationGuideMeta.includes("primaryKeyword: 'séparer piétons et engins en entrepôt'"), 'Pedestrian/vehicle guide must target informational separation intent.');
+check(separationGuideMeta.includes("title: 'Séparer piétons et engins en entrepôt | Guide RIAS'"), 'Pedestrian/vehicle guide title must distinguish its editorial intent.');
+check(separationGuideMeta.includes("'analyse coactivité piétons chariots'") && separationGuideMeta.includes("'points de croisement piétons engins'"), 'Pedestrian/vehicle guide metadata must cover coactivity and crossing analysis.');
+check(!separationGuideMeta.includes("primaryKeyword: 'plan de circulation usine Maroc'"), 'Pedestrian/vehicle guide must not take the commercial circulation-plan primary keyword.');
+check(guideSource.includes('documenter-points-conflit') && guideSource.includes('Fiche de revue à compléter pendant l’observation terrain'), 'Pedestrian/vehicle guide must provide a practical conflict-review worksheet.');
+check(guideSource.includes('Quels éléments faut-il observer avant de séparer les flux ?'), 'Pedestrian/vehicle guide FAQ must cover site observation.');
+check(guideSource.includes('Qui doit valider les mesures de séparation piétons-engins ?'), 'Pedestrian/vehicle guide FAQ must clarify validation responsibilities.');
 
 const resourcesMeta = metaSource.split("  '/ressources/': {")[1]?.split("  '/ressources/organiser-allees-entrepot/': {")[0] || '';
 check(resourcesMeta.includes("primaryKeyword: 'guides pratiques site industriel Maroc'"), 'Resources hub must target broad practical-guide intent, not a commercial service keyword.');
