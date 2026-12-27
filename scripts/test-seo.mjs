@@ -81,7 +81,7 @@ for (const route of ['/marquage-au-sol-industriel/', '/signaletique-industrielle
 }
 for (const route of ['/ressources/organiser-allees-entrepot/', '/ressources/signaletique-site-industriel/', '/ressources/separer-flux-pietons-engins/', '/ressources/prix-marquage-au-sol-industriel-maroc/']) {
   check(sitemapEntryFor(route).includes('<priority>0.7</priority>'), `Resource sitemap priority must be 0.7: ${route}`);
-  check(sitemapEntryFor(route).includes('<lastmod>2026-12-25</lastmod>'), `Resource sitemap lastmod must match the verified content date: ${route}`);
+  check(sitemapEntryFor(route).includes('<lastmod>2026-12-27</lastmod>'), `Resource sitemap lastmod must match the updated guide date: ${route}`);
 }
 
 const robots = read('public/robots.txt');
