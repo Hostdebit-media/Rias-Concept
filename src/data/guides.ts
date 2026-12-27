@@ -522,12 +522,12 @@ export const GUIDES: GuideArticle[] = [
     formatLabel: 'Méthode de devis',
     title: 'Prix du marquage au sol industriel au Maroc : comment cadrer un devis ?',
     excerpt:
-      'Un guide d’achat B2B pour comparer des devis de marquage au sol industriel au Maroc : vérifier le périmètre, les quantités, la préparation du support, le système proposé, les conditions d’intervention, les exclusions et les modalités de réception. Aucun prix moyen non vérifié n’est avancé.',
+      'Guide d’achat B2B pour évaluer un devis de marquage au sol industriel au Maroc : postes à chiffrer, préparation du support, quantités, phasage, exclusions et réception. Une grille de comparaison aide à rapprocher les offres sans inventer de tarif moyen.',
     primaryKeyword: 'prix marquage au sol industriel Maroc',
     imageKey: 'guidePrix',
     dateModified: '2026-12-27',
     directAnswer:
-      'Le prix d’un marquage au sol industriel dépend du périmètre mesuré, de l’état et de la préparation du support, du système proposé, des quantités et des conditions d’intervention. Pour comparer les offres au Maroc, transmettez le même plan et les mêmes informations à chaque prestataire, puis demandez le détail des postes, hypothèses, exclusions et conditions de réception. Sans relevé de chantier comparable, un prix moyen au mètre carré serait trompeur.',
+      'Le prix d’un marquage au sol industriel au Maroc dépend du périmètre réel, des quantités, de l’état et de la préparation du support, du système proposé et des conditions d’intervention. Pour comparer des devis, transmettez le même plan et les mêmes contraintes à chaque prestataire, puis rapprochez les postes inclus, hypothèses, exclusions, phasage et conditions de réception. Un tarif au mètre carré isolé ne suffit pas à établir une comparaison fiable.',
     takeaways: [
       'La surface seule ne décrit ni le nombre de repères ni le travail de préparation.',
       'Les accès, horaires, trafic et contraintes de continuité d’activité influencent l’organisation du chantier.',
@@ -562,6 +562,28 @@ export const GUIDES: GuideArticle[] = [
             ['Réalisation', 'Système proposé, couleurs et passages prévus', 'Quelles spécifications seront confirmées avant exécution ?'],
             ['Organisation', 'Accès, horaires, phasage et mobilisation', 'Comment l’intervention s’adapte-t-elle à l’activité du site ?'],
             ['Réception', 'Contrôles et documents remis', 'Comment les travaux seront-ils vérifiés et réceptionnés ?'],
+          ],
+        },
+      },
+      {
+        id: 'grille-comparaison-devis',
+        heading: 'Quelle grille utiliser pour comparer les devis de marquage au sol ?',
+        answer:
+          'Comparez chaque proposition à partir des mêmes rubriques et du même périmètre. Séparez ce qui est inclus, ce qui reste estimatif et ce qui est exclu; demandez une clarification dès qu’une ligne ne peut pas être rapprochée d’une autre offre.',
+        paragraphs: [
+          'Une offre moins élevée peut couvrir moins de zones, prévoir une préparation différente ou reposer sur des quantités provisoires. Avant de comparer les totaux, vérifiez que les prestataires ont reçu le même plan, les mêmes photos et les mêmes informations sur l’activité du site.',
+          'Cette grille sert à structurer la consultation, pas à imposer un modèle de devis. Les éléments techniques et les critères de réception doivent être adaptés au support, à l’usage et aux exigences validées par les responsables du site.',
+        ],
+        table: {
+          caption: 'Grille de lecture pour rapprocher plusieurs offres',
+          columns: ['Critère', 'À vérifier dans chaque offre', 'Statut à noter'],
+          rows: [
+            ['Périmètre', 'Zones, longueurs, surfaces, lignes et pictogrammes inclus', 'Confirmé / estimé / absent'],
+            ['Support', 'État constaté, préparation et éventuelles réserves', 'Inclus / option / à confirmer'],
+            ['Système', 'Solution proposée et paramètres restant à valider', 'Décrit / non précisé'],
+            ['Organisation', 'Accès, horaires, phasage et maintien de l’activité', 'Compatible / à arbitrer'],
+            ['Exclusions', 'Travaux, fournitures et interventions non compris', 'Listées / à clarifier'],
+            ['Réception', 'Contrôles, documents et traitement des écarts', 'Définis / à convenir'],
           ],
         },
       },
@@ -640,6 +662,14 @@ export const GUIDES: GuideArticle[] = [
       {
         q: 'Quels éléments font varier le prix d’un marquage au sol ?',
         a: 'Le périmètre, les quantités, la préparation du support, le système proposé, l’accès au site, les horaires et le phasage doivent être précisés. L’environnement, le trafic et les conditions de nettoyage peuvent aussi orienter le choix technique.',
+      },
+      {
+        q: 'Que doit contenir un devis de marquage au sol industriel ?',
+        a: 'Il doit permettre d’identifier le périmètre, les quantités, l’état du support et sa préparation, le système proposé, les conditions d’accès et de phasage, les exclusions ainsi que les modalités de réception. Les hypothèses et postes restant à confirmer doivent être clairement signalés.',
+      },
+      {
+        q: 'Peut-on comparer les tarifs au mètre carré entre prestataires ?',
+        a: 'Seulement si le périmètre, les quantités, la préparation du support, le système proposé et les conditions d’intervention sont comparables. Un prix au mètre carré seul peut masquer des différences de contenu; rapprochez les postes et les exclusions avant de comparer les totaux.',
       },
       {
         q: 'Comment comparer plusieurs devis de marquage au sol industriel ?',
