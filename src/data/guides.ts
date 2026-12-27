@@ -358,19 +358,19 @@ export const GUIDES: GuideArticle[] = [
     route: '/ressources/separer-flux-pietons-engins/',
     category: 'Organisation des flux',
     formatLabel: 'Guide pratique',
-    title: 'Séparer les flux piétons et engins de manutention : méthode',
+    title: 'Comment séparer les flux piétons et engins en entrepôt ?',
     excerpt:
-      'Un guide opérationnel pour responsables HSE/QHSE, logistique et production : cartographier séparément les parcours piétons et engins, analyser les croisements, la visibilité et les traversées, puis préparer les arbitrages à valider par l’exploitant.',
-    primaryKeyword: 'circulation piétons chariots',
+      'Un guide pratique pour responsables HSE/QHSE, logistique et production : observer la coactivité, repérer les points de croisement, comparer les options de séparation et consigner les décisions à valider avant de modifier les parcours.',
+    primaryKeyword: 'séparer piétons et engins en entrepôt',
     imageKey: 'guideFlux',
     dateModified: '2026-12-27',
     directAnswer:
-      'Pour analyser la coactivité entre piétons et engins, relevez d’abord leurs parcours réels séparément. Localisez ensuite les intersections, sorties de portes, quais et zones de manœuvre, notez les obstacles à la visibilité et les périodes de forte activité, puis faites examiner les mesures possibles par les responsables HSE et exploitation. Le plan ne remplace pas leur validation des règles applicables.',
+      'Pour séparer les flux piétons et engins en entrepôt, commencez par observer les déplacements réels et cartographier chaque parcours. Repérez les croisements, sorties de portes, quais, zones de manœuvre et obstacles à la visibilité. Comparez ensuite les options avec les équipes opérationnelles, consignez les arbitrages et faites valider les mesures par les responsables HSE et exploitation avant toute matérialisation.',
     takeaways: [
       'Cartographiez séparément les parcours piétons, chariots et véhicules de livraison.',
-      'Examinez les points où les flux se croisent ou où un obstacle réduit la visibilité.',
+      'Repérez les points de croisement, les angles morts et les situations de coactivité selon les horaires.',
       'Réservez les traversées nécessaires et indiquez-les sur le plan.',
-      'Faites approuver le plan par les responsables HSE, production et logistique concernés.',
+      'Consignez les options étudiées, les décisions prises et les validations encore attendues.',
     ],
     sections: [
       {
@@ -399,6 +399,27 @@ export const GUIDES: GuideArticle[] = [
             ['Sortie de porte', 'Angle mort, ouverture de porte, espace de dégagement', 'Position du cheminement et repère d’approche'],
             ['Quai ou zone de préparation', 'Manœuvres, attentes, déplacements autour des charges', 'Limites de zone et circulation autorisée'],
             ['Traversée piétonne', 'Origine, destination et visibilité des deux côtés', 'Emplacement et conditions d’utilisation'],
+          ],
+        },
+      },
+      {
+        id: 'documenter-points-conflit',
+        heading: 'Comment documenter les points de conflit entre piétons et engins ?',
+        answer:
+          'Pour chaque situation de coactivité, consignez l’emplacement, les usagers concernés, les mouvements observés, les conditions de visibilité et les périodes d’activité. Ajoutez les mesures envisageables et la personne chargée de les valider. Cette fiche transforme les observations terrain en décisions traçables, sans attribuer un niveau de risque automatique.',
+        paragraphs: [
+          'Évitez de noter seulement « croisement dangereux ». Décrivez ce qui se passe : un piéton sort d’un local, un chariot recule vers une zone de préparation, un véhicule livre pendant un changement d’équipe ou une charge masque le champ de vision. Les équipes peuvent ainsi vérifier que la situation décrite correspond bien à leur activité.',
+          'Distinguez les faits observés, les hypothèses à confirmer et les décisions approuvées. Une barrière, un cheminement distinct, une modification d’accès ou une règle d’exploitation ne sont pas interchangeables : leur pertinence dépend de la configuration et doit être évaluée par les responsables du site.',
+        ],
+        table: {
+          caption: 'Fiche de revue à compléter pendant l’observation terrain',
+          columns: ['Champ', 'Information à consigner', 'Validation attendue'],
+          rows: [
+            ['Emplacement', 'Zone, accès, porte, quai ou intersection concernée', 'Repère confirmé sur le plan du site'],
+            ['Mouvements', 'Origine, destination, sens et type d’usager', 'Parcours confirmé par les équipes'],
+            ['Contexte', 'Horaires, activité, visibilité et obstacles observés', 'Conditions représentatives vérifiées'],
+            ['Option étudiée', 'Séparation, traversée, accès ou règle à examiner', 'Faisabilité validée par HSE et exploitation'],
+            ['Décision', 'Action retenue, responsable et statut', 'Approbation et date de revue consignées'],
           ],
         },
       },
@@ -477,7 +498,15 @@ export const GUIDES: GuideArticle[] = [
       },
       {
         q: 'Un marquage au sol suffit-il pour organiser les flux ?',
-        a: 'Le marquage matérialise des parcours et des limites, mais le plan doit d’abord définir l’organisation retenue. Des panneaux ou des consignes internes peuvent aussi être nécessaires selon les accès, les croisements et les règles du site.',
+        a: 'Le marquage matérialise des parcours et des limites, mais il ne définit pas à lui seul l’organisation. Le plan doit préciser les cheminements, traversées et règles retenues; des dispositifs complémentaires peuvent être étudiés selon la configuration et validés par les responsables du site.',
+      },
+      {
+        q: 'Quels éléments faut-il observer avant de séparer les flux ?',
+        a: 'Observez les origines et destinations, les croisements, les manœuvres, les sorties de portes, les quais, les obstacles à la visibilité et les variations selon les horaires. Croisez ces observations avec les retours des opérateurs, de la logistique et des responsables HSE.',
+      },
+      {
+        q: 'Qui doit valider les mesures de séparation piétons-engins ?',
+        a: 'La validation revient aux responsables désignés par l’entreprise, notamment HSE/QHSE et exploitation, avec la production, la logistique ou la maintenance selon les zones concernées. Le guide aide à préparer la revue mais ne remplace ni l’évaluation du site ni la vérification des exigences applicables.',
       },
     ],
     relatedService: { label: 'Découvrir les plans de circulation', route: '/plans-circulation-industrielle/' },
