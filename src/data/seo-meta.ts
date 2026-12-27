@@ -101,12 +101,12 @@ export const ROUTE_META: Record<CanonicalRoute, RouteMeta> = {
     ogImage: '/images/etude-organisation-flux-industriels.webp',
   },
   '/a-propos/': {
-    title: 'RIAS Concept : organisation industrielle à Casablanca',
+    title: 'RIAS Concept Casablanca | Organisation industrielle',
     description:
-      'RIAS Concept accompagne les entreprises de Casablanca et du Maroc en marquage au sol industriel, signalétique professionnelle et organisation des flux.',
-    h1: 'À propos de RIAS Concept',
+      'Entreprise marocaine créée en 2014 et basée à Casablanca, RIAS Concept intervient en marquage au sol, signalétique et plans de circulation pour sites professionnels.',
+    h1: 'RIAS Concept, entreprise marocaine à Casablanca',
     primaryKeyword: 'RIAS Concept Casablanca',
-    secondaryKeywords: ['signalisation industrielle Casablanca', 'organisation visuelle entreprise Maroc'],
+    secondaryKeywords: ['entreprise marquage au sol industriel Casablanca', 'entreprise signalétique industrielle Maroc', 'organisation flux industriels Casablanca', 'plans de circulation usine Maroc', 'société organisation industrielle Maroc'],
     breadcrumbLabel: 'À propos',
     indexable: true,
     pageType: 'editorial',
