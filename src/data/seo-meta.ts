@@ -113,17 +113,17 @@ export const ROUTE_META: Record<CanonicalRoute, RouteMeta> = {
     ogImage: '/images/etude-organisation-flux-industriels.webp',
   },
   '/ressources/': {
-    title: 'Guides de marquage et flux industriels | RIAS Concept',
+    title: 'Guides pratiques industriels au Maroc | RIAS Concept',
     description:
-      'Consultez les guides RIAS Concept pour organiser les allées d’entrepôt, concevoir une signalétique lisible et séparer les flux piétons et engins au Maroc.',
-    h1: 'Guides et ressources techniques',
-    primaryKeyword: 'guide marquage au sol industriel',
-    secondaryKeywords: ['organiser allées entrepôt', 'séparation piétons chariots', 'signalétique sécurité atelier', 'couleurs marquage au sol usine', 'devis marquage au sol industriel'], 
+      'Guides pratiques RIAS Concept pour les sites industriels au Maroc : organisation des entrepôts, flux piétons-engins, signalétique et préparation de projets.',
+    h1: 'Guides pratiques pour organiser les sites industriels',
+    primaryKeyword: 'guides pratiques site industriel Maroc',
+    secondaryKeywords: ['guides organisation industrielle', 'guide logistique entrepôt', 'conseils circulation site industriel', 'guide signalétique site industriel', 'ressources HSE entrepôt', 'préparer projet marquage industriel'],
     breadcrumbLabel: 'Ressources',
     indexable: true,
     pageType: 'editorial',
     ogImage: '/images/guide-organiser-allees-entrepot-maroc.webp',
-    ogImageAlt: 'Guides techniques RIAS Concept pour l’organisation des allées, de la signalétique et du marquage au sol industriel au Maroc',
+    ogImageAlt: 'Guides pratiques RIAS Concept sur l’organisation des entrepôts, les flux et la signalétique industrielle au Maroc',
   },
   '/ressources/organiser-allees-entrepot/': {
     title: 'Organiser les allées d’un entrepôt | Guide RIAS',
