@@ -12,7 +12,7 @@ import { handleContactRequest, isResendConfigured, type WorkerEnv } from './work
 
 const app = express();
 const port = Number(process.env.PORT || 3000);
-const host = process.env.HOST || '127.0.0.1';
+const host = process.env.HOST || '0.0.0.0';
 
 const env: WorkerEnv = {
   RESEND_API_KEY: process.env.RESEND_API_KEY,
@@ -27,7 +27,6 @@ app.set('trust proxy', 1);
 app.use((_request, response, next) => {
   response.setHeader('X-Content-Type-Options', 'nosniff');
   response.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
-  response.setHeader('X-Frame-Options', 'DENY');
   next();
 });
 
