@@ -336,6 +336,12 @@ check(appSource.includes('Quelle expertise correspond à votre besoin actuel ?')
 check(appSource.includes('Les déplacements sont à clarifier') && appSource.includes('Les parcours doivent être matérialisés') && appSource.includes('Les espaces doivent être identifiés'), 'Expertises hub must distinguish the three user needs.');
 check(appSource.includes('Le plan, le marquage et la signalétique sont complémentaires'), 'Expertises hub must explain the complementary but distinct scope of each service.');
 
+const legalNoticeMeta = metaSource.split("  '/mentions-legales/': {")[1]?.split("  '/confidentialite/': {")[0] || '';
+check(legalNoticeMeta.includes("primaryKeyword: 'mentions légales RIAS Concept'"), 'Legal notice page must retain its brand/legal-information intent.');
+check(appSource.includes('5. Objet du site') && appSource.includes('{COMPANY.descriptionFr}'), 'Legal notice must explain the website purpose using the maintained company description, not duplicated claims.');
+check(appSource.includes('Registre de Commerce (RC)') && appSource.includes('Identifiant Commun de l’Entreprise (ICE)'), 'Legal notice must keep the company registration identifiers visible.');
+check(appSource.includes('Directeur de la publication') && appSource.includes('{COMPANY.hostingProvider}'), 'Legal notice must keep the publication director and hosting provider visible.');
+
 const contactMeta = metaSource.split("  '/contact/': {")[1]?.split("  '/mentions-legales/': {")[0] || '';
 check(contactMeta.includes("primaryKeyword: 'devis marquage signalétique industrielle Maroc'"), 'Contact page must own the commercial quote/contact intent.');
 check(contactMeta.includes("title: 'Contact & devis industriel au Maroc | RIAS Concept'"), 'Contact title must state quote intent and Morocco.');
