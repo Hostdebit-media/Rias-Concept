@@ -36,6 +36,32 @@ check(homepageMeta.includes("primaryKeyword: " + "'" + "organisation visuelle in
 check(!homepageMeta.includes("primaryKeyword: " + "'" + "marquage au sol industriel Maroc" + "'"), 'Homepage must not target the marquage service page primary keyword.');
 check(marquageMeta.includes("primaryKeyword: " + "'" + "marquage au sol industriel Maroc" + "'"), 'Marquage service page must own the marquage au sol primary keyword.');
 
+const signaletiqueMeta = metaSource.split("  '/signaletique-industrielle/': {")[1]?.split("  '/plans-circulation-industrielle/': {")[0] || '';
+const plansMeta = metaSource.split("  '/plans-circulation-industrielle/': {")[1]?.split("  '/secteurs/': {")[0] || '';
+check(signaletiqueMeta.includes("primaryKeyword: 'signalétique industrielle Maroc'"), 'Signalétique service page must own the signalétique industrial primary keyword.');
+check(signaletiqueMeta.includes("'signalétique industrielle Casablanca'"), 'Signalétique metadata must include the local Casablanca cluster.');
+check(plansMeta.includes("primaryKeyword: 'plan de circulation usine'"), 'Plans service page must own the circulation-plan primary keyword.');
+check(plansMeta.includes("'séparation piétons chariots élévateurs'"), 'Plans metadata must include the pedestrian/industrial-vehicle cluster.');
+const strategyFiles = [
+  'docs/seo-geo-2027/STRATEGY.md',
+  'docs/seo-geo-2027/keyword-clusters.csv',
+  'docs/seo-geo-2027/geo-prompts.md',
+  'docs/seo-geo-2027/editorial-calendar-2027.csv',
+];
+for (const file of strategyFiles) check(fs.existsSync(path.join(root, file)), `Missing 2027 SEO/GEO strategy asset: ${file}`);
+if (fs.existsSync(path.join(root, 'docs/seo-geo-2027/keyword-clusters.csv'))) {
+  const keywordRows = read('docs/seo-geo-2027/keyword-clusters.csv').trim().split(String.fromCharCode(10));
+  check(keywordRows.length === 123, `Keyword cluster file must contain 122 candidates plus a header; found ${keywordRows.length - 1}.`);
+}
+if (fs.existsSync(path.join(root, 'docs/seo-geo-2027/editorial-calendar-2027.csv'))) {
+  const editorialRows = read('docs/seo-geo-2027/editorial-calendar-2027.csv').trim().split(String.fromCharCode(10));
+  check(editorialRows.length === 19, `Editorial calendar must contain 18 planned topics plus a header; found ${editorialRows.length - 1}.`);
+}
+if (fs.existsSync(path.join(root, 'docs/seo-geo-2027/geo-prompts.md'))) {
+  const geoPrompts = read('docs/seo-geo-2027/geo-prompts.md').split(String.fromCharCode(10)).filter((line) => line.length > 2 && line[0] >= '0' && line[0] <= '9' && line.includes('. '));
+  check(geoPrompts.length === 20, `GEO prompt set must contain 20 prompts; found ${geoPrompts.length}.`);
+}
+
 check(sitemapUrls.length === new Set(sitemapUrls.map((url) => url.href)).size, 'Duplicate sitemap URLs found.');
 
 for (const url of sitemapUrls) {
