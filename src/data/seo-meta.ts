@@ -103,7 +103,7 @@ export const ROUTE_META: Record<CanonicalRoute, RouteMeta> = {
   '/a-propos/': {
     title: 'RIAS Concept Casablanca | Organisation industrielle',
     description:
-      'Entreprise marocaine créée en 2014 et basée à Casablanca, RIAS Concept intervient en marquage au sol, signalétique et plans de circulation pour sites professionnels.',
+      'Entreprise marocaine créée en 2014 à Casablanca, RIAS Concept intervient en marquage au sol, signalétique et plans de circulation pour sites industriels.',
     h1: 'RIAS Concept, entreprise marocaine à Casablanca',
     primaryKeyword: 'RIAS Concept Casablanca',
     secondaryKeywords: ['entreprise marquage au sol industriel Casablanca', 'entreprise signalétique industrielle Maroc', 'organisation flux industriels Casablanca', 'plans de circulation usine Maroc', 'société organisation industrielle Maroc'],
