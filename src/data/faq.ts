@@ -181,3 +181,35 @@ export const METHODOLOGY_FAQS: FAQItem[] = [
     a: 'Les documents dépendent des prestations retenues : plans ou schémas, repérages, maquettes, listes de zones ou éléments de clôture peuvent être prévus. Leur format, leur niveau de détail et les critères de réception sont précisés dans la proposition.',
   },
 ];
+
+
+export const SECTORS_FAQS: FAQItem[] = [
+  {
+    q: 'Quels secteurs accompagne RIAS Concept au Maroc ?',
+    a: 'La page présente six environnements : industrie et production, logistique et entreposage, automobile et équipementiers, agroalimentaire, pharmaceutique et chimie, ainsi que bâtiments et espaces professionnels. La pertinence d’une intervention est étudiée selon la configuration et le besoin réel du site.',
+  },
+  {
+    q: 'Les besoins sont-ils les mêmes dans une usine et dans un entrepôt ?',
+    a: 'Non. Une usine peut nécessiter de distinguer les allées de production, les accès aux postes et les zones de stockage intermédiaire. Un entrepôt demande souvent d’examiner les voies des chariots, les cheminements piétons, les quais, les zones de préparation et les emplacements. Les choix dépendent toujours des flux et de l’exploitation du site.',
+  },
+  {
+    q: 'Comment adaptez-vous les solutions à un secteur soumis à des contraintes particulières ?',
+    a: 'Les contraintes propres au site sont recueillies auprès de ses responsables : état des supports, nettoyage, environnement, accès, coactivité, consignes internes et exigences QHSE. Les règles applicables, textes, pictogrammes et validations sont confirmés par les interlocuteurs compétents du client avant toute réalisation.',
+  },
+  {
+    q: 'Intervenez-vous dans les sites automobiles et chez les équipementiers ?',
+    a: 'Les besoins de ces environnements peuvent concerner les flux d’approvisionnement, les traversées piétonnes, les zones de kitting, les postes de contrôle et les liaisons entre ateliers. Le périmètre est défini avec les équipes du site selon son organisation et ses contraintes de production.',
+  },
+  {
+    q: 'Quelles précautions prévoir pour un site agroalimentaire, pharmaceutique ou chimique ?',
+    a: 'Les supports, produits, méthodes de nettoyage, conditions d’application, accès et règles internes doivent être examinés avec les responsables du site. Les exigences d’hygiène, de qualité, de sécurité et de production sont communiquées et validées par les équipes compétentes ; aucune solution standard ne doit être présumée adaptée à tous les environnements.',
+  },
+  {
+    q: 'Que faut-il transmettre pour étudier un projet lié à votre secteur ?',
+    a: 'Indiquez la ville, le type d’activité, les zones concernées, le besoin prioritaire et les contraintes connues. Un plan, des photos, une estimation des surfaces ou les règles internes utiles peuvent faciliter le cadrage, mais ne sont pas indispensables pour un premier échange.',
+  },
+  {
+    q: 'Les prestations comprennent-elles automatiquement le plan, le marquage et la signalétique ?',
+    a: 'Non. L’étude des flux, la conception des plans, le marquage au sol et la signalétique sont des expertises complémentaires qui peuvent être associées selon le projet. La proposition précise les prestations, documents, zones et modalités retenus.',
+  },
+];
