@@ -21,6 +21,7 @@ import {
   GUIDES,
   GuideArticle,
   IMAGES,
+  METHODOLOGY_FAQS,
   METHODOLOGY_STEPS,
   ROUTE_META,
   SECTORS,
@@ -1668,7 +1669,7 @@ const MethodologyPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }>
       breadcrumb={[{ label: 'Accueil', route: '/' }, { label: 'Méthodologie' }]}
       eyebrow="Méthode d’intervention"
       title={ROUTE_META['/methodologie/'].h1}
-      lead="Avant de définir le marquage ou les panneaux, nous examinons les déplacements, les zones de travail et les contraintes d’exploitation du site."
+      lead="De la première analyse aux vérifications de clôture, RIAS Concept structure chaque projet selon les usages du site, les contraintes d’exploitation et les validations des équipes concernées."
       image={{
         src: IMAGES.methodo.src,
         srcSet: IMAGES.methodo.srcSet,
@@ -1759,13 +1760,43 @@ const MethodologyPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }>
           </div>
         </div>
 
-        <p className="mt-8 max-w-3xl text-xs leading-relaxed text-[#52616C]">
-          La proposition commerciale précise les documents remis, leur niveau de détail et le calendrier,
-          en fonction du besoin et des informations disponibles.
+        <div className="mt-8 grid gap-5 rounded-[6px] border border-[#0F2233]/12 bg-[#FFFFFF] p-5 sm:grid-cols-2 sm:p-8">
+          <div>
+            <h3 className="font-['Manrope'] text-base font-bold text-[#0F2233]">Éléments utiles au cadrage</h3>
+            <ul className="mt-3 space-y-2 text-sm leading-relaxed text-[#3B4954]">
+              <li>• Type de site, activité et localisation.</li>
+              <li>• Zones concernées et objectifs du projet.</li>
+              <li>• Plans, croquis ou photos disponibles.</li>
+              <li>• Flux, contraintes d’accès et périodes d’activité.</li>
+            </ul>
+          </div>
+          <div>
+            <h3 className="font-['Manrope'] text-base font-bold text-[#0F2233]">Ce qui est précisé dans la proposition</h3>
+            <ul className="mt-3 space-y-2 text-sm leading-relaxed text-[#3B4954]">
+              <li>• Prestations et zones incluses.</li>
+              <li>• Documents et niveau de détail attendus.</li>
+              <li>• Hypothèses, prérequis et validations client.</li>
+              <li>• Phasage et calendrier à convenir.</li>
+            </ul>
+          </div>
+        </div>
+        <p className="mt-5 max-w-3xl text-xs leading-relaxed text-[#52616C]">
+          Une visite, des relevés, des plans détaillés ou des contrôles spécifiques ne sont pas présumés inclus : leur nécessité et leur périmètre sont confirmés avec le client.
         </p>
       </div>
     </section>
 
+    <section className="bg-[#FFFFFF] py-16 sm:py-20">
+      <div className="mx-auto max-w-4xl px-5 sm:px-8">
+        <p className="editorial-eyebrow text-[#B84A14]">Questions fréquentes</p>
+        <h2 className="mt-3 font-['Manrope'] text-[clamp(1.65rem,2.4vw,2.2rem)] font-bold leading-tight tracking-[-0.03em] text-[#0F2233]">
+          Préparer et conduire un projet industriel
+        </h2>
+        <div className="mt-7">
+          <AccordionList items={METHODOLOGY_FAQS} idPrefix="methodology-faq" />
+        </div>
+      </div>
+    </section>
     <RelatedServices
       onNavigate={onNavigate}
       heading="Les expertises mises en œuvre par cette méthode"
