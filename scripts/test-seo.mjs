@@ -43,6 +43,8 @@ check(signaletiqueMeta.includes("primaryKeyword: 'signalétique industrielle Mar
 check(signaletiqueMeta.includes("'signalétique industrielle Casablanca'"), 'Signalétique metadata must include the local Casablanca cluster.');
 check(plansMeta.includes("primaryKeyword: 'plan de circulation usine'"), 'Plans service page must own the circulation-plan primary keyword.');
 check(plansMeta.includes("'séparation piétons chariots élévateurs'"), 'Plans metadata must include the pedestrian/industrial-vehicle cluster.');
+check(signaletiqueMeta.includes("h1: 'Signalétique industrielle pour usines et entrepôts au Maroc'"), 'Signalétique H1 must clearly match its industrial Morocco service intent.');
+check(plansMeta.includes("h1: 'Plan de circulation d’usine et d’entrepôt au Maroc'"), 'Plans H1 must explicitly match the factory/warehouse circulation-plan intent.');
 const strategyFiles = [
   'docs/seo-geo-2027/STRATEGY.md',
   'docs/seo-geo-2027/keyword-clusters.csv',
