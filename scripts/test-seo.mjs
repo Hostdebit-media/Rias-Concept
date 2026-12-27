@@ -199,6 +199,17 @@ check(responsiveCss.includes('env(safe-area-inset-bottom)'), 'Mobile layout must
 check(responsiveCss.includes('min-width: 0'), 'Responsive grid and flex children must be allowed to shrink.');
 
 const appSource = read('src/App.tsx');
+const homepageHero = appSource.match(/<section\\s+id="accueil"[\\s\\S]*?<\\/section>/u)?.[0] || '';
+check(homepageHero.includes('Organisation visuelle') && homepageHero.includes('industrielle au Maroc'), 'Visible homepage H1 must match the primary industrial visual-organisation intent.');
+check(homepageHero.includes('Des espaces industriels lisibles. Des circulations mieux organisées.'), 'Homepage hero must retain the supporting editorial promise.');
+check(homepageHero.includes('RIAS Concept accompagne les usines, entrepôts et plateformes logistiques au Maroc'), 'Homepage introduction must identify the target sites and country.');
+check(homepageHero.includes('plans de circulation, marquage au sol industriel et signalétique'), 'Homepage introduction must explain the integrated service offer.');
+check(homepageMeta.includes("title: 'Organisation visuelle industrielle au Maroc | RIAS Concept'"), 'Homepage title must align with the primary keyword.');
+check(homepageMeta.includes("h1: 'Organisation visuelle industrielle au Maroc'"), 'Homepage metadata H1 must match the visible H1.');
+check(html.includes('<title>Organisation visuelle industrielle au Maroc | RIAS Concept</title>'), 'Initial HTML title must match homepage route metadata.');
+check((html.match(/name="description" content="RIAS Concept organise les espaces et les flux des usines et entrepôts au Maroc : analyse du site, plans de circulation, marquage au sol et signalétique\\."/gu) || []).length === 1, 'Initial HTML meta description must match homepage route metadata.');
+check(html.includes('property="og:title" content="Organisation visuelle industrielle au Maroc | RIAS Concept"'), 'Initial Open Graph title must match homepage route metadata.');
+check(html.includes('name="twitter:title" content="Organisation visuelle industrielle au Maroc | RIAS Concept"'), 'Initial Twitter title must match homepage route metadata.');
 check(appSource.includes('href={guide.relatedService.route}'), 'Guide articles must link contextually to their primary related service.');
 check(appSource.includes('guide.relatedService.label.toLowerCase()'), 'Contextual guide-to-service links must use descriptive service anchor text.');
 const serviceSource = read('src/data/site.ts');
