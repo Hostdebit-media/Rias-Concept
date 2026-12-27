@@ -1359,3 +1359,329 @@ footer a { min-height: var(--tap-min); }
 @media (prefers-reduced-motion: reduce) {
   .home-hero img, .resource-index-image img { transition: none !important; }
 }
+
+ 
+/* --------------------------------------------------------------------------
+   RIAS Concept — mobile conversion pass (320px–767px)
+   Mobile-first refinements layered over the established desktop identity.
+   -------------------------------------------------------------------------- */
+@media (max-width: 767px) {
+  /* Keep the header compact while exposing the primary conversion action. */
+  header > div:first-child {
+    height: 4.25rem;
+    gap: .5rem;
+  }
+  header > div:first-child > a[aria-label="RIAS Concept — Accueil"] {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+  header > div:first-child > a[aria-label="RIAS Concept — Accueil"] > span > span:first-child {
+    font-size: .94rem;
+  }
+  header > div:first-child > a[aria-label="RIAS Concept — Accueil"] > span > span:last-child {
+    font-size: .56rem;
+  }
+  header > div:first-child > div {
+    flex: 0 0 auto;
+    gap: .4rem;
+  }
+  header > div:first-child > div > a[href="/contact/"] {
+    min-height: 2.75rem;
+    padding-inline: .7rem;
+    font-size: .72rem;
+  }
+
+  /* React-controlled disclosure: the old details[open] selector no longer applies. */
+  #mobile-navigation[hidden] { display: none !important; }
+  #mobile-navigation:not([hidden]) {
+    position: absolute;
+    z-index: 60;
+    top: 100%;
+    right: 0;
+    left: 0;
+    display: block !important;
+    max-height: calc(100dvh - 4.25rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: max(1.25rem, env(safe-area-inset-bottom));
+    background: #F7F6F1;
+    box-shadow: 0 18px 30px rgb(20 39 55 / 12%);
+  }
+
+  /* A clear mobile hero: one dominant action, one quiet secondary action. */
+  #accueil.home-hero {
+    padding-top: 1.5rem;
+    padding-bottom: 2.5rem;
+  }
+  #accueil #home-hero-title {
+    max-width: 14ch;
+    margin-top: 1rem;
+    font-size: clamp(2.05rem, 8.2vw, 2.65rem);
+    line-height: 1.06;
+    letter-spacing: -.045em;
+    text-wrap: balance;
+  }
+  #accueil > div > div > div > p:not(.editorial-eyebrow) {
+    max-width: 42rem;
+    font-size: 1rem;
+    line-height: 1.62;
+  }
+  #accueil .home-hero-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: .35rem;
+    margin-top: 1.25rem;
+  }
+  #accueil .home-hero-actions .home-hero-cta:first-child {
+    width: 100%;
+    min-height: 3.25rem;
+    justify-content: space-between;
+    padding-inline: 1rem;
+    border: 1px solid #142737;
+    background: #142737;
+    color: #FFFFFF;
+    font-size: .78rem;
+    text-align: left;
+  }
+  #accueil .home-hero-actions .home-hero-cta:first-child:hover {
+    background: #A64A1D;
+    border-color: #A64A1D;
+  }
+  #accueil .home-hero-actions .home-hero-cta + .home-hero-cta {
+    width: fit-content;
+    min-height: 2.75rem;
+    justify-content: flex-start;
+    padding: .25rem 0;
+    border: 0;
+    background: transparent;
+    color: #8C3E17;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: .22em;
+    font-size: .78rem;
+  }
+  #accueil .home-hero-actions .home-hero-cta + .home-hero-cta:hover {
+    background: transparent;
+    color: #142737;
+  }
+  #accueil .editorial-hero-clip,
+  #accueil figure > div {
+    min-height: 0;
+    margin-top: 1.25rem;
+    aspect-ratio: 4 / 3;
+  }
+  #accueil figure svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  #accueil dl {
+    margin-top: 1.25rem;
+  }
+  #accueil dl > div {
+    padding: .8rem .85rem;
+  }
+  #accueil dl dd {
+    font-size: .82rem;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+  }
+
+  /* Reduce repeated vertical padding without hiding or truncating useful copy. */
+  #secteurs,
+  #expertises,
+  #methode,
+  #contact-accueil,
+  #questions {
+    padding-block: 3.5rem !important;
+    scroll-margin-top: 4.75rem;
+  }
+  #secteurs > div > .mb-12,
+  #expertises > div > .mb-12,
+  #methode > div > .mb-12 {
+    margin-bottom: 1.75rem;
+  }
+  #secteurs h2,
+  #expertises h2,
+  #methode h2,
+  #questions h2 {
+    font-size: clamp(1.85rem, 7.1vw, 2.3rem);
+    line-height: 1.1;
+    text-wrap: balance;
+  }
+  #secteurs article {
+    min-height: 0;
+    padding: 1.25rem;
+  }
+  #secteurs article h3 { margin-top: .8rem; }
+  #secteurs article p + p { margin-top: .65rem; }
+
+  /* Expertise cards: tighter editorial rhythm and consistent image framing. */
+  #expertises > div > .grid > article {
+    padding-block: 1.5rem;
+  }
+  #expertises article figure {
+    margin-block: 1rem;
+    aspect-ratio: 16 / 9;
+  }
+  #expertises article h3 {
+    font-size: 1.35rem;
+    line-height: 1.2;
+  }
+  #expertises article p {
+    margin-top: .6rem;
+    line-height: 1.6;
+  }
+  #expertises article > div:last-child { margin-top: 1rem; }
+  #expertises > div > p.mt-5 { margin-top: 1rem; font-size: .8rem; }
+
+  /* Methodology becomes a connected vertical sequence instead of four isolated cards. */
+  #methode > div > .grid.border-y {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    border-top: 1px solid rgb(247 246 241 / 24%);
+    border-bottom: 1px solid rgb(247 246 241 / 24%);
+  }
+  #methode article {
+    position: relative;
+    min-width: 0;
+    min-height: 0;
+    padding: 1.25rem 0 1.35rem 1.35rem;
+    border: 0 !important;
+    border-left: 1px solid rgb(247 246 241 / 28%) !important;
+  }
+  #methode article > span {
+    display: inline-flex;
+    min-width: 2rem;
+    font-size: 1.45rem;
+  }
+  #methode article > div.relative {
+    width: 2.25rem;
+    margin: .7rem 0 .85rem;
+  }
+  #methode article h3 { font-size: 1.12rem; }
+  #methode article p { max-width: 34rem; margin-top: .45rem; }
+  #methode > div > .mt-8 {
+    margin-top: 1.25rem;
+  }
+
+  /* Company facts: preserve readable two-column facts on narrow phones. */
+  section[aria-labelledby="company-proof-title"] {
+    padding-block: 3rem;
+  }
+  section[aria-labelledby="company-proof-title"] dl > div {
+    min-width: 0;
+    padding: .8rem;
+  }
+  section[aria-labelledby="company-proof-title"] dd {
+    font-size: .86rem;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+  }
+
+  /* Form: compact but comfortable touch targets and no tiny mobile input text. */
+  #contact-accueil > div > div {
+    padding: 1.15rem;
+    border-radius: .45rem;
+  }
+  #contact-accueil form.contact-form {
+    padding: 1rem;
+    border-radius: .5rem;
+  }
+  #contact-accueil form.contact-form > div:first-child {
+    margin-bottom: 1.25rem;
+  }
+  #contact-accueil form.contact-form > div:first-child h2 {
+    font-size: 1.45rem;
+  }
+  #contact-accueil form.contact-form .grid.gap-5 {
+    gap: 1rem;
+  }
+  #contact-accueil form.contact-form > .mt-5 {
+    margin-top: 1rem;
+  }
+  #contact-accueil form.contact-form label {
+    line-height: 1.4;
+  }
+  #contact-accueil form.contact-form input:not([type="checkbox"]),
+  #contact-accueil form.contact-form select {
+    min-height: 3rem;
+    padding-block: .7rem;
+    font-size: 16px;
+  }
+  #contact-accueil form.contact-form textarea {
+    min-height: 7rem;
+    font-size: 16px;
+  }
+  #contact-accueil form.contact-form input[type="checkbox"] {
+    width: 1.15rem;
+    height: 1.15rem;
+    flex: 0 0 auto;
+  }
+  #contact-accueil form.contact-form button[type="submit"] {
+    width: 100%;
+    min-height: 3.25rem;
+    justify-content: center;
+  }
+  #contact-accueil form.contact-form .mt-7 {
+    gap: .75rem;
+  }
+  #contact-accueil form.contact-form .mt-7 > div {
+    gap: .5rem 1rem;
+    font-size: .8rem;
+    overflow-wrap: anywhere;
+  }
+  #contact-accueil form.contact-form [data-sitekey],
+  #contact-accueil form.contact-form iframe {
+    max-width: 100%;
+  }
+
+  /* FAQ and resources: tighter scan rhythm; preserve complete answers and links. */
+  #questions > div > .grid {
+    gap: 2rem;
+  }
+  #questions .mt-20 {
+    margin-top: 3rem;
+  }
+  #questions .mt-20 > .mb-8 {
+    margin-bottom: 1.25rem;
+  }
+  #questions .mt-20 > .grid {
+    gap: 1.25rem;
+  }
+  #questions .mt-20 > .grid > a {
+    padding-bottom: 1.1rem;
+  }
+  #questions .mt-20 > .grid > a h3 {
+    font-size: 1.05rem;
+    line-height: 1.35;
+  }
+
+  /* Footer links remain comfortably tappable and grouped in one column. */
+  footer .grid { row-gap: 1.5rem; }
+}
+
+@media (max-width: 374px) {
+  header > div:first-child > a[aria-label="RIAS Concept — Accueil"] > span > span:last-child {
+    display: none;
+  }
+  header > div:first-child > div > a[href="/contact/"] {
+    padding-inline: .55rem;
+    font-size: .68rem;
+  }
+  #accueil #home-hero-title { font-size: 1.95rem; }
+  #contact-accueil form.contact-form { padding: .85rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #accueil a,
+  #expertises a,
+  #methode a,
+  #questions a,
+  #mobile-navigation {
+    scroll-behavior: auto;
+    transition-duration: .01ms !important;
+  }
+}

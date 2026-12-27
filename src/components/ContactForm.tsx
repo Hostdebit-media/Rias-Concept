@@ -291,7 +291,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({ prefill }) => {
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="rounded-2xl border border-[#142737]/12 bg-[#FFFFFF] p-6 sm:p-8 lg:p-10"
+      className="contact-form rounded-xl border border-[#142737]/12 bg-[#FFFFFF] p-4 sm:p-6 lg:p-8"
       aria-label="Formulaire de demande d’étude ou de devis"
     >
       <div className="mb-7">
@@ -302,14 +302,12 @@ export const ContactForm: React.FC<ContactFormProps> = ({ prefill }) => {
           Présentez votre site et le besoin à traiter. Une description initiale suffit ; vous
           pourrez compléter les détails lors de l’échange.
         </p>
-        <p className="mt-3 rounded-lg bg-[#EEECE5] px-4 py-3 text-xs leading-relaxed text-[#142737]/80">
-          Pour faciliter l’analyse : indiquez si possible la ville, le type de site, les zones
-          concernées et les flux à organiser (piétons, chariots, camions). Un plan ou des photos
-          peuvent être utiles, mais ne sont pas obligatoires pour envoyer votre demande.
+        <p className="mt-3 rounded-md bg-[#EEECE5] px-3.5 py-3 text-sm leading-relaxed text-[#142737]/85">
+          Pour commencer, précisez votre site, votre ville et l’expertise recherchée.
+          Plan et photos facultatifs.
         </p>
-        <p className="mt-3 text-xs text-[#142737]/65">
-          Champs obligatoires : nom, société, adresse e-mail et consentement. Les autres
-          informations restent facultatives.
+        <p className="mt-2 text-xs leading-relaxed text-[#142737]/70">
+          Obligatoires : nom, société, e-mail et consentement. Le reste est facultatif.
         </p>
       </div>
 
@@ -510,7 +508,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({ prefill }) => {
         <textarea
           id="contact-message"
           name="message"
-          rows={5}
+          rows={4}
           value={message}
           onFocus={markFormStarted}
           onChange={(e) => setMessage(e.target.value)}

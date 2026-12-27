@@ -251,9 +251,9 @@ export const Layout: React.FC<LayoutProps> = ({ currentRoute, onNavigate, childr
                 trackEvent('cta_click', { cta_name: 'header_devis', placement: 'header' });
                 handleLinkClick(e, '/contact/');
               }}
-              className="hidden shrink-0 items-center gap-2 rounded-lg bg-[#142737] px-4 py-2.5 text-sm font-semibold whitespace-nowrap text-[#F7F6F1] transition-colors hover:bg-[#A64A1D] sm:inline-flex"
+              className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-md bg-[#142737] px-3 sm:px-4 py-2.5 text-xs sm:text-sm font-semibold whitespace-nowrap text-[#F7F6F1] transition-colors hover:bg-[#A64A1D]"
             >
-              Demander un devis
+              <span className="sm:hidden">Devis</span><span className="hidden sm:inline">Demander un devis</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </a>
 
