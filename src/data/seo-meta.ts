@@ -77,12 +77,12 @@ export const ROUTE_META: Record<CanonicalRoute, RouteMeta> = {
     ogImage: '/images/plan-circulation-entrepot-logistique.webp',
   },
   '/secteurs/': {
-    title: 'Solutions d’organisation industrielle au Maroc | RIAS',
+    title: 'Solutions industrielles par secteur au Maroc | RIAS Concept',
     description:
-      'RIAS Concept adapte l’organisation visuelle aux usines, entrepôts logistiques, sites automobiles, unités agroalimentaires et bâtiments professionnels au Maroc.',
-    h1: 'Environnements et secteurs ciblés',
-    primaryKeyword: 'signalisation pour sites industriels Maroc',
-    secondaryKeywords: ['organisation entrepôt logistique', 'marquage au sol entrepôt logistique', 'signalétique plateforme logistique', 'organisation flux atelier production'], 
+      'RIAS Concept adapte plans, marquage et signalétique aux usines, entrepôts, sites automobiles, agroalimentaires et environnements techniques au Maroc.',
+    h1: 'Des solutions d’organisation adaptées à chaque secteur',
+    primaryKeyword: 'organisation visuelle par secteur industriel Maroc',
+    secondaryKeywords: ['organisation visuelle usine', 'organisation entrepôt logistique', 'marquage au sol entrepôt logistique', 'signalétique plateforme logistique', 'organisation flux atelier production', 'marquage au sol usine automobile', 'organisation site agroalimentaire', 'signalétique site pharmaceutique', 'signalisation bâtiment professionnel'],
     breadcrumbLabel: 'Secteurs',
     indexable: true,
     pageType: 'hub',

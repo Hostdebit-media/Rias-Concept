@@ -1,10 +1,10 @@
 import { ROUTE_ALIASES, type CanonicalRoute } from './routes';
-import { SERVICE_FAQS } from './faq';
+import { SECTORS_FAQS, SERVICE_FAQS } from './faq';
 import { DEFAULT_SITE_URL, ROUTE_META } from './seo-meta';
 
 export { ROUTE_ALIASES, type CanonicalRoute } from './routes';
 export { COMPANY } from './company';
-export { FAQ_GROUPS, METHODOLOGY_FAQS, SERVICE_FAQS } from './faq';
+export { FAQ_GROUPS, METHODOLOGY_FAQS, SECTORS_FAQS, SERVICE_FAQS } from './faq';
 export { GUIDES, type GuideArticle } from './guides';
 export { DEFAULT_SITE_URL, ROUTE_META, type RouteMeta } from './seo-meta';
 
@@ -406,9 +406,9 @@ export const SECTORS: SectorItem[] = [
     number: '01',
     title: 'Industrie et production',
     env: 'Usines d’assemblage, ateliers mécaniques et lignes de fabrication',
-    shortDesc: 'Allées de production, accès aux lignes et zones de travail délimités.',
+    shortDesc: 'Circulation entre postes, accès aux lignes et zones de travail repérés.',
     needs:
-      'Organiser les allées entre postes et zones de stockage, identifier les accès aux lignes et rendre visibles les limites définies par l’exploitant.',
+      'Examiner les circulations entre postes, les approvisionnements, les zones de stockage intermédiaire et les accès aux lignes. Les limites et règles de circulation sont définies avec l’exploitant et ses équipes.',
     image: {
       src: '/images/sector-landscape-hall.webp',
       srcSet: responsiveSrcSet('/images/sector-landscape-hall.webp', 1376),
@@ -423,9 +423,9 @@ export const SECTORS: SectorItem[] = [
     number: '02',
     title: 'Logistique et entreposage',
     env: 'Entrepôts, plateformes logistiques et centres de distribution',
-    shortDesc: 'Voies chariots, cheminements piétons, quais et repères de stockage.',
+    shortDesc: 'Voies chariots, cheminements piétons, quais, zones tampons et emplacements.',
     needs:
-      'Distinguer les parcours piétons et chariots, repérer les quais et zones tampons, organiser les emplacements et faciliter l’orientation des transporteurs.',
+      'Analyser les parcours piétons et chariots, les zones de réception et d’expédition, les quais, les aires de préparation et les emplacements. Les flux des transporteurs et les règles d’accès sont intégrés au cadrage avec le site.',
     image: {
       src: '/images/guide-organiser-allees-entrepot-maroc.webp',
       srcSet: responsiveSrcSet('/images/guide-organiser-allees-entrepot-maroc.webp', 1376),
@@ -440,9 +440,9 @@ export const SECTORS: SectorItem[] = [
     number: '03',
     title: 'Automobile et équipementiers',
     env: 'Sites de production et environnements sous-traitants à cadence soutenue',
-    shortDesc: 'Flux d’approvisionnement, traversées piétonnes et zones de kitting.',
+    shortDesc: 'Flux d’approvisionnement, zones de kitting, postes de contrôle et traversées.',
     needs:
-      'Mettre en cohérence les allées, zones de contrôle, approvisionnements et cheminements entre ateliers, en tenant compte des contraintes de production communiquées.',
+      'Étudier les liaisons entre ateliers, les circuits d’approvisionnement, les zones de kitting et les postes de contrôle. Le séquencement et les contraintes de cadence sont recueillis auprès des responsables de production.',
     image: {
       src: '/images/domaine-automobile-equipementiers-maroc.webp',
       srcSet: responsiveSrcSet('/images/domaine-automobile-equipementiers-maroc.webp', 1376),
@@ -457,9 +457,9 @@ export const SECTORS: SectorItem[] = [
     number: '04',
     title: 'Agroalimentaire',
     env: 'Espaces de transformation, conditionnement et stockage',
-    shortDesc: 'Zonage sur sol résine, flux propres et repérage des accès.',
+    shortDesc: 'Zonage des espaces, circulation des matières et repérage des accès.',
     needs:
-      'Identifier les zones de réception, transformation, conditionnement et stockage. Les supports et modes de pose doivent être validés au regard des exigences d’hygiène propres au site.',
+      'Distinguer les zones de réception, transformation, conditionnement et stockage, puis examiner les parcours et accès. Les supports, produits, méthodes de nettoyage et modes d’intervention sont à valider avec les responsables qualité, hygiène et exploitation du site.',
     image: {
       src: '/images/domaine-agroalimentaire-marquage-sol.webp',
       srcSet: responsiveSrcSet('/images/domaine-agroalimentaire-marquage-sol.webp', 1376),
@@ -474,9 +474,9 @@ export const SECTORS: SectorItem[] = [
     number: '05',
     title: 'Pharmaceutique et chimie',
     env: 'Unités de fabrication, laboratoires et zones techniques sensibles',
-    shortDesc: 'Couloirs techniques, sas et emplacements identifiés selon les règles QHSE.',
+    shortDesc: 'Accès techniques, sas et zones identifiées selon les consignes internes.',
     needs:
-      'Structurer le repérage des accès et des zones techniques avec les équipes QHSE, qui valident les consignes, contraintes spécifiques et règles applicables.',
+      'Organiser le repérage des accès et zones techniques à partir des consignes et contraintes communiquées par le site. Les équipes QHSE et les responsables compétents valident les textes, pictogrammes, supports et règles applicables.',
     image: {
       src: '/images/domaine-pharmaceutique-chimie-signaletique.webp',
       srcSet: responsiveSrcSet('/images/domaine-pharmaceutique-chimie-signaletique.webp', 1376),
@@ -491,9 +491,9 @@ export const SECTORS: SectorItem[] = [
     number: '06',
     title: 'Bâtiments et espaces professionnels',
     env: 'Infrastructures techniques, centres de maintenance et parkings professionnels',
-    shortDesc: 'Stationnements, accès visiteurs et orientation entre bâtiments.',
+    shortDesc: 'Stationnements, accès visiteurs, cheminements et orientation entre bâtiments.',
     needs:
-      'Faciliter l’orientation des visiteurs et prestataires, distinguer les accès piétons et véhicules et identifier les espaces de stationnement.',
+      'Clarifier les accès visiteurs et prestataires, les cheminements piétons, les voies véhicules et les zones de stationnement. Les points d’accueil, destinations et règles d’accès sont confirmés avec le gestionnaire du site.',
     image: {
       src: '/images/about-industrial-campus.webp',
       srcSet: responsiveSrcSet('/images/about-industrial-campus.webp', 1376),

@@ -56,6 +56,10 @@ const methodologyMeta = metaSource.split("  '/methodologie/': {")[1]?.split("  '
 check(methodologyMeta.includes("primaryKeyword: 'méthodologie organisation industrielle Maroc'"), 'Methodology page must own the industrial-methodology Morocco keyword.');
 check(methodologyMeta.includes("'diagnostic organisation site industriel'"), 'Methodology metadata must cover site-diagnosis intent.');
 check(methodologyMeta.includes("h1: 'Notre méthodologie pour organiser un site industriel'"), 'Methodology H1 must clearly explain the page subject.');
+const sectorsMeta = metaSource.split("  '/secteurs/': {")[1]?.split("  '/methodologie/': {")[0] || '';
+check(sectorsMeta.includes("primaryKeyword: 'organisation visuelle par secteur industriel Maroc'"), 'Sectors page must own the sector-specific industrial-organisation keyword.');
+check(sectorsMeta.includes("'organisation entrepôt logistique'") && sectorsMeta.includes("'organisation flux atelier production'"), 'Sectors metadata must cover logistics and production environments.');
+check(sectorsMeta.includes("h1: 'Des solutions d’organisation adaptées à chaque secteur'"), 'Sectors H1 must express the page value proposition.');
 
 const strategyFiles = [
   'docs/seo-geo-2027/STRATEGY.md',
@@ -66,7 +70,7 @@ const strategyFiles = [
 for (const file of strategyFiles) check(fs.existsSync(path.join(root, file)), `Missing 2027 SEO/GEO strategy asset: ${file}`);
 if (fs.existsSync(path.join(root, 'docs/seo-geo-2027/keyword-clusters.csv'))) {
   const keywordRows = read('docs/seo-geo-2027/keyword-clusters.csv').trim().split(String.fromCharCode(10));
-  check(keywordRows.length === 129, `Keyword cluster file must contain 128 candidates plus a header; found ${keywordRows.length - 1}.`);
+  check(keywordRows.length === 135, `Keyword cluster file must contain 134 candidates plus a header; found ${keywordRows.length - 1}.`);
   const homepageKeyword = keywordRows.find((line) => line.includes('"organisation visuelle industrielle"'));
   check(homepageKeyword?.includes('"Organisation visuelle / management visuel","/","organisation visuelle industrielle"'), 'The broad visual-organisation keyword must belong to the homepage URL.');
 }
@@ -267,6 +271,11 @@ check(faqSource.includes('Qui valide les plans, les règles et les choix propos�
 check(faqSource.includes('La méthodologie comprend-elle automatiquement le marquage et la pose des panneaux ?'), 'Methodology FAQ must clarify service scope boundaries.');
 check(siteSource.includes('Diagnostiquer le site et ses usages') && siteSource.includes('Contrôler et transmettre les éléments de clôture'), 'Methodology steps must cover diagnosis through project close-out.');
 check(appSource.includes('AccordionList items={METHODOLOGY_FAQS}'), 'Methodology page must render its dedicated FAQ.');
+check(faqSource.includes('export const SECTORS_FAQS'), 'Sectors FAQ data must be defined.');
+check(faqSource.includes('Quels secteurs accompagne RIAS Concept au Maroc ?'), 'Sectors FAQ must identify the environments covered.');
+check(faqSource.includes('Quelles précautions prévoir pour un site agroalimentaire, pharmaceutique ou chimique ?'), 'Sectors FAQ must address specialist-environment constraints without making blanket claims.');
+check(appSource.includes('AccordionList items={SECTORS_FAQS}'), 'Sectors page must render its dedicated FAQ.');
+check(appSource.includes('Partir des usages réels du site') && appSource.includes('Les paramètres qui orientent la réponse'), 'Sectors page must explain environment-specific assessment criteria.');
 check(appSource.includes('Éléments utiles au cadrage') && appSource.includes('Ce qui est précisé dans la proposition'), 'Methodology page must explain project inputs and proposal scope.');
 check(guideSource.includes('dateModified: \'2026-12-27\''), 'Updated resource guides must carry the content revision date.');
 check(guideSource.includes('responsables logistique, production et HSE'), 'Priority warehouse guide must identify its professional audience.');

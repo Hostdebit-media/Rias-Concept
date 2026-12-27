@@ -25,6 +25,7 @@ import {
   METHODOLOGY_STEPS,
   ROUTE_META,
   SECTORS,
+  SECTORS_FAQS,
   SERVICES,
   ServiceDetail,
   normalizeRoutePath,
@@ -1591,7 +1592,7 @@ const SectorsPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> = (
       breadcrumb={[{ label: 'Accueil', route: '/' }, { label: 'Secteurs' }]}
       eyebrow={`Environnements ciblés · ${SECTORS.length} secteurs`}
       title={ROUTE_META['/secteurs/'].h1}
-      lead="Chaque environnement industriel présente ses propres contraintes de circulation, de lisibilité et d’exploitation. Cette page présente les secteurs ciblés par notre démarche."
+      lead="Les besoins d’une usine, d’un entrepôt ou d’un site technique ne se ressemblent pas. RIAS Concept adapte l’étude des flux, le marquage au sol et la signalétique aux activités, aux zones et aux contraintes d’exploitation propres à chaque environnement."
       image={{
         src: IMAGES.secteurs.src,
         srcSet: IMAGES.secteurs.srcSet,
@@ -1617,9 +1618,7 @@ const SectorsPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> = (
         <div className="flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-[#F6F6F3]/14 py-4 text-xs text-[#CBD4DC]">
           {SECTORS.map((sector) => (
             <span key={sector.number} className="inline-flex items-baseline gap-1.5">
-              <span className="tabular-nums font-['Manrope'] font-bold text-[#E9A274]">
-                {sector.number}
-              </span>
+              <span className="tabular-nums font-['Manrope'] font-bold text-[#E9A274]">{sector.number}</span>
               <span>{sector.title}</span>
             </span>
           ))}
@@ -1629,32 +1628,82 @@ const SectorsPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> = (
 
     <section className="bg-[#FFFFFF] py-16 sm:py-24">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
+        <div className="mb-9 max-w-3xl sm:mb-12">
+          <p className="editorial-eyebrow text-[#B84A14]">Lecture par environnement</p>
+          <h2 className="mt-3 font-['Manrope'] text-[clamp(1.7rem,2.6vw,2.25rem)] font-bold leading-tight tracking-[-0.03em] text-[#0F2233]">
+            Partir des usages réels du site
+          </h2>
+          <p className="mt-4 text-sm leading-[1.8] text-[#3B4954] sm:text-base">
+            Les exemples ci-dessous décrivent des sujets à examiner, pas des solutions standard imposées.
+            Le choix des prestations et des repères dépend des plans disponibles, des flux observés ou décrits,
+            des supports, des règles internes et des validations des responsables du site.
+          </p>
+        </div>
         <div className="grid gap-px overflow-hidden rounded-[6px] border border-[#0F2233]/12 bg-[#0F2233]/12 md:grid-cols-2 lg:grid-cols-3">
           {SECTORS.map((sector) => (
             <article
               key={sector.number}
               className="flex flex-col bg-[#F6F6F3] p-5 transition-colors duration-150 hover:bg-[#FFFFFF] sm:p-8"
             >
-              <span className="tabular-nums font-['Manrope'] text-sm font-bold text-[#B84A14]">
-                {sector.number}
-              </span>
+              <span className="tabular-nums font-['Manrope'] text-sm font-bold text-[#B84A14]">{sector.number}</span>
               <h2 className="mt-4 font-['Manrope'] text-xl font-bold leading-snug tracking-[-0.02em] text-[#0F2233]">
                 {sector.title}
               </h2>
               <p className="mt-1.5 text-xs font-medium text-[#52616C]">{sector.env}</p>
-              <p className="mt-4 flex-1 text-sm leading-[1.68] text-[#3B4954]">
-                {sector.needs}
-              </p>
+              <p className="mt-4 text-sm font-semibold leading-relaxed text-[#0F2233]">{sector.shortDesc}</p>
+              <p className="mt-3 flex-1 text-sm leading-[1.75] text-[#3B4954]">{sector.needs}</p>
             </article>
           ))}
         </div>
       </div>
     </section>
 
-    <RelatedServices
-      onNavigate={onNavigate}
-      heading="Des expertises adaptées à vos environnements"
-    />
+    <section className="bg-[#F6F6F3] py-16 sm:py-20">
+      <div className="mx-auto grid max-w-7xl gap-8 px-5 sm:px-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+        <div>
+          <p className="editorial-eyebrow text-[#B84A14]">Cadrage du projet</p>
+          <h2 className="mt-3 font-['Manrope'] text-[clamp(1.65rem,2.4vw,2.1rem)] font-bold leading-tight tracking-[-0.03em] text-[#0F2233]">
+            Les paramètres qui orientent la réponse
+          </h2>
+          <p className="mt-4 text-sm leading-[1.8] text-[#3B4954]">
+            Le secteur donne un contexte. La configuration et les contraintes propres à votre établissement
+            déterminent le périmètre à étudier avec vos équipes.
+          </p>
+        </div>
+        <div className="grid gap-5 sm:grid-cols-2">
+          <div className="border-t border-[#0F2233]/20 pt-4">
+            <h3 className="font-['Manrope'] text-base font-bold text-[#0F2233]">Activité et flux</h3>
+            <p className="mt-2 text-sm leading-relaxed text-[#3B4954]">Production, réception, expédition, stockage, visiteurs, transporteurs et déplacements internes.</p>
+          </div>
+          <div className="border-t border-[#0F2233]/20 pt-4">
+            <h3 className="font-['Manrope'] text-base font-bold text-[#0F2233]">Zones et supports</h3>
+            <p className="mt-2 text-sm leading-relaxed text-[#3B4954]">Ateliers, quais, accès, sols, revêtements, espaces techniques et emplacements concernés.</p>
+          </div>
+          <div className="border-t border-[#0F2233]/20 pt-4">
+            <h3 className="font-['Manrope'] text-base font-bold text-[#0F2233]">Règles et contraintes</h3>
+            <p className="mt-2 text-sm leading-relaxed text-[#3B4954]">Consignes internes, exigences QHSE, coactivité, nettoyage, accès et continuité d’exploitation.</p>
+          </div>
+          <div className="border-t border-[#0F2233]/20 pt-4">
+            <h3 className="font-['Manrope'] text-base font-bold text-[#0F2233]">Périmètre et validation</h3>
+            <p className="mt-2 text-sm leading-relaxed text-[#3B4954]">Prestations souhaitées, documents disponibles, interlocuteurs et décisions à valider avec le client.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section className="bg-[#FFFFFF] py-16 sm:py-20">
+      <div className="mx-auto max-w-4xl px-5 sm:px-8">
+        <p className="editorial-eyebrow text-[#B84A14]">Questions fréquentes</p>
+        <h2 className="mt-3 font-['Manrope'] text-[clamp(1.65rem,2.4vw,2.2rem)] font-bold leading-tight tracking-[-0.03em] text-[#0F2233]">
+          Des réponses selon votre environnement
+        </h2>
+        <div className="mt-7">
+          <AccordionList items={SECTORS_FAQS} idPrefix="sectors-faq" />
+        </div>
+      </div>
+    </section>
+
+    <RelatedServices onNavigate={onNavigate} heading="Trois expertises complémentaires selon votre projet" />
     <ClosingCTA onNavigate={onNavigate} ctaName="secteurs_closing" />
   </>
 );
