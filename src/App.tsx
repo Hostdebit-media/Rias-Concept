@@ -1140,6 +1140,52 @@ const ServicePage: React.FC<{
       </div>
     </section>
 
+    <section className="border-y border-[#142737]/10 bg-[#F7F6F1] py-14 sm:py-16">
+      <div className="mx-auto grid max-w-7xl gap-8 px-5 sm:px-8 lg:grid-cols-12 lg:items-center">
+        <div className="lg:col-span-5">
+          <p className="text-xs font-semibold tracking-[0.14em] text-[#A64A1D] uppercase">Préparer votre demande</p>
+          <h2 className="mt-3 font-['Manrope'] text-2xl font-bold text-[#142737] sm:text-3xl">
+            Les informations utiles pour cadrer votre projet
+          </h2>
+          <p className="mt-4 text-sm leading-relaxed text-[#142737]/75">
+            Vous n’avez pas besoin d’un dossier complet pour commencer. Quelques informations permettent de comprendre le site, de préciser le périmètre et d’identifier les éléments à vérifier.
+          </p>
+          <a
+            href="/contact/"
+            onClick={(event) => {
+              if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+              event.preventDefault();
+              trackEvent('cta_click', { cta_name: `service_${service.id}_project_brief`, placement: 'service_checklist' });
+              onContactRequest(
+                service.title,
+                `Je souhaite cadrer un projet de ${service.title.toLowerCase()}. Voici les éléments que je peux partager : ville et type de site, zones concernées, plans ou croquis, photos et contraintes d’exploitation. Je souhaite être accompagné pour préciser le périmètre.`
+              );
+            }}
+            className="mt-6 inline-flex min-h-11 items-center gap-2 rounded-lg bg-[#142737] px-5 py-3 text-sm font-semibold text-[#F7F6F1] transition-colors hover:bg-[#A64A1D]"
+          >
+            Préparer mon étude
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </a>
+        </div>
+        <div className="lg:col-span-7 rounded-xl border border-[#142737]/12 bg-white p-6 sm:p-8">
+          <h3 className="font-['Manrope'] text-lg font-bold text-[#142737]">Pour un premier échange, rassemblez si possible :</h3>
+          <ul className="mt-5 grid gap-4 sm:grid-cols-2">
+            {service.preparationChecklist.map((item, index) => (
+              <li key={item} className="flex gap-3 text-sm leading-relaxed text-[#142737]/85">
+                <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-[#EEECE5] text-xs font-bold text-[#A64A1D]" aria-hidden="true">
+                  {index + 1}
+                </span>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-5 border-t border-[#142737]/10 pt-4 text-xs leading-relaxed text-[#142737]/65">
+            Un plan, des photos ou une estimation de surface sont utiles, mais restent facultatifs pour une première prise de contact.
+          </p>
+        </div>
+      </div>
+    </section>
+
     <section className="border-t border-[#142737]/10 bg-[#EEECE5]/60 py-16 sm:py-20">
       <div className="mx-auto grid max-w-7xl gap-12 px-5 sm:px-8 lg:grid-cols-12">
         <div className="lg:col-span-7">
