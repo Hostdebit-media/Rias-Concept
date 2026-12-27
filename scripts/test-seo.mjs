@@ -196,6 +196,18 @@ check(responsiveCss.includes('min-width: 0'), 'Responsive grid and flex children
 const appSource = read('src/App.tsx');
 check(appSource.includes('href={guide.relatedService.route}'), 'Guide articles must link contextually to their primary related service.');
 check(appSource.includes('guide.relatedService.label.toLowerCase()'), 'Contextual guide-to-service links must use descriptive service anchor text.');
+const serviceSource = read('src/data/site.ts');
+const guideSource = read('src/data/guides.ts');
+const faqSource = read('src/data/faq.ts');
+check(serviceSource.includes('preparationChecklist: string[]'), 'Service pages must define a project-preparation checklist.');
+check((serviceSource.match(/preparationChecklist: \[/gu) || []).length === 3, 'Each of the three service pages must define its own preparation checklist.');
+check(appSource.includes('service.preparationChecklist.map'), 'Service template must render the project-preparation checklist.');
+check(appSource.includes('service_checklist'), 'Service checklist CTA must be tracked as a conversion event.');
+check(faqSource.includes('Que transmettre pour obtenir un devis de marquage au sol industriel ?'), 'Marquage FAQ must explain what to provide for a quote.');
+check(faqSource.includes('Comment préparer un projet de signalétique pour plusieurs bâtiments ?'), 'Signalétique FAQ must cover multi-building projects.');
+check(faqSource.includes('Quelles informations sont nécessaires pour étudier les flux d’un entrepôt ?'), 'Plans FAQ must explain the information needed to scope a study.');
+check(guideSource.includes('dateModified: \'2026-12-27\''), 'Updated resource guides must carry the content revision date.');
+check(guideSource.includes('responsables logistique, production et HSE'), 'Priority warehouse guide must identify its professional audience.');
 
 const llms = read('public/llms.txt');
 const llmsUrls = [...llms.matchAll(/https:\/\/riasconcept\.sarl(\/[^\s)]+)/gu)].map((match) => match[1]);
