@@ -152,12 +152,12 @@ export const ROUTE_META: Record<CanonicalRoute, RouteMeta> = {
     ogImageAlt: 'Couloir de site industriel équipé de panneaux de signalétique directionnelle suspendus et muraux à repères géométriques',
   },
   '/ressources/separer-flux-pietons-engins/': {
-    title: 'Séparer piétons et engins en entrepôt : méthode',
+    title: 'Séparer piétons et engins en entrepôt | Guide RIAS',
     description:
-      'Méthode pour repérer les croisements piétons-engins, préparer un plan de circulation et faire valider les parcours avant de modifier les repères du site.',
-    h1: 'Séparer les flux piétons et engins de manutention',
-    primaryKeyword: 'circulation piétons chariots',
-    secondaryKeywords: ['séparation flux piétons engins', 'plan circulation entrepôt', 'organisation flux logistiques'],
+      'Guide pratique pour observer la coactivité, repérer les croisements piétons-engins et préparer des mesures de séparation à valider par les responsables du site.',
+    h1: 'Comment séparer les flux piétons et engins en entrepôt ?',
+    primaryKeyword: 'séparer piétons et engins en entrepôt',
+    secondaryKeywords: ['analyse coactivité piétons chariots', 'points de croisement piétons engins', 'plan séparation piétons engins', 'traversée piétonne entrepôt', 'cheminement piéton zone logistique'],
     breadcrumbLabel: 'Séparer les flux piétons et engins',
     indexable: true,
     pageType: 'editorial',
