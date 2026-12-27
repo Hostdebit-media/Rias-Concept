@@ -47,6 +47,8 @@ check(signaletiqueMeta.includes("'signalétique industrielle Casablanca'"), 'Sig
 check(plansMeta.includes("primaryKeyword: 'plan de circulation usine'"), 'Plans service page must own the circulation-plan primary keyword.');
 check(plansMeta.includes("'séparation piétons chariots élévateurs'"), 'Plans metadata must include the pedestrian/industrial-vehicle cluster.');
 check(signaletiqueMeta.includes("h1: 'Signalétique industrielle pour usines et entrepôts au Maroc'"), 'Signalétique H1 must clearly match its industrial Morocco service intent.');
+check(signaletiqueMeta.includes("'signalétique en arabe et français usine'"), 'Signalétique metadata must cover multilingual signage intent.');
+check(signaletiqueMeta.includes("'signalétique logistique'"), 'Signalétique metadata must cover logistics signage intent.');
 check(plansMeta.includes("h1: 'Plan de circulation d’usine et d’entrepôt au Maroc'"), 'Plans H1 must explicitly match the factory/warehouse circulation-plan intent.');
 const strategyFiles = [
   'docs/seo-geo-2027/STRATEGY.md',
@@ -243,6 +245,10 @@ check(serviceSource.includes('renovation?: { intro: string; items: string[] }'),
 check(serviceSource.includes('Un marquage effacé, endommagé'), 'Marquage service data must describe renovation scope.');
 check(appSource.includes('Rénover un marquage au sol industriel') && appSource.includes('service.renovation.items.map'), 'Service template must render the marquage-specific renovation section.');
 check(faqSource.includes('Comment préparer un projet de signalétique pour plusieurs bâtiments ?'), 'Signalétique FAQ must cover multi-building projects.');
+check(faqSource.includes('Peut-on créer des panneaux en français et en arabe ?'), 'Signalétique FAQ must cover French/Arabic signage intent.');
+check(faqSource.includes('Comment vérifier la lisibilité d’un panneau avant son installation ?'), 'Signalétique FAQ must cover real-world sign legibility.');
+check(serviceSource.includes('RIAS Concept accompagne les sites industriels et logistiques au Maroc dans la structuration de leur signalétique'), 'Signalétique service introduction must explain its industrial/logistics scope.');
+check(serviceSource.includes('Hiérarchie des informations et proposition de libellés'), 'Signalétique deliverables must cover message hierarchy and wording.');
 check(faqSource.includes('Quelles informations sont nécessaires pour étudier les flux d’un entrepôt ?'), 'Plans FAQ must explain the information needed to scope a study.');
 check(guideSource.includes('dateModified: \'2026-12-27\''), 'Updated resource guides must carry the content revision date.');
 check(guideSource.includes('responsables logistique, production et HSE'), 'Priority warehouse guide must identify its professional audience.');
