@@ -141,7 +141,7 @@ export const SERVICE_FAQS: Record<'marquage' | 'signaletique' | 'plans', FAQItem
       a: 'Oui. Le cadrage peut intégrer l’implantation actuelle et les changements prévus : nouvelles zones de stockage, quais, accès, équipements ou parcours. Il est important de distinguer les flux actuels des flux projetés.',
     },
     {
-      q: 'Le plan de circulation remplace-t-il la validation HSE du site ?',
+      q: 'Un plan de circulation remplace-t-il la validation HSE du site ?',
       a: 'Non. Le plan est un support d’étude, d’organisation et de coordination. Les règles applicables, les arbitrages opérationnels et la validation finale restent à confirmer par les responsables compétents de l’exploitant, selon la configuration réelle du site.',
     },
     {
