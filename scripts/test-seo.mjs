@@ -70,7 +70,7 @@ const strategyFiles = [
 for (const file of strategyFiles) check(fs.existsSync(path.join(root, file)), `Missing 2027 SEO/GEO strategy asset: ${file}`);
 if (fs.existsSync(path.join(root, 'docs/seo-geo-2027/keyword-clusters.csv'))) {
   const keywordRows = read('docs/seo-geo-2027/keyword-clusters.csv').trim().split(String.fromCharCode(10));
-  check(keywordRows.length === 179, `Keyword cluster file must contain 178 candidates plus a header; found ${keywordRows.length - 1}.`);
+  check(keywordRows.length === 183, `Keyword cluster file must contain 182 candidates plus a header; found ${keywordRows.length - 1}.`);
   const homepageKeyword = keywordRows.find((line) => line.includes('"organisation visuelle industrielle"'));
   check(homepageKeyword?.includes('"Organisation visuelle / management visuel","/","organisation visuelle industrielle"'), 'The broad visual-organisation keyword must belong to the homepage URL.');
 }
@@ -341,6 +341,14 @@ check(legalNoticeMeta.includes("primaryKeyword: 'mentions légales RIAS Concept'
 check(appSource.includes('5. Objet du site') && appSource.includes('{COMPANY.descriptionFr}'), 'Legal notice must explain the website purpose using the maintained company description, not duplicated claims.');
 check(appSource.includes('Registre de Commerce (RC)') && appSource.includes('Identifiant Commun de l’Entreprise (ICE)'), 'Legal notice must keep the company registration identifiers visible.');
 check(appSource.includes('Directeur de la publication') && appSource.includes('{COMPANY.hostingProvider}'), 'Legal notice must keep the publication director and hosting provider visible.');
+
+const privacyMeta = metaSource.split("  '/confidentialite/': {")[1]?.split("  },")[0] || '';
+check(privacyMeta.includes("primaryKeyword: 'politique de confidentialité RIAS Concept'"), 'Privacy page must retain its brand/legal-information intent.');
+check(privacyMeta.includes("'protection données personnelles entreprise Maroc'") && privacyMeta.includes("'cookies mesure audience consentement'"), 'Privacy metadata must cover personal-data and consent topics.');
+check(appSource.includes('8. Mise à jour de cette politique') && appSource.includes('7. Vos droits et contact'), 'Privacy page must explain rights/contact and policy updates.');
+check(appSource.includes('Les catégories exactes de traceurs') && appSource.includes('Aucune durée chiffrée n’est annoncée ici'), 'Privacy page must disclose that cookie inventory and retention periods require operational confirmation.');
+check(appSource.includes('Resend, prestataire d’acheminement des e-mails') && appSource.includes('Cloudflare fournit l’hébergement'), 'Privacy page must identify the stated technical service providers.');
+check(appSource.includes('Google Tag Manager est conditionnée à votre acceptation'), 'Privacy page must explain the consent condition for audience measurement.');
 
 const contactMeta = metaSource.split("  '/contact/': {")[1]?.split("  '/mentions-legales/': {")[0] || '';
 check(contactMeta.includes("primaryKeyword: 'devis marquage signalétique industrielle Maroc'"), 'Contact page must own the commercial quote/contact intent.');
