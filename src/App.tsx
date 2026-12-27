@@ -2674,7 +2674,7 @@ const ContactPage: React.FC<{
       breadcrumb={[{ label: 'Accueil', route: '/' }, { label: 'Contact' }]}
       eyebrow="Demande d’échange · Maroc"
       title={ROUTE_META['/contact/'].h1}
-      lead="Vous recherchez un devis de marquage au sol industriel, de signalétique ou de plan de circulation au Maroc ? Décrivez votre site, sa ville et le besoin prioritaire. Les premiers éléments suffisent pour engager l’échange ; un plan ou des photos restent facultatifs pour prendre contact."
+      lead="Vous recherchez un devis de marquage au sol industriel, de signalétique ou de plan de circulation au Maroc ? Décrivez votre site, sa ville et le besoin prioritaire. Les premiers éléments suffisent pour engager l’échange. Un plan ou des photos restent facultatifs pour prendre contact."
       scrim="deep"
       image={{
         src: '/images/about-industrial-campus.webp',
