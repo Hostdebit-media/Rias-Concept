@@ -2896,6 +2896,16 @@ const LegalPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> = ({ 
               propriété intellectuelle.
             </p>
           </div>
+
+          <div className="py-7">
+            <h2 className="font-['Manrope'] text-lg font-bold text-[#0F2233]">
+              5. Objet du site
+            </h2>
+            <p className="mt-2.5">
+              Le site présente les activités et expertises de {COMPANY.brandName} :{' '}
+              {COMPANY.descriptionFr}
+            </p>
+          </div>
         </div>
       </div>
     </section>
