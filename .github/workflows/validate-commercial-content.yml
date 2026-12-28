@@ -77,3 +77,11 @@ jobs:
           name: rias-responsive-qa-screenshots
           path: artifacts/visual-qa/
           if-no-files-found: ignore
+
+      - name: Deploy production Worker to Cloudflare
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: '9349d1b12bf068695675726c50f7de93'
+          command: deploy
