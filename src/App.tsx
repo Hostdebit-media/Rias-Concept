@@ -335,9 +335,9 @@ const ClosingCTA: React.FC<{
 }) => (
   <section className="bg-[#FFFFFF] py-16 sm:py-24 lg:py-28">
     <div className="mx-auto max-w-7xl px-4 sm:px-8">
-      <div className="relative overflow-hidden rounded-[6px] border border-[#0F2233]/12 border-t-2 border-t-[#DC7F43] bg-[#0A1824] bg-[radial-gradient(ellipse_at_top,rgba(220,127,67,0.12),transparent_62%)] text-[#F6F6F3]">
+      <div className="rias-cta-band relative overflow-hidden rounded-[6px] border border-[#0F2233]/12 text-[#F6F6F3]">
         <div className="mx-auto flex max-w-3xl flex-col items-center px-6 py-14 text-center sm:px-12 sm:py-20 lg:py-24">
-          <div className="flex items-center justify-center gap-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#E9A274]">
+          <div className="flex items-center justify-center gap-3 text-xs font-semibold tracking-[0.04em] text-[#E9A274]">
             <span aria-hidden="true" className="h-px w-8 shrink-0 bg-[#E9A274]/70" />
             <span>Étude &amp; devis</span>
             <span aria-hidden="true" className="h-px w-8 shrink-0 bg-[#E9A274]/70" />
@@ -359,7 +359,7 @@ const ClosingCTA: React.FC<{
                   trackEvent('cta_click', { cta_name: ctaName, placement: 'closing_band' })
                 )
               }
-              className="group inline-flex min-h-[54px] w-full items-center justify-center gap-3 rounded-[4px] bg-[#DC7F43] px-8 text-center text-[14.5px] font-semibold leading-snug text-[#0A1824] shadow-[0_14px_34px_-12px_rgba(220,127,67,0.55)] transition-all duration-200 hover:bg-[#F6F6F3] hover:shadow-[0_14px_34px_-12px_rgba(246,246,243,0.3)] sm:w-auto sm:whitespace-nowrap"
+              className="group inline-flex min-h-[54px] w-full items-center justify-center gap-3 rounded-[4px] bg-[#DC7F43] px-8 text-center text-[14.5px] font-semibold leading-snug text-[#0A1824]  transition-all duration-200 hover:bg-[#F6F6F3]  sm:w-auto sm:whitespace-nowrap"
             >
               Demander un devis
               <ArrowRight
@@ -370,7 +370,7 @@ const ClosingCTA: React.FC<{
             <a
               href={COMPANY.phoneHref}
               onClick={() => trackEvent('phone_click', { placement: 'closing_band' })}
-              className="inline-flex min-h-[54px] w-full items-center justify-center gap-2.5 rounded-[4px] border border-[#F6F6F3]/25 bg-[#F6F6F3]/[0.05] px-7 text-center text-[14.5px] font-medium leading-snug text-[#F6F6F3] backdrop-blur-[4px] transition-all duration-200 hover:border-[#E9A274]/70 hover:bg-[#F6F6F3]/[0.12] sm:w-auto sm:whitespace-nowrap"
+              className="inline-flex min-h-[54px] w-full items-center justify-center gap-2.5 rounded-[4px] border border-[#F6F6F3]/25 bg-[#F6F6F3]/[0.05] px-7 text-center text-[14.5px] font-medium leading-snug text-[#F6F6F3]  transition-all duration-200 hover:border-[#E9A274]/70 hover:bg-[#F6F6F3]/[0.12] sm:w-auto sm:whitespace-nowrap"
             >
               <Phone className="h-4 w-4 shrink-0 text-[#E9A274]" aria-hidden="true" />
               <span className="tabular-nums whitespace-nowrap">{COMPANY.phoneDisplay}</span>
@@ -671,7 +671,7 @@ const HomePage: React.FC<{
                   trackEvent('cta_click', { cta_name: 'hero_solutions', placement: 'hero' });
                   scrollToSection('domaines')(e);
                 }}
-                className="home-hero-cta group inline-flex min-h-[52px] max-w-full items-center justify-center gap-2.5 rounded-[4px] border border-[#F6F6F3]/25 bg-[#F6F6F3]/[0.05] px-6 text-center text-[14px] font-medium leading-snug text-[#F6F6F3] backdrop-blur-[4px] transition-all duration-200 hover:border-[#F6F6F3]/60 hover:bg-[#F6F6F3]/[0.12] sm:whitespace-nowrap"
+                className="home-hero-cta group inline-flex min-h-[52px] max-w-full items-center justify-center gap-2.5 rounded-[4px] border border-[#F6F6F3]/25 bg-[#F6F6F3]/[0.05] px-6 text-center text-[14px] font-medium leading-snug text-[#F6F6F3]  transition-all duration-200 hover:border-[#F6F6F3]/60 hover:bg-[#F6F6F3]/[0.12] sm:whitespace-nowrap"
               >
                 Découvrir nos expertises
                 <ArrowUpRight
@@ -860,36 +860,35 @@ const HomePage: React.FC<{
             </a>
           </div>
 
-          <div className="grid gap-6 lg:grid-cols-3 lg:gap-7">
+          <div className="divide-y divide-[#0F2233]/12 border-y border-[#0F2233]/12">
             {SERVICES.map((service, idx) => {
               const meta = HOME_SERVICES_META[idx];
+              const imageFirst = idx % 2 === 0;
               return (
                 <article
                   key={service.id}
-                  className="group flex flex-col overflow-hidden rounded-[6px] border border-[#0F2233]/12 bg-[#FFFFFF] transition-colors duration-200 hover:border-[#B84A14]/55"
+                  className="group grid gap-0 py-6 sm:py-8 lg:grid-cols-12 lg:items-center lg:gap-10"
                 >
-                  <figure className="relative m-0 aspect-[16/9] w-full overflow-hidden bg-[#0F2233]">
+                  <figure className={`relative m-0 aspect-[16/9] overflow-hidden rounded-[4px] bg-[#0F2233] lg:col-span-5 ${imageFirst ? '' : 'lg:order-2'}`}>
                     <EditorialImg
                       asset={meta.image}
-                      sizes="(min-width: 1024px) 31vw, 100vw"
-                      className="h-full w-full object-cover object-center transition-transform duration-300 ease-out group-hover:scale-[1.03]"
+                      sizes="(min-width: 1024px) 40vw, 100vw"
+                      className="h-full w-full object-cover object-center transition-transform duration-300 ease-out group-hover:scale-[1.025]"
                     />
                   </figure>
-                  <div className="flex flex-1 flex-col p-5 sm:p-7">
+                  <div className={`flex flex-col justify-center pt-5 lg:col-span-7 lg:pt-0 ${imageFirst ? '' : 'lg:order-1'}`}>
                     <p className="flex items-baseline gap-2 text-xs font-medium text-[#52616C]">
-                      <span className="tabular-nums font-semibold text-[#B84A14]">
-                        {meta.index}
-                      </span>
+                      <span className="tabular-nums font-semibold text-[#B84A14]">{meta.index}</span>
                       <span aria-hidden="true">·</span>
                       <span>{meta.scope}</span>
                     </p>
-                    <h3 className="mt-2.5 font-['Manrope'] text-xl font-bold leading-snug tracking-[-0.02em] text-[#0F2233]">
+                    <h3 className="mt-3 font-['Manrope'] text-2xl font-bold leading-tight tracking-[-0.025em] text-[#0F2233] sm:text-3xl">
                       {meta.title}
                     </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-[#3B4954]">
+                    <p className="mt-3 max-w-2xl text-sm leading-[1.75] text-[#3B4954] sm:text-base">
                       {meta.shortDesc}
                     </p>
-                    <div className="mt-auto pt-5">
+                    <div className="mt-5">
                       <a
                         href={service.route}
                         onClick={(e) => {
@@ -899,13 +898,10 @@ const HomePage: React.FC<{
                           });
                           linkTo(service.route)(e);
                         }}
-                        className="inline-flex min-h-10 items-center gap-2 whitespace-nowrap text-sm font-semibold text-[#0F2233] transition-colors group-hover:text-[#B84A14]"
+                        className="inline-flex min-h-10 items-center gap-2 border-b border-[#0F2233]/15 pb-2 text-sm font-semibold text-[#0F2233] transition-colors hover:border-[#B84A14] hover:text-[#B84A14]"
                       >
                         <span>{meta.cta}</span>
-                        <ArrowRight
-                          className="h-4 w-4 text-[#B84A14] transition-transform duration-150 group-hover:translate-x-0.5"
-                          aria-hidden="true"
-                        />
+                        <ArrowRight className="h-4 w-4 text-[#B84A14] transition-transform duration-150 group-hover:translate-x-0.5" aria-hidden="true" />
                       </a>
                     </div>
                   </div>
@@ -913,7 +909,6 @@ const HomePage: React.FC<{
               );
             })}
           </div>
-
           <div className="mt-8 flex flex-col gap-3 border-t border-[#0F2233]/12 pt-6 sm:flex-row sm:items-center sm:justify-between">
             <p className="text-sm text-[#3B4954]">
               <strong className="font-semibold text-[#0F2233]">Maintenance et rénovation :</strong>{' '}
@@ -1091,9 +1086,9 @@ const HomePage: React.FC<{
         className="bg-[#FFFFFF] py-16 sm:py-24 lg:py-28"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-8">
-          <div className="relative overflow-hidden rounded-[6px] border border-[#0F2233]/12 border-t-2 border-t-[#DC7F43] bg-[#0A1824] bg-[radial-gradient(ellipse_at_top,rgba(220,127,67,0.12),transparent_62%)] text-[#F6F6F3]">
+          <div className="rias-cta-band relative overflow-hidden rounded-[6px] border border-[#0F2233]/12 text-[#F6F6F3]">
             <div className="mx-auto flex max-w-3xl flex-col items-center px-6 py-14 text-center sm:px-12 sm:py-20 lg:py-24">
-              <div className="flex items-center justify-center gap-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#E9A274]">
+              <div className="flex items-center justify-center gap-3 text-xs font-semibold tracking-[0.04em] text-[#E9A274]">
                 <span aria-hidden="true" className="h-px w-8 shrink-0 bg-[#E9A274]/70" />
                 <span>Étude &amp; devis</span>
                 <span aria-hidden="true" className="h-px w-8 shrink-0 bg-[#E9A274]/70" />
@@ -1117,7 +1112,7 @@ const HomePage: React.FC<{
                     trackEvent('cta_click', { cta_name: 'home_cta_contact', placement: 'home_contact_panel' });
                     navigateFromLink(e, '/contact/', onNavigate);
                   }}
-                  className="group inline-flex min-h-[54px] w-full items-center justify-center gap-3 rounded-[4px] bg-[#DC7F43] px-8 text-center text-[14.5px] font-semibold leading-snug text-[#0A1824] shadow-[0_14px_34px_-12px_rgba(220,127,67,0.55)] transition-all duration-200 hover:bg-[#F6F6F3] hover:shadow-[0_14px_34px_-12px_rgba(246,246,243,0.3)] sm:w-auto sm:whitespace-nowrap"
+                  className="group inline-flex min-h-[54px] w-full items-center justify-center gap-3 rounded-[4px] bg-[#DC7F43] px-8 text-center text-[14.5px] font-semibold leading-snug text-[#0A1824]  transition-all duration-200 hover:bg-[#F6F6F3]  sm:w-auto sm:whitespace-nowrap"
                 >
                   Accéder au formulaire de contact
                   <ArrowRight
@@ -1130,7 +1125,7 @@ const HomePage: React.FC<{
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => trackEvent('whatsapp_click', { placement: 'home_contact_panel' })}
-                  className="inline-flex min-h-[54px] w-full items-center justify-center gap-2.5 rounded-[4px] border border-[#F6F6F3]/25 bg-[#F6F6F3]/[0.05] px-7 text-center text-[14.5px] font-medium leading-snug text-[#F6F6F3] backdrop-blur-[4px] transition-all duration-200 hover:border-[#E9A274]/70 hover:bg-[#F6F6F3]/[0.12] sm:w-auto sm:whitespace-nowrap"
+                  className="inline-flex min-h-[54px] w-full items-center justify-center gap-2.5 rounded-[4px] border border-[#F6F6F3]/25 bg-[#F6F6F3]/[0.05] px-7 text-center text-[14.5px] font-medium leading-snug text-[#F6F6F3]  transition-all duration-200 hover:border-[#E9A274]/70 hover:bg-[#F6F6F3]/[0.12] sm:w-auto sm:whitespace-nowrap"
                 >
                   <MessageCircle className="h-4 w-4 shrink-0 text-[#E9A274]" aria-hidden="true" />
                   <span>WhatsApp</span>
@@ -1315,7 +1310,7 @@ const ExpertisesPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> 
             </a>
           </article>
         </div>
-        <div className="mt-8 border-l-2 border-[#DC7F43] bg-[#FFFFFF] px-5 py-4 sm:px-6">
+        <div className="mt-8 border border-[#0F2233]/12 bg-[#FFFFFF] px-5 py-4 sm:px-6">
           <p className="text-sm leading-[1.7] text-[#3B4954]">
             <strong className="text-[#0F2233]">Un projet peut associer plusieurs expertises.</strong> Le plan, le marquage et la signalétique sont complémentaires, mais leurs livrables, responsabilités et conditions d’intervention sont cadrés séparément selon le besoin réel du site.
           </p>
@@ -1437,22 +1432,63 @@ const ServicePage: React.FC<{
           </h2>
         </div>
 
-        <div className="grid gap-5 md:grid-cols-2">
-          {service.solutions.map((sol, idx) => (
-            <div
-              key={sol.title}
-              className="rounded-[6px] border border-[#0F2233]/12 bg-[#F6F6F3] p-5 sm:p-8"
-            >
-              <span className="tabular-nums text-xs font-semibold text-[#B84A14]">
-                0{idx + 1}
-              </span>
-              <h3 className="mt-3 font-['Manrope'] text-xl font-bold tracking-[-0.02em] text-[#0F2233]">
-                {sol.title}
-              </h3>
-              <p className="mt-2.5 text-sm leading-[1.68] text-[#3B4954]">{sol.desc}</p>
-            </div>
-          ))}
-        </div>
+        {service.id === 'signaletique' ? (
+          <div className="grid gap-8 lg:grid-cols-12 lg:items-start">
+            <figure className="m-0 overflow-hidden rounded-[6px] border border-[#0F2233]/12 bg-[#0F2233] lg:col-span-5">
+              <div className="aspect-[4/5] w-full">
+                <EditorialImg asset={service.image} sizes="(min-width: 1024px) 42vw, 100vw" className="h-full w-full object-cover" />
+              </div>
+              <figcaption className="bg-[#0F2233] px-4 py-3 text-xs leading-relaxed text-[#CBD4DC]">
+                Visuel d’illustration du domaine d’intervention.
+              </figcaption>
+            </figure>
+            <ol className="divide-y divide-[#0F2233]/12 border-y border-[#0F2233]/12 lg:col-span-7">
+              {service.solutions.map((sol, idx) => (
+                <li key={sol.title} className="grid gap-2 py-5 sm:grid-cols-[2.5rem_1fr] sm:gap-4">
+                  <span className="tabular-nums text-sm font-semibold text-[#B84A14]">0{idx + 1}</span>
+                  <div>
+                    <h3 className="font-['Manrope'] text-lg font-bold tracking-[-0.02em] text-[#0F2233]">{sol.title}</h3>
+                    <p className="mt-2 text-sm leading-[1.68] text-[#3B4954]">{sol.desc}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+        ) : (
+          <>
+            <figure className="m-0 mb-7 overflow-hidden rounded-[6px] border border-[#0F2233]/12 bg-[#0F2233]">
+              <div className="aspect-[21/9] w-full">
+                <EditorialImg asset={service.image} sizes="(min-width: 1024px) 90vw, 100vw" className="h-full w-full object-cover" />
+              </div>
+              <figcaption className="bg-[#0F2233] px-4 py-3 text-xs leading-relaxed text-[#CBD4DC]">
+                Visuel d’illustration du domaine d’intervention.
+              </figcaption>
+            </figure>
+            {service.id === 'plans' ? (
+              <ol className="divide-y divide-[#0F2233]/12 border-y border-[#0F2233]/12">
+                {service.solutions.map((sol, idx) => (
+                  <li key={sol.title} className="grid gap-2 py-5 sm:grid-cols-[3rem_1fr] sm:gap-5">
+                    <span className="tabular-nums font-['Manrope'] text-2xl font-bold text-[#B84A14]">0{idx + 1}</span>
+                    <div>
+                      <h3 className="font-['Manrope'] text-lg font-bold tracking-[-0.02em] text-[#0F2233]">{sol.title}</h3>
+                      <p className="mt-2 max-w-4xl text-sm leading-[1.68] text-[#3B4954]">{sol.desc}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            ) : (
+              <div className="grid gap-5 md:grid-cols-2">
+                {service.solutions.map((sol, idx) => (
+                  <div key={sol.title} className="rounded-[6px] border border-[#0F2233]/12 bg-[#F6F6F3] p-5 sm:p-8">
+                    <span className="tabular-nums text-xs font-semibold text-[#B84A14]">0{idx + 1}</span>
+                    <h3 className="mt-3 font-['Manrope'] text-xl font-bold tracking-[-0.02em] text-[#0F2233]">{sol.title}</h3>
+                    <p className="mt-2.5 text-sm leading-[1.68] text-[#3B4954]">{sol.desc}</p>
+                  </div>
+                ))}
+              </div>
+            )}
+          </>
+        )}
 
         {service.renovation && (
           <div className="mt-10 rounded-[6px] border border-[#0F2233]/12 bg-[#F6F6F3] p-5 sm:p-8">
@@ -1691,12 +1727,30 @@ const SectorsPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> = (
           {SECTORS.map((sector) => (
             <article
               key={sector.number}
-              className="flex flex-col bg-[#F6F6F3] p-5 transition-colors duration-150 hover:bg-[#FFFFFF] sm:p-8"
+              className="group flex flex-col bg-[#F6F6F3] p-5 transition-colors duration-150 hover:bg-[#FFFFFF] sm:p-8"
             >
+              {sector.image && (
+                <figure className="m-0 mb-5 overflow-hidden rounded-[4px] bg-[#ECEEEB]">
+                  <img
+                    src={sector.image.src}
+                    srcSet={sector.image.srcSet}
+                    sizes="(min-width: 1024px) 30vw, (min-width: 768px) 46vw, 100vw"
+                    width={sector.image.width}
+                    height={sector.image.height}
+                    alt={sector.image.alt}
+                    loading="lazy"
+                    decoding="async"
+                    className="aspect-[16/9] w-full object-cover transition-transform duration-300 group-hover:scale-[1.025]"
+                  />
+                  <figcaption className="px-3 py-2 text-xs leading-relaxed text-[#52616C]">
+                    {sector.image.caption}
+                  </figcaption>
+                </figure>
+              )}
               <span className="tabular-nums font-['Manrope'] text-sm font-bold text-[#B84A14]">{sector.number}</span>
-              <h2 className="mt-4 font-['Manrope'] text-xl font-bold leading-snug tracking-[-0.02em] text-[#0F2233]">
+              <h3 className="mt-4 font-['Manrope'] text-xl font-bold leading-snug tracking-[-0.02em] text-[#0F2233]">
                 {sector.title}
-              </h2>
+              </h3>
               <p className="mt-1.5 text-xs font-medium text-[#52616C]">{sector.env}</p>
               <p className="mt-4 text-sm font-semibold leading-relaxed text-[#0F2233]">{sector.shortDesc}</p>
               <p className="mt-3 flex-1 text-sm leading-[1.75] text-[#3B4954]">{sector.needs}</p>
@@ -1913,7 +1967,7 @@ const AboutPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> = ({ 
       lead="RIAS Concept accompagne les usines et les entrepôts dans le marquage au sol, la signalétique et la préparation des plans de circulation."
       image={{
         src: '/images/facade-site-industriel-contemporain.webp',
-        srcSet: '/images/facade-site-industriel-contemporain-960.webp 960w, /images/facade-site-industriel-contemporain.webp 1400w',
+        srcSet: '/images/facade-site-industriel-contemporain-960.webp 960w, /images/facade-site-industriel-contemporain.webp 1376w',
         alt: 'Façade architecturale d’un site industriel contemporain au crépuscule',
         objectPosition: 'object-[70%_center]',
       }}
@@ -2079,7 +2133,7 @@ const AboutPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> = ({ 
             </a>
           </article>
         </div>
-        <div className="mt-8 border-l-2 border-[#DC7F43] bg-[#FFFFFF] px-5 py-4 sm:px-6">
+        <div className="mt-8 border border-[#0F2233]/12 bg-[#FFFFFF] px-5 py-4 sm:px-6">
           <p className="text-sm leading-[1.7] text-[#3B4954]">
             <strong className="text-[#0F2233]">Implantation :</strong> RIAS Concept est basée à {COMPANY.addressLocality}.
             La zone prioritaire annoncée est {COMPANY.serviceArea}. Les demandes hors de cette zone sont examinées selon leur localisation et leur périmètre.
@@ -2678,7 +2732,7 @@ const ContactPage: React.FC<{
       scrim="deep"
       image={{
         src: '/images/facade-site-industriel-contemporain.webp',
-        srcSet: '/images/facade-site-industriel-contemporain-960.webp 960w, /images/facade-site-industriel-contemporain.webp 1400w',
+        srcSet: '/images/facade-site-industriel-contemporain-960.webp 960w, /images/facade-site-industriel-contemporain.webp 1376w',
         alt: 'Façade architecturale d’un site industriel contemporain au crépuscule',
         objectPosition: 'object-[70%_center]',
       }}
