@@ -196,12 +196,13 @@ check(wrangler.includes('"workers_dev": true'), 'The production workers.dev host
 check(wrangler.includes('"pattern": "riasconcept.sarl"') && wrangler.includes('"pattern": "www.riasconcept.sarl"'), 'Wrangler must declare both custom domains.');
 check(wrangler.includes('"previews"') && !wrangler.includes('preview-disabled@invalid.example'), 'Wrangler previews must be enabled without embedding a non-production recipient; previews fail closed without explicit secrets.');
 const redirects = read('public/_redirects');
+const worker = read('worker/index.ts');
+const wrangler = read('wrangler.jsonc');
 check(routesSource.includes('ROUTE_ALIASES: Record<string, CanonicalRoute> = {};'), 'Legacy route aliases must be empty; canonical routes are the only supported page paths.');
 const redirectRules = redirects.split(String.fromCharCode(10)).map((line) => line.trim()).filter((line) => line && !line.startsWith('#'));
-check(redirectRules.length === routes.length - 1, `Only canonical trailing-slash redirects may remain; expected ${routes.length - 1}, found ${redirectRules.length}.`);
-for (const route of routes.filter((route) => route !== '/')) {
-  check(redirectRules.includes(`${route.slice(0, -1)} ${route} 301`), `Missing permanent trailing-slash redirect for ${route}`);
-}
+check(redirectRules.length === 0, `No page redirects may remain; found ${redirectRules.length}.`);
+check(wrangler.includes('"html_handling": "none"'), 'Cloudflare HTML handling must not create automatic trailing-slash redirects.');
+check(worker.includes('assetUrl.pathname = `${assetUrl.pathname}/`') && worker.includes('env.ASSETS.fetch(assetRequest)'), 'Worker must internally resolve slash and non-slash page requests without redirecting the browser.');
 check(!redirects.includes('/services') && !redirects.includes('/blog') && !redirects.includes('/plan-de-circulation'), 'Legacy page aliases must not remain in the static redirect map.');
 check(!routesSource.includes("'/services'") && !routesSource.includes("'/blog'") && !routesSource.includes("'/plan-de-circulation'"), 'Legacy page aliases must not remain in the client route resolver.');
 check(!worker.includes('isRateLimited'), 'Worker must rely on the active Cloudflare zone rate-limit rule, not isolate-local memory.');
