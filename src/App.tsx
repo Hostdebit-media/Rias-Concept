@@ -607,11 +607,11 @@ const HomePage: React.FC<{
         {!heroImgFailed && (
           <div aria-hidden="true" className="pointer-events-none absolute inset-0 hidden lg:block">
             <img
-              src="/images/hero-industrial-facility.webp"
-              srcSet="/images/hero-industrial-facility-640.webp 640w, /images/hero-industrial-facility-960.webp 960w, /images/hero-industrial-facility.webp 1376w"
+              src="/images/hero-industrial-excellence.webp"
+              
               sizes="100vw"
-              width={1376}
-              height={768}
+              width={832}
+              height={468}
               alt=""
               loading="eager"
               decoding="sync"
@@ -637,18 +637,17 @@ const HomePage: React.FC<{
               id="home-hero-title"
               className="mt-6 max-w-[17ch] font-['Manrope'] font-bold tracking-[-0.045em] text-[#F6F6F3]"
             >
-              Organisation visuelle des sites industriels
+              Organisation visuelle des sites industriels au Maroc
               <span className="mt-1 block text-[#E9A274]">pensée pour vos flux.</span>
             </h1>
 
             <p className="mx-auto mt-6 max-w-[44ch] font-['Manrope'] text-[1.125rem] font-normal leading-[1.45] tracking-[-0.015em] text-[#F6F6F3]/95 sm:text-[1.28rem] md:mx-0">
-              Organisez vos espaces industriels. Fluidifiez vos circulations. Sécurisez vos opérations.
+              Des espaces lisibles. Des flux piétons et engins mieux organisés.
             </p>
 
             <p className="mx-auto mt-3.5 max-w-[52ch] text-[15px] leading-[1.68] text-[#CBD4DC]/90 md:mx-0">
-              Du diagnostic des flux aux plans de circulation, RIAS Concept coordonne le marquage au
-              sol industriel et la signalétique pour rendre vos usines, entrepôts et plateformes
-              logistiques plus lisibles et mieux organisés.
+              RIAS Concept accompagne les usines, entrepôts et plateformes logistiques au Maroc :
+              diagnostic des flux, plans de circulation, marquage au sol industriel et signalétique.
             </p>
 
             <div className="home-hero-actions mt-9 flex flex-wrap items-center justify-center gap-4 md:justify-start">
@@ -713,11 +712,11 @@ const HomePage: React.FC<{
             <figure className="m-0 mb-8 lg:hidden">
               <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[4px] border border-[#F6F6F3]/15 bg-[#0F2233]">
                 <img
-                  src="/images/hero-industrial-facility.webp"
-                  srcSet="/images/hero-industrial-facility-640.webp 640w, /images/hero-industrial-facility-960.webp 960w, /images/hero-industrial-facility.webp 1376w"
+                  src="/images/hero-industrial-excellence.webp"
+                  
                   sizes="100vw"
-                  width={1376}
-                  height={768}
+                  width={832}
+                  height={468}
                   alt="Illustration d’un entrepôt industriel avec allées de circulation et marquage au sol structurant les flux"
                   loading="eager"
                   decoding="sync"
