@@ -37,17 +37,17 @@ export const IMAGES: Record<
   ImageAsset
 > = {
   hero: {
-    src: '/images/hero-industrial-facility.webp',
-    srcSet: responsiveSrcSet('/images/hero-industrial-facility.webp', 1376),
+    src: '/images/organisation-industrielle-entrepot-maroc.webp',
+    srcSet: responsiveSrcSet('/images/organisation-industrielle-entrepot-maroc.webp', 1376),
     width: 1376,
     height: 768,
-    alt: 'Entrepôt logistique moderne avec allées de circulation et marquage au sol jaune et blanc structuré',
+    alt: 'Organisation visuelle d’un entrepôt industriel au Maroc avec allées logistiques et marquage au sol structuré',
     caption: 'Organisation des allées et des zones de stockage',
     isIllustration: true,
   },
   marquage: {
-    src: '/images/expertise-floor-marking.webp',
-    srcSet: responsiveSrcSet('/images/expertise-floor-marking.webp', 1376),
+    src: '/images/marquage-au-sol-industriel-voies-pietons-engins.webp',
+    srcSet: responsiveSrcSet('/images/marquage-au-sol-industriel-voies-pietons-engins.webp', 1376),
     width: 1376,
     height: 768,
     alt: 'Marquage au sol industriel jaune et blanc délimitant les passages piétons et les voies engins sur béton lissé',
@@ -55,8 +55,8 @@ export const IMAGES: Record<
     isIllustration: true,
   },
   signaletique: {
-    src: '/images/expertise-industrial-signage.webp',
-    srcSet: responsiveSrcSet('/images/expertise-industrial-signage.webp', 1200),
+    src: '/images/signaletique-industrielle-panneaux-securite.webp',
+    srcSet: responsiveSrcSet('/images/signaletique-industrielle-panneaux-securite.webp', 1200),
     width: 1200,
     height: 896,
     alt: 'Panneaux de signalétique industrielle minimalistes et pictogrammes de sécurité fixés sur un poteau en béton',
@@ -64,8 +64,8 @@ export const IMAGES: Record<
     isIllustration: true,
   },
   plans: {
-    src: '/images/expertise-traffic-plan.webp',
-    srcSet: responsiveSrcSet('/images/expertise-traffic-plan.webp', 1200),
+    src: '/images/plan-circulation-industriel-flux-pietons-engins.webp',
+    srcSet: responsiveSrcSet('/images/plan-circulation-industriel-flux-pietons-engins.webp', 1200),
     width: 1200,
     height: 896,
     alt: 'Plan de circulation industriel détaillé sur table d’étude avec voies engins et cheminements piétons',
@@ -73,8 +73,8 @@ export const IMAGES: Record<
     isIllustration: true,
   },
   secteurs: {
-    src: '/images/sector-landscape-hall.webp',
-    srcSet: responsiveSrcSet('/images/sector-landscape-hall.webp', 1376),
+    src: '/images/organisation-site-industriel-maroc.webp',
+    srcSet: responsiveSrcSet('/images/organisation-site-industriel-maroc.webp', 1376),
     width: 1376,
     height: 768,
     alt: 'Unité de production industrielle avec cheminements piétons et allées identifiées par marquage au sol',
@@ -82,8 +82,8 @@ export const IMAGES: Record<
     isIllustration: true,
   },
   methodo: {
-    src: '/images/method-site-review.webp',
-    srcSet: responsiveSrcSet('/images/method-site-review.webp', 1376),
+    src: '/images/diagnostic-flux-site-industriel.webp',
+    srcSet: responsiveSrcSet('/images/diagnostic-flux-site-industriel.webp', 1376),
     width: 1376,
     height: 768,
     alt: 'Table d’étude industrielle avec plan de circulation, mètre laser et casque de sécurité dans un entrepôt',
@@ -410,8 +410,8 @@ export const SECTORS: SectorItem[] = [
     needs:
       'Examiner les circulations entre postes, les approvisionnements, les zones de stockage intermédiaire et les accès aux lignes. Les limites et règles de circulation sont définies avec l’exploitant et ses équipes.',
     image: {
-      src: '/images/sector-landscape-hall.webp',
-      srcSet: responsiveSrcSet('/images/sector-landscape-hall.webp', 1376),
+      src: '/images/organisation-site-industriel-maroc.webp',
+      srcSet: responsiveSrcSet('/images/organisation-site-industriel-maroc.webp', 1376),
       width: 1376,
       height: 768,
       alt: 'Illustration d’un atelier de production industrielle avec allées de circulation et zones délimitées au sol',
@@ -495,8 +495,8 @@ export const SECTORS: SectorItem[] = [
     needs:
       'Clarifier les accès visiteurs et prestataires, les cheminements piétons, les voies véhicules et les zones de stationnement. Les points d’accueil, destinations et règles d’accès sont confirmés avec le gestionnaire du site.',
     image: {
-      src: '/images/about-industrial-campus.webp',
-      srcSet: responsiveSrcSet('/images/about-industrial-campus.webp', 1376),
+      src: '/images/facade-site-industriel-contemporain.webp',
+      srcSet: responsiveSrcSet('/images/facade-site-industriel-contemporain.webp', 1376),
       width: 1376,
       height: 768,
       alt: 'Illustration de l’extérieur d’un bâtiment professionnel moderne avec marquage au sol de stationnement et traversée piétonne',

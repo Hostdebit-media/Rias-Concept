@@ -65,3 +65,4 @@ Allow: /
 Disallow: /api/
 
 Sitemap: https://riasconcept.sarl/sitemap.xml
+Sitemap: https://riasconcept.sarl/image-sitemap.xml
