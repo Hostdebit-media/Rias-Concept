@@ -3,20 +3,12 @@
   "name": "rias",
   "compatibility_date": "2026-12-24",
   "main": "worker/index.ts",
-  "vars": {
-    "CONTACT_TO_EMAIL": "riasconceptmaroc@gmail.com"
-  },
   "assets": {
     "directory": "./dist",
     "not_found_handling": "404-page",
     "html_handling": "auto-trailing-slash",
     "run_worker_first": true,
     "binding": "ASSETS"
-  },
-  "previews": {
-    "vars": {
-      "CONTACT_TO_EMAIL": "preview-disabled@invalid.example"
-    }
   },
   "workers_dev": true,
   "routes": [
@@ -28,5 +20,6 @@
       "pattern": "www.riasconcept.sarl",
       "custom_domain": true
     }
-  ]
+  ],
+  "previews": {}
 }
