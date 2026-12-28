@@ -195,7 +195,7 @@ check(wrangler.includes('"not_found_handling": "404-page"'), 'Static Assets must
 check(wrangler.includes('"binding": "ASSETS"') && wrangler.includes('"run_worker_first": true'), 'Worker must run before assets and use the configured ASSETS binding.');
 check(wrangler.includes('"workers_dev": true'), 'The production workers.dev hostname must remain enabled for canonical redirects.');
 check(wrangler.includes('"pattern": "riasconcept.sarl"') && wrangler.includes('"pattern": "www.riasconcept.sarl"'), 'Wrangler must declare both custom domains.');
-check(!wrangler.includes('"previews"') && !wrangler.includes('preview-disabled@invalid.example'), 'Preview configuration must not define a recipient; previews fail closed without explicit secrets.');
+check(wrangler.includes('"previews"') && !wrangler.includes('preview-disabled@invalid.example'), 'Wrangler previews must be enabled without embedding a non-production recipient; previews fail closed without explicit secrets.');
 const redirects = read('public/_redirects');
 check(aliasesSource.includes("'/plan-de-circulation': '/plans-circulation-industrielle/'"), 'The report-recommended singular circulation slug must resolve to the existing canonical route.');
 check(aliasesSource.includes("'/plan-de-circulation/': '/plans-circulation-industrielle/'"), 'The report-recommended trailing-slash circulation slug must resolve to the existing canonical route.');
