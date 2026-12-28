@@ -335,23 +335,20 @@ const ClosingCTA: React.FC<{
 }) => (
   <section className="bg-[#FFFFFF] py-16 sm:py-24 lg:py-28">
     <div className="mx-auto max-w-7xl px-4 sm:px-8">
-      <div className="relative overflow-hidden rounded-[6px] border border-[#0F2233]/12 border-t-2 border-t-[#DC7F43] bg-[#0A1824] bg-[radial-gradient(ellipse_at_top,rgba(220,127,67,0.12),transparent_62%)] text-[#F6F6F3]">
-        <div className="mx-auto flex max-w-3xl flex-col items-center px-6 py-14 text-center sm:px-12 sm:py-20 lg:py-24">
-          <div className="flex items-center justify-center gap-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#E9A274]">
-            <span aria-hidden="true" className="h-px w-8 shrink-0 bg-[#E9A274]/70" />
-            <span>Étude &amp; devis</span>
-            <span aria-hidden="true" className="h-px w-8 shrink-0 bg-[#E9A274]/70" />
+      <div className="rias-cta-band">
+        <div className="hero-blueprint-grid pointer-events-none absolute inset-0" aria-hidden="true" />
+        <div className="relative grid gap-8 px-6 py-12 sm:px-12 sm:py-16 lg:grid-cols-12 lg:items-center lg:gap-12 lg:px-16 lg:py-20">
+          <div className="lg:col-span-7">
+            <p className="editorial-eyebrow text-[#E9A274]">Étude &amp; devis</p>
+            <h2 className="mt-4 max-w-[20ch] font-['Manrope'] text-[clamp(1.9rem,3.3vw,2.9rem)] font-bold leading-[1.06] tracking-[-0.035em] text-[#F6F6F3] [text-wrap:balance]">
+              {title}
+            </h2>
+            <p className="mt-4 max-w-[50ch] text-[15.5px] leading-[1.68] text-[#CBD4DC] sm:text-base">
+              {description}
+            </p>
           </div>
 
-          <h2 className="mt-5 max-w-[18ch] font-['Manrope'] text-[clamp(2rem,3.6vw,3.1rem)] font-bold leading-[1.06] tracking-[-0.035em] text-[#F6F6F3] [text-wrap:balance]">
-            {title}
-          </h2>
-
-          <p className="mt-5 max-w-[46ch] text-[15.5px] leading-[1.68] text-[#CBD4DC]/90 sm:text-[16.5px]">
-            {description}
-          </p>
-
-          <div className="mt-9 flex w-full flex-col items-center justify-center gap-3.5 sm:w-auto sm:flex-row sm:gap-4">
+          <div className="flex flex-col gap-3 sm:flex-row lg:col-span-5 lg:flex-col lg:items-end xl:flex-row xl:justify-end">
             <a
               href="/contact/"
               onClick={(e) =>
@@ -359,18 +356,18 @@ const ClosingCTA: React.FC<{
                   trackEvent('cta_click', { cta_name: ctaName, placement: 'closing_band' })
                 )
               }
-              className="group inline-flex min-h-[54px] w-full items-center justify-center gap-3 rounded-[4px] bg-[#DC7F43] px-8 text-center text-[14.5px] font-semibold leading-snug text-[#0A1824] shadow-[0_14px_34px_-12px_rgba(220,127,67,0.55)] transition-all duration-200 hover:bg-[#F6F6F3] hover:shadow-[0_14px_34px_-12px_rgba(246,246,243,0.3)] sm:w-auto sm:whitespace-nowrap"
+              className="group inline-flex min-h-12 w-full items-center justify-center gap-2.5 rounded-[4px] bg-[#DC7F43] px-7 text-center text-sm font-semibold text-[#0A1824] transition-colors duration-150 hover:bg-[#F6F6F3] sm:w-auto sm:whitespace-nowrap"
             >
               Demander un devis
               <ArrowRight
-                className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5"
+                className="h-4 w-4 shrink-0 transition-transform duration-150 group-hover:translate-x-0.5"
                 aria-hidden="true"
               />
             </a>
             <a
               href={COMPANY.phoneHref}
               onClick={() => trackEvent('phone_click', { placement: 'closing_band' })}
-              className="inline-flex min-h-[54px] w-full items-center justify-center gap-2.5 rounded-[4px] border border-[#F6F6F3]/25 bg-[#F6F6F3]/[0.05] px-7 text-center text-[14.5px] font-medium leading-snug text-[#F6F6F3] backdrop-blur-[4px] transition-all duration-200 hover:border-[#E9A274]/70 hover:bg-[#F6F6F3]/[0.12] sm:w-auto sm:whitespace-nowrap"
+              className="inline-flex min-h-12 w-full items-center justify-center gap-2.5 rounded-[4px] border border-[#F6F6F3]/28 px-6 text-center text-sm font-medium text-[#F6F6F3] transition-colors duration-150 hover:border-[#E9A274] hover:bg-[#F6F6F3]/10 sm:w-auto sm:whitespace-nowrap"
             >
               <Phone className="h-4 w-4 shrink-0 text-[#E9A274]" aria-hidden="true" />
               <span className="tabular-nums whitespace-nowrap">{COMPANY.phoneDisplay}</span>
@@ -650,18 +647,18 @@ const HomePage: React.FC<{
               diagnostic des flux, plans de circulation, marquage au sol industriel et signalétique.
             </p>
 
-            <div className="home-hero-actions mt-9 flex flex-wrap items-center justify-center gap-4 md:justify-start">
+            <div className="home-hero-actions mt-9 flex flex-wrap items-center justify-center gap-3.5 md:justify-start">
               <a
                 href="#contact-accueil"
                 onClick={(e) => {
                   trackEvent('cta_click', { cta_name: 'hero_devis', placement: 'hero' });
                   scrollToSection('contact-accueil')(e);
                 }}
-                className="home-hero-cta group inline-flex min-h-[52px] max-w-full items-center justify-center gap-3 rounded-[4px] bg-[#DC7F43] px-7 text-center text-[14px] font-semibold leading-snug text-[#0A1824] shadow-[0_12px_30px_-10px_rgba(220,127,67,0.5)] transition-all duration-200 hover:bg-[#F6F6F3] hover:shadow-[0_14px_34px_-12px_rgba(246,246,243,0.35)] sm:whitespace-nowrap"
+                className="home-hero-cta group inline-flex min-h-[50px] max-w-full items-center justify-center gap-2.5 rounded-[4px] bg-[#DC7F43] px-7 text-center text-sm font-semibold leading-snug text-[#0A1824] transition-colors duration-150 hover:bg-[#F6F6F3] sm:whitespace-nowrap"
               >
                 Demander un devis
                 <ArrowRight
-                  className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5"
+                  className="h-4 w-4 shrink-0 transition-transform duration-150 group-hover:translate-x-0.5"
                   aria-hidden="true"
                 />
               </a>
@@ -671,11 +668,11 @@ const HomePage: React.FC<{
                   trackEvent('cta_click', { cta_name: 'hero_solutions', placement: 'hero' });
                   scrollToSection('domaines')(e);
                 }}
-                className="home-hero-cta group inline-flex min-h-[52px] max-w-full items-center justify-center gap-2.5 rounded-[4px] border border-[#F6F6F3]/25 bg-[#F6F6F3]/[0.05] px-6 text-center text-[14px] font-medium leading-snug text-[#F6F6F3] backdrop-blur-[4px] transition-all duration-200 hover:border-[#F6F6F3]/60 hover:bg-[#F6F6F3]/[0.12] sm:whitespace-nowrap"
+                className="home-hero-cta group inline-flex min-h-[50px] max-w-full items-center justify-center gap-2 rounded-[4px] border border-[#F6F6F3]/28 px-6 text-center text-sm font-medium leading-snug text-[#F6F6F3] transition-colors duration-150 hover:border-[#F6F6F3]/70 hover:bg-[#F6F6F3]/10 sm:whitespace-nowrap"
               >
                 Découvrir nos expertises
                 <ArrowUpRight
-                  className="h-4 w-4 shrink-0 text-[#E9A274] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  className="h-4 w-4 shrink-0 text-[#E9A274] transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                   aria-hidden="true"
                 />
               </a>
@@ -860,36 +857,49 @@ const HomePage: React.FC<{
             </a>
           </div>
 
-          <div className="grid gap-6 lg:grid-cols-3 lg:gap-7">
+          <div className="divide-y divide-[#0F2233]/12 border-b border-[#0F2233]/12">
             {SERVICES.map((service, idx) => {
               const meta = HOME_SERVICES_META[idx];
+              const isReversed = idx % 2 === 1;
               return (
                 <article
                   key={service.id}
-                  className="group flex flex-col overflow-hidden rounded-[6px] border border-[#0F2233]/12 bg-[#FFFFFF] transition-colors duration-200 hover:border-[#B84A14]/55"
+                  className="group grid items-center gap-7 py-10 first:pt-2 sm:py-12 lg:grid-cols-12 lg:gap-12 lg:py-14"
                 >
-                  <figure className="relative m-0 aspect-[16/9] w-full overflow-hidden bg-[#0F2233]">
+                  <figure
+                    className={`relative m-0 aspect-[16/9] w-full overflow-hidden rounded-[6px] border border-[#0F2233]/12 bg-[#0F2233] lg:col-span-6 ${
+                      isReversed ? 'lg:order-2' : ''
+                    }`}
+                  >
                     <EditorialImg
                       asset={meta.image}
-                      sizes="(min-width: 1024px) 31vw, 100vw"
-                      className="h-full w-full object-cover object-center transition-transform duration-300 ease-out group-hover:scale-[1.03]"
+                      sizes="(min-width: 1024px) 48vw, 100vw"
+                      className="h-full w-full object-cover object-center transition-transform duration-300 ease-out group-hover:scale-[1.025]"
                     />
                   </figure>
-                  <div className="flex flex-1 flex-col p-5 sm:p-7">
-                    <p className="flex items-baseline gap-2 text-xs font-medium text-[#52616C]">
-                      <span className="tabular-nums font-semibold text-[#B84A14]">
+                  <div className={`flex flex-col lg:col-span-6 ${isReversed ? 'lg:order-1 lg:pr-6' : 'lg:pl-6'}`}>
+                    <p className="flex items-baseline gap-2.5 text-xs font-medium text-[#52616C]">
+                      <span className="tabular-nums font-['Manrope'] text-sm font-bold text-[#B84A14]">
                         {meta.index}
                       </span>
                       <span aria-hidden="true">·</span>
                       <span>{meta.scope}</span>
                     </p>
-                    <h3 className="mt-2.5 font-['Manrope'] text-xl font-bold leading-snug tracking-[-0.02em] text-[#0F2233]">
+                    <h3 className="mt-3 max-w-[24ch] font-['Manrope'] text-[clamp(1.45rem,2.3vw,2rem)] font-bold leading-[1.15] tracking-[-0.025em] text-[#0F2233]">
                       {meta.title}
                     </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-[#3B4954]">
+                    <p className="mt-3 max-w-[48ch] text-[15.5px] leading-[1.68] text-[#3B4954]">
                       {meta.shortDesc}
                     </p>
-                    <div className="mt-auto pt-5">
+                    <ul className="mt-5 grid gap-x-6 gap-y-2 border-t border-[#0F2233]/10 pt-4 text-sm text-[#0F2233] sm:grid-cols-2">
+                      {service.solutions.slice(0, 4).map((sol) => (
+                        <li key={sol.title} className="flex items-baseline gap-2">
+                          <span aria-hidden="true" className="h-px w-3 shrink-0 bg-[#B84A14]" />
+                          <span>{sol.title}</span>
+                        </li>
+                      ))}
+                    </ul>
+                    <div className="mt-6">
                       <a
                         href={service.route}
                         onClick={(e) => {
@@ -899,7 +909,7 @@ const HomePage: React.FC<{
                           });
                           linkTo(service.route)(e);
                         }}
-                        className="inline-flex min-h-10 items-center gap-2 whitespace-nowrap text-sm font-semibold text-[#0F2233] transition-colors group-hover:text-[#B84A14]"
+                        className="inline-flex min-h-11 items-center gap-2 rounded-[4px] border border-[#0F2233]/18 bg-[#FFFFFF] px-5 py-2.5 text-sm font-semibold whitespace-nowrap text-[#0F2233] transition-colors duration-150 hover:border-[#0F2233] hover:bg-[#0F2233] hover:text-[#F6F6F3]"
                       >
                         <span>{meta.cta}</span>
                         <ArrowRight
@@ -1049,14 +1059,14 @@ const HomePage: React.FC<{
 
           {/* Compact internal links preserving SEO discovery for guides & FAQ */}
           <div className="mt-12 flex flex-col gap-4 border-t border-[#0F2233]/12 pt-7 lg:flex-row lg:items-center lg:justify-between">
-            <nav aria-label="Guides pratiques" className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm">
+            <nav aria-label="Guides pratiques" className="flex flex-wrap items-center gap-x-5 gap-y-1 text-sm">
               <span className="font-semibold text-[#0F2233]">Guides :</span>
               {GUIDES.map((guide) => (
                 <a
                   key={guide.id}
                   href={guide.route}
                   onClick={linkTo(guide.route)}
-                  className="text-[#3B4954] underline decoration-[#0F2233]/25 underline-offset-4 transition-colors hover:text-[#B84A14] hover:decoration-[#B84A14]"
+                  className="inline-flex min-h-10 items-center text-[#3B4954] underline decoration-[#0F2233]/25 underline-offset-4 transition-colors hover:text-[#B84A14] hover:decoration-[#B84A14]"
                 >
                   {guide.category}
                 </a>
@@ -1091,37 +1101,34 @@ const HomePage: React.FC<{
         className="bg-[#FFFFFF] py-16 sm:py-24 lg:py-28"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-8">
-          <div className="relative overflow-hidden rounded-[6px] border border-[#0F2233]/12 border-t-2 border-t-[#DC7F43] bg-[#0A1824] bg-[radial-gradient(ellipse_at_top,rgba(220,127,67,0.12),transparent_62%)] text-[#F6F6F3]">
-            <div className="mx-auto flex max-w-3xl flex-col items-center px-6 py-14 text-center sm:px-12 sm:py-20 lg:py-24">
-              <div className="flex items-center justify-center gap-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#E9A274]">
-                <span aria-hidden="true" className="h-px w-8 shrink-0 bg-[#E9A274]/70" />
-                <span>Étude &amp; devis</span>
-                <span aria-hidden="true" className="h-px w-8 shrink-0 bg-[#E9A274]/70" />
+          <div className="rias-cta-band">
+            <div className="hero-blueprint-grid pointer-events-none absolute inset-0" aria-hidden="true" />
+            <div className="relative grid gap-8 px-6 py-12 sm:px-12 sm:py-16 lg:grid-cols-12 lg:items-center lg:gap-12 lg:px-16 lg:py-20">
+              <div className="lg:col-span-7">
+                <p className="editorial-eyebrow text-[#E9A274]">Étude &amp; devis</p>
+                <h2
+                  id="contact-home-title"
+                  className="mt-4 max-w-[19ch] font-['Manrope'] text-[clamp(1.9rem,3.3vw,2.9rem)] font-bold leading-[1.06] tracking-[-0.035em] text-[#F6F6F3] [text-wrap:balance]"
+                >
+                  Parlons de votre site industriel.
+                </h2>
+                <p className="mt-4 max-w-[46ch] text-[15.5px] leading-[1.68] text-[#CBD4DC] sm:text-base">
+                  Ville, type de site et besoin suffisent pour amorcer l’échange.
+                </p>
               </div>
 
-              <h2
-                id="contact-home-title"
-                className="mt-5 max-w-[18ch] font-['Manrope'] text-[clamp(2rem,3.6vw,3.1rem)] font-bold leading-[1.06] tracking-[-0.035em] text-[#F6F6F3] [text-wrap:balance]"
-              >
-                Parlons de votre site industriel.
-              </h2>
-
-              <p className="mt-5 max-w-[46ch] text-[15.5px] leading-[1.68] text-[#CBD4DC]/90 sm:text-[16.5px]">
-                Ville, type de site et besoin suffisent pour amorcer l’échange.
-              </p>
-
-              <div className="mt-9 flex w-full flex-col items-center justify-center gap-3.5 sm:w-auto sm:flex-row sm:gap-4">
+              <div className="flex flex-col gap-3 sm:flex-row lg:col-span-5 lg:flex-col lg:items-end xl:flex-row xl:justify-end">
                 <a
                   href="/contact/"
                   onClick={(e) => {
                     trackEvent('cta_click', { cta_name: 'home_cta_contact', placement: 'home_contact_panel' });
                     navigateFromLink(e, '/contact/', onNavigate);
                   }}
-                  className="group inline-flex min-h-[54px] w-full items-center justify-center gap-3 rounded-[4px] bg-[#DC7F43] px-8 text-center text-[14.5px] font-semibold leading-snug text-[#0A1824] shadow-[0_14px_34px_-12px_rgba(220,127,67,0.55)] transition-all duration-200 hover:bg-[#F6F6F3] hover:shadow-[0_14px_34px_-12px_rgba(246,246,243,0.3)] sm:w-auto sm:whitespace-nowrap"
+                  className="group inline-flex min-h-12 w-full items-center justify-center gap-2.5 rounded-[4px] bg-[#DC7F43] px-7 text-center text-sm font-semibold text-[#0A1824] transition-colors duration-150 hover:bg-[#F6F6F3] sm:w-auto sm:whitespace-nowrap"
                 >
                   Accéder au formulaire de contact
                   <ArrowRight
-                    className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5"
+                    className="h-4 w-4 shrink-0 transition-transform duration-150 group-hover:translate-x-0.5"
                     aria-hidden="true"
                   />
                 </a>
@@ -1130,7 +1137,7 @@ const HomePage: React.FC<{
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => trackEvent('whatsapp_click', { placement: 'home_contact_panel' })}
-                  className="inline-flex min-h-[54px] w-full items-center justify-center gap-2.5 rounded-[4px] border border-[#F6F6F3]/25 bg-[#F6F6F3]/[0.05] px-7 text-center text-[14.5px] font-medium leading-snug text-[#F6F6F3] backdrop-blur-[4px] transition-all duration-200 hover:border-[#E9A274]/70 hover:bg-[#F6F6F3]/[0.12] sm:w-auto sm:whitespace-nowrap"
+                  className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-[4px] border border-[#F6F6F3]/28 px-6 text-center text-sm font-medium text-[#F6F6F3] transition-colors duration-150 hover:border-[#E9A274] hover:bg-[#F6F6F3]/10 sm:w-auto sm:whitespace-nowrap"
                 >
                   <MessageCircle className="h-4 w-4 shrink-0 text-[#E9A274]" aria-hidden="true" />
                   <span>WhatsApp</span>
@@ -1287,35 +1294,35 @@ const ExpertisesPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> 
           </p>
         </div>
         <div className="mt-9 grid gap-4 md:grid-cols-3">
-          <article className="flex flex-col border border-[#0F2233]/12 bg-[#FFFFFF] p-6 sm:p-7">
+          <article className="flex flex-col rounded-[6px] border border-[#0F2233]/12 bg-[#FFFFFF] p-6 sm:p-7">
             <h3 className="font-['Manrope'] text-lg font-bold text-[#0F2233]">Les déplacements sont à clarifier</h3>
             <p className="mt-3 flex-1 text-sm leading-[1.7] text-[#3B4954]">
               Vous devez représenter les accès, les parcours, les croisements ou les interactions entre piétons et véhicules.
             </p>
-            <a href="/plans-circulation-industrielle/" onClick={(e) => navigateFromLink(e, '/plans-circulation-industrielle/', onNavigate)} className="mt-5 inline-flex min-h-10 items-center gap-2 border-t border-[#0F2233]/10 pt-4 text-sm font-semibold text-[#B84A14] hover:text-[#0F2233]">
+            <a href="/plans-circulation-industrielle/" onClick={(e) => navigateFromLink(e, '/plans-circulation-industrielle/', onNavigate)} className="mt-5 inline-flex min-h-10 items-center gap-2 border-t border-[#0F2233]/10 pt-4 text-sm font-semibold text-[#B84A14] transition-colors hover:text-[#0F2233]">
               Explorer les plans de circulation <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </a>
           </article>
-          <article className="flex flex-col border border-[#0F2233]/12 bg-[#FFFFFF] p-6 sm:p-7">
+          <article className="flex flex-col rounded-[6px] border border-[#0F2233]/12 bg-[#FFFFFF] p-6 sm:p-7">
             <h3 className="font-['Manrope'] text-lg font-bold text-[#0F2233]">Les parcours doivent être matérialisés</h3>
             <p className="mt-3 flex-1 text-sm leading-[1.7] text-[#3B4954]">
               Vous souhaitez rendre visibles les voies, traversées, zones de stockage ou emplacements déjà définis.
             </p>
-            <a href="/marquage-au-sol-industriel/" onClick={(e) => navigateFromLink(e, '/marquage-au-sol-industriel/', onNavigate)} className="mt-5 inline-flex min-h-10 items-center gap-2 border-t border-[#0F2233]/10 pt-4 text-sm font-semibold text-[#B84A14] hover:text-[#0F2233]">
+            <a href="/marquage-au-sol-industriel/" onClick={(e) => navigateFromLink(e, '/marquage-au-sol-industriel/', onNavigate)} className="mt-5 inline-flex min-h-10 items-center gap-2 border-t border-[#0F2233]/10 pt-4 text-sm font-semibold text-[#B84A14] transition-colors hover:text-[#0F2233]">
               Explorer le marquage au sol <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </a>
           </article>
-          <article className="flex flex-col border border-[#0F2233]/12 bg-[#FFFFFF] p-6 sm:p-7">
+          <article className="flex flex-col rounded-[6px] border border-[#0F2233]/12 bg-[#FFFFFF] p-6 sm:p-7">
             <h3 className="font-['Manrope'] text-lg font-bold text-[#0F2233]">Les espaces doivent être identifiés</h3>
             <p className="mt-3 flex-1 text-sm leading-[1.7] text-[#3B4954]">
               Vous devez orienter les personnes, identifier les zones ou rendre les informations visibles aux bons endroits.
             </p>
-            <a href="/signaletique-industrielle/" onClick={(e) => navigateFromLink(e, '/signaletique-industrielle/', onNavigate)} className="mt-5 inline-flex min-h-10 items-center gap-2 border-t border-[#0F2233]/10 pt-4 text-sm font-semibold text-[#B84A14] hover:text-[#0F2233]">
+            <a href="/signaletique-industrielle/" onClick={(e) => navigateFromLink(e, '/signaletique-industrielle/', onNavigate)} className="mt-5 inline-flex min-h-10 items-center gap-2 border-t border-[#0F2233]/10 pt-4 text-sm font-semibold text-[#B84A14] transition-colors hover:text-[#0F2233]">
               Explorer la signalétique <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </a>
           </article>
         </div>
-        <div className="mt-8 border-l-2 border-[#DC7F43] bg-[#FFFFFF] px-5 py-4 sm:px-6">
+        <div className="mt-8 rounded-[6px] border border-[#0F2233]/12 bg-[#FFFFFF] px-5 py-4 sm:px-6">
           <p className="text-sm leading-[1.7] text-[#3B4954]">
             <strong className="text-[#0F2233]">Un projet peut associer plusieurs expertises.</strong> Le plan, le marquage et la signalétique sont complémentaires, mais leurs livrables, responsabilités et conditions d’intervention sont cadrés séparément selon le besoin réel du site.
           </p>
@@ -1430,29 +1437,142 @@ const ServicePage: React.FC<{
 
     <section className="bg-[#FFFFFF] py-16 sm:py-24">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        <div className="mb-10 border-b border-[#0F2233]/12 pb-8">
-          <p className="editorial-eyebrow text-[#B84A14]">Périmètre d’intervention</p>
-          <h2 className="mt-4 font-['Manrope'] text-2xl font-bold tracking-[-0.028em] text-[#0F2233] sm:text-3xl">
-            Ce que couvre notre intervention
-          </h2>
+        <div className="mb-10 grid items-end gap-8 border-b border-[#0F2233]/12 pb-8 lg:grid-cols-12">
+          <div className="lg:col-span-6">
+            <p className="editorial-eyebrow text-[#B84A14]">Périmètre d’intervention</p>
+            <h2 className="mt-4 font-['Manrope'] text-2xl font-bold tracking-[-0.028em] text-[#0F2233] sm:text-3xl">
+              Ce que couvre notre intervention
+            </h2>
+          </div>
+          <div className="lg:col-span-6">
+            <p className="max-w-[54ch] text-sm leading-[1.68] text-[#3B4954] lg:ml-auto">
+              {{
+                marquage:
+                  'Matérialisation au sol des allées, cheminements, emplacements et zones de sécurité selon l’état réel du support et les règles validées par le site.',
+                signaletique:
+                  'Architecture de l’information visuelle à hauteur de vue : orientation, identification des zones, supports multilingues et consignes QHSE.',
+                plans:
+                  'Représentation claire des déplacements piétons et engins, des points de croisement et des accès avant tout déploiement sur site.',
+              }[service.id]}
+            </p>
+          </div>
         </div>
 
-        <div className="grid gap-5 md:grid-cols-2">
-          {service.solutions.map((sol, idx) => (
-            <div
-              key={sol.title}
-              className="rounded-[6px] border border-[#0F2233]/12 bg-[#F6F6F3] p-5 sm:p-8"
-            >
-              <span className="tabular-nums text-xs font-semibold text-[#B84A14]">
-                0{idx + 1}
-              </span>
-              <h3 className="mt-3 font-['Manrope'] text-xl font-bold tracking-[-0.02em] text-[#0F2233]">
-                {sol.title}
-              </h3>
-              <p className="mt-2.5 text-sm leading-[1.68] text-[#3B4954]">{sol.desc}</p>
+        {/* Distinct visual showcase per service using existing optimized illustrations */}
+        {(() => {
+          const secondaryAsset = {
+            marquage: {
+              src: '/images/marquage-au-sol-industriel-entrepot-maroc.webp',
+              srcSet:
+                '/images/marquage-au-sol-industriel-entrepot-maroc-640.webp 640w, /images/marquage-au-sol-industriel-entrepot-maroc-960.webp 960w, /images/marquage-au-sol-industriel-entrepot-maroc.webp 1200w',
+              width: 1200,
+              height: 670,
+              alt: 'Illustration d’allées d’entrepôt organisées par marquage au sol industriel au Maroc',
+              caption: 'Illustration de zonage et de délimitation des voies en entrepôt',
+              isIllustration: true as const,
+            },
+            signaletique: {
+              src: '/images/signaletique-industrielle-usine-maroc.webp',
+              srcSet:
+                '/images/signaletique-industrielle-usine-maroc-640.webp 640w, /images/signaletique-industrielle-usine-maroc-960.webp 960w, /images/signaletique-industrielle-usine-maroc.webp 1200w',
+              width: 1200,
+              height: 670,
+              alt: 'Illustration de panneaux de signalétique industrielle installés dans une usine au Maroc',
+              caption: 'Illustration d’implantation de signalétique directionnelle et sécurité en usine',
+              isIllustration: true as const,
+            },
+            plans: {
+              src: '/images/plan-circulation-entrepot-logistique.webp',
+              srcSet:
+                '/images/plan-circulation-entrepot-logistique-640.webp 640w, /images/plan-circulation-entrepot-logistique-960.webp 960w, /images/plan-circulation-entrepot-logistique.webp 1200w',
+              width: 1200,
+              height: 670,
+              alt: 'Illustration d’un plan de circulation pour entrepôt logistique détaillant accès et zones',
+              caption: 'Illustration de structuration des flux et des zones sur plan de circulation',
+              isIllustration: true as const,
+            },
+          }[service.id];
+
+          return service.id === 'signaletique' ? (
+            <div className="mb-10 grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
+              <div className="lg:col-span-6">
+                <OptimizedImage
+                  asset={secondaryAsset}
+                  showCaption
+                  aspectClass="aspect-[16/9]"
+                  sizes="(min-width: 1024px) 48vw, 100vw"
+                />
+              </div>
+              <div className="divide-y divide-[#0F2233]/12 border-y border-[#0F2233]/12 lg:col-span-6">
+                {service.solutions.map((sol, idx) => (
+                  <div key={sol.title} className="py-5">
+                    <div className="flex items-baseline gap-3">
+                      <span className="tabular-nums font-['Manrope'] text-xs font-bold text-[#B84A14]">
+                        0{idx + 1}
+                      </span>
+                      <h3 className="font-['Manrope'] text-lg font-bold tracking-[-0.02em] text-[#0F2233]">
+                        {sol.title}
+                      </h3>
+                    </div>
+                    <p className="mt-2 pl-7 text-sm leading-[1.68] text-[#3B4954]">{sol.desc}</p>
+                  </div>
+                ))}
+              </div>
             </div>
-          ))}
-        </div>
+          ) : (
+            <>
+              <div className="mb-10">
+                <OptimizedImage
+                  asset={secondaryAsset}
+                  showCaption
+                  aspectClass={service.id === 'plans' ? 'aspect-[21/9]' : 'aspect-[16/9] sm:aspect-[21/9]'}
+                  sizes="(min-width: 1280px) 1216px, 100vw"
+                />
+              </div>
+              <div
+                className={
+                  service.id === 'plans'
+                    ? 'divide-y divide-[#0F2233]/12 border-y border-[#0F2233]/12'
+                    : 'grid gap-5 md:grid-cols-2'
+                }
+              >
+                {service.solutions.map((sol, idx) =>
+                  service.id === 'plans' ? (
+                    <div
+                      key={sol.title}
+                      className="grid gap-3 py-6 md:grid-cols-12 md:items-baseline md:gap-8"
+                    >
+                      <div className="flex items-baseline gap-3 md:col-span-5">
+                        <span className="tabular-nums font-['Manrope'] text-xs font-bold text-[#B84A14]">
+                          0{idx + 1}
+                        </span>
+                        <h3 className="font-['Manrope'] text-lg font-bold tracking-[-0.02em] text-[#0F2233]">
+                          {sol.title}
+                        </h3>
+                      </div>
+                      <p className="text-sm leading-[1.68] text-[#3B4954] md:col-span-7">
+                        {sol.desc}
+                      </p>
+                    </div>
+                  ) : (
+                    <div
+                      key={sol.title}
+                      className="rounded-[6px] border border-[#0F2233]/12 bg-[#F6F6F3] p-5 sm:p-8"
+                    >
+                      <span className="tabular-nums text-xs font-semibold text-[#B84A14]">
+                        0{idx + 1}
+                      </span>
+                      <h3 className="mt-3 font-['Manrope'] text-xl font-bold tracking-[-0.02em] text-[#0F2233]">
+                        {sol.title}
+                      </h3>
+                      <p className="mt-2.5 text-sm leading-[1.68] text-[#3B4954]">{sol.desc}</p>
+                    </div>
+                  )
+                )}
+              </div>
+            </>
+          );
+        })()}
 
         {service.renovation && (
           <div className="mt-10 rounded-[6px] border border-[#0F2233]/12 bg-[#F6F6F3] p-5 sm:p-8">
@@ -1463,10 +1583,12 @@ const ServicePage: React.FC<{
             <p className="mt-3 max-w-3xl text-sm leading-[1.68] text-[#3B4954]">
               {service.renovation.intro}
             </p>
-            <ul className="mt-6 grid gap-3 sm:grid-cols-2">
-              {service.renovation.items.map((item) => (
-                <li key={item} className="flex items-start gap-3 text-sm leading-relaxed text-[#0F2233]">
-                  <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#B84A14]" />
+            <ul className="mt-6 grid gap-x-8 gap-y-4 border-t border-[#0F2233]/10 pt-5 sm:grid-cols-2">
+              {service.renovation.items.map((item, rIdx) => (
+                <li key={item} className="flex items-baseline gap-3 text-sm leading-relaxed text-[#0F2233]">
+                  <span aria-hidden="true" className="tabular-nums text-xs font-bold text-[#B84A14]">
+                    0{rIdx + 1}
+                  </span>
                   <span>{item}</span>
                 </li>
               ))}
@@ -1687,22 +1809,34 @@ const SectorsPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> = (
             des supports, des règles internes et des validations des responsables du site.
           </p>
         </div>
-        <div className="grid gap-px overflow-hidden rounded-[6px] border border-[#0F2233]/12 bg-[#0F2233]/12 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-7">
           {SECTORS.map((sector) => (
             <article
               key={sector.number}
-              className="flex flex-col bg-[#F6F6F3] p-5 transition-colors duration-150 hover:bg-[#FFFFFF] sm:p-8"
+              className="group flex flex-col overflow-hidden rounded-[6px] border border-[#0F2233]/12 bg-[#F6F6F3] transition-colors duration-200 hover:border-[#B84A14]/48"
             >
-              <span className="tabular-nums font-['Manrope'] text-sm font-bold text-[#B84A14]">{sector.number}</span>
-              <h2 className="mt-4 font-['Manrope'] text-xl font-bold leading-snug tracking-[-0.02em] text-[#0F2233]">
-                {sector.title}
-              </h2>
-              <p className="mt-1.5 text-xs font-medium text-[#52616C]">{sector.env}</p>
-              <p className="mt-4 text-sm font-semibold leading-relaxed text-[#0F2233]">{sector.shortDesc}</p>
-              <p className="mt-3 flex-1 text-sm leading-[1.75] text-[#3B4954]">{sector.needs}</p>
+              <figure className="relative m-0 aspect-[16/9] w-full overflow-hidden border-b border-[#0F2233]/10 bg-[#0F2233]">
+                <EditorialImg
+                  asset={sector.image}
+                  sizes="(min-width: 1024px) 31vw, (min-width: 768px) 48vw, 100vw"
+                  className="h-full w-full object-cover object-center transition-transform duration-300 ease-out group-hover:scale-[1.025]"
+                />
+              </figure>
+              <div className="flex flex-1 flex-col p-5 sm:p-7">
+                <span className="tabular-nums font-['Manrope'] text-sm font-bold text-[#B84A14]">{sector.number}</span>
+                <h3 className="mt-2.5 font-['Manrope'] text-xl font-bold leading-snug tracking-[-0.02em] text-[#0F2233]">
+                  {sector.title}
+                </h3>
+                <p className="mt-1.5 text-xs font-medium text-[#52616C]">{sector.env}</p>
+                <p className="mt-4 text-sm font-semibold leading-relaxed text-[#0F2233]">{sector.shortDesc}</p>
+                <p className="mt-2.5 flex-1 text-sm leading-[1.7] text-[#3B4954]">{sector.needs}</p>
+              </div>
             </article>
           ))}
         </div>
+        <p className="mt-6 text-xs text-[#52616C]">
+          Visuels d’illustration représentatifs des environnements accompagnés — hors photographies de chantiers livrés.
+        </p>
       </div>
     </section>
 
@@ -1820,60 +1954,76 @@ const MethodologyPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }>
           </h2>
         </div>
 
-        <div className="mt-12 overflow-hidden rounded-[6px] border border-[#0F2233]/12 bg-[#0F2233]/12">
-          <div className="grid gap-px">
-            {METHODOLOGY_STEPS.map((item) => (
-              <article
-                id={`etape-${item.step}`}
-                key={item.step}
-                className="scroll-mt-24 grid gap-6 bg-[#FFFFFF] p-5 sm:gap-8 sm:p-10 lg:grid-cols-12 lg:gap-12"
-              >
-                <div className="lg:col-span-4">
-                  <span className="tabular-nums font-['Manrope'] text-3xl font-bold text-[#B84A14]">
-                    {item.step}
-                  </span>
-                  <h3 className="mt-3 font-['Manrope'] text-2xl font-bold tracking-[-0.02em] text-[#0F2233]">
-                    {item.title}
-                  </h3>
-                  <p className="mt-3 text-sm leading-relaxed text-[#52616C]">{item.summary}</p>
-                </div>
-                <div className="lg:col-span-8">
-                  <p className="text-xs font-semibold tracking-[0.04em] text-[#52616C]">
-                    Points clés de cette étape
-                  </p>
-                  <ul className="mt-4 divide-y divide-[#0F2233]/10 border-t border-[#0F2233]/10 text-sm leading-relaxed text-[#3B4954]">
-                    {item.details.map((detail, idx) => (
-                      <li key={detail} className="flex items-baseline gap-4 py-3.5">
-                        <span className="tabular-nums shrink-0 font-['Manrope'] text-xs font-bold text-[#B84A14]">
-                          0{idx + 1}
-                        </span>
-                        <span>{detail}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </article>
-            ))}
-          </div>
+        <div className="mt-10">
+          <OptimizedImage
+            asset={{
+              src: '/images/cheminement-pieton-zone-industrielle.webp',
+              srcSet:
+                '/images/cheminement-pieton-zone-industrielle-640.webp 640w, /images/cheminement-pieton-zone-industrielle-960.webp 960w, /images/cheminement-pieton-zone-industrielle.webp 1200w',
+              width: 1200,
+              height: 670,
+              alt: 'Illustration d’un cheminement piéton balisé et séparé des voies engins en zone industrielle',
+              caption: 'Illustration d’une organisation lisible des déplacements sur site industriel',
+              isIllustration: true,
+            }}
+            showCaption
+            aspectClass="aspect-[16/9] sm:aspect-[21/9]"
+            sizes="(min-width: 1280px) 1216px, 100vw"
+          />
         </div>
 
-        <div className="mt-8 grid gap-5 rounded-[6px] border border-[#0F2233]/12 bg-[#FFFFFF] p-5 sm:grid-cols-2 sm:p-8">
+        <div className="mt-12 divide-y divide-[#0F2233]/12 border-y border-[#0F2233]/12">
+          {METHODOLOGY_STEPS.map((item) => (
+            <article
+              id={`etape-${item.step}`}
+              key={item.step}
+              className="scroll-mt-24 grid gap-6 py-10 sm:gap-8 sm:py-12 lg:grid-cols-12 lg:gap-12"
+            >
+              <div className="lg:col-span-4">
+                <span className="tabular-nums font-['Manrope'] text-3xl font-bold text-[#B84A14]">
+                  {item.step}
+                </span>
+                <h3 className="mt-3 font-['Manrope'] text-2xl font-bold tracking-[-0.02em] text-[#0F2233]">
+                  {item.title}
+                </h3>
+                <p className="mt-3 text-sm leading-relaxed text-[#52616C]">{item.summary}</p>
+              </div>
+              <div className="lg:col-span-8">
+                <p className="text-xs font-semibold tracking-[0.04em] text-[#52616C]">
+                  Points clés de cette étape
+                </p>
+                <ul className="mt-4 divide-y divide-[#0F2233]/10 border-t border-[#0F2233]/10 text-sm leading-relaxed text-[#3B4954]">
+                  {item.details.map((detail, idx) => (
+                    <li key={detail} className="flex items-baseline gap-4 py-3.5">
+                      <span className="tabular-nums shrink-0 font-['Manrope'] text-xs font-bold text-[#B84A14]">
+                        0{idx + 1}
+                      </span>
+                      <span>{detail}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </article>
+          ))}
+        </div>
+
+        <div className="mt-10 grid gap-8 rounded-[6px] border border-[#0F2233]/12 bg-[#FFFFFF] p-5 sm:grid-cols-2 sm:p-8">
           <div>
             <h3 className="font-['Manrope'] text-base font-bold text-[#0F2233]">Éléments utiles au cadrage</h3>
-            <ul className="mt-3 space-y-2 text-sm leading-relaxed text-[#3B4954]">
-              <li>• Type de site, activité et localisation.</li>
-              <li>• Zones concernées et objectifs du projet.</li>
-              <li>• Plans, croquis ou photos disponibles.</li>
-              <li>• Flux, contraintes d’accès et périodes d’activité.</li>
+            <ul className="mt-4 divide-y divide-[#0F2233]/10 border-t border-[#0F2233]/10 text-sm leading-relaxed text-[#3B4954]">
+              <li className="py-2.5">Type de site, activité et localisation.</li>
+              <li className="py-2.5">Zones concernées et objectifs du projet.</li>
+              <li className="py-2.5">Plans, croquis ou photos disponibles.</li>
+              <li className="py-2.5 pb-0">Flux, contraintes d’accès et périodes d’activité.</li>
             </ul>
           </div>
           <div>
             <h3 className="font-['Manrope'] text-base font-bold text-[#0F2233]">Ce qui est précisé dans la proposition</h3>
-            <ul className="mt-3 space-y-2 text-sm leading-relaxed text-[#3B4954]">
-              <li>• Prestations et zones incluses.</li>
-              <li>• Documents et niveau de détail attendus.</li>
-              <li>• Hypothèses, prérequis et validations client.</li>
-              <li>• Phasage et calendrier à convenir.</li>
+            <ul className="mt-4 divide-y divide-[#0F2233]/10 border-t border-[#0F2233]/10 text-sm leading-relaxed text-[#3B4954]">
+              <li className="py-2.5">Prestations et zones incluses.</li>
+              <li className="py-2.5">Documents et niveau de détail attendus.</li>
+              <li className="py-2.5">Hypothèses, prérequis et validations client.</li>
+              <li className="py-2.5 pb-0">Phasage et calendrier à convenir.</li>
             </ul>
           </div>
         </div>
@@ -1913,7 +2063,9 @@ const AboutPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> = ({ 
       lead="RIAS Concept accompagne les usines et les entrepôts dans le marquage au sol, la signalétique et la préparation des plans de circulation."
       image={{
         src: '/images/facade-site-industriel-contemporain.webp',
-        srcSet: '/images/facade-site-industriel-contemporain-960.webp 960w, /images/facade-site-industriel-contemporain.webp 1400w',
+        srcSet: '/images/facade-site-industriel-contemporain-640.webp 640w, /images/facade-site-industriel-contemporain-960.webp 960w, /images/facade-site-industriel-contemporain.webp 1376w',
+        width: 1376,
+        height: 768,
         alt: 'Façade architecturale d’un site industriel contemporain au crépuscule',
         objectPosition: 'object-[70%_center]',
       }}
@@ -2001,6 +2153,23 @@ const AboutPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> = ({ 
           <p>
             Le périmètre est défini avec les interlocuteurs concernés. Les plans disponibles, les contraintes d’accès, les supports et les validations attendues sont examinés avant de préciser les documents remis et les interventions à réaliser.
           </p>
+          <div className="pt-3">
+            <OptimizedImage
+              asset={{
+                src: '/images/etude-organisation-flux-industriels.webp',
+                srcSet:
+                  '/images/etude-organisation-flux-industriels-640.webp 640w, /images/etude-organisation-flux-industriels-960.webp 960w, /images/etude-organisation-flux-industriels.webp 1200w',
+                width: 1200,
+                height: 670,
+                alt: 'Illustration d’étude d’organisation des flux et des circulations en milieu industriel',
+                caption: 'Illustration de cadrage des flux et des principes d’organisation visuelle',
+                isIllustration: true,
+              }}
+              showCaption
+              aspectClass="aspect-[16/9]"
+              sizes="(min-width: 1024px) 55vw, 100vw"
+            />
+          </div>
         </div>
 
         <aside className="h-fit rounded-[6px] border border-[#0F2233]/12 bg-[#F6F6F3] p-5 sm:p-8 lg:sticky lg:top-24 lg:col-span-5">
@@ -2048,38 +2217,38 @@ const AboutPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> = ({ 
           </p>
         </div>
         <div className="mt-9 grid gap-4 md:grid-cols-3">
-          <article className="flex flex-col border border-[#0F2233]/12 bg-[#FFFFFF] p-6 sm:p-7">
-            <span className="text-xs font-bold tracking-[0.08em] text-[#B84A14]">01 · ÉTUDE</span>
+          <article className="flex flex-col rounded-[6px] border border-[#0F2233]/12 bg-[#FFFFFF] p-6 sm:p-7">
+            <span className="tabular-nums text-xs font-semibold text-[#B84A14]">01 · Étude</span>
             <h3 className="mt-3 font-['Manrope'] text-lg font-bold text-[#0F2233]">Plans de circulation industrielle</h3>
             <p className="mt-3 flex-1 text-sm leading-[1.7] text-[#3B4954]">
               Représenter les accès, parcours piétons et engins, intersections et zones d’activité à partir des informations disponibles sur le site.
             </p>
-            <a href="/plans-circulation-industrielle/" onClick={(e) => navigateFromLink(e, '/plans-circulation-industrielle/', onNavigate)} className="mt-5 inline-flex min-h-10 items-center gap-2 border-t border-[#0F2233]/10 pt-4 text-sm font-semibold text-[#B84A14] hover:text-[#0F2233]">
+            <a href="/plans-circulation-industrielle/" onClick={(e) => navigateFromLink(e, '/plans-circulation-industrielle/', onNavigate)} className="mt-5 inline-flex min-h-10 items-center gap-2 border-t border-[#0F2233]/10 pt-4 text-sm font-semibold text-[#B84A14] transition-colors hover:text-[#0F2233]">
               Découvrir les plans de circulation <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </a>
           </article>
-          <article className="flex flex-col border border-[#0F2233]/12 bg-[#FFFFFF] p-6 sm:p-7">
-            <span className="text-xs font-bold tracking-[0.08em] text-[#B84A14]">02 · MARQUAGE</span>
+          <article className="flex flex-col rounded-[6px] border border-[#0F2233]/12 bg-[#FFFFFF] p-6 sm:p-7">
+            <span className="tabular-nums text-xs font-semibold text-[#B84A14]">02 · Marquage</span>
             <h3 className="mt-3 font-['Manrope'] text-lg font-bold text-[#0F2233]">Marquage au sol industriel</h3>
             <p className="mt-3 flex-1 text-sm leading-[1.7] text-[#3B4954]">
               Matérialiser les parcours, zones et emplacements définis pour les usages de l’usine, de l’atelier ou de l’entrepôt.
             </p>
-            <a href="/marquage-au-sol-industriel/" onClick={(e) => navigateFromLink(e, '/marquage-au-sol-industriel/', onNavigate)} className="mt-5 inline-flex min-h-10 items-center gap-2 border-t border-[#0F2233]/10 pt-4 text-sm font-semibold text-[#B84A14] hover:text-[#0F2233]">
+            <a href="/marquage-au-sol-industriel/" onClick={(e) => navigateFromLink(e, '/marquage-au-sol-industriel/', onNavigate)} className="mt-5 inline-flex min-h-10 items-center gap-2 border-t border-[#0F2233]/10 pt-4 text-sm font-semibold text-[#B84A14] transition-colors hover:text-[#0F2233]">
               Découvrir le marquage au sol <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </a>
           </article>
-          <article className="flex flex-col border border-[#0F2233]/12 bg-[#FFFFFF] p-6 sm:p-7">
-            <span className="text-xs font-bold tracking-[0.08em] text-[#B84A14]">03 · SIGNALÉTIQUE</span>
+          <article className="flex flex-col rounded-[6px] border border-[#0F2233]/12 bg-[#FFFFFF] p-6 sm:p-7">
+            <span className="tabular-nums text-xs font-semibold text-[#B84A14]">03 · Signalétique</span>
             <h3 className="mt-3 font-['Manrope'] text-lg font-bold text-[#0F2233]">Signalétique industrielle</h3>
             <p className="mt-3 flex-1 text-sm leading-[1.7] text-[#3B4954]">
               Identifier les espaces et faciliter l’orientation grâce aux informations et panneaux définis selon les besoins du site.
             </p>
-            <a href="/signaletique-industrielle/" onClick={(e) => navigateFromLink(e, '/signaletique-industrielle/', onNavigate)} className="mt-5 inline-flex min-h-10 items-center gap-2 border-t border-[#0F2233]/10 pt-4 text-sm font-semibold text-[#B84A14] hover:text-[#0F2233]">
+            <a href="/signaletique-industrielle/" onClick={(e) => navigateFromLink(e, '/signaletique-industrielle/', onNavigate)} className="mt-5 inline-flex min-h-10 items-center gap-2 border-t border-[#0F2233]/10 pt-4 text-sm font-semibold text-[#B84A14] transition-colors hover:text-[#0F2233]">
               Découvrir la signalétique <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </a>
           </article>
         </div>
-        <div className="mt-8 border-l-2 border-[#DC7F43] bg-[#FFFFFF] px-5 py-4 sm:px-6">
+        <div className="mt-8 rounded-[6px] border border-[#0F2233]/12 bg-[#FFFFFF] px-5 py-4 sm:px-6">
           <p className="text-sm leading-[1.7] text-[#3B4954]">
             <strong className="text-[#0F2233]">Implantation :</strong> RIAS Concept est basée à {COMPANY.addressLocality}.
             La zone prioritaire annoncée est {COMPANY.serviceArea}. Les demandes hors de cette zone sont examinées selon leur localisation et leur périmètre.
@@ -2200,7 +2369,7 @@ const ResourcesPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> =
                     <span aria-hidden="true">·</span>
                     <span>{guide.formatLabel}</span>
                   </div>
-                  <span className="tabular-nums font-['Manrope'] font-bold text-[#0F2233]/35">
+                  <span className="tabular-nums font-['Manrope'] font-bold text-[#52616C]">
                     0{idx + 1}
                   </span>
                 </div>
@@ -2248,20 +2417,20 @@ const ResourcesPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> =
           </p>
         </div>
         <div className="mt-8 grid gap-4 sm:grid-cols-3">
-          <a href="/marquage-au-sol-industriel/" onClick={(e) => navigateFromLink(e, '/marquage-au-sol-industriel/', onNavigate)} className="border border-[#0F2233]/12 p-5 transition-colors hover:border-[#B84A14]">
+          <a href="/marquage-au-sol-industriel/" onClick={(e) => navigateFromLink(e, '/marquage-au-sol-industriel/', onNavigate)} className="group flex flex-col rounded-[6px] border border-[#0F2233]/12 bg-[#F6F6F3]/40 p-5 transition-colors hover:border-[#B84A14] hover:bg-[#FFFFFF]">
             <h3 className="font-['Manrope'] font-bold text-[#0F2233]">Marquage au sol</h3>
-            <p className="mt-2 text-sm leading-relaxed text-[#52616C]">Matérialiser les parcours, zones et emplacements définis pour votre site.</p>
-            <span className="mt-4 inline-flex text-sm font-semibold text-[#B84A14]">Voir le service <ArrowRight className="ml-1 h-4 w-4" aria-hidden="true" /></span>
+            <p className="mt-2 flex-1 text-sm leading-relaxed text-[#3B4954]">Matérialiser les parcours, zones et emplacements définis pour votre site.</p>
+            <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-[#B84A14]">Voir le service <ArrowRight className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-0.5" aria-hidden="true" /></span>
           </a>
-          <a href="/signaletique-industrielle/" onClick={(e) => navigateFromLink(e, '/signaletique-industrielle/', onNavigate)} className="border border-[#0F2233]/12 p-5 transition-colors hover:border-[#B84A14]">
+          <a href="/signaletique-industrielle/" onClick={(e) => navigateFromLink(e, '/signaletique-industrielle/', onNavigate)} className="group flex flex-col rounded-[6px] border border-[#0F2233]/12 bg-[#F6F6F3]/40 p-5 transition-colors hover:border-[#B84A14] hover:bg-[#FFFFFF]">
             <h3 className="font-['Manrope'] font-bold text-[#0F2233]">Signalétique industrielle</h3>
-            <p className="mt-2 text-sm leading-relaxed text-[#52616C]">Identifier les zones, destinations et informations utiles aux utilisateurs.</p>
-            <span className="mt-4 inline-flex text-sm font-semibold text-[#B84A14]">Voir le service <ArrowRight className="ml-1 h-4 w-4" aria-hidden="true" /></span>
+            <p className="mt-2 flex-1 text-sm leading-relaxed text-[#3B4954]">Identifier les zones, destinations et informations utiles aux utilisateurs.</p>
+            <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-[#B84A14]">Voir le service <ArrowRight className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-0.5" aria-hidden="true" /></span>
           </a>
-          <a href="/plans-circulation-industrielle/" onClick={(e) => navigateFromLink(e, '/plans-circulation-industrielle/', onNavigate)} className="border border-[#0F2233]/12 p-5 transition-colors hover:border-[#B84A14]">
+          <a href="/plans-circulation-industrielle/" onClick={(e) => navigateFromLink(e, '/plans-circulation-industrielle/', onNavigate)} className="group flex flex-col rounded-[6px] border border-[#0F2233]/12 bg-[#F6F6F3]/40 p-5 transition-colors hover:border-[#B84A14] hover:bg-[#FFFFFF]">
             <h3 className="font-['Manrope'] font-bold text-[#0F2233]">Plans de circulation</h3>
-            <p className="mt-2 text-sm leading-relaxed text-[#52616C]">Étudier les flux, accès et interactions avant de matérialiser les parcours.</p>
-            <span className="mt-4 inline-flex text-sm font-semibold text-[#B84A14]">Voir le service <ArrowRight className="ml-1 h-4 w-4" aria-hidden="true" /></span>
+            <p className="mt-2 flex-1 text-sm leading-relaxed text-[#3B4954]">Étudier les flux, accès et interactions avant de matérialiser les parcours.</p>
+            <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-[#B84A14]">Voir le service <ArrowRight className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-0.5" aria-hidden="true" /></span>
           </a>
         </div>
         <div className="mt-12 border-t border-[#0F2233]/12 pt-8">
@@ -2678,7 +2847,9 @@ const ContactPage: React.FC<{
       scrim="deep"
       image={{
         src: '/images/facade-site-industriel-contemporain.webp',
-        srcSet: '/images/facade-site-industriel-contemporain-960.webp 960w, /images/facade-site-industriel-contemporain.webp 1400w',
+        srcSet: '/images/facade-site-industriel-contemporain-640.webp 640w, /images/facade-site-industriel-contemporain-960.webp 960w, /images/facade-site-industriel-contemporain.webp 1376w',
+        width: 1376,
+        height: 768,
         alt: 'Façade architecturale d’un site industriel contemporain au crépuscule',
         objectPosition: 'object-[70%_center]',
       }}

@@ -63,8 +63,17 @@ export const Layout: React.FC<LayoutProps> = ({ currentRoute, onNavigate, childr
   const [servicesOpen, setServicesOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [showConsentBanner, setShowConsentBanner] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
+  const dropdownButtonRef = useRef<HTMLButtonElement>(null);
   const mobileMenuRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const onScroll = () => setIsScrolled(window.scrollY > 12);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   useEffect(() => {
     if (!isGTMConfigured()) return;
@@ -83,9 +92,16 @@ export const Layout: React.FC<LayoutProps> = ({ currentRoute, onNavigate, childr
       if (e.key === 'Escape') {
         const mobileMenu = mobileMenuRef.current;
         const wasMobileOpen = mobileMenuOpen;
+        const focusInsideDropdown = Boolean(
+          servicesOpen && dropdownRef.current?.contains(document.activeElement),
+        );
         setMobileMenuOpen(false);
         setServicesOpen(false);
-        if (wasMobileOpen) mobileMenu?.querySelector('button')?.focus();
+        if (wasMobileOpen) {
+          mobileMenu?.querySelector('button')?.focus();
+        } else if (focusInsideDropdown) {
+          dropdownButtonRef.current?.focus();
+        }
       }
     };
     const handleClickOutside = (e: MouseEvent) => {
@@ -100,7 +116,7 @@ export const Layout: React.FC<LayoutProps> = ({ currentRoute, onNavigate, childr
       window.removeEventListener('keydown', handleKeyDown);
       document.removeEventListener('mousedown', handleClickOutside);
     };
-  }, [mobileMenuOpen]);
+  }, [mobileMenuOpen, servicesOpen]);
 
   useEffect(() => {
     setMobileMenuOpen(false);
@@ -149,7 +165,11 @@ export const Layout: React.FC<LayoutProps> = ({ currentRoute, onNavigate, childr
         Aller au contenu principal
       </a>
 
-      <header className="sticky top-0 z-50 border-b border-[#0F2233]/10 bg-[#F6F6F3]">
+      <header
+        className={`sticky top-0 z-50 border-b bg-[#F6F6F3] transition-colors duration-150 ${
+          isScrolled ? 'border-[#0F2233]/18' : 'border-[#0F2233]/10'
+        }`}
+      >
         <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between gap-3 px-4 sm:gap-8 sm:px-8">
           {/* Zone 1: Single-line brand mark & wordmark */}
           <a
@@ -166,8 +186,17 @@ export const Layout: React.FC<LayoutProps> = ({ currentRoute, onNavigate, childr
 
           {/* Zone 2: Clean single-line navigation links */}
           <nav aria-label="Navigation principale" className="hidden items-center gap-2 lg:flex">
-            <div ref={dropdownRef} className="relative">
+            <div
+              ref={dropdownRef}
+              className="relative"
+              onBlur={(e) => {
+                if (servicesOpen && !e.currentTarget.contains(e.relatedTarget as Node | null)) {
+                  setServicesOpen(false);
+                }
+              }}
+            >
               <button
+                ref={dropdownButtonRef}
                 type="button"
                 aria-expanded={servicesOpen}
                 aria-controls="expertises-menu"
@@ -189,11 +218,12 @@ export const Layout: React.FC<LayoutProps> = ({ currentRoute, onNavigate, childr
               {servicesOpen && (
                 <div
                   id="expertises-menu"
-                  className="absolute top-full left-0 mt-2 w-[310px] rounded-[6px] border border-[#0F2233]/12 bg-[#FFFFFF] p-2 shadow-[0_18px_42px_rgba(15,34,51,0.12)]"
+                  className="absolute top-full left-0 mt-2 w-[310px] rounded-[6px] border border-[#0F2233]/14 bg-[#FFFFFF] p-2 shadow-[0_18px_42px_rgba(15,34,51,0.12)]"
                 >
                   <a
                     href="/expertises/"
                     onClick={(e) => handleLinkClick(e, '/expertises/')}
+                    aria-current={currentRoute === '/expertises/' ? 'page' : undefined}
                     className="flex items-center justify-between rounded-[4px] px-3.5 py-2.5 text-sm font-semibold text-[#0F2233] transition-colors hover:bg-[#ECEEEB]"
                   >
                     <span>Vue d’ensemble</span>
@@ -205,6 +235,7 @@ export const Layout: React.FC<LayoutProps> = ({ currentRoute, onNavigate, childr
                       key={service.id}
                       href={service.route}
                       onClick={(e) => handleLinkClick(e, service.route)}
+                      aria-current={currentRoute === service.route ? 'page' : undefined}
                       className={`block rounded-[4px] px-3.5 py-2.5 transition-colors hover:bg-[#ECEEEB] ${
                         currentRoute === service.route ? 'bg-[#ECEEEB]/80' : ''
                       }`}
@@ -255,7 +286,7 @@ export const Layout: React.FC<LayoutProps> = ({ currentRoute, onNavigate, childr
                 trackEvent('cta_click', { cta_name: 'header_devis', placement: 'header' });
                 handleLinkClick(e, '/contact/');
               }}
-              className="inline-flex min-h-[42px] shrink-0 items-center gap-1.5 rounded-[4px] bg-[#0F2233] px-3 py-2 text-xs font-semibold whitespace-nowrap text-[#F6F6F3] transition-colors duration-150 hover:bg-[#B84A14] sm:gap-2 sm:px-4 sm:text-sm"
+              className="inline-flex min-h-[42px] shrink-0 items-center gap-1.5 rounded-[4px] bg-[#0F2233] px-3.5 py-2 text-xs font-semibold whitespace-nowrap text-[#F6F6F3] transition-colors duration-150 hover:bg-[#B84A14] sm:gap-2 sm:px-4 sm:text-sm"
             >
               <span className="sm:hidden">Devis</span>
               <span className="hidden sm:inline">Demander un devis</span>
@@ -372,7 +403,7 @@ export const Layout: React.FC<LayoutProps> = ({ currentRoute, onNavigate, childr
         {children}
       </main>
 
-      <footer className="relative border-t border-[#F6F6F3]/10 bg-[#0A1824] text-[#F6F6F3] before:pointer-events-none before:absolute before:inset-x-0 before:top-0 before:h-[2px] before:bg-gradient-to-r before:from-[#DC7F43] before:via-[#E9A274]/40 before:to-transparent">
+      <footer className="relative border-t-2 border-t-[#DC7F43] bg-[#0A1824] text-[#F6F6F3]">
         <div className="mx-auto max-w-7xl px-5 pt-12 pb-10 sm:px-8 sm:pt-16 sm:pb-12 lg:pt-16 lg:pb-12">
           {/* Structured directory grid */}
           <div className="grid grid-cols-2 gap-x-6 gap-y-10 pb-10 sm:pb-12 lg:grid-cols-12 lg:gap-x-10 lg:pb-14">
@@ -387,19 +418,19 @@ export const Layout: React.FC<LayoutProps> = ({ currentRoute, onNavigate, childr
                   {COMPANY.brandName}
                 </span>
               </a>
-              <p className="mt-4 max-w-sm text-[13.5px] leading-[1.7] text-[#CBD4DC]/85">
+              <p className="mt-4 max-w-sm text-[13.5px] leading-[1.7] text-[#CBD4DC]">
                 {COMPANY.signature} Marquage au sol industriel, signalétique professionnelle et
                 plans de circulation pour les sites industriels et logistiques au Maroc.
               </p>
-              <dl className="mt-6 grid max-w-xs grid-cols-2 gap-4 border-t border-[#F6F6F3]/10 pt-5 text-xs">
+              <dl className="mt-6 grid max-w-xs grid-cols-2 gap-4 border-t border-[#F6F6F3]/12 pt-5 text-xs">
                 <div>
-                  <dt className="text-[#CBD4DC]/55">Création</dt>
+                  <dt className="text-[#CBD4DC]/80">Création</dt>
                   <dd className="mt-1 tabular-nums font-['Manrope'] font-semibold text-[#F6F6F3]">
                     {COMPANY.foundedYear}
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-[#CBD4DC]/55">Implantation</dt>
+                  <dt className="text-[#CBD4DC]/80">Implantation</dt>
                   <dd className="mt-1 font-['Manrope'] font-semibold text-[#F6F6F3]">
                     Casablanca, Maroc
                   </dd>
@@ -408,7 +439,7 @@ export const Layout: React.FC<LayoutProps> = ({ currentRoute, onNavigate, childr
             </div>
 
             <div className="lg:col-span-3">
-              <p className="footer-title text-[11px] font-semibold uppercase tracking-[0.12em] text-[#E9A274]">
+              <p className="footer-title text-xs font-semibold tracking-[0.04em] text-[#E9A274]">
                 Expertises
               </p>
               <ul className="mt-3 space-y-0 text-[13.5px] sm:mt-4 sm:space-y-0.5">
@@ -445,7 +476,7 @@ export const Layout: React.FC<LayoutProps> = ({ currentRoute, onNavigate, childr
             </div>
 
             <div className="lg:col-span-2">
-              <p className="footer-title text-[11px] font-semibold uppercase tracking-[0.12em] text-[#E9A274]">
+              <p className="footer-title text-xs font-semibold tracking-[0.04em] text-[#E9A274]">
                 Navigation
               </p>
               <ul className="mt-3 space-y-0 text-[13.5px] sm:mt-4 sm:space-y-0.5">
@@ -498,7 +529,7 @@ export const Layout: React.FC<LayoutProps> = ({ currentRoute, onNavigate, childr
             </div>
 
             <div className="col-span-2 lg:col-span-3">
-              <p className="footer-title text-[11px] font-semibold uppercase tracking-[0.12em] text-[#E9A274]">
+              <p className="footer-title text-xs font-semibold tracking-[0.04em] text-[#E9A274]">
                 Contact direct
               </p>
               <ul className="mt-3 divide-y divide-[#F6F6F3]/8 text-[13.5px] text-[#CBD4DC] sm:mt-4">
@@ -536,7 +567,7 @@ export const Layout: React.FC<LayoutProps> = ({ currentRoute, onNavigate, childr
                     <span>WhatsApp</span>
                   </a>
                 </li>
-                <li className="flex items-start gap-3 py-3 text-[12.5px] leading-relaxed text-[#CBD4DC]/75">
+                <li className="flex items-start gap-3 py-3 text-[12.5px] leading-relaxed text-[#CBD4DC]/85">
                   <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#DC7F43]" aria-hidden="true" />
                   <span>{COMPANY.address}</span>
                 </li>
@@ -545,7 +576,7 @@ export const Layout: React.FC<LayoutProps> = ({ currentRoute, onNavigate, childr
           </div>
 
           {/* Legal bottom bar */}
-          <div className="flex flex-col gap-3 border-t border-[#F6F6F3]/10 pt-6 text-xs leading-relaxed text-[#CBD4DC]/70 sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:pt-7">
+          <div className="flex flex-col gap-3 border-t border-[#F6F6F3]/12 pt-6 text-xs leading-relaxed text-[#CBD4DC]/85 sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:pt-7">
             <p className="tabular-nums">
               © {new Date().getFullYear()} {COMPANY.brandName} {COMPANY.legalForm}. RC {COMPANY.rc}{' '}
               · ICE {COMPANY.ice}.
