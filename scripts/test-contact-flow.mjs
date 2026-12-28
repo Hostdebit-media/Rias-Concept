@@ -36,6 +36,40 @@ try {
     CONTACT_FROM_EMAIL: 'no-reply@example.test',
   };
 
+  // Regression: malformed JSON is rejected after exactly one body read.
+  const malformedResponse = await handleContactRequest(
+    new Request('https://riasconcept.sarl/api/contact', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: '{"name":',
+    }),
+    env,
+  );
+  assert.equal(malformedResponse.status, 400);
+  assert.equal((await malformedResponse.json()).code, 'INVALID_JSON');
+  assert.equal(providerCalls.length, 0, 'Malformed JSON must not call external providers');
+
+  // Regression: enforce the byte limit even when Content-Length is absent.
+  const oversizedResponse = await handleContactRequest(
+    new Request('https://riasconcept.sarl/api/contact', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ data: 'x'.repeat(33 * 1024) }),
+    }),
+    env,
+  );
+  assert.equal(oversizedResponse.status, 413);
+  assert.equal((await oversizedResponse.json()).code, 'PAYLOAD_TOO_LARGE');
+  assert.equal(providerCalls.length, 0, 'Oversized body must not call external providers');
+
+  // GET is rejected before any attempt to consume or parse a request body.
+  const methodResponse = await handleContactRequest(
+    new Request('https://riasconcept.sarl/api/contact', { method: 'GET' }),
+    env,
+  );
+  assert.equal(methodResponse.status, 405);
+  assert.equal(providerCalls.length, 0, 'Non-POST requests must not call external providers');
+
   const payload = {
     name: 'Test QA',
     company: 'Société de test',
