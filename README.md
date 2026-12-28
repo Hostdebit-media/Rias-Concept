@@ -46,9 +46,9 @@ Required Worker settings:
 - `RESEND_API_KEY`: Cloudflare Worker secret.
 - `TURNSTILE_SECRET_KEY`: Cloudflare Worker secret.
 - `CONTACT_FROM_EMAIL`: Cloudflare Worker secret, set to `contact@riasconcept.sarl`.
-- `CONTACT_TO_EMAIL`: server-side destination for submitted leads.
+- `CONTACT_TO_EMAIL`: Cloudflare Worker secret containing the private lead destination. Set it with `npx wrangler secret put CONTACT_TO_EMAIL`.
 
-Static assets are deployed from `dist/` and served by the Workers Static Assets layer. The Worker does not bind or fetch the asset bundle at runtime. Preview deployments use `preview-disabled@invalid.example` as a non-production recipient and do not inherit production secrets; contact submissions in Preview fail closed until separate Preview secrets are deliberately configured.
+Static assets are deployed from `dist/` and served by the Workers Static Assets layer. The Worker does not bind or fetch the asset bundle at runtime. Preview deployments do not inherit production secrets. Contact submissions in Preview therefore fail closed until separate Preview secrets are deliberately configured.
 
 Turnstile is validated server-side against the expected hostnames and the `contact_form` action. Cloudflare's zone rate-limit ruleset protects POST requests to `/api/contact`. Do not remove or weaken that ruleset as part of source cleanup.
 
@@ -78,4 +78,4 @@ Deploy command:
 npx wrangler deploy
 ```
 
-Preserve the existing Cloudflare contact rate-limit ruleset, Turnstile widget, Resend secrets and production domain routing when deploying changes.
+Preserve the existing Cloudflare contact rate-limit ruleset, Turnstile widget, contact-provider secrets and production domain routing when deploying changes.
