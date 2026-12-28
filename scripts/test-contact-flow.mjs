@@ -46,7 +46,7 @@ try {
     env,
   );
   assert.equal(malformedResponse.status, 400);
-  assert.equal((await malformedResponse.json()).code, 'INVALID_JSON');
+  assert.equal((await malformedResponse.json()).code, 'INVALID_BODY');
   assert.equal(providerCalls.length, 0, 'Malformed JSON must not call external providers');
 
   // Regression: enforce the byte limit even when Content-Length is absent.
