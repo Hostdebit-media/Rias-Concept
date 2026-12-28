@@ -470,9 +470,9 @@ const HOME_SERVICES_META = [
     shortDesc: 'Allées engins, cheminements piétons, quais et zones de stockage.',
     cta: 'Découvrir le marquage',
     image: {
-      src: '/images/expertise-floor-marking.webp',
+      src: '/images/marquage-au-sol-industriel-voies-pietons-engins.webp',
       srcSet:
-        '/images/expertise-floor-marking-640.webp 640w, /images/expertise-floor-marking-960.webp 960w, /images/expertise-floor-marking.webp 1376w',
+        '/images/marquage-au-sol-industriel-voies-pietons-engins-640.webp 640w, /images/marquage-au-sol-industriel-voies-pietons-engins-960.webp 960w, /images/marquage-au-sol-industriel-voies-pietons-engins.webp 1376w',
       width: 1376,
       height: 768,
       alt: 'Illustration de marquage au sol industriel jaune et blanc délimitant les passages piétons et les voies engins sur béton lissé',
@@ -607,7 +607,7 @@ const HomePage: React.FC<{
         {!heroImgFailed && (
           <div aria-hidden="true" className="pointer-events-none absolute inset-0 hidden lg:block">
             <img
-              src="/images/hero-industrial-excellence.webp"
+              src="/images/organisation-industrielle-entrepot-maroc.webp"
               
               sizes="100vw"
               width={832}
@@ -712,7 +712,7 @@ const HomePage: React.FC<{
             <figure className="m-0 mb-8 lg:hidden">
               <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[4px] border border-[#F6F6F3]/15 bg-[#0F2233]">
                 <img
-                  src="/images/hero-industrial-excellence.webp"
+                  src="/images/organisation-industrielle-entrepot-maroc.webp"
                   
                   sizes="100vw"
                   width={832}
@@ -962,9 +962,9 @@ const HomePage: React.FC<{
             <div className="relative aspect-[16/9] w-full overflow-hidden sm:aspect-[21/9]">
               <EditorialImg
                 asset={{
-                  src: '/images/method-site-review.webp',
+                  src: '/images/diagnostic-flux-site-industriel.webp',
                   srcSet:
-                    '/images/method-site-review-640.webp 640w, /images/method-site-review-960.webp 960w, /images/method-site-review.webp 1376w',
+                    '/images/diagnostic-flux-site-industriel-640.webp 640w, /images/diagnostic-flux-site-industriel-960.webp 960w, /images/diagnostic-flux-site-industriel.webp 1376w',
                   width: 1376,
                   height: 768,
                   alt: 'Illustration d’une table d’étude industrielle avec plan de circulation, mètre laser et casque de sécurité',
@@ -1912,8 +1912,8 @@ const AboutPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> = ({ 
       title={ROUTE_META['/a-propos/'].h1}
       lead="RIAS Concept accompagne les usines et les entrepôts dans le marquage au sol, la signalétique et la préparation des plans de circulation."
       image={{
-        src: '/images/about-industrial-campus.webp',
-        srcSet: '/images/about-industrial-campus-960.webp 960w, /images/about-industrial-campus.webp 1400w',
+        src: '/images/facade-site-industriel-contemporain.webp',
+        srcSet: '/images/facade-site-industriel-contemporain-960.webp 960w, /images/facade-site-industriel-contemporain.webp 1400w',
         alt: 'Façade architecturale d’un site industriel contemporain au crépuscule',
         objectPosition: 'object-[70%_center]',
       }}
@@ -2677,8 +2677,8 @@ const ContactPage: React.FC<{
       lead="Vous recherchez un devis de marquage au sol industriel, de signalétique ou de plan de circulation au Maroc ? Décrivez votre site, sa ville et le besoin prioritaire. Les premiers éléments suffisent pour engager l’échange. Un plan ou des photos restent facultatifs pour prendre contact."
       scrim="deep"
       image={{
-        src: '/images/about-industrial-campus.webp',
-        srcSet: '/images/about-industrial-campus-960.webp 960w, /images/about-industrial-campus.webp 1400w',
+        src: '/images/facade-site-industriel-contemporain.webp',
+        srcSet: '/images/facade-site-industriel-contemporain-960.webp 960w, /images/facade-site-industriel-contemporain.webp 1400w',
         alt: 'Façade architecturale d’un site industriel contemporain au crépuscule',
         objectPosition: 'object-[70%_center]',
       }}
