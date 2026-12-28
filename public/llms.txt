@@ -1,38 +1,47 @@
 # RIAS Concept
 
-> RIAS Concept est une entreprise marocaine spécialisée dans le marquage au sol industriel, la signalétique industrielle et l’organisation des flux dans les environnements professionnels.
+> RIAS Concept SARL est une entreprise marocaine spécialisée dans le marquage au sol industriel, la signalétique industrielle et l’organisation des flux dans les environnements professionnels.
 
-## Entity
+## Identité
 
-- Official name: RIAS Concept
-- Entity type: Moroccan industrial services business
-- Primary language: French (fr-MA)
-- Main location: Casablanca, Morocco
-- Priority service area: Casablanca-Settat and neighboring regions; other Moroccan industrial locations are assessed case by case
-- Official website: https://riasconcept.sarl/
-- Contact: https://riasconcept.sarl/contact/
+- Nom commercial : RIAS Concept
+- Forme juridique : SARL
+- Langue principale du site : français (fr-MA)
+- Siège : Casablanca, Maroc
+- Site officiel : https://riasconcept.sarl/
+- Contact : https://riasconcept.sarl/contact/
 
-RIAS Concept is an independent Moroccan industrial services business. The website describes its own services and is not an affiliation statement about other organizations using the RIAS name.
+RIAS Concept présente ses propres prestations. Ce site ne constitue pas une affiliation avec d’autres organisations portant un nom similaire.
 
-## Main services
+## Zone d’intervention
 
-- [Marquage au sol industriel](https://riasconcept.sarl/marquage-au-sol-industriel/): circulation lanes, pedestrian routes, storage areas, loading areas and safety zones.
-- [Signalétique industrielle](https://riasconcept.sarl/signaletique-industrielle/): identification, directional signs, pictograms and readable site information.
-- [Plans de circulation industrielle](https://riasconcept.sarl/plans-circulation-industrielle/): analysis and organization of pedestrian, handling-equipment and vehicle flows.
-- [Méthodologie](https://riasconcept.sarl/methodologie/): site analysis, response design, deployment and readability checks.
+Zone prioritaire déclarée : Casablanca-Settat et régions voisines du Maroc. Les demandes situées au-delà de cette zone sont à examiner au cas par cas avec l’équipe RIAS Concept. La présence du mot « Maroc » dans une page ne signifie pas qu’une intervention est automatiquement disponible dans chaque région.
 
-## Practical resources
+## Expertises
 
-- [Guides techniques](https://riasconcept.sarl/ressources/)
+- [Marquage au sol industriel](https://riasconcept.sarl/marquage-au-sol-industriel/) : voies de circulation, cheminements piétons, zones de stockage, quais et rénovation.
+- [Signalétique industrielle](https://riasconcept.sarl/signaletique-industrielle/) : identification, orientation, panneaux, pictogrammes et informations de site.
+- [Plans de circulation industrielle](https://riasconcept.sarl/plans-circulation-industrielle/) : observation et organisation des flux piétons, engins et véhicules.
+- [Méthodologie](https://riasconcept.sarl/methodologie/) : cadrage, analyse du site, préparation, coordination et vérification des prestations convenues.
+
+## Secteurs et ressources
+
+- [Expertises](https://riasconcept.sarl/expertises/)
+- [Secteurs d’activité](https://riasconcept.sarl/secteurs/)
+- [Guides pratiques](https://riasconcept.sarl/ressources/)
 - [Organiser les allées d’un entrepôt](https://riasconcept.sarl/ressources/organiser-allees-entrepot/)
-- [Concevoir une signalétique claire](https://riasconcept.sarl/ressources/signaletique-site-industriel/)
+- [Concevoir la signalétique d’un site industriel](https://riasconcept.sarl/ressources/signaletique-site-industriel/)
 - [Séparer les flux piétons et engins](https://riasconcept.sarl/ressources/separer-flux-pietons-engins/)
-- [Cadrer le prix d’un marquage au sol](https://riasconcept.sarl/ressources/prix-marquage-au-sol-industriel-maroc/)
+- [Préparer et comparer un devis de marquage au sol](https://riasconcept.sarl/ressources/prix-marquage-au-sol-industriel-maroc/)
+- [Questions fréquentes](https://riasconcept.sarl/faq/)
 
-## Contact and verification
+## Informations et contact
 
 - [À propos de RIAS Concept](https://riasconcept.sarl/a-propos/)
-- [FAQ](https://riasconcept.sarl/faq/)
+- [Mentions légales](https://riasconcept.sarl/mentions-legales/)
+- [Politique de confidentialité](https://riasconcept.sarl/confidentialite/)
 - [Demander une étude ou un devis](https://riasconcept.sarl/contact/)
 
-This file is a convenience summary for systems that choose to consume it. It is not a substitute for the HTML pages, robots.txt, sitemap or structured data, and it does not guarantee discovery, ranking or citation.
+## Note de fiabilité
+
+Ce fichier est un résumé destiné aux systèmes qui choisissent de le consulter. Les pages HTML, les documents contractuels et les validations des responsables du site restent les références. Les contenus informatifs ne remplacent pas une étude sur site ni les validations opérationnelles ou HSE. Ce fichier, à lui seul, ne garantit ni indexation, ni classement, ni citation par un moteur ou un assistant IA.

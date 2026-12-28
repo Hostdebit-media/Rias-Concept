@@ -383,7 +383,9 @@ for (const route of llmsUrls) check(knownRoutes.has(route), `llms.txt links to a
 check(read('src/lib/structured-data.ts').includes("'@id': `${base}/#organization`"), 'Structured data must expose a stable organization @id.');
 check(read('src/lib/structured-data.ts').includes("'@type': 'Service'"), 'Service structured data is missing.');
 check(read('src/lib/structured-data.ts').includes('serviceType: meta.h1'), 'Service schema type must use the visible French service heading.');
-check(read('src/lib/structured-data.ts').includes("name: 'Régions voisines du Maroc'"), 'Service area must include neighboring Moroccan regions.');
+const structuredDataSource = read('src/lib/structured-data.ts');
+check((structuredDataSource.match(/areaServed: COMPANY\.serviceArea/g) || []).length >= 3, 'Organization, contact point and service schema must use the maintained service-area statement.');
+check(!structuredDataSource.includes("'@type': 'Country', name: 'Maroc'"), 'Structured data must not imply nationwide service coverage when the declared service area is regional.');
 check(read('src/lib/structured-data.ts').includes("'@type': 'BreadcrumbList'"), 'Breadcrumb structured data is missing.');
 
 if (failures.length) {
