@@ -608,10 +608,10 @@ const HomePage: React.FC<{
           <div aria-hidden="true" className="pointer-events-none absolute inset-0 hidden lg:block">
             <img
               src="/images/organisation-industrielle-entrepot-maroc.webp"
-              
+              srcSet="/images/organisation-industrielle-entrepot-maroc-640.webp 640w, /images/organisation-industrielle-entrepot-maroc-960.webp 960w, /images/organisation-industrielle-entrepot-maroc.webp 1376w"
               sizes="100vw"
-              width={832}
-              height={468}
+              width={1376}
+              height={768}
               alt=""
               loading="eager"
               decoding="sync"
@@ -713,10 +713,10 @@ const HomePage: React.FC<{
               <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[4px] border border-[#F6F6F3]/15 bg-[#0F2233]">
                 <img
                   src="/images/organisation-industrielle-entrepot-maroc.webp"
-                  
+                  srcSet="/images/organisation-industrielle-entrepot-maroc-640.webp 640w, /images/organisation-industrielle-entrepot-maroc-960.webp 960w, /images/organisation-industrielle-entrepot-maroc.webp 1376w"
                   sizes="100vw"
-                  width={832}
-                  height={468}
+                  width={1376}
+                  height={768}
                   alt="Illustration d’un entrepôt industriel avec allées de circulation et marquage au sol structurant les flux"
                   loading="eager"
                   decoding="sync"
