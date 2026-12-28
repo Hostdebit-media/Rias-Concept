@@ -186,7 +186,7 @@ check(worker.includes('TURNSTILE_SECRET_KEY') && worker.includes('BOT_VERIFICATI
 check(!worker.includes('LEAD_WEBHOOK_URL') && !worker.includes('withRouteSeo') && !worker.includes('HTMLRewriter'), 'Worker must not retain obsolete webhook or duplicate edge SEO logic.');
 check(!worker.includes('withRouteSeo') && !worker.includes('HTMLRewriter'), 'Worker must not rewrite static SEO metadata at the edge.');
 check(!worker.includes('ROUTE_META') && !worker.includes('ROUTE_ALIASES'), 'Worker must not bundle page routing or SEO content.');
-check(worker.includes('env.ASSETS.fetch(request)'), 'Worker must forward canonical public requests to the static asset binding.');
+check(worker.includes('env.ASSETS.fetch(assetRequest)'), 'Worker must forward internally normalized public requests to the static asset binding.');
 check(worker.includes("SECONDARY_HOSTS.has(hostname)"), 'Worker must redirect secondary hostnames to the canonical host.');
 check(worker.includes("destination.protocol = 'https:'") && worker.includes("destination.hostname = PRIMARY_HOST"), 'Worker must consolidate HTTP and host variants in a single redirect.');
 check(worker.includes("status: 301") && worker.includes("Location: destination.toString()"), 'Canonical host redirects must use permanent 301 responses.');
@@ -196,8 +196,6 @@ check(wrangler.includes('"workers_dev": true'), 'The production workers.dev host
 check(wrangler.includes('"pattern": "riasconcept.sarl"') && wrangler.includes('"pattern": "www.riasconcept.sarl"'), 'Wrangler must declare both custom domains.');
 check(wrangler.includes('"previews"') && !wrangler.includes('preview-disabled@invalid.example'), 'Wrangler previews must be enabled without embedding a non-production recipient; previews fail closed without explicit secrets.');
 const redirects = read('public/_redirects');
-const worker = read('worker/index.ts');
-const wrangler = read('wrangler.jsonc');
 check(routesSource.includes('ROUTE_ALIASES: Record<string, CanonicalRoute> = {};'), 'Legacy route aliases must be empty; canonical routes are the only supported page paths.');
 const redirectRules = redirects.split(String.fromCharCode(10)).map((line) => line.trim()).filter((line) => line && !line.startsWith('#'));
 check(redirectRules.length === 0, `No page redirects may remain; found ${redirectRules.length}.`);
