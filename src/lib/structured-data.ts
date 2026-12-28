@@ -66,18 +66,14 @@ export function organizationSchema(siteUrl: string): JsonLdNode {
       addressRegion: COMPANY.addressRegion,
       addressCountry: COMPANY.addressCountry,
     },
-    areaServed: [
-      { '@type': 'AdministrativeArea', name: 'Casablanca-Settat' },
-      { '@type': 'AdministrativeArea', name: 'Régions voisines du Maroc' },
-      { '@type': 'Country', name: 'Maroc' },
-    ],
+    areaServed: COMPANY.serviceArea,
     knowsAbout: COMPANY.knowsAbout,
     contactPoint: {
       '@type': 'ContactPoint',
       contactType: 'customer service',
       telephone: COMPANY.phoneE164,
       email: COMPANY.email,
-      areaServed: 'MA',
+      areaServed: COMPANY.serviceArea,
     },
   };
 }
@@ -170,10 +166,7 @@ export function getRouteJsonLd(route: CanonicalRoute, siteUrl: string): JsonLdNo
       description: meta.description,
       url: canonical,
       provider: { '@id': `${base}/#organization` },
-      areaServed: [
-        { '@type': 'AdministrativeArea', name: 'Casablanca-Settat' },
-        { '@type': 'Country', name: 'Maroc' },
-      ],
+      areaServed: COMPANY.serviceArea,
       serviceType: meta.h1,
     });
     graph.push({
