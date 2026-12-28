@@ -471,7 +471,18 @@ export default {
       return jsonResponse({ success: false, code: 'ASSETS_NOT_CONFIGURED', error: 'Service de fichiers statiques indisponible.' }, 503);
     }
 
-    const assetResponse = await env.ASSETS.fetch(request);
+    // Serve both /path and /path/ without an HTTP redirect. Cloudflare's HTML
+    // auto-trailing-slash handling is disabled; normalize only the internal asset
+    // lookup while preserving the visitor-visible URL and query string.
+    const assetUrl = new URL(request.url);
+    const finalSegment = assetUrl.pathname.split('/').pop() || '';
+    if (request.method === 'GET' || request.method === 'HEAD') {
+      if (!assetUrl.pathname.endsWith('/') && !finalSegment.includes('.')) {
+        assetUrl.pathname = `${assetUrl.pathname}/`;
+      }
+    }
+    const assetRequest = assetUrl.href === request.url ? request : new Request(assetUrl.toString(), request);
+    const assetResponse = await env.ASSETS.fetch(assetRequest);
     return withPublicResponseHeaders(assetResponse, url);
   },
 };

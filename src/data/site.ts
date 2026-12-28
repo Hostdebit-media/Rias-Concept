@@ -136,12 +136,6 @@ export function normalizeRoutePath(rawPath: string): { route: CanonicalRoute | n
   if (withTrailing in ROUTE_META) {
     return { route: withTrailing as CanonicalRoute };
   }
-  if (lower in ROUTE_ALIASES) {
-    return { route: ROUTE_ALIASES[lower], redirectedFrom: cleaned };
-  }
-  if (withTrailing in ROUTE_ALIASES) {
-    return { route: ROUTE_ALIASES[withTrailing], redirectedFrom: cleaned };
-  }
   return { route: null };
 }
 

@@ -21,7 +21,6 @@ const h1s = [...metaSource.matchAll(/^\s*h1:\s*'([^']+)'/gmu)].map((match) => ma
 const sitemap = read('public/sitemap.xml');
 const sitemapUrls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/gu)].map((match) => new URL(match[1]));
 const knownRoutes = new Set(routes);
-const aliasesSource = routesSource;
 
 check(routes.length > 0, 'CanonicalRoute must contain at least one route.');
 check(routes.length === metaRoutes.length, `Route metadata mismatch: ${routes.length} routes vs ${metaRoutes.length} metadata entries.`);
@@ -187,7 +186,7 @@ check(worker.includes('TURNSTILE_SECRET_KEY') && worker.includes('BOT_VERIFICATI
 check(!worker.includes('LEAD_WEBHOOK_URL') && !worker.includes('withRouteSeo') && !worker.includes('HTMLRewriter'), 'Worker must not retain obsolete webhook or duplicate edge SEO logic.');
 check(!worker.includes('withRouteSeo') && !worker.includes('HTMLRewriter'), 'Worker must not rewrite static SEO metadata at the edge.');
 check(!worker.includes('ROUTE_META') && !worker.includes('ROUTE_ALIASES'), 'Worker must not bundle page routing or SEO content.');
-check(worker.includes('env.ASSETS.fetch(request)'), 'Worker must forward canonical public requests to the static asset binding.');
+check(worker.includes('env.ASSETS.fetch(assetRequest)'), 'Worker must forward internally normalized public requests to the static asset binding.');
 check(worker.includes("SECONDARY_HOSTS.has(hostname)"), 'Worker must redirect secondary hostnames to the canonical host.');
 check(worker.includes("destination.protocol = 'https:'") && worker.includes("destination.hostname = PRIMARY_HOST"), 'Worker must consolidate HTTP and host variants in a single redirect.');
 check(worker.includes("status: 301") && worker.includes("Location: destination.toString()"), 'Canonical host redirects must use permanent 301 responses.');
@@ -197,13 +196,13 @@ check(wrangler.includes('"workers_dev": true'), 'The production workers.dev host
 check(wrangler.includes('"pattern": "riasconcept.sarl"') && wrangler.includes('"pattern": "www.riasconcept.sarl"'), 'Wrangler must declare both custom domains.');
 check(wrangler.includes('"previews"') && !wrangler.includes('preview-disabled@invalid.example'), 'Wrangler previews must be enabled without embedding a non-production recipient; previews fail closed without explicit secrets.');
 const redirects = read('public/_redirects');
-check(aliasesSource.includes("'/plan-de-circulation': '/plans-circulation-industrielle/'"), 'The report-recommended singular circulation slug must resolve to the existing canonical route.');
-check(aliasesSource.includes("'/plan-de-circulation/': '/plans-circulation-industrielle/'"), 'The report-recommended trailing-slash circulation slug must resolve to the existing canonical route.');
-check(redirects.includes('/plan-de-circulation/ /plans-circulation-industrielle/ 301'), 'The report-recommended singular circulation URL must permanently redirect to the canonical route.');
-check(redirects.includes('/plan-de-circulation /plans-circulation-industrielle/ 301'), 'The report-recommended no-slash circulation URL must permanently redirect to the canonical route.');
-for (const route of routes.filter((route) => route !== '/')) {
-  check(redirects.includes(`${route.slice(0, -1)} ${route} 301`), `Missing permanent trailing-slash redirect for ${route}`);
-}
+check(routesSource.includes('ROUTE_ALIASES: Record<string, CanonicalRoute> = {};'), 'Legacy route aliases must be empty; canonical routes are the only supported page paths.');
+const redirectRules = redirects.split(String.fromCharCode(10)).map((line) => line.trim()).filter((line) => line && !line.startsWith('#'));
+check(redirectRules.length === 0, `No page redirects may remain; found ${redirectRules.length}.`);
+check(wrangler.includes('"html_handling": "none"'), 'Cloudflare HTML handling must not create automatic trailing-slash redirects.');
+check(worker.includes('assetUrl.pathname = `${assetUrl.pathname}/`') && worker.includes('env.ASSETS.fetch(assetRequest)'), 'Worker must internally resolve slash and non-slash page requests without redirecting the browser.');
+check(!redirects.includes('/services') && !redirects.includes('/blog') && !redirects.includes('/plan-de-circulation'), 'Legacy page aliases must not remain in the static redirect map.');
+check(!routesSource.includes("'/services'") && !routesSource.includes("'/blog'") && !routesSource.includes("'/plan-de-circulation'"), 'Legacy page aliases must not remain in the client route resolver.');
 check(!worker.includes('isRateLimited'), 'Worker must rely on the active Cloudflare zone rate-limit rule, not isolate-local memory.');
 check(read('src/components/ContactForm.tsx').includes('turnstileToken'), 'Contact form must submit the Cloudflare Turnstile token.');
 check(!wrangler.includes('CONTACT_TO_EMAIL') && !wrangler.includes('riasconceptmaroc@gmail.com'), 'Private lead recipient must be configured as a Cloudflare secret, never in wrangler.jsonc.');
