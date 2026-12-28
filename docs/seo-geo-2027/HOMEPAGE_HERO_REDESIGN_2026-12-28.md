@@ -24,14 +24,12 @@ Branche : `codex/homepage-hero-industrial-excellence`
 - Le CTA secondaire devient « Découvrir nos expertises ».
 - Les identifiants d'événements analytics, les ancres, le CTA devis, le téléphone et WhatsApp sont préservés.
 
-## Asset visuel — action requise
-La nouvelle image conceptuelle a été générée pour cette direction. Elle n'est pas encore commitée dans `public/images/` : le connecteur GitHub disponible ici permet les modifications de fichiers texte, mais pas le transfert direct du binaire image généré. **Ne pas remplacer l'image de production par un chemin de fichier absent.**
-
-Asset cible à intégrer après transfert du binaire :
-- `public/images/hero-industrial-excellence.webp`
-- Variantes responsive recommandées : `hero-industrial-excellence-640.webp` et `hero-industrial-excellence-960.webp`.
-- Après intégration, mettre à jour les deux références d'image desktop/mobile et leurs dimensions dans `src/App.tsx`.
-- Garder une illustration explicitement présentée comme conceptuelle ; ne pas laisser entendre qu'il s'agit d'un site client RIAS.
+## Asset visuel intégré
+- Fichier : `public/images/hero-industrial-excellence.webp`
+- Format : WebP, 400 × 225 px, environ 8 KB.
+- Le même fichier est utilisé sur desktop et mobile pour éviter toute référence vers une variante absente.
+- Visuel conceptuel généré ; il ne constitue pas une preuve de chantier RIAS.
+- Une version source haute définition et des variantes 640/960/1376 px pourront remplacer cet asset léger avant une future optimisation fine du responsive.
 
 ## Validation à exécuter avant merge
 - `npm run test:seo`
@@ -41,4 +39,4 @@ Asset cible à intégrer après transfert du binaire :
 - Vérifier le HTML pré-rendu et l'absence de régression des événements `hero_devis` et `hero_solutions`.
 
 ## Statut
-Contenu et hiérarchie du hero adaptés dans la branche de travail. Le remplacement du visuel et les tests locaux restent bloquants avant fusion. Aucun merge ni déploiement Cloudflare n'est effectué.
+Asset WebP intégré dans le dépôt et référencé par le hero. Les contrôles CI doivent être confirmés sur le commit final et le rendu preview doit être vérifié avant fusion et déploiement production.
