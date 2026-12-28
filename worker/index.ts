@@ -217,7 +217,7 @@ export async function handleContactRequest(request: Request, env: WorkerEnv): Pr
     return jsonResponse(
       {
         success: false,
-        code: 'INVALID_BODY',
+        code: 'INVALID_JSON',
         error: 'Requête JSON invalide.',
       },
       400
