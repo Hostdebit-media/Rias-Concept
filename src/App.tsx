@@ -629,25 +629,26 @@ const HomePage: React.FC<{
           <div className="mx-auto max-w-[660px] pb-10 text-center sm:pb-14 md:mx-0 md:text-left lg:my-auto lg:pb-16">
             <div className="flex items-center justify-center gap-3 text-[12px] font-semibold tracking-[0.06em] text-[#E9A274] md:justify-start">
               <span aria-hidden="true" className="h-px w-8 shrink-0 bg-[#E9A274]" />
-              <span>Casablanca-Settat · Maroc</span>
+              <span>Organisation visuelle industrielle · Maroc</span>
               <span aria-hidden="true" className="h-px w-8 shrink-0 bg-[#E9A274] md:hidden" />
             </div>
 
             <h1
               id="home-hero-title"
-              className="mt-6 font-['Manrope'] font-bold tracking-[-0.045em] text-[#F6F6F3]"
+              className="mt-6 max-w-[17ch] font-['Manrope'] font-bold tracking-[-0.045em] text-[#F6F6F3]"
             >
-              Organisation visuelle{' '}
-              <span className="mt-1 block text-[#E9A274]">des sites industriels au Maroc</span>
+              Organisation visuelle des sites industriels
+              <span className="mt-1 block text-[#E9A274]">pensée pour vos flux.</span>
             </h1>
 
             <p className="mx-auto mt-6 max-w-[44ch] font-['Manrope'] text-[1.125rem] font-normal leading-[1.45] tracking-[-0.015em] text-[#F6F6F3]/95 sm:text-[1.28rem] md:mx-0">
-              Des espaces lisibles. Des flux piétons et engins mieux organisés.
+              Organisez vos espaces industriels. Fluidifiez vos circulations. Sécurisez vos opérations.
             </p>
 
             <p className="mx-auto mt-3.5 max-w-[52ch] text-[15px] leading-[1.68] text-[#CBD4DC]/90 md:mx-0">
-              RIAS Concept accompagne les usines, entrepôts et plateformes logistiques au Maroc :
-              diagnostic des flux, plans de circulation, marquage au sol industriel et signalétique.
+              Du diagnostic des flux aux plans de circulation, RIAS Concept coordonne le marquage au
+              sol industriel et la signalétique pour rendre vos usines, entrepôts et plateformes
+              logistiques plus lisibles et mieux organisés.
             </p>
 
             <div className="home-hero-actions mt-9 flex flex-wrap items-center justify-center gap-4 md:justify-start">
@@ -673,7 +674,7 @@ const HomePage: React.FC<{
                 }}
                 className="home-hero-cta group inline-flex min-h-[52px] max-w-full items-center justify-center gap-2.5 rounded-[4px] border border-[#F6F6F3]/25 bg-[#F6F6F3]/[0.05] px-6 text-center text-[14px] font-medium leading-snug text-[#F6F6F3] backdrop-blur-[4px] transition-all duration-200 hover:border-[#F6F6F3]/60 hover:bg-[#F6F6F3]/[0.12] sm:whitespace-nowrap"
               >
-                Découvrir nos solutions
+                Découvrir nos expertises
                 <ArrowUpRight
                   className="h-4 w-4 shrink-0 text-[#E9A274] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                   aria-hidden="true"
