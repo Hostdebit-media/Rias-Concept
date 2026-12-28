@@ -231,6 +231,13 @@
   border-color: rgb(184 74 20 / 45%);
 }
 
+/* Flat architectural CTA surface: no glow, glass or decorative gradient. */
+.rias-cta-band {
+  background-color: var(--color-midnight-deep);
+  color: var(--color-text-on-dark);
+  border-top: 2px solid var(--color-copper);
+}
+
 /* Subtle header link underline interaction. */
 .nav-link-underline {
   position: relative;
