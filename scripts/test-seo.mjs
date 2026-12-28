@@ -206,7 +206,7 @@ for (const route of routes.filter((route) => route !== '/')) {
 }
 check(!worker.includes('isRateLimited'), 'Worker must rely on the active Cloudflare zone rate-limit rule, not isolate-local memory.');
 check(read('src/components/ContactForm.tsx').includes('turnstileToken'), 'Contact form must submit the Cloudflare Turnstile token.');
-check(wrangler.includes('riasconceptmaroc@gmail.com'), 'Contact Worker must keep the private lead recipient configured.');
+check(!wrangler.includes('CONTACT_TO_EMAIL') && !wrangler.includes('riasconceptmaroc@gmail.com'), 'Private lead recipient must be configured as a Cloudflare secret, never in wrangler.jsonc.');
 const company = read('src/data/company.ts');
 check(company.includes("email: 'contact@riasconcept.sarl'"), 'Public company contact email must use the official domain address.');
 check(!wrangler.includes('d1_databases') && !wrangler.includes('"ai"') && !wrangler.includes('"crons"'), 'Wrangler must not configure admin-only D1, AI or cron bindings.');
