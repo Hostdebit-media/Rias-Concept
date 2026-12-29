@@ -68,6 +68,48 @@ function navigateFromLink(
   onNavigate(route);
 }
 
+const INLINE_LINK_RE = /\[([^\]]+)\]\((\/[^)\s]*)\)/g;
+
+function isCanonicalRoute(value: string): value is CanonicalRoute {
+  return Object.prototype.hasOwnProperty.call(ROUTE_META, value);
+}
+
+function renderParagraphWithLinks(
+  text: string,
+  onNavigate: (route: CanonicalRoute) => void
+): React.ReactNode {
+  const nodes: React.ReactNode[] = [];
+  let lastIndex = 0;
+  let match: RegExpExecArray | null;
+  INLINE_LINK_RE.lastIndex = 0;
+
+  while ((match = INLINE_LINK_RE.exec(text)) !== null) {
+    const [fullMatch, label, href] = match;
+    if (match.index > lastIndex) {
+      nodes.push(text.slice(lastIndex, match.index));
+    }
+    if (isCanonicalRoute(href)) {
+      nodes.push(
+        <a
+          key={`${href}-${match.index}`}
+          href={href}
+          onClick={(event) => navigateFromLink(event, href, onNavigate)}
+          className="font-semibold text-[#0F2233] underline decoration-[#B84A14]/60 underline-offset-4 transition-colors hover:text-[#B84A14]"
+        >
+          {label}
+        </a>
+      );
+    } else {
+      nodes.push(fullMatch);
+    }
+    lastIndex = match.index + fullMatch.length;
+  }
+
+  if (lastIndex === 0) return text;
+  if (lastIndex < text.length) nodes.push(text.slice(lastIndex));
+  return nodes;
+}
+
 const Breadcrumb: React.FC<{
   items: { label: string; route?: CanonicalRoute }[];
   onNavigate: (route: CanonicalRoute) => void;
@@ -465,7 +507,7 @@ const HOME_SERVICES_META = [
     title: 'Marquage au sol industriel',
     scope: 'Au sol',
     shortDesc: 'Allées engins, cheminements piétons, quais et zones de stockage.',
-    cta: 'Découvrir le marquage',
+    cta: 'Marquage au sol industriel',
     image: {
       src: '/images/marquage-au-sol-industriel-voies-pietons-engins.webp',
       srcSet:
@@ -480,7 +522,7 @@ const HOME_SERVICES_META = [
     title: 'Signalétique industrielle pour sites professionnels',
     scope: 'À hauteur de vue',
     shortDesc: 'Panneaux directionnels, identification des zones et consignes de sécurité.',
-    cta: 'Découvrir la signalétique',
+    cta: 'Signalétique industrielle',
     image: {
       src: '/images/signaletique-industrielle-francaise-maroc.webp',
       srcSet:
@@ -495,7 +537,7 @@ const HOME_SERVICES_META = [
     title: 'Plans de circulation pour usines et entrepôts',
     scope: 'En plan',
     shortDesc: 'Analyse des croisements entre piétons, engins, accès et quais.',
-    cta: 'Découvrir les plans',
+    cta: 'Plans de circulation industrielle',
     image: {
       src: '/images/plan-circulation-industriel-16x9.webp',
       srcSet:
@@ -506,6 +548,13 @@ const HOME_SERVICES_META = [
     },
   },
 ];
+
+const HOME_GUIDE_LABELS: Partial<Record<CanonicalRoute, string>> = {
+  '/ressources/organiser-allees-entrepot/': 'Organiser les allées d’entrepôt',
+  '/ressources/signaletique-site-industriel/': 'Signalétique de site industriel',
+  '/ressources/separer-flux-pietons-engins/': 'Séparer piétons et engins',
+  '/ressources/prix-marquage-au-sol-industriel-maroc/': 'Prix du marquage au sol au Maroc',
+};
 
 const HOME_METHOD_STEPS = [
   {
@@ -787,38 +836,26 @@ const HomePage: React.FC<{
             {SECTORS.map((sector) => (
               <article
                 key={sector.number}
-                className="group flex flex-col overflow-hidden rounded-[6px] border border-[#0F2233]/12 bg-[#F6F6F3] transition-colors duration-200 hover:border-[#B84A14]/55"
+                className="flex flex-col overflow-hidden rounded-[6px] border border-[#0F2233]/12 bg-[#F6F6F3]"
               >
-                <a
-                  href="/secteurs/"
-                  onClick={(e) => {
-                    trackEvent('cta_click', {
-                      cta_name: `domain_${sector.number}`,
-                      placement: 'home_domains',
-                    });
-                    linkTo('/secteurs/')(e);
-                  }}
-                  className="flex h-full flex-col focus-visible:outline-offset-0"
-                >
-                  <figure className="relative m-0 aspect-[16/9] w-full overflow-hidden bg-[#0F2233]">
-                    <EditorialImg
-                      asset={sector.image}
-                      sizes="(min-width: 1024px) 31vw, (min-width: 640px) 48vw, 100vw"
-                      className="h-full w-full object-cover object-center transition-transform duration-300 ease-out group-hover:scale-[1.03]"
-                    />
-                  </figure>
-                  <div className="flex flex-1 flex-col p-5 sm:p-6">
-                    <span className="tabular-nums text-xs font-semibold text-[#B84A14]">
-                      {sector.number}
-                    </span>
-                    <h3 className="mt-2 font-['Manrope'] text-lg font-bold leading-snug tracking-[-0.02em] text-[#0F2233] transition-colors group-hover:text-[#B84A14]">
-                      {sector.title}
-                    </h3>
-                    <p className="mt-1.5 text-sm leading-relaxed text-[#3B4954]">
-                      {sector.shortDesc}
-                    </p>
-                  </div>
-                </a>
+                <figure className="relative m-0 aspect-[16/9] w-full overflow-hidden bg-[#0F2233]">
+                  <EditorialImg
+                    asset={sector.image}
+                    sizes="(min-width: 1024px) 31vw, (min-width: 640px) 48vw, 100vw"
+                    className="h-full w-full object-cover object-center"
+                  />
+                </figure>
+                <div className="flex flex-1 flex-col p-5 sm:p-6">
+                  <span className="tabular-nums text-xs font-semibold text-[#B84A14]">
+                    {sector.number}
+                  </span>
+                  <h3 className="mt-2 font-['Manrope'] text-lg font-bold leading-snug tracking-[-0.02em] text-[#0F2233]">
+                    {sector.title}
+                  </h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-[#3B4954]">
+                    {sector.shortDesc}
+                  </p>
+                </div>
               </article>
             ))}
           </div>
@@ -1063,7 +1100,7 @@ const HomePage: React.FC<{
                   onClick={linkTo(guide.route)}
                   className="inline-flex min-h-10 items-center text-[#3B4954] underline decoration-[#0F2233]/25 underline-offset-4 transition-colors hover:text-[#B84A14] hover:decoration-[#B84A14]"
                 >
-                  {guide.category}
+                  {HOME_GUIDE_LABELS[guide.route] ?? guide.category}
                 </a>
               ))}
             </nav>
@@ -1268,7 +1305,13 @@ const ExpertisesPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> 
               onClick={(e) => navigateFromLink(e, service.route, onNavigate)}
               className="mt-8 inline-flex min-h-12 items-center gap-2 rounded-[4px] bg-[#0F2233] px-6 py-3 text-sm font-semibold text-[#F6F6F3] transition-colors duration-150 hover:bg-[#B84A14]"
             >
-              Découvrir « {service.shortTitle} »
+              {
+                {
+                  marquage: 'Marquage au sol industriel',
+                  signaletique: 'Signalétique industrielle',
+                  plans: 'Plans de circulation industrielle',
+                }[service.id]
+              }
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </a>
           </div>
@@ -1284,7 +1327,7 @@ const ExpertisesPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> 
             Quelle expertise correspond à votre besoin actuel ?
           </h2>
           <p className="mt-4 text-base leading-[1.7] text-[#3B4954]">
-            Le choix dépend de la question à traiter sur votre site. Ces trois entrées permettent de préciser le besoin avant de définir les prestations et les validations nécessaires.
+            Le choix dépend de la question à traiter sur votre site. Ces trois repères pratiques permettent de cadrer le besoin avant de définir les prestations et les validations nécessaires.
           </p>
         </div>
         <div className="mt-9 grid gap-4 md:grid-cols-3">
@@ -1293,8 +1336,8 @@ const ExpertisesPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> 
             <p className="mt-3 flex-1 text-sm leading-[1.7] text-[#3B4954]">
               Vous devez représenter les accès, les parcours, les croisements ou les interactions entre piétons et véhicules.
             </p>
-            <a href="/plans-circulation-industrielle/" onClick={(e) => navigateFromLink(e, '/plans-circulation-industrielle/', onNavigate)} className="mt-5 inline-flex min-h-10 items-center gap-2 border-t border-[#0F2233]/10 pt-4 text-sm font-semibold text-[#B84A14] transition-colors hover:text-[#0F2233]">
-              Explorer les plans de circulation <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            <a href="/ressources/separer-flux-pietons-engins/" onClick={(e) => navigateFromLink(e, '/ressources/separer-flux-pietons-engins/', onNavigate)} className="mt-5 inline-flex min-h-10 items-center gap-2 border-t border-[#0F2233]/10 pt-4 text-sm font-semibold text-[#B84A14] transition-colors hover:text-[#0F2233]">
+              Guide : séparer piétons et engins <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </a>
           </article>
           <article className="flex flex-col rounded-[6px] border border-[#0F2233]/12 bg-[#FFFFFF] p-6 sm:p-7">
@@ -1302,8 +1345,8 @@ const ExpertisesPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> 
             <p className="mt-3 flex-1 text-sm leading-[1.7] text-[#3B4954]">
               Vous souhaitez rendre visibles les voies, traversées, zones de stockage ou emplacements déjà définis.
             </p>
-            <a href="/marquage-au-sol-industriel/" onClick={(e) => navigateFromLink(e, '/marquage-au-sol-industriel/', onNavigate)} className="mt-5 inline-flex min-h-10 items-center gap-2 border-t border-[#0F2233]/10 pt-4 text-sm font-semibold text-[#B84A14] transition-colors hover:text-[#0F2233]">
-              Explorer le marquage au sol <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            <a href="/ressources/organiser-allees-entrepot/" onClick={(e) => navigateFromLink(e, '/ressources/organiser-allees-entrepot/', onNavigate)} className="mt-5 inline-flex min-h-10 items-center gap-2 border-t border-[#0F2233]/10 pt-4 text-sm font-semibold text-[#B84A14] transition-colors hover:text-[#0F2233]">
+              Guide : organiser les allées d’entrepôt <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </a>
           </article>
           <article className="flex flex-col rounded-[6px] border border-[#0F2233]/12 bg-[#FFFFFF] p-6 sm:p-7">
@@ -1311,14 +1354,38 @@ const ExpertisesPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> 
             <p className="mt-3 flex-1 text-sm leading-[1.7] text-[#3B4954]">
               Vous devez orienter les personnes, identifier les zones ou rendre les informations visibles aux bons endroits.
             </p>
-            <a href="/signaletique-industrielle/" onClick={(e) => navigateFromLink(e, '/signaletique-industrielle/', onNavigate)} className="mt-5 inline-flex min-h-10 items-center gap-2 border-t border-[#0F2233]/10 pt-4 text-sm font-semibold text-[#B84A14] transition-colors hover:text-[#0F2233]">
-              Explorer la signalétique <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            <a href="/ressources/signaletique-site-industriel/" onClick={(e) => navigateFromLink(e, '/ressources/signaletique-site-industriel/', onNavigate)} className="mt-5 inline-flex min-h-10 items-center gap-2 border-t border-[#0F2233]/10 pt-4 text-sm font-semibold text-[#B84A14] transition-colors hover:text-[#0F2233]">
+              Guide : signalétique de site industriel <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </a>
           </article>
         </div>
         <div className="mt-8 rounded-[6px] border border-[#0F2233]/12 bg-[#FFFFFF] px-5 py-4 sm:px-6">
           <p className="text-sm leading-[1.7] text-[#3B4954]">
-            <strong className="text-[#0F2233]">Un projet peut associer plusieurs expertises.</strong> Le plan, le marquage et la signalétique sont complémentaires, mais leurs livrables, responsabilités et conditions d’intervention sont cadrés séparément selon le besoin réel du site.
+            <strong className="text-[#0F2233]">Un projet peut associer plusieurs expertises.</strong> Le plan, le marquage et la signalétique sont complémentaires, mais leurs livrables, responsabilités et conditions d’intervention sont cadrés séparément selon le besoin réel du site. Pour situer ces prestations dans votre activité, consultez nos{' '}
+            <a
+              href="/secteurs/"
+              onClick={(e) => navigateFromLink(e, '/secteurs/', onNavigate)}
+              className="font-semibold text-[#0F2233] underline decoration-[#B84A14]/60 underline-offset-4 hover:text-[#B84A14]"
+            >
+              solutions par secteur
+            </a>
+            , la{' '}
+            <a
+              href="/faq/"
+              onClick={(e) => navigateFromLink(e, '/faq/', onNavigate)}
+              className="font-semibold text-[#0F2233] underline decoration-[#B84A14]/60 underline-offset-4 hover:text-[#B84A14]"
+            >
+              FAQ organisation industrielle
+            </a>{' '}
+            ou la présentation de{' '}
+            <a
+              href="/a-propos/"
+              onClick={(e) => navigateFromLink(e, '/a-propos/', onNavigate)}
+              className="font-semibold text-[#0F2233] underline decoration-[#B84A14]/60 underline-offset-4 hover:text-[#B84A14]"
+            >
+              RIAS Concept
+            </a>
+            .
           </p>
         </div>
       </div>
@@ -1871,6 +1938,33 @@ const SectorsPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> = (
         <div className="mt-7">
           <AccordionList items={SECTORS_FAQS} idPrefix="sectors-faq" />
         </div>
+        <p className="mt-8 border-t border-[#0F2233]/10 pt-5 text-sm leading-relaxed text-[#3B4954]">
+          Pour préparer votre cadrage terrain, consultez nos{' '}
+          <a
+            href="/ressources/"
+            onClick={(e) => navigateFromLink(e, '/ressources/', onNavigate)}
+            className="font-semibold text-[#0F2233] underline decoration-[#B84A14]/60 underline-offset-4 hover:text-[#B84A14]"
+          >
+            guides pratiques d’organisation industrielle
+          </a>
+          , la{' '}
+          <a
+            href="/faq/"
+            onClick={(e) => navigateFromLink(e, '/faq/', onNavigate)}
+            className="font-semibold text-[#0F2233] underline decoration-[#B84A14]/60 underline-offset-4 hover:text-[#B84A14]"
+          >
+            FAQ dédiée
+          </a>{' '}
+          ou la page{' '}
+          <a
+            href="/a-propos/"
+            onClick={(e) => navigateFromLink(e, '/a-propos/', onNavigate)}
+            className="font-semibold text-[#0F2233] underline decoration-[#B84A14]/60 underline-offset-4 hover:text-[#B84A14]"
+          >
+            À propos de RIAS Concept
+          </a>
+          .
+        </p>
       </div>
     </section>
 
@@ -2030,6 +2124,33 @@ const MethodologyPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }>
         <div className="mt-7">
           <AccordionList items={METHODOLOGY_FAQS} idPrefix="methodology-faq" />
         </div>
+        <p className="mt-8 border-t border-[#0F2233]/10 pt-5 text-sm leading-relaxed text-[#3B4954]">
+          Pour approfondir chaque phase avant une demande d’étude, parcourez nos{' '}
+          <a
+            href="/ressources/"
+            onClick={(e) => navigateFromLink(e, '/ressources/', onNavigate)}
+            className="font-semibold text-[#0F2233] underline decoration-[#B84A14]/60 underline-offset-4 hover:text-[#B84A14]"
+          >
+            guides pratiques (allées, flux, signalétique et devis)
+          </a>
+          , les{' '}
+          <a
+            href="/secteurs/"
+            onClick={(e) => navigateFromLink(e, '/secteurs/', onNavigate)}
+            className="font-semibold text-[#0F2233] underline decoration-[#B84A14]/60 underline-offset-4 hover:text-[#B84A14]"
+          >
+            environnements accompagnés
+          </a>{' '}
+          et la{' '}
+          <a
+            href="/faq/"
+            onClick={(e) => navigateFromLink(e, '/faq/', onNavigate)}
+            className="font-semibold text-[#0F2233] underline decoration-[#B84A14]/60 underline-offset-4 hover:text-[#B84A14]"
+          >
+            FAQ organisation industrielle
+          </a>
+          .
+        </p>
       </div>
     </section>
     <RelatedServices
@@ -2238,7 +2359,23 @@ const AboutPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> = ({ 
         <div className="mt-8 rounded-[6px] border border-[#0F2233]/12 bg-[#FFFFFF] px-5 py-4 sm:px-6">
           <p className="text-sm leading-[1.7] text-[#3B4954]">
             <strong className="text-[#0F2233]">Implantation :</strong> RIAS Concept est basée à {COMPANY.addressLocality}.
-            La zone prioritaire annoncée est {COMPANY.serviceArea}. Les demandes hors de cette zone sont examinées selon leur localisation et leur périmètre.
+            La zone prioritaire annoncée est {COMPANY.serviceArea}. Les demandes hors de cette zone sont examinées selon leur localisation et leur périmètre. Consultez nos{' '}
+            <a
+              href="/secteurs/"
+              onClick={(e) => navigateFromLink(e, '/secteurs/', onNavigate)}
+              className="font-semibold text-[#0F2233] underline decoration-[#B84A14]/60 underline-offset-4 hover:text-[#B84A14]"
+            >
+              secteurs d’intervention
+            </a>{' '}
+            ou nos{' '}
+            <a
+              href="/ressources/"
+              onClick={(e) => navigateFromLink(e, '/ressources/', onNavigate)}
+              className="font-semibold text-[#0F2233] underline decoration-[#B84A14]/60 underline-offset-4 hover:text-[#B84A14]"
+            >
+              guides pratiques
+            </a>{' '}
+            pour préparer votre projet.
           </p>
         </div>
       </div>
@@ -2257,7 +2394,7 @@ const AboutPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> = ({ 
               onClick={(e) => navigateFromLink(e, '/methodologie/', onNavigate)}
               className="mt-6 inline-flex min-h-10 items-center gap-2 text-sm font-semibold text-[#B84A14] transition-colors hover:text-[#0F2233]"
             >
-              Découvrir notre méthodologie
+              Notre méthodologie d’intervention
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </a>
           </div>
@@ -2305,21 +2442,24 @@ const ResourcesPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> =
       }}
       bottomRail={
         <nav
-          aria-label="Accès rapide aux guides"
+          aria-label="Sections de la page ressources"
           className="flex flex-wrap items-center gap-x-8 gap-y-2 border-t border-[#F6F6F3]/14 py-4 text-xs"
         >
-          {GUIDES.map((guide, idx) => (
+          {[
+            { href: '#guides-pratiques', num: '01', label: 'Guides pratiques' },
+            { href: '#expertises-ressources', num: '02', label: 'Expertises associées' },
+            { href: '#faq-ressources', num: '03', label: 'Questions fréquentes' },
+          ].map((item) => (
             <a
-              key={guide.id}
-              href={guide.route}
-              onClick={(e) => navigateFromLink(e, guide.route, onNavigate)}
+              key={item.href}
+              href={item.href}
               className="group inline-flex min-h-9 items-baseline gap-2 text-[#CBD4DC] transition-colors hover:text-[#E9A274]"
             >
               <span className="tabular-nums font-['Manrope'] font-bold text-[#E9A274]">
-                0{idx + 1}
+                {item.num}
               </span>
               <span className="font-semibold text-[#F6F6F3] transition-colors group-hover:text-[#E9A274]">
-                {guide.category}
+                {item.label}
               </span>
             </a>
           ))}
@@ -2327,7 +2467,7 @@ const ResourcesPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> =
       }
     />
 
-    <section className="bg-[#F6F6F3] py-20 sm:py-24 lg:py-28">
+    <section id="guides-pratiques" className="scroll-mt-24 bg-[#F6F6F3] py-20 sm:py-24 lg:py-28">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="grid gap-6 md:grid-cols-2 lg:gap-8">
           {GUIDES.map((guide, idx) => (
@@ -2335,19 +2475,13 @@ const ResourcesPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> =
               key={guide.id}
               className="resource-index-card flex flex-col overflow-hidden"
             >
-              <a
-                href={guide.route}
-                onClick={(e) => navigateFromLink(e, guide.route, onNavigate)}
-                className="resource-index-image block rounded-none border-b border-[#0F2233]/10"
-                tabIndex={-1}
-                aria-hidden="true"
-              >
+              <div className="resource-index-image border-b border-[#0F2233]/10">
                 <OptimizedImage
                   asset={IMAGES[guide.imageKey]}
                   aspectClass="aspect-[16/10]"
                   frameClassName="rounded-none border-0"
                 />
-              </a>
+              </div>
               <div className="flex flex-1 flex-col p-5 sm:p-8">
                 <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-xs font-medium text-[#52616C]">
                   <div className="flex items-center gap-2">
@@ -2371,17 +2505,6 @@ const ResourcesPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> =
                 <p className="mt-3 flex-1 text-sm leading-[1.68] text-[#3B4954]">
                   {guide.excerpt}
                 </p>
-                <a
-                  href={guide.route}
-                  onClick={(e) => navigateFromLink(e, guide.route, onNavigate)}
-                  className="group mt-6 inline-flex min-h-10 items-center justify-between border-t border-[#0F2233]/10 pt-4 text-sm font-semibold text-[#0F2233] transition-colors hover:text-[#B84A14]"
-                >
-                  <span>Lire le guide</span>
-                  <ArrowRight
-                    className="h-4 w-4 text-[#B84A14] transition-transform duration-150 group-hover:translate-x-0.5"
-                    aria-hidden="true"
-                  />
-                </a>
               </div>
             </article>
           ))}
@@ -2389,7 +2512,7 @@ const ResourcesPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> =
       </div>
     </section>
 
-    <section className="bg-[#FFFFFF] py-16 sm:py-20">
+    <section id="expertises-ressources" className="scroll-mt-24 bg-[#FFFFFF] py-16 sm:py-20">
       <div className="mx-auto max-w-5xl px-5 sm:px-8">
         <div className="max-w-3xl">
           <p className="editorial-eyebrow text-[#B84A14]">Bien utiliser les ressources</p>
@@ -2419,7 +2542,7 @@ const ResourcesPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> =
             <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-[#B84A14]">Voir le service <ArrowRight className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-0.5" aria-hidden="true" /></span>
           </a>
         </div>
-        <div className="mt-12 border-t border-[#0F2233]/12 pt-8">
+        <div id="faq-ressources" className="scroll-mt-24 mt-12 border-t border-[#0F2233]/12 pt-8">
           <h2 className="font-['Manrope'] text-xl font-bold text-[#0F2233]">Questions fréquentes sur les guides RIAS Concept</h2>
           <div className="mt-4 divide-y divide-[#0F2233]/12 border-y border-[#0F2233]/12">
             <details className="py-4">
@@ -2439,6 +2562,17 @@ const ResourcesPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> =
               <p className="mt-3 text-sm leading-relaxed text-[#3B4954]">Non. Les flux, équipements, supports, contraintes d’exploitation et règles internes varient d’un site à l’autre. Les articles présentent des points de vigilance à adapter et à valider avec les équipes concernées.</p>
             </details>
           </div>
+          <p className="mt-5 text-sm text-[#3B4954]">
+            Vous avez d’autres questions sur le déroulement d’un projet ? Consultez la{' '}
+            <a
+              href="/faq/"
+              onClick={(e) => navigateFromLink(e, '/faq/', onNavigate)}
+              className="font-semibold text-[#0F2233] underline decoration-[#B84A14]/60 underline-offset-4 hover:text-[#B84A14]"
+            >
+              FAQ organisation industrielle
+            </a>
+            .
+          </p>
         </div>
       </div>
     </section>
@@ -2535,7 +2669,7 @@ const ResourceArticlePage: React.FC<{
 
             <p className="text-sm leading-relaxed text-[#3B4954]">
               Pour passer de ces recommandations à un périmètre d’intervention adapté à votre site,
-              consultez notre page{' '}
+              consultez notre page dédiée :{' '}
               <a
                 href={guide.relatedService.route}
                 onClick={(event) => navigateFromLink(event, guide.relatedService.route, onNavigate)}
@@ -2583,7 +2717,7 @@ const ResourceArticlePage: React.FC<{
                 <p className="mt-4 font-semibold text-[#0F2233]">{section.answer}</p>
                 {section.paragraphs.map((paragraph) => (
                   <p key={paragraph} className="mt-4">
-                    {paragraph}
+                    {renderParagraphWithLinks(paragraph, onNavigate)}
                   </p>
                 ))}
                 {section.bullets && (

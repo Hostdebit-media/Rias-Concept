@@ -125,7 +125,7 @@ export const GUIDES: GuideArticle[] = [
           'Faites parcourir le plan aux personnes qui gèrent les flux et aux équipes qui les utilisent. Contrôlez les accès, les sens de circulation, les zones de stockage et les croisements sur site, puis notez les décisions à corriger. La validation doit porter sur une version identifiée du plan avant l’intervention.',
         paragraphs: [
           'Pour préparer une demande d’étude, rassemblez un plan ou un croquis, des photos des zones concernées, une estimation des surfaces et les principales contraintes d’accès. Signalez les changements d’implantation prévus afin de ne pas concevoir un marquage autour d’une configuration qui va bientôt évoluer.',
-          'La page sur le marquage au sol industriel décrit les zones qui peuvent être matérialisées. Le guide sur la séparation des flux piétons et engins complète le relevé des croisements.',
+          'Notre prestation de [marquage au sol industriel](/marquage-au-sol-industriel/) décrit les zones qui peuvent être matérialisées. Le guide sur la [séparation des flux piétons et engins](/ressources/separer-flux-pietons-engins/) complète le relevé des croisements.',
         ],
       },
       {
@@ -181,10 +181,11 @@ export const GUIDES: GuideArticle[] = [
         a: 'La validation associe les responsables qui connaissent les opérations et les règles du site : logistique, production, exploitation et HSE selon les sujets concernés. Les arbitrages sur les usages, les accès et les parcours doivent être confirmés par les personnes habilitées dans l’entreprise.',
       },
     ],
-    relatedService: { label: 'Découvrir le marquage au sol industriel', route: '/marquage-au-sol-industriel/' },
+    relatedService: { label: 'Marquage au sol industriel', route: '/marquage-au-sol-industriel/' },
     relatedGuides: [
       { label: 'Séparer les flux piétons et les engins de manutention', route: '/ressources/separer-flux-pietons-engins/' },
       { label: 'Cadrer le prix d’un marquage au sol industriel', route: '/ressources/prix-marquage-au-sol-industriel-maroc/' },
+      { label: 'Concevoir la signalétique d’un site industriel', route: '/ressources/signaletique-site-industriel/' },
     ],
   },
   {
@@ -254,7 +255,7 @@ export const GUIDES: GuideArticle[] = [
           'Déterminez les langues à partir des utilisateurs du site : équipes, chauffeurs, prestataires et visiteurs. Utilisez les pictogrammes lorsque leur sens est validé et compris par le public concerné. Les consignes, traductions et symboles de sécurité doivent être relus par les responsables qui en répondent dans l’entreprise.',
         paragraphs: [
           'Établissez une liste des publics et des messages qu’ils doivent comprendre. Un transporteur qui vient ponctuellement n’a pas forcément besoin des mêmes informations qu’un opérateur travaillant dans une zone précise. Cette distinction aide à choisir la quantité de texte et le niveau de détail.',
-          'Faites relire les textes avant fabrication, notamment les traductions et les références internes. La page de signalétique industrielle présente les prestations liées aux panneaux et à l’identification des zones.',
+          'Faites relire les textes avant fabrication, notamment les traductions et les références internes. Notre page de [signalétique industrielle](/signaletique-industrielle/) présente les prestations liées aux panneaux et à l’identification des zones, et le guide pour [séparer les flux piétons et engins](/ressources/separer-flux-pietons-engins/) aide à vérifier la cohérence des cheminements.',
         ],
       },
       {
@@ -348,9 +349,10 @@ export const GUIDES: GuideArticle[] = [
         a: 'Repérez les étapes de leur parcours : entrée, accueil, enregistrement, destination, quai et sortie selon l’organisation du site. Préparez des indications limitées aux décisions qu’ils doivent prendre et faites confirmer les accès autorisés et les consignes par les responsables de l’entreprise.',
       },
     ],
-    relatedService: { label: 'Découvrir la signalétique industrielle', route: '/signaletique-industrielle/' },
+    relatedService: { label: 'Signalétique industrielle', route: '/signaletique-industrielle/' },
     relatedGuides: [
       { label: 'Séparer les flux piétons et engins', route: '/ressources/separer-flux-pietons-engins/' },
+      { label: 'Organiser les allées et zones d’un entrepôt', route: '/ressources/organiser-allees-entrepot/' },
     ],
   },
   {
@@ -450,7 +452,7 @@ export const GUIDES: GuideArticle[] = [
           'Le plan doit montrer les accès, les itinéraires des différents usagers, les zones de stockage et de travail, ainsi que les croisements et traversées retenus. Ajoutez une légende compréhensible, une date ou un numéro de version et les décisions qui restent à valider avant déploiement.',
         paragraphs: [
           'Organisez une revue avec les personnes qui connaissent les opérations : HSE/QHSE, logistique, production et maintenance selon le périmètre. Notez les modifications acceptées et les questions ouvertes. Cette version devient la référence pour coordonner le marquage et les panneaux.',
-          'La page sur les plans de circulation et l’organisation des flux décrit le service associé. Le guide sur les allées et zones d’entrepôt traite la déclinaison des parcours dans les espaces de stockage.',
+          'Notre service de [plans de circulation industrielle](/plans-circulation-industrielle/) décrit l’étude associée. Le guide sur l’[organisation des allées et zones d’entrepôt](/ressources/organiser-allees-entrepot/) traite la déclinaison des parcours dans les espaces de stockage.',
         ],
       },
       {
@@ -509,10 +511,11 @@ export const GUIDES: GuideArticle[] = [
         a: 'La validation revient aux responsables désignés par l’entreprise, notamment HSE/QHSE et exploitation, avec la production, la logistique ou la maintenance selon les zones concernées. Le guide aide à préparer la revue mais ne remplace ni l’évaluation du site ni la vérification des exigences applicables.',
       },
     ],
-    relatedService: { label: 'Découvrir les plans de circulation', route: '/plans-circulation-industrielle/' },
+    relatedService: { label: 'Plans de circulation industrielle', route: '/plans-circulation-industrielle/' },
     relatedGuides: [
       { label: 'Organiser les allées et zones d’un entrepôt', route: '/ressources/organiser-allees-entrepot/' },
       { label: 'Concevoir une signalétique claire pour un site industriel', route: '/ressources/signaletique-site-industriel/' },
+      { label: 'Cadrer le prix d’un marquage au sol industriel', route: '/ressources/prix-marquage-au-sol-industriel-maroc/' },
     ],
   },
   {
@@ -621,7 +624,7 @@ export const GUIDES: GuideArticle[] = [
           'Définissez avant les travaux le plan de référence, les zones à contrôler, les personnes qui valideront le résultat et les documents attendus. Convenez aussi de la façon de traiter un écart entre le plan approuvé et les conditions rencontrées sur place.',
         paragraphs: [
           'La réception doit correspondre au périmètre décrit dans l’offre. Un plan annoté et une liste des zones réalisées facilitent la vérification commune; les critères techniques précis doivent être définis avec le prestataire et les responsables du site.',
-          'Pour cadrer une étude, consultez la page sur le marquage au sol industriel et préparez les documents indiqués dans le guide sur l’organisation des allées d’entrepôt.',
+          'Pour cadrer une étude, consultez notre page de [marquage au sol industriel](/marquage-au-sol-industriel/) et préparez les documents indiqués dans le guide sur l’[organisation des allées d’entrepôt](/ressources/organiser-allees-entrepot/).',
         ],
       },
       {
@@ -676,9 +679,10 @@ export const GUIDES: GuideArticle[] = [
         a: 'Transmettez le même dossier à chaque prestataire et comparez les zones incluses, quantités, travaux de préparation, système proposé, contraintes d’intervention, exclusions et conditions de réception. Demandez une précision lorsqu’un montant global ne permet pas de rapprocher les offres.',
       },
     ],
-    relatedService: { label: 'Découvrir le marquage au sol industriel', route: '/marquage-au-sol-industriel/' },
+    relatedService: { label: 'Marquage au sol industriel', route: '/marquage-au-sol-industriel/' },
     relatedGuides: [
       { label: 'Organiser les allées et zones d’un entrepôt', route: '/ressources/organiser-allees-entrepot/' },
+      { label: 'Séparer les flux piétons et engins en entrepôt', route: '/ressources/separer-flux-pietons-engins/' },
     ],
   },
 ];

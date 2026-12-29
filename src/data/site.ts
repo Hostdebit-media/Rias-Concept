@@ -238,9 +238,12 @@ export const SERVICES: ServiceDetail[] = [
     relatedRoutes: [
       { label: 'Signalétique professionnelle', route: '/signaletique-industrielle/' },
       { label: 'Plans de circulation & flux', route: '/plans-circulation-industrielle/' },
+      { label: 'Solutions par secteur industriel', route: '/secteurs/' },
       { label: 'Notre méthodologie', route: '/methodologie/' },
       { label: 'Guide pour organiser les allées d’un entrepôt', route: '/ressources/organiser-allees-entrepot/' },
       { label: 'Guide pour cadrer le prix d’un marquage au sol', route: '/ressources/prix-marquage-au-sol-industriel-maroc/' },
+      { label: 'Guide pour séparer les flux piétons et engins', route: '/ressources/separer-flux-pietons-engins/' },
+      { label: 'FAQ organisation industrielle', route: '/faq/' },
     ],
   },
   {
@@ -310,8 +313,10 @@ export const SERVICES: ServiceDetail[] = [
     relatedRoutes: [
       { label: 'Marquage au sol industriel', route: '/marquage-au-sol-industriel/' },
       { label: 'Plans de circulation & flux', route: '/plans-circulation-industrielle/' },
-      { label: 'Secteurs ciblés', route: '/secteurs/' },
+      { label: 'Solutions par secteur industriel', route: '/secteurs/' },
+      { label: 'Toutes nos expertises industrielles', route: '/expertises/' },
       { label: 'Guide de signalétique pour site industriel', route: '/ressources/signaletique-site-industriel/' },
+      { label: 'Guide pour organiser les allées d’un entrepôt', route: '/ressources/organiser-allees-entrepot/' },
     ],
   },
   {
@@ -381,8 +386,11 @@ export const SERVICES: ServiceDetail[] = [
     relatedRoutes: [
       { label: 'Marquage au sol industriel', route: '/marquage-au-sol-industriel/' },
       { label: 'Signalétique professionnelle', route: '/signaletique-industrielle/' },
+      { label: 'Solutions par secteur industriel', route: '/secteurs/' },
+      { label: 'Toutes nos expertises industrielles', route: '/expertises/' },
       { label: 'Notre méthodologie', route: '/methodologie/' },
       { label: 'Guide pour séparer les flux piétons et engins', route: '/ressources/separer-flux-pietons-engins/' },
+      { label: 'Guide pour organiser les allées d’un entrepôt', route: '/ressources/organiser-allees-entrepot/' },
     ],
   },
 ];
