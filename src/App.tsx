@@ -859,6 +859,11 @@ const HomePage: React.FC<{
               </article>
             ))}
           </div>
+
+          <p className="mt-6 text-xs text-[#52616C]">
+            Visuels d’illustration représentatifs des environnements industriels — hors photographies
+            de chantiers livrés.
+          </p>
         </div>
       </section>
 
@@ -1271,6 +1276,7 @@ const ExpertisesPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> 
             <OptimizedImage
               asset={service.image}
               priority={idx === 0}
+              showCaption={false}
               aspectClass="aspect-[16/10]"
               sizes="(min-width: 1024px) 48vw, 100vw"
             />
@@ -1559,6 +1565,7 @@ const ServicePage: React.FC<{
               <div className="lg:col-span-6">
                 <OptimizedImage
                   asset={secondaryAsset}
+                  showCaption
                   aspectClass="aspect-[16/9]"
                   sizes="(min-width: 1024px) 48vw, 100vw"
                 />
@@ -1584,6 +1591,7 @@ const ServicePage: React.FC<{
               <div className="mb-10">
                 <OptimizedImage
                   asset={secondaryAsset}
+                  showCaption
                   aspectClass={service.id === 'plans' ? 'aspect-[21/9]' : 'aspect-[16/9] sm:aspect-[21/9]'}
                   sizes="(min-width: 1280px) 1216px, 100vw"
                 />
@@ -1893,6 +1901,9 @@ const SectorsPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> = (
             </article>
           ))}
         </div>
+        <p className="mt-6 text-xs text-[#52616C]">
+          Visuels d’illustration représentatifs des environnements industriels — hors photographies de chantiers livrés.
+        </p>
       </div>
     </section>
 
@@ -2049,6 +2060,7 @@ const MethodologyPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }>
               caption: 'Illustration d’une organisation lisible des déplacements sur site industriel',
               isIllustration: true,
             }}
+            showCaption
             aspectClass="aspect-[16/9] sm:aspect-[21/9]"
             sizes="(min-width: 1280px) 1216px, 100vw"
           />
@@ -2274,6 +2286,7 @@ const AboutPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> = ({ 
                 caption: 'Illustration de cadrage des flux et des principes d’organisation visuelle',
                 isIllustration: true,
               }}
+              showCaption
               aspectClass="aspect-[16/9]"
               sizes="(min-width: 1024px) 55vw, 100vw"
             />
@@ -2478,6 +2491,7 @@ const ResourcesPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> =
               <div className="resource-index-image border-b border-[#0F2233]/10">
                 <OptimizedImage
                   asset={IMAGES[guide.imageKey]}
+                  showCaption={false}
                   aspectClass="aspect-[16/10]"
                   frameClassName="rounded-none border-0"
                 />
@@ -2635,6 +2649,7 @@ const ResourceArticlePage: React.FC<{
               <OptimizedImage
                 asset={featuredImage}
                 priority
+                showCaption={false}
                 aspectClass="aspect-[16/9]"
                 frameClassName="rounded-none border-0"
               />
