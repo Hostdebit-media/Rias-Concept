@@ -15,7 +15,8 @@
     "test:mobile-navigation": "node scripts/test-mobile-navigation.mjs",
     "test:commercial": "node scripts/test-commercial-conversion.mjs",
     "test:links": "node scripts/test-internal-links.mjs",
-    "test:links:production": "node scripts/test-internal-links.mjs --base-url=https://riasconcept.sarl"
+    "test:links:production": "node scripts/test-internal-links.mjs --base-url=https://riasconcept.sarl",
+    "test:links:production:all": "node scripts/test-internal-links.mjs --base-url=https://riasconcept.sarl --check-external"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.3",
