@@ -6,9 +6,7 @@ interface OptimizedImageProps {
   className?: string;
   wrapperClassName?: string;
   priority?: boolean;
-  showCaption?: boolean;
   aspectClass?: string;
-  captionTone?: 'light' | 'dark';
   sizes?: string;
   frameClassName?: string;
 }
@@ -18,19 +16,13 @@ export const OptimizedImage: React.FC<OptimizedImageProps> = ({
   className = '',
   wrapperClassName = '',
   priority = false,
-  showCaption = true,
   aspectClass = 'aspect-[16/9]',
-  captionTone = 'light',
   sizes = '(min-width: 1024px) 50vw, 100vw',
   frameClassName,
 }) => {
   const [failed, setFailed] = useState(false);
 
-  const captionColor =
-    captionTone === 'dark' ? 'text-[#CBD4DC]' : 'text-[#52616C]';
-  const frameBorder =
-    captionTone === 'dark' ? 'border-[#F6F6F3]/14' : 'border-[#0F2233]/12';
-  const frameStyles = frameClassName ?? `rounded-[6px] border ${frameBorder}`;
+  const frameStyles = frameClassName ?? 'rounded-[6px] border border-[#0F2233]/12';
 
   return (
     <figure className={`m-0 ${wrapperClassName}`}>
@@ -64,11 +56,6 @@ export const OptimizedImage: React.FC<OptimizedImageProps> = ({
           </div>
         )}
       </div>
-      {showCaption && (
-        <figcaption className={`mt-2.5 text-xs leading-relaxed ${captionColor}`}>
-          {asset.caption.replace(/^Illustration visuelle\s*[—–-]\s*/i, '')}
-        </figcaption>
-      )}
     </figure>
   );
 };
