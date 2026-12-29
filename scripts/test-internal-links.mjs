@@ -77,7 +77,7 @@ async function checkRemote(url, source, external) {
     if (!external && new URL(response.url).origin !== baseUrl.origin) fail('Internal URL redirected outside canonical origin: ' + url.href + ' -> ' + response.url);
     if (url.hash && (response.headers.get('content-type') || '').includes('text/html')) {
       const html = await response.text();
-      const ids = new Set([...html.matchAll(/\\bid\\s*=\\s*["']([^"']+)["']/giu)].map((m) => decode(m[1])));
+      const ids = new Set([...html.matchAll(/\bid\s*=\\s*["']([^"']+)["']/giu)].map((m) => decode(m[1])));
       let fragment = url.hash.slice(1);
       try { fragment = decodeURIComponent(fragment); } catch {}
       if (!ids.has(fragment)) fail('Broken live fragment ' + url.href + ' (from ' + source + ')');
