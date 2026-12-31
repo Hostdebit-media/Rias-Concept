@@ -8,7 +8,7 @@ Ce document liste les opérations nécessitant des accès propriétaires, des do
 - [ ] Vérifier **Problèmes de sécurité**.
 - [ ] Exporter les rapports **Indexation → Pages** : indexées et non indexées, avec raisons et exemples d'URL.
 - [ ] Inspecter individuellement les 17 URL canoniques : URL accessible, exploration autorisée, canonical déclarée et choisie par Google, dernière exploration, HTML rendu.
-- [ ] Inspecter les anciennes URL signalées en 404/soft 404 et établir si elles doivent rester 404/410 ou nécessitent une redirection 301. Ne pas changer les URL canoniques sans accord.
+- [ ] Exporter les anciennes URL signalées en 404/soft 404. Le principe de traitement est confirmé : 301 vers un équivalent pertinent, sinon conserver 404/410. Faire valider la table exacte source → destination avant toute modification de `public/_redirects` ou du Worker. Ne pas changer les URL canoniques.
 - [ ] Soumettre ou renvoyer `https://riasconcept.sarl/sitemap.xml` après vérification HTTP de son contenu.
 - [ ] Examiner les rapports Core Web Vitals et les pages mobiles.
 - [ ] Contrôler les requêtes et pages générant des impressions, clics et demandes ; annoter les changements validés.
@@ -60,16 +60,16 @@ Ce document liste les opérations nécessitant des accès propriétaires, des do
 - [ ] Mettre en place un rapprochement CRM ou registre interne entre source, page d'entrée, service demandé et statut commercial, avec accès limité.
 - [ ] Définir un tableau de bord mensuel : demandes reçues, demandes qualifiées, pages d'entrée, taux de conversion et délai de traitement.
 
-## 8. Confirmations métier requises — À CONFIRMER
+## 8. Confirmations métier — confirmation du responsable reçue
 
-Avant de valider les données visibles et les données structurées, le responsable RIAS Concept doit confirmer :
-- [ ] Adresse postale et caractère public de l'adresse.
-- [ ] Téléphone public, e-mail de contact et disponibilité de WhatsApp.
-- [ ] Forme juridique, raison sociale et identifiants légaux publiés.
-- [ ] Année de création, capital social et personne responsable de publication.
-- [ ] Zones réellement desservies et limites d'intervention.
-- [ ] Services effectivement proposés et modalités d'exécution.
-- [ ] Informations de confidentialité, prestataires, durées de conservation et traceurs réellement utilisés.
+Le responsable RIAS Concept a confirmé les informations métier/légales actuellement présentes dans le code et les mentions légales. Cette confirmation autorise la poursuite de l'audit, mais ne constitue pas une vérification indépendante des justificatifs. Contrôler la cohérence documentaire avant toute nouvelle publication ou ajout de données :
+- [ ] Rapprocher l'adresse postale et son caractère public avec les documents officiels.
+- [ ] Vérifier téléphone public, e-mail et disponibilité de WhatsApp.
+- [ ] Rapprocher forme juridique, raison sociale et identifiants légaux avec les mentions légales officielles.
+- [ ] Vérifier année de création, capital social et responsable de publication.
+- [ ] Vérifier les zones réellement desservies et limites d'intervention.
+- [ ] Vérifier les services et modalités d'exécution effectivement proposés.
+- [ ] Vérifier les informations de confidentialité, prestataires, durées de conservation et traceurs réellement utilisés.
 
 Les mentions « À CONFIRMER » sont uniquement dans ce document de travail ; elles ne doivent jamais être affichées sur le site.
 
