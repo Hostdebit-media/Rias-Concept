@@ -5,10 +5,17 @@ User-agent: *
 Allow: /
 Disallow: /api/
 
-# Discovery crawlers: OAI-SearchBot is used for ChatGPT Search retrieval.
-# GPTBot is a separate crawler for model-training uses; its access is a distinct publishing-policy choice.
-# Keep public service and resource pages accessible to the agents explicitly allowed below.
+# Discovery crawlers: keep search/retrieval agents explicitly allowed.
+# GPTBot, ClaudeBot and Google-Extended policies below are intentionally unchanged.
 User-agent: OAI-SearchBot
+Allow: /
+Disallow: /api/
+
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /api/
+
+User-agent: PerplexityBot
 Allow: /
 Disallow: /api/
 
@@ -37,10 +44,6 @@ Allow: /
 Disallow: /api/
 
 User-agent: anthropic-ai
-Allow: /
-Disallow: /api/
-
-User-agent: PerplexityBot
 Allow: /
 Disallow: /api/
 
