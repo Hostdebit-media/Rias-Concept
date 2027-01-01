@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { ROUTE_META } from '../src/data/seo-meta.ts';
 import { FAQ_GROUPS, GUIDES, SITE_URL } from '../src/data/site.ts';
+import { GUIDE_ROUTES } from '../src/data/routes.ts';
 import { getRouteJsonLd } from '../src/lib/structured-data.ts';
 
 // Behavior test: execute the JSON-LD builder for every canonical route and
@@ -99,6 +100,12 @@ for (const [route, meta] of Object.entries(ROUTE_META)) {
     );
   }
 }
+
+assert.deepEqual(
+  [...GUIDE_ROUTES].sort(),
+  GUIDES.map((guide) => guide.route).sort(),
+  'GUIDE_ROUTES in the app shell must stay in sync with GUIDES data',
+);
 
 process.stdout.write(
   `Structured-data behavior passed: ${Object.keys(ROUTE_META).length} routes validated.\\n`,

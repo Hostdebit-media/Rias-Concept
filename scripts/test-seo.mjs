@@ -214,7 +214,21 @@ check(responsiveCss.includes('overflow-x: auto'), 'Wide content and tables must 
 check(responsiveCss.includes('env(safe-area-inset-bottom)'), 'Mobile layout must respect device safe areas.');
 check(responsiveCss.includes('min-width: 0'), 'Responsive grid and flex children must be allowed to shrink.');
 
-const appSource = read('src/App.tsx');
+// Page components live in src/pages/* (lazy route chunks) with shared
+// primitives in src/components/page-shared.tsx; content assertions scan
+// the shell and page modules together.
+const pagesDir = path.join(root, 'src/pages');
+const appSource = [
+  read('src/App.tsx'),
+  ...fs
+    .readdirSync(pagesDir)
+    .filter((file) => file.endsWith('.tsx'))
+    .sort()
+    .map((file) => read(`src/pages/${file}`)),
+  read('src/components/page-shared.tsx'),
+].join('\n');
+// Whitespace-normalized copy for phrase checks that may wrap across lines.
+const appSourceFlat = appSource.replace(/\s+/g, ' ');
 const homepageHero = appSource.match(/<section\s+id="accueil"[\s\S]*?<\/section>/u)?.[0] || '';
 check(homepageHero.includes('Organisation visuelle') && homepageHero.includes('des sites industriels au Maroc'), 'Visible homepage H1 must match the broad industrial visual-organisation intent.');
 check(homepageHero.includes('Des espaces lisibles. Des flux piétons et engins mieux organisés.'), 'Homepage hero must retain the supporting editorial promise.');
@@ -345,7 +359,7 @@ check(contactMeta.includes("title: 'Contact & devis industriel au Maroc | RIAS C
 check(contactMeta.includes("'devis marquage au sol industriel Maroc'") && contactMeta.includes("'devis signalétique industrielle Maroc'"), 'Contact metadata must cover quote intent for the main service families.');
 check(appSource.includes('Vous recherchez un devis de marquage au sol industriel, de signalétique ou de plan de circulation au Maroc ?'), 'Contact hero must state the three commercial request types and Moroccan scope.');
 check(appSource.includes('Décrivez votre besoin pour préparer l’étude'), 'Contact page must provide a clear form introduction.');
-check(appSource.includes('Les informations facultatives peuvent être précisées plus tard'), 'Contact page must clarify that optional project details can be supplied later.');
+check(appSourceFlat.includes('Les informations facultatives peuvent être précisées plus tard'), 'Contact page must clarify that optional project details can be supplied later.');
 
 const aboutMeta = metaSource.split("  '/a-propos/': {")[1]?.split("  '/ressources/': {")[0] || '';
 check(aboutMeta.includes("primaryKeyword: 'RIAS Concept Casablanca'"), 'About page must own the brand and local entity query.');

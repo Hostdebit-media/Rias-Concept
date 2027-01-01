@@ -1,7 +1,8 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { createElement } from 'react';
-import { renderToString } from 'react-dom/server';
+import { renderToPipeableStream } from 'react-dom/server';
+import { Writable } from 'node:stream';
 import { createServer } from 'vite';
 
 const root = process.cwd();
@@ -9,10 +10,7 @@ const distDir = path.join(root, 'dist');
 let vite;
 
 function escapeAttribute(value) {
-  return String(value)
-    .replaceAll('&', '&amp;')
-    .replaceAll('"', '&quot;')
-    .replaceAll('<', '&lt;');
+  return String(value).replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;');
 }
 
 function updateTag(html, pattern, attributes) {
@@ -49,7 +47,10 @@ function setRouteHead(template, route, meta, siteUrl, getRouteJsonLd) {
   const imageAlt =
     meta.ogImageAlt ||
     'Illustration d’organisation des circulations et du marquage au sol industriel';
-  let html = template.replace(/<title>[\s\S]*?<\/title>/i, `<title>${escapeAttribute(meta.title)}</title>`);
+  let html = template.replace(
+    /<title>[\s\S]*?<\/title>/i,
+    `<title>${escapeAttribute(meta.title)}</title>`,
+  );
   html = updateMeta(html, 'name', 'description', meta.description);
   html = updateMeta(html, 'name', 'robots', meta.indexable ? 'index,follow' : 'noindex,nofollow');
   html = updateMeta(html, 'property', 'og:locale', 'fr_MA');
@@ -73,13 +74,20 @@ function setRouteHead(template, route, meta, siteUrl, getRouteJsonLd) {
     '@context': 'https://schema.org',
     '@graph': getRouteJsonLd(route, siteUrl),
   }).replace(/</g, '\\u003c');
-  return html.replace('</head>', `<script id="rias-jsonld" type="application/ld+json">${jsonLd}</script>\n  </head>`);
+  return html.replace(
+    '</head>',
+    `<script id="rias-jsonld" type="application/ld+json">${jsonLd}</script>\n  </head>`,
+  );
 }
 
 function setNotFoundHead(template) {
   const title = 'Page introuvable | RIAS Concept';
-  const description = 'Cette page RIAS Concept est introuvable. Revenez à l’accueil pour explorer nos expertises.';
-  let html = template.replace(/<title>[\s\S]*?<\/title>/i, `<title>${escapeAttribute(title)}</title>`);
+  const description =
+    'Cette page RIAS Concept est introuvable. Revenez à l’accueil pour explorer nos expertises.';
+  let html = template.replace(
+    /<title>[\s\S]*?<\/title>/i,
+    `<title>${escapeAttribute(title)}</title>`,
+  );
   html = updateMeta(html, 'name', 'description', description);
   html = updateMeta(html, 'name', 'robots', 'noindex,nofollow');
   html = updateMeta(html, 'property', 'og:title', title);
@@ -92,13 +100,38 @@ function setNotFoundHead(template) {
 }
 
 function renderPageMarkup(App, initialRoute) {
-  const markup = renderToString(createElement(App, { initialRoute }));
-  const preloadPattern = /<link\b(?=[^>]*\brel="preload")[^>]*>/gi;
-  const preloadLinks = [...markup.matchAll(preloadPattern)].map(([tag]) => tag);
-  return {
-    markup: markup.replace(preloadPattern, ''),
-    preloadLinks,
-  };
+  // Route pages are lazy chunks; renderToString cannot resolve Suspense
+  // boundaries, so collect the streamed output until every boundary is ready.
+  return new Promise((resolveMarkup, rejectMarkup) => {
+    const chunks = [];
+    const writable = new Writable({
+      write(chunk, _encoding, callback) {
+        chunks.push(Buffer.from(chunk));
+        callback();
+      },
+    });
+    writable.on('finish', () => resolveMarkup(Buffer.concat(chunks).toString('utf8')));
+    writable.on('error', rejectMarkup);
+    let piped = false;
+    const { pipe } = renderToPipeableStream(createElement(App, { initialRoute }), {
+      onAllReady() {
+        if (!piped) {
+          piped = true;
+          pipe(writable);
+        }
+      },
+      onError(error) {
+        rejectMarkup(error);
+      },
+    });
+  }).then((markup) => {
+    const preloadPattern = /<link\b(?=[^>]*\brel="preload")[^>]*>/gi;
+    const preloadLinks = [...markup.matchAll(preloadPattern)].map(([tag]) => tag);
+    return {
+      markup: markup.replace(preloadPattern, ''),
+      preloadLinks,
+    };
+  });
 }
 
 function addPreloadLinks(html, preloadLinks) {
@@ -120,13 +153,14 @@ try {
   ]);
   const template = await readFile(path.join(distDir, 'index.html'), 'utf8');
   const rootPattern = /<div id="root"><\/div>/;
-  if (!rootPattern.test(template)) throw new Error('Built index.html is missing the empty app root.');
+  if (!rootPattern.test(template))
+    throw new Error('Built index.html is missing the empty app root.');
 
   for (const [route, meta] of Object.entries(site.ROUTE_META)) {
-    const rendered = renderPageMarkup(App, route);
+    const rendered = await renderPageMarkup(App, route);
     const page = addPreloadLinks(
       setRouteHead(template, route, meta, site.SITE_URL, structuredData.getRouteJsonLd),
-      rendered.preloadLinks
+      rendered.preloadLinks,
     ).replace(rootPattern, `<div id="root">${rendered.markup}</div>`);
     const relativeDir = route === '/' ? '' : route.replace(/^\/+|\/+$/g, '');
     const outputPath = path.join(distDir, relativeDir, 'index.html');
@@ -134,10 +168,15 @@ try {
     await writeFile(outputPath, page);
   }
 
-  const notFoundMarkup = renderPageMarkup(App, null).markup;
-  const notFound = setNotFoundHead(template).replace(rootPattern, `<div id="root">${notFoundMarkup}</div>`);
+  const notFoundMarkup = (await renderPageMarkup(App, null)).markup;
+  const notFound = setNotFoundHead(template).replace(
+    rootPattern,
+    `<div id="root">${notFoundMarkup}</div>`,
+  );
   await writeFile(path.join(distDir, '404.html'), notFound);
-  process.stdout.write(`Prerendered ${Object.keys(site.ROUTE_META).length} routes and a 404 page.\n`);
+  process.stdout.write(
+    `Prerendered ${Object.keys(site.ROUTE_META).length} routes and a 404 page.\n`,
+  );
 } finally {
   if (vite) await vite.close();
 }
