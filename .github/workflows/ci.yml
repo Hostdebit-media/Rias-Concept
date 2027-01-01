@@ -56,6 +56,28 @@ jobs:
       - name: Audit internal links, fragments and local assets
         run: npm run test:links
 
+
+      - name: Start local Cloudflare Workers runtime
+        run: npx --yes wrangler@4 dev --local --local-protocol https --ip 127.0.0.1 --port 8787 > /tmp/rias-wrangler.log 2>&1 &
+
+      - name: Verify Cloudflare Static Assets routing (17 routes + 404)
+        env:
+          CLOUDFLARE_TEST_BASE_URL: https://127.0.0.1:8787
+          NODE_TLS_REJECT_UNAUTHORIZED: '0'
+        run: |
+          for attempt in $(seq 1 45); do
+            if curl -k -fsS -H "Host: riasconcept.sarl" "$CLOUDFLARE_TEST_BASE_URL/" > /dev/null 2>&1; then
+              break
+            fi
+            if [ "$attempt" -eq 45 ]; then
+              echo "Cloudflare Workers runtime did not become ready:"
+              cat /tmp/rias-wrangler.log
+              exit 1
+            fi
+            sleep 2
+          done
+          node scripts/test-cloudflare-routing.mjs
+
       - name: Upload production static assets
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
