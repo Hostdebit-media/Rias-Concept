@@ -202,7 +202,7 @@ export const PageHero: React.FC<{
       )}
       {meta && (
         <div
-          className={`mt-6 text-xs ${isLight ? 'text-ink-muted' : 'text-on-dark-muted/80'} ${
+          className={`mt-6 text-xs ${isLight ? 'text-ink-muted' : 'text-on-dark-muted'} ${
             centered && !isLight ? 'flex justify-center' : ''
           }`}
         >
@@ -482,7 +482,7 @@ export const RelatedServices: React.FC<{
 }> = ({ onNavigate, heading }) => (
   <section className="border-t border-midnight/10 bg-mineral py-16 sm:py-20">
     <div className="mx-auto max-w-7xl px-5 sm:px-8">
-      <p className="editorial-eyebrow text-terracotta">Expertises liées</p>
+      <p className="editorial-eyebrow text-terracotta-deep">Expertises liées</p>
       <h2 className="mt-3 font-display text-2xl font-bold tracking-[-0.025em] text-midnight sm:text-3xl">
         {heading}
       </h2>

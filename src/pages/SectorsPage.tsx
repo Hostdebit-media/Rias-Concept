@@ -58,7 +58,7 @@ const SectorsPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> = (
     <section className="bg-paper-pure py-16 sm:py-24">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="mb-9 max-w-3xl sm:mb-12">
-          <p className="editorial-eyebrow text-terracotta">Lecture par environnement</p>
+          <p className="editorial-eyebrow text-terracotta-deep">Lecture par environnement</p>
           <h2 className="mt-3 font-display text-[clamp(1.7rem,2.6vw,2.25rem)] font-bold leading-tight tracking-[-0.03em] text-midnight">
             Partir des usages réels du site
           </h2>
@@ -93,7 +93,9 @@ const SectorsPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> = (
                 <p className="mt-4 text-sm font-semibold leading-relaxed text-midnight">
                   {sector.shortDesc}
                 </p>
-                <p className="mt-2.5 flex-1 text-sm leading-[1.7] text-ink-secondary">{sector.needs}</p>
+                <p className="mt-2.5 flex-1 text-sm leading-[1.7] text-ink-secondary">
+                  {sector.needs}
+                </p>
               </div>
             </article>
           ))}
@@ -108,7 +110,7 @@ const SectorsPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> = (
     <section className="bg-paper py-16 sm:py-20">
       <div className="mx-auto grid max-w-7xl gap-8 px-5 sm:px-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
         <div>
-          <p className="editorial-eyebrow text-terracotta">Cadrage du projet</p>
+          <p className="editorial-eyebrow text-terracotta-deep">Cadrage du projet</p>
           <h2 className="mt-3 font-display text-[clamp(1.65rem,2.4vw,2.1rem)] font-bold leading-tight tracking-[-0.03em] text-midnight">
             Les paramètres qui orientent la réponse
           </h2>
@@ -119,18 +121,14 @@ const SectorsPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> = (
         </div>
         <div className="grid gap-5 sm:grid-cols-2">
           <div className="border-t border-midnight/20 pt-4">
-            <h3 className="font-display text-base font-bold text-midnight">
-              Activité et flux
-            </h3>
+            <h3 className="font-display text-base font-bold text-midnight">Activité et flux</h3>
             <p className="mt-2 text-sm leading-relaxed text-ink-secondary">
               Production, réception, expédition, stockage, visiteurs, transporteurs et déplacements
               internes.
             </p>
           </div>
           <div className="border-t border-midnight/20 pt-4">
-            <h3 className="font-display text-base font-bold text-midnight">
-              Zones et supports
-            </h3>
+            <h3 className="font-display text-base font-bold text-midnight">Zones et supports</h3>
             <p className="mt-2 text-sm leading-relaxed text-ink-secondary">
               Ateliers, quais, accès, sols, revêtements, espaces techniques et emplacements
               concernés.
@@ -160,7 +158,7 @@ const SectorsPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> = (
 
     <section className="bg-paper-pure py-16 sm:py-20">
       <div className="mx-auto max-w-4xl px-5 sm:px-8">
-        <p className="editorial-eyebrow text-terracotta">Questions fréquentes</p>
+        <p className="editorial-eyebrow text-terracotta-deep">Questions fréquentes</p>
         <h2 className="mt-3 font-display text-[clamp(1.65rem,2.4vw,2.2rem)] font-bold leading-tight tracking-[-0.03em] text-midnight">
           Des réponses selon votre environnement
         </h2>

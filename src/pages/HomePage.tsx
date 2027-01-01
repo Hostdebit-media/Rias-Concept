@@ -516,7 +516,7 @@ const HomePage: React.FC<{
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <div className="mb-10 flex flex-col gap-5 border-b border-midnight/12 pb-8 sm:mb-12 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-2xl">
-              <p className="editorial-eyebrow text-terracotta">Domaines d’intervention</p>
+              <p className="editorial-eyebrow text-terracotta-deep">Domaines d’intervention</p>
               <h2 id="domaines-title" className="mt-3.5 font-display font-bold text-midnight">
                 Six environnements professionnels, des besoins distincts.
               </h2>
@@ -575,7 +575,7 @@ const HomePage: React.FC<{
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <div className="mb-10 flex flex-col gap-5 border-b border-midnight/12 pb-8 sm:mb-12 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-2xl">
-              <p className="editorial-eyebrow text-terracotta">Nos expertises</p>
+              <p className="editorial-eyebrow text-terracotta-deep">Nos expertises</p>
               <h2 id="services-title" className="mt-3.5 font-display font-bold text-midnight">
                 Trois expertises complémentaires pour organiser vos sites.
               </h2>
@@ -755,7 +755,7 @@ const HomePage: React.FC<{
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
             <div className="lg:col-span-4">
-              <p className="editorial-eyebrow text-terracotta">Pourquoi RIAS Concept</p>
+              <p className="editorial-eyebrow text-terracotta-deep">Pourquoi RIAS Concept</p>
               <h2
                 id="differentiators-title"
                 className="mt-3.5 font-display text-[clamp(1.75rem,2.5vw,2.3rem)] font-bold leading-[1.12] tracking-[-0.03em] text-midnight"

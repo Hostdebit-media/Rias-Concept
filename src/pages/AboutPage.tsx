@@ -63,7 +63,7 @@ const AboutPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> = ({ 
     <section className="bg-paper-pure py-20 sm:py-24 lg:py-28">
       <div className="mx-auto grid max-w-7xl gap-12 px-5 sm:px-8 lg:grid-cols-12 lg:items-start lg:gap-16">
         <div className="space-y-6 text-base leading-[1.75] text-ink-secondary lg:col-span-7">
-          <p className="editorial-eyebrow text-terracotta">Positionnement</p>
+          <p className="editorial-eyebrow text-terracotta-deep">Positionnement</p>
           <h2 className="font-display text-[clamp(1.75rem,2.6vw,2.35rem)] font-bold leading-[1.15] tracking-[-0.03em] text-midnight">
             Des repères clairs pour les sites industriels et logistiques
           </h2>
@@ -133,7 +133,9 @@ const AboutPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> = ({ 
         </div>
 
         <aside className="h-fit rounded-[6px] border border-midnight/12 bg-paper p-5 sm:p-8 lg:sticky lg:top-24 lg:col-span-5">
-          <h2 className="editorial-eyebrow text-terracotta">Informations d’entreprise publiées</h2>
+          <h2 className="editorial-eyebrow text-terracotta-deep">
+            Informations d’entreprise publiées
+          </h2>
           <dl className="mt-6 divide-y divide-midnight/10 text-sm">
             <div className="flex flex-col gap-0.5 py-3.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
               <dt className="text-ink-muted">Dénomination</dt>
@@ -167,7 +169,7 @@ const AboutPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> = ({ 
     <section className="bg-paper py-16 sm:py-20 lg:py-24">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="max-w-3xl">
-          <p className="editorial-eyebrow text-terracotta">Trois expertises complémentaires</p>
+          <p className="editorial-eyebrow text-terracotta-deep">Trois expertises complémentaires</p>
           <h2 className="mt-3 font-display text-[clamp(1.75rem,2.6vw,2.35rem)] font-bold leading-[1.12] tracking-[-0.03em] text-midnight">
             Du diagnostic des flux à leur matérialisation sur le site
           </h2>
@@ -197,7 +199,9 @@ const AboutPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> = ({ 
             </a>
           </article>
           <article className="flex flex-col rounded-[6px] border border-midnight/12 bg-paper-pure p-6 sm:p-7">
-            <span className="tabular-nums text-xs font-semibold text-terracotta">02 · Marquage</span>
+            <span className="tabular-nums text-xs font-semibold text-terracotta">
+              02 · Marquage
+            </span>
             <h3 className="mt-3 font-display text-lg font-bold text-midnight">
               Marquage au sol industriel
             </h3>
@@ -264,7 +268,7 @@ const AboutPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> = ({ 
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="grid gap-12 lg:grid-cols-12 lg:items-start lg:gap-16">
           <div className="lg:sticky lg:top-24 lg:col-span-4">
-            <p className="editorial-eyebrow text-terracotta">Pourquoi RIAS Concept</p>
+            <p className="editorial-eyebrow text-terracotta-deep">Pourquoi RIAS Concept</p>
             <h2 className="mt-4 font-display text-[clamp(1.65rem,2.4vw,2.2rem)] font-bold leading-[1.14] tracking-[-0.03em] text-midnight">
               Une démarche pragmatique, adaptée aux contraintes industrielles.
             </h2>

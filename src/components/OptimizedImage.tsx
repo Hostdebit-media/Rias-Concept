@@ -26,10 +26,8 @@ export const OptimizedImage: React.FC<OptimizedImageProps> = ({
 }) => {
   const [failed, setFailed] = useState(false);
 
-  const captionColor =
-    captionTone === 'dark' ? 'text-on-dark-muted' : 'text-ink-muted';
-  const frameBorder =
-    captionTone === 'dark' ? 'border-paper/14' : 'border-midnight/12';
+  const captionColor = captionTone === 'dark' ? 'text-on-dark-muted' : 'text-ink-muted';
+  const frameBorder = captionTone === 'dark' ? 'border-paper/14' : 'border-midnight/12';
   const frameStyles = frameClassName ?? `rounded-[6px] border ${frameBorder}`;
 
   return (

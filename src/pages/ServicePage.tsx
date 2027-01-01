@@ -90,7 +90,7 @@ const ServicePage: React.FC<{
     >
       <div className="mx-auto grid max-w-7xl items-start gap-10 px-5 sm:px-8 lg:grid-cols-12 lg:gap-12">
         <div className="lg:sticky lg:top-24 lg:col-span-4">
-          <p className="editorial-eyebrow text-terracotta">Diagnostic terrain</p>
+          <p className="editorial-eyebrow text-terracotta-deep">Diagnostic terrain</p>
           <h2 className="mt-4 font-display text-2xl font-bold leading-[1.14] tracking-[-0.028em] text-midnight sm:text-3xl">
             Enjeux courants rencontrés sur site
           </h2>
@@ -112,7 +112,7 @@ const ServicePage: React.FC<{
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="mb-10 grid items-end gap-8 border-b border-midnight/12 pb-8 lg:grid-cols-12">
           <div className="lg:col-span-6">
-            <p className="editorial-eyebrow text-terracotta">Périmètre d’intervention</p>
+            <p className="editorial-eyebrow text-terracotta-deep">Périmètre d’intervention</p>
             <h2 className="mt-4 font-display text-2xl font-bold tracking-[-0.028em] text-midnight sm:text-3xl">
               Ce que couvre notre intervention
             </h2>
@@ -257,7 +257,7 @@ const ServicePage: React.FC<{
 
         {service.renovation && (
           <div className="mt-10 rounded-[6px] border border-midnight/12 bg-paper p-5 sm:p-8">
-            <p className="editorial-eyebrow text-terracotta">Reprise &amp; rénovation</p>
+            <p className="editorial-eyebrow text-terracotta-deep">Reprise &amp; rénovation</p>
             <h3 className="mt-3 font-display text-xl font-bold tracking-[-0.02em] text-midnight sm:text-2xl">
               Rénover un marquage au sol industriel
             </h3>
@@ -357,7 +357,7 @@ const ServicePage: React.FC<{
     <section className="border-y border-midnight/10 bg-paper py-16 sm:py-24">
       <div className="mx-auto grid max-w-7xl gap-10 px-5 sm:px-8 lg:grid-cols-12 lg:items-center lg:gap-12">
         <div className="lg:col-span-5">
-          <p className="editorial-eyebrow text-terracotta">Préparer votre demande</p>
+          <p className="editorial-eyebrow text-terracotta-deep">Préparer votre demande</p>
           <h2 className="mt-4 font-display text-2xl font-bold leading-[1.14] tracking-[-0.028em] text-midnight sm:text-3xl">
             Les informations utiles pour cadrer votre projet
           </h2>
@@ -415,7 +415,7 @@ const ServicePage: React.FC<{
     <section className="bg-paper-pure py-16 sm:py-24">
       <div className="mx-auto grid max-w-7xl items-start gap-12 px-5 sm:px-8 lg:grid-cols-12">
         <div className="lg:col-span-7">
-          <p className="editorial-eyebrow text-terracotta">FAQ dédiée</p>
+          <p className="editorial-eyebrow text-terracotta-deep">FAQ dédiée</p>
           <h2 className="mt-3 font-display text-2xl font-bold tracking-[-0.025em] text-midnight sm:text-3xl">
             Questions fréquentes sur ce service
           </h2>
@@ -424,7 +424,7 @@ const ServicePage: React.FC<{
           </div>
         </div>
         <div className="lg:sticky lg:top-24 lg:col-span-5">
-          <p className="editorial-eyebrow text-terracotta">Aller plus loin</p>
+          <p className="editorial-eyebrow text-terracotta-deep">Aller plus loin</p>
           <h2 className="mt-3 font-display text-2xl font-bold tracking-[-0.025em] text-midnight">
             Pages complémentaires
           </h2>

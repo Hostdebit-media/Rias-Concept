@@ -137,7 +137,7 @@ const ExpertisesPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> 
     <section className="border-t border-midnight/10 bg-paper py-16 sm:py-24">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="max-w-3xl">
-          <p className="editorial-eyebrow text-terracotta">Choisir le bon point de départ</p>
+          <p className="editorial-eyebrow text-terracotta-deep">Choisir le bon point de départ</p>
           <h2 className="mt-3 font-display text-[clamp(1.75rem,2.6vw,2.35rem)] font-bold leading-[1.12] tracking-[-0.03em] text-midnight">
             Quelle expertise correspond à votre besoin actuel ?
           </h2>
@@ -208,9 +208,7 @@ const ExpertisesPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> 
         </div>
         <div className="mt-8 rounded-[6px] border border-midnight/12 bg-paper-pure px-5 py-4 sm:px-6">
           <p className="text-sm leading-[1.7] text-ink-secondary">
-            <strong className="text-midnight">
-              Un projet peut associer plusieurs expertises.
-            </strong>{' '}
+            <strong className="text-midnight">Un projet peut associer plusieurs expertises.</strong>{' '}
             Le plan, le marquage et la signalétique sont complémentaires, mais leurs livrables,
             responsabilités et conditions d’intervention sont cadrés séparément selon le besoin réel
             du site. Pour situer ces prestations dans votre activité, consultez nos{' '}

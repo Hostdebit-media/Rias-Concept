@@ -97,7 +97,7 @@ const ResourcesPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> =
     <section id="expertises-ressources" className="scroll-mt-24 bg-paper-pure py-16 sm:py-20">
       <div className="mx-auto max-w-5xl px-5 sm:px-8">
         <div className="max-w-3xl">
-          <p className="editorial-eyebrow text-terracotta">Bien utiliser les ressources</p>
+          <p className="editorial-eyebrow text-terracotta-deep">Bien utiliser les ressources</p>
           <h2 className="mt-3 font-display text-[clamp(1.65rem,2.4vw,2.2rem)] font-bold leading-tight tracking-[-0.03em] text-midnight">
             Des guides pour comprendre, des expertises pour passer à l’action
           </h2>

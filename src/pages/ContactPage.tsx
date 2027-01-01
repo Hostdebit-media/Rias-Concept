@@ -168,7 +168,7 @@ const ContactPage: React.FC<{
 
         <div className="lg:col-span-8">
           <div className="mb-6 max-w-2xl">
-            <p className="editorial-eyebrow text-terracotta">Votre projet industriel</p>
+            <p className="editorial-eyebrow text-terracotta-deep">Votre projet industriel</p>
             <h2 className="mt-2 font-display text-2xl font-bold tracking-[-0.03em] text-midnight sm:text-3xl">
               Décrivez votre besoin pour préparer l’étude
             </h2>

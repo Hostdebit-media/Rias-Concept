@@ -75,7 +75,7 @@ const MethodologyPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }>
     <section className="bg-paper py-20 sm:py-24 lg:py-28">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="max-w-2xl">
-          <p className="editorial-eyebrow text-terracotta">Déroulé en quatre phases</p>
+          <p className="editorial-eyebrow text-terracotta-deep">Déroulé en quatre phases</p>
           <h2 className="mt-4 font-display text-[clamp(1.75rem,2.6vw,2.4rem)] font-bold leading-[1.12] tracking-[-0.03em] text-midnight">
             Du relevé initial à la validation sur le terrain.
           </h2>
@@ -168,7 +168,7 @@ const MethodologyPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }>
 
     <section className="bg-paper-pure py-16 sm:py-20">
       <div className="mx-auto max-w-4xl px-5 sm:px-8">
-        <p className="editorial-eyebrow text-terracotta">Questions fréquentes</p>
+        <p className="editorial-eyebrow text-terracotta-deep">Questions fréquentes</p>
         <h2 className="mt-3 font-display text-[clamp(1.65rem,2.4vw,2.2rem)] font-bold leading-tight tracking-[-0.03em] text-midnight">
           Préparer et conduire un projet industriel
         </h2>
