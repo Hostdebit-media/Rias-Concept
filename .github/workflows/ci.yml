@@ -62,7 +62,7 @@ jobs:
 
       - name: Verify Cloudflare Static Assets routing (17 routes + 404)
         env:
-          CLOUDFLARE_TEST_BASE_URL: http://127.0.0.1:8787
+          CLOUDFLARE_TEST_BASE_URL: http://localhost:8787
         run: |
           for attempt in $(seq 1 45); do
             if curl -fsS "$CLOUDFLARE_TEST_BASE_URL/" > /dev/null 2>&1; then
