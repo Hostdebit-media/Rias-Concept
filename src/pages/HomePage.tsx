@@ -117,7 +117,12 @@ const HOME_METHOD_STEPS = [
  * the product (plans) instead of a generic warehouse.
  */
 const CirculationPlanDiagram: React.FC = () => (
-  <svg viewBox="0 0 800 500" role="img" aria-labelledby="plan-title plan-desc" className="h-auto w-full">
+  <svg
+    viewBox="0 0 800 500"
+    role="img"
+    aria-labelledby="plan-title plan-desc"
+    className="h-auto w-full"
+  >
     <title id="plan-title">Schéma de plan de circulation d’un entrepôt</title>
     <desc id="plan-desc">
       Vue de dessus schématique : rayonnages, allée engins, cheminement piétons protégé, traversée
@@ -127,16 +132,46 @@ const CirculationPlanDiagram: React.FC = () => (
       <pattern id="plan-grid" width="40" height="40" patternUnits="userSpaceOnUse">
         <path d="M40 0H0V40" fill="none" stroke="var(--color-midnight)" strokeOpacity="0.08" />
       </pattern>
-      <pattern id="plan-hatch" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <pattern
+        id="plan-hatch"
+        width="12"
+        height="12"
+        patternUnits="userSpaceOnUse"
+        patternTransform="rotate(45)"
+      >
         <rect width="12" height="12" fill="var(--color-paper)" />
-        <line x1="0" y1="0" x2="0" y2="12" stroke="var(--color-terracotta)" strokeOpacity="0.35" strokeWidth="3" />
+        <line
+          x1="0"
+          y1="0"
+          x2="0"
+          y2="12"
+          stroke="var(--color-terracotta)"
+          strokeOpacity="0.35"
+          strokeWidth="3"
+        />
       </pattern>
-      <marker id="plan-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <marker
+        id="plan-arrow"
+        viewBox="0 0 10 10"
+        refX="8"
+        refY="5"
+        markerWidth="6.5"
+        markerHeight="6.5"
+        orient="auto-start-reverse"
+      >
         <path d="M0 0L10 5L0 10z" fill="var(--color-midnight)" />
       </marker>
     </defs>
 
-    <rect x="24" y="24" width="752" height="452" fill="var(--color-paper-pure)" stroke="var(--color-midnight)" strokeWidth="2" />
+    <rect
+      x="24"
+      y="24"
+      width="752"
+      height="452"
+      fill="var(--color-paper-pure)"
+      stroke="var(--color-midnight)"
+      strokeWidth="2"
+    />
     <rect x="24" y="24" width="752" height="452" fill="url(#plan-grid)" />
 
     {/* Racking blocks */}
@@ -154,7 +189,9 @@ const CirculationPlanDiagram: React.FC = () => (
         />
       )),
     )}
-    <text x="56" y="48" fontSize="15" fontWeight="600" fill="var(--color-midnight)">Rayonnages</text>
+    <text x="56" y="48" fontSize="20" fontWeight="700" fill="var(--color-midnight)">
+      Rayonnages
+    </text>
 
     {/* Vehicle lane (solid navy route with direction arrows) */}
     <path
@@ -164,8 +201,17 @@ const CirculationPlanDiagram: React.FC = () => (
       strokeWidth="6"
       markerEnd="url(#plan-arrow)"
     />
-    <path d="M300 112 H560" fill="none" stroke="var(--color-midnight)" strokeWidth="6" markerEnd="url(#plan-arrow)" opacity="0.55" />
-    <text x="330" y="98" fontSize="15" fontWeight="600" fill="var(--color-midnight)">Allée engins</text>
+    <path
+      d="M300 112 H560"
+      fill="none"
+      stroke="var(--color-midnight)"
+      strokeWidth="6"
+      markerEnd="url(#plan-arrow)"
+      opacity="0.55"
+    />
+    <text x="330" y="98" fontSize="20" fontWeight="700" fill="var(--color-midnight)">
+      Allée engins
+    </text>
 
     {/* Pedestrian route (safety-yellow dashed, animated) */}
     <path
@@ -177,42 +223,96 @@ const CirculationPlanDiagram: React.FC = () => (
       strokeDasharray="18 12"
       className="plan-route-march"
     />
-    <text x="96" y="292" fontSize="15" fontWeight="600" fill="var(--color-midnight)">Cheminement piétons</text>
+    <text x="96" y="292" fontSize="20" fontWeight="700" fill="var(--color-midnight)">
+      Cheminement piétons
+    </text>
 
     {/* Pedestrian crossing over the vehicle lane */}
     {[0, 1, 2, 3].map((i) => (
-      <rect key={i} x={312 + i * 20} y="252" width="11" height="56" fill="var(--color-paper-pure)" stroke="var(--color-midnight)" strokeOpacity="0.3" />
+      <rect
+        key={i}
+        x={312 + i * 20}
+        y="252"
+        width="11"
+        height="56"
+        fill="var(--color-paper-pure)"
+        stroke="var(--color-midnight)"
+        strokeOpacity="0.3"
+      />
     ))}
     <circle cx="344" cy="280" r="7" fill="var(--color-terracotta)" />
-    <text x="408" y="272" fontSize="15" fontWeight="600" fill="var(--color-midnight)">Traversée piétons</text>
+    <text x="408" y="272" fontSize="20" fontWeight="700" fill="var(--color-midnight)">
+      Traversée piétons
+    </text>
     <line x1="404" y1="278" x2="392" y2="280" stroke="var(--color-terracotta)" strokeWidth="1.5" />
 
     {/* Storage zone (hatched) */}
-    <rect x="452" y="296" width="272" height="120" fill="url(#plan-hatch)" stroke="var(--color-terracotta)" strokeOpacity="0.55" />
+    <rect
+      x="452"
+      y="296"
+      width="272"
+      height="120"
+      fill="url(#plan-hatch)"
+      stroke="var(--color-terracotta)"
+      strokeOpacity="0.55"
+    />
     <circle cx="682" cy="330" r="7" fill="var(--color-terracotta)" />
-    <text x="472" y="328" fontSize="15" fontWeight="600" fill="var(--color-midnight)">Zone de stockage</text>
-    <text x="472" y="396" fontSize="13" fill="var(--color-ink-muted)">Délimitation au sol</text>
+    <text x="472" y="328" fontSize="20" fontWeight="700" fill="var(--color-midnight)">
+      Zone de stockage
+    </text>
+    <text x="472" y="396" fontSize="17" fontWeight="600" fill="var(--color-ink-muted)">
+      Délimitation au sol
+    </text>
 
     {/* Docks along the bottom edge */}
     {[120, 300, 480].map((x) => (
       <rect key={x} x={x} y="452" width="84" height="24" fill="var(--color-midnight)" />
     ))}
-    <text x="140" y="468" fontSize="12" fontWeight="600" fill="var(--color-paper)">QUAI 1</text>
-    <text x="320" y="468" fontSize="12" fontWeight="600" fill="var(--color-paper)">QUAI 2</text>
-    <text x="500" y="468" fontSize="12" fontWeight="600" fill="var(--color-paper)">QUAI 3</text>
+    <text x="140" y="468" fontSize="15" fontWeight="700" fill="var(--color-paper)">
+      QUAI 1
+    </text>
+    <text x="320" y="468" fontSize="15" fontWeight="700" fill="var(--color-paper)">
+      QUAI 2
+    </text>
+    <text x="500" y="468" fontSize="15" fontWeight="700" fill="var(--color-paper)">
+      QUAI 3
+    </text>
 
     {/* Pedestrian entrance */}
     <rect x="60" y="452" width="40" height="24" fill="var(--color-safety)" />
-    <text x="56" y="446" fontSize="13" fontWeight="600" fill="var(--color-midnight)">Entrée piétons</text>
+    <text x="56" y="444" fontSize="16" fontWeight="700" fill="var(--color-midnight)">
+      Entrée piétons
+    </text>
 
     {/* North point + scale bar */}
-    <circle cx="716" cy="72" r="26" fill="var(--color-paper-pure)" stroke="var(--color-midnight)" strokeOpacity="0.4" />
+    <circle
+      cx="716"
+      cy="72"
+      r="26"
+      fill="var(--color-paper-pure)"
+      stroke="var(--color-midnight)"
+      strokeOpacity="0.4"
+    />
     <path d="M716 56 L722 74 L716 69 L710 74 Z" fill="var(--color-terracotta)" />
-    <text x="710" y="92" fontSize="13" fontWeight="700" fill="var(--color-midnight)">N</text>
+    <text x="710" y="92" fontSize="16" fontWeight="700" fill="var(--color-midnight)">
+      N
+    </text>
     <rect x="56" y="486" width="60" height="6" fill="var(--color-midnight)" />
-    <rect x="116" y="486" width="60" height="6" fill="var(--color-paper-pure)" stroke="var(--color-midnight)" strokeOpacity="0.4" />
-    <text x="56" y="482" fontSize="12" fill="var(--color-ink-muted)">0</text>
-    <text x="150" y="482" fontSize="12" fill="var(--color-ink-muted)">10 m</text>
+    <rect
+      x="116"
+      y="486"
+      width="60"
+      height="6"
+      fill="var(--color-paper-pure)"
+      stroke="var(--color-midnight)"
+      strokeOpacity="0.4"
+    />
+    <text x="56" y="482" fontSize="14" fontWeight="600" fill="var(--color-ink-muted)">
+      0
+    </text>
+    <text x="150" y="482" fontSize="14" fontWeight="600" fill="var(--color-ink-muted)">
+      10 m
+    </text>
   </svg>
 );
 
@@ -262,8 +362,8 @@ const HomePage: React.FC<{
         <div className="relative mx-auto max-w-7xl px-5 pt-12 pb-10 sm:px-8 sm:pt-16 lg:pt-20">
           <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
             <div className="lg:col-span-5">
-              <div className="flex items-center gap-3 text-[12px] font-semibold tracking-[0.06em] text-terracotta">
-                <span aria-hidden="true" className="h-px w-8 shrink-0 bg-terracotta" />
+              <div className="flex items-center gap-3 text-[13px] font-bold tracking-[0.08em] text-terracotta-deep">
+                <span aria-hidden="true" className="h-px w-8 shrink-0 bg-terracotta-deep" />
                 <span>Organisation visuelle industrielle · Maroc</span>
               </div>
 
@@ -281,9 +381,10 @@ const HomePage: React.FC<{
                 Des espaces lisibles. Des flux piétons et engins mieux organisés.
               </p>
 
-              <p className="mt-3.5 max-w-[52ch] text-[15px] leading-[1.68] text-ink-secondary">
+              <p className="mt-3.5 max-w-[52ch] text-[16.5px] font-medium leading-[1.65] text-ink-secondary">
                 RIAS Concept accompagne les usines, entrepôts et plateformes logistiques au Maroc :
-                diagnostic des flux, plans de circulation, marquage au sol industriel et signalétique.
+                diagnostic des flux, plans de circulation, marquage au sol industriel et
+                signalétique.
               </p>
 
               <div className="home-hero-actions mt-9 flex flex-wrap items-center gap-3.5">
@@ -317,7 +418,7 @@ const HomePage: React.FC<{
                 </a>
               </div>
 
-              <div className="mt-9 flex flex-nowrap items-center gap-x-4 border-t border-midnight/12 pt-5 text-[13px] text-ink-secondary sm:gap-x-6 sm:text-[13.5px]">
+              <div className="mt-9 flex flex-nowrap items-center gap-x-4 border-t border-midnight/12 pt-5 text-sm text-ink-secondary sm:gap-x-6 sm:text-[15px]">
                 <a
                   href={COMPANY.phoneHref}
                   onClick={() => trackEvent('phone_click', { placement: 'home_hero' })}
@@ -353,20 +454,25 @@ const HomePage: React.FC<{
               <div className="rounded-[6px] border border-midnight/12 bg-paper-pure p-4 shadow-[var(--shadow-menu)] sm:p-5">
                 <CirculationPlanDiagram />
               </div>
-              <figcaption className="mt-3.5 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-ink-muted">
+              <figcaption className="mt-3.5 flex flex-wrap items-center gap-x-5 gap-y-2 text-[13px] font-medium text-ink-secondary">
                 <span className="inline-flex items-center gap-2">
                   <span aria-hidden="true" className="h-0 w-7 border-t-[5px] border-midnight" />
                   Flux engins
                 </span>
                 <span className="inline-flex items-center gap-2">
-                  <span aria-hidden="true" className="h-0 w-7 border-t-[5px] border-dashed border-safety" />
+                  <span
+                    aria-hidden="true"
+                    className="h-0 w-7 border-t-[5px] border-dashed border-safety"
+                  />
                   Cheminement piétons
                 </span>
                 <span className="inline-flex items-center gap-2">
                   <span aria-hidden="true" className="h-2.5 w-2.5 rounded-full bg-terracotta" />
                   Point de vigilance
                 </span>
-                <span className="ml-auto font-medium tracking-[0.04em]">Schéma RIAS — circulation d’un entrepôt</span>
+                <span className="ml-auto font-medium tracking-[0.04em]">
+                  Schéma RIAS — circulation d’un entrepôt
+                </span>
               </figcaption>
             </figure>
           </div>
@@ -374,25 +480,25 @@ const HomePage: React.FC<{
           {/* Compact verified identity rail */}
           <dl className="mt-12 grid grid-cols-2 gap-x-6 gap-y-4 border-t border-midnight/12 py-5 sm:grid-cols-4 sm:gap-x-8 lg:py-6">
             <div>
-              <dt className="text-[11px] font-medium text-ink-muted">Structure</dt>
+              <dt className="text-xs font-semibold text-ink-secondary">Structure</dt>
               <dd className="mt-1 font-display text-sm font-semibold text-midnight">
                 {COMPANY.legalForm}
               </dd>
             </div>
             <div>
-              <dt className="text-[11px] font-medium text-ink-muted">Création</dt>
+              <dt className="text-xs font-semibold text-ink-secondary">Création</dt>
               <dd className="mt-1 font-display text-sm font-semibold tabular-nums text-midnight">
                 {COMPANY.foundedYear}
               </dd>
             </div>
             <div>
-              <dt className="text-[11px] font-medium text-ink-muted">Siège</dt>
+              <dt className="text-xs font-semibold text-ink-secondary">Siège</dt>
               <dd className="mt-1 font-display text-sm font-semibold text-midnight">
                 {COMPANY.addressLocality}
               </dd>
             </div>
             <div>
-              <dt className="text-[11px] font-medium text-ink-muted">Zone prioritaire</dt>
+              <dt className="text-xs font-semibold text-ink-secondary">Zone prioritaire</dt>
               <dd className="mt-1 font-display text-sm font-semibold text-midnight">
                 Casablanca-Settat
               </dd>
@@ -453,7 +559,7 @@ const HomePage: React.FC<{
             ))}
           </div>
 
-          <p className="mt-6 text-xs text-ink-muted">
+          <p className="mt-6 text-[13px] font-medium text-ink-secondary">
             Visuels d’illustration représentatifs des environnements industriels — hors
             photographies de chantiers livrés.
           </p>

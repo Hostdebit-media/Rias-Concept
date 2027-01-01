@@ -177,7 +177,7 @@ export const PageHero: React.FC<{
       )}
       {eyebrow && (
         <p
-          className={`editorial-eyebrow ${isLight ? 'text-terracotta' : 'text-copper-soft'} ${
+          className={`editorial-eyebrow ${isLight ? 'text-terracotta-deep' : 'text-copper-soft'} ${
             centered && !isLight ? 'justify-center' : ''
           }`}
         >
@@ -193,7 +193,7 @@ export const PageHero: React.FC<{
       </h1>
       {lead && (
         <p
-          className={`mt-5 max-w-[56ch] text-base leading-[1.68] sm:text-[17px] ${
+          className={`mt-5 max-w-[56ch] text-[1.05rem] font-medium leading-[1.62] sm:text-[1.125rem] ${
             isLight ? 'text-ink-secondary' : 'text-on-dark-muted'
           } ${centered && !isLight ? 'mx-auto' : ''}`}
         >
@@ -413,7 +413,7 @@ export const ClosingCTA: React.FC<{
           <div className="relative grid gap-8 px-6 py-12 sm:px-12 sm:py-16 lg:grid-cols-12 lg:items-center lg:gap-12 lg:px-16 lg:py-20">
             <div className="lg:col-span-7">
               <p
-                className={`editorial-eyebrow ${isLight ? 'text-terracotta' : 'text-copper-soft'}`}
+                className={`editorial-eyebrow ${isLight ? 'text-terracotta-deep' : 'text-copper-soft'}`}
               >
                 Étude &amp; devis
               </p>
@@ -463,7 +463,7 @@ export const ClosingCTA: React.FC<{
                 }`}
               >
                 <Phone
-                  className={`h-4 w-4 shrink-0 ${isLight ? 'text-terracotta' : 'text-copper-soft'}`}
+                  className={`h-4 w-4 shrink-0 ${isLight ? 'text-terracotta-deep' : 'text-copper-soft'}`}
                   aria-hidden="true"
                 />
                 <span className="tabular-nums whitespace-nowrap">{COMPANY.phoneDisplay}</span>
