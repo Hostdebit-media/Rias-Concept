@@ -199,7 +199,7 @@ const redirects = read('public/_redirects');
 check(routesSource.includes('ROUTE_ALIASES: Record<string, CanonicalRoute> = {};'), 'Legacy route aliases must be empty; canonical routes are the only supported page paths.');
 const redirectRules = redirects.split(String.fromCharCode(10)).map((line) => line.trim()).filter((line) => line && !line.startsWith('#'));
 check(redirectRules.length === 0, `No page redirects may remain; found ${redirectRules.length}.`);
-check(wrangler.includes('"html_handling": "none"'), 'Cloudflare HTML handling must not create automatic trailing-slash redirects.');
+check(wrangler.includes('"html_handling": "auto-trailing-slash"'), 'Cloudflare HTML handling must serve prerendered directory index.html files for canonical trailing-slash routes.');
 check(worker.includes('assetUrl.pathname = `${assetUrl.pathname}/`') && worker.includes('env.ASSETS.fetch(assetRequest)'), 'Worker must internally resolve slash and non-slash page requests without redirecting the browser.');
 check(!redirects.includes('/services') && !redirects.includes('/blog') && !redirects.includes('/plan-de-circulation'), 'Legacy page aliases must not remain in the static redirect map.');
 check(!routesSource.includes("'/services'") && !routesSource.includes("'/blog'") && !routesSource.includes("'/plan-de-circulation'"), 'Legacy page aliases must not remain in the client route resolver.');
