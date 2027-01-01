@@ -60,27 +60,8 @@ check(sectorsMeta.includes("primaryKeyword: 'organisation visuelle par secteur i
 check(sectorsMeta.includes("'organisation entrepôt logistique'") && sectorsMeta.includes("'organisation flux atelier production'"), 'Sectors metadata must cover logistics and production environments.');
 check(sectorsMeta.includes("h1: 'Des solutions d’organisation adaptées à chaque secteur'"), 'Sectors H1 must express the page value proposition.');
 
-const strategyFiles = [
-  'docs/seo-geo-2027/STRATEGY.md',
-  'docs/seo-geo-2027/keyword-clusters.csv',
-  'docs/seo-geo-2027/geo-prompts.md',
-  'docs/seo-geo-2027/editorial-calendar-2027.csv',
-];
-for (const file of strategyFiles) check(fs.existsSync(path.join(root, file)), `Missing 2027 SEO/GEO strategy asset: ${file}`);
-if (fs.existsSync(path.join(root, 'docs/seo-geo-2027/keyword-clusters.csv'))) {
-  const keywordRows = read('docs/seo-geo-2027/keyword-clusters.csv').trim().split(String.fromCharCode(10));
-  check(keywordRows.length === 183, `Keyword cluster file must contain 182 candidates plus a header; found ${keywordRows.length - 1}.`);
-  const homepageKeyword = keywordRows.find((line) => line.includes('"organisation visuelle industrielle"'));
-  check(homepageKeyword?.includes('"Organisation visuelle / management visuel","/","organisation visuelle industrielle"'), 'The broad visual-organisation keyword must belong to the homepage URL.');
-}
-if (fs.existsSync(path.join(root, 'docs/seo-geo-2027/editorial-calendar-2027.csv'))) {
-  const editorialRows = read('docs/seo-geo-2027/editorial-calendar-2027.csv').trim().split(String.fromCharCode(10));
-  check(editorialRows.length === 19, `Editorial calendar must contain 18 planned topics plus a header; found ${editorialRows.length - 1}.`);
-}
-if (fs.existsSync(path.join(root, 'docs/seo-geo-2027/geo-prompts.md'))) {
-  const geoPrompts = read('docs/seo-geo-2027/geo-prompts.md').split(String.fromCharCode(10)).filter((line) => line.length > 2 && line[0] >= '0' && line[0] <= '9' && line.includes('. '));
-  check(geoPrompts.length === 20, `GEO prompt set must contain 20 prompts; found ${geoPrompts.length}.`);
-}
+// Editorial planning documents are archived under archive/seo-geo-2027/ and
+// deliberately do not gate deploys; only shipped SEO surface is asserted below.
 
 check(sitemapUrls.length === new Set(sitemapUrls.map((url) => url.href)).size, 'Duplicate sitemap URLs found.');
 
@@ -149,6 +130,10 @@ check(!cspHeader.includes('*'), 'CSP must not use wildcard sources.');
 const workerHeaders = read('worker/index.ts');
 const workerCsp = workerHeaders.includes("'Content-Security-Policy':") && !workerHeaders.includes('Content-Security-Policy-Report-Only');
 check(workerCsp, 'Worker response headers must mirror the enforced CSP for API responses.');
+const workerCspValue = workerHeaders.match(/'Content-Security-Policy':\s*"([^"]+)"/s)?.[1] || '';
+check(workerCspValue.length > 0, 'Worker CSP value must be extractable for parity checking.');
+check(workerCspValue === cspHeader, 'Worker CSP and public/_headers CSP must be byte-identical so API and page responses cannot drift apart.');
+check(responseHeaders.includes('/images/*') && !responseHeaders.split('/assets/*')[0].split('/images/*')[1].includes('immutable'), 'Unhashed /images/* filenames must not use immutable caching.');
 
 const siteSource = read('src/data/site.ts');
 check(siteSource.includes('export const SITE_URL = DEFAULT_SITE_URL;'), 'Generated canonicals and JSON-LD must use the fixed primary domain.');
@@ -170,7 +155,12 @@ const worker = read('worker/index.ts');
 check(!routes.includes('/resources/') && routes.includes('/ressources/'), 'Only the French resources route may be canonical.');
 check(!read('public/sitemap.xml').includes('https://riasconcept.sarl/resources/'), 'Sitemap must not contain the obsolete English resources URL.');
 check(!read('public/_redirects').split(String.fromCharCode(10)).some((line) => line.trim().startsWith('/resources ' ) || line.trim().startsWith('/resources/ ')), 'Obsolete English resources URL must not be redirected by the static redirect map.');
-check(worker.includes("url.pathname === '/resources' || url.pathname === '/resources/' || url.pathname.startsWith('/resources/')"), 'Obsolete English resources URL and descendants must return Gone.');
+check(
+  worker.includes("url.pathname === '/resources'") &&
+    worker.includes("url.pathname === '/resources/'") &&
+    worker.includes("url.pathname.startsWith('/resources/')"),
+  'Obsolete English resources URL and descendants must return Gone.',
+);
 check(worker.includes("status: 410"), 'Obsolete English resources URL must return HTTP 410, not a redirect.');
 
 const localServer = read('server.ts');
@@ -196,7 +186,7 @@ check(wrangler.includes('"workers_dev": true'), 'The production workers.dev host
 check(wrangler.includes('"pattern": "riasconcept.sarl"') && wrangler.includes('"pattern": "www.riasconcept.sarl"'), 'Wrangler must declare both custom domains.');
 check(wrangler.includes('"previews"') && !wrangler.includes('preview-disabled@invalid.example'), 'Wrangler previews must be enabled without embedding a non-production recipient; previews fail closed without explicit secrets.');
 const redirects = read('public/_redirects');
-check(routesSource.includes('ROUTE_ALIASES: Record<string, CanonicalRoute> = {};'), 'Legacy route aliases must be empty; canonical routes are the only supported page paths.');
+check(!routesSource.includes('ROUTE_ALIASES'), 'Legacy route aliases must not exist; canonical routes are the only supported page paths.');
 const redirectRules = redirects.split(String.fromCharCode(10)).map((line) => line.trim()).filter((line) => line && !line.startsWith('#'));
 check(redirectRules.length === 0, `No page redirects may remain; found ${redirectRules.length}.`);
 check(wrangler.includes('"html_handling": "auto-trailing-slash"'), 'Cloudflare HTML handling must serve prerendered directory index.html files for canonical trailing-slash routes.');
@@ -224,7 +214,21 @@ check(responsiveCss.includes('overflow-x: auto'), 'Wide content and tables must 
 check(responsiveCss.includes('env(safe-area-inset-bottom)'), 'Mobile layout must respect device safe areas.');
 check(responsiveCss.includes('min-width: 0'), 'Responsive grid and flex children must be allowed to shrink.');
 
-const appSource = read('src/App.tsx');
+// Page components live in src/pages/* (lazy route chunks) with shared
+// primitives in src/components/page-shared.tsx; content assertions scan
+// the shell and page modules together.
+const pagesDir = path.join(root, 'src/pages');
+const appSource = [
+  read('src/App.tsx'),
+  ...fs
+    .readdirSync(pagesDir)
+    .filter((file) => file.endsWith('.tsx'))
+    .sort()
+    .map((file) => read(`src/pages/${file}`)),
+  read('src/components/page-shared.tsx'),
+].join('\n');
+// Whitespace-normalized copy for phrase checks that may wrap across lines.
+const appSourceFlat = appSource.replace(/\s+/g, ' ');
 const homepageHero = appSource.match(/<section\s+id="accueil"[\s\S]*?<\/section>/u)?.[0] || '';
 check(homepageHero.includes('Organisation visuelle') && homepageHero.includes('des sites industriels au Maroc'), 'Visible homepage H1 must match the broad industrial visual-organisation intent.');
 check(homepageHero.includes('Des espaces lisibles. Des flux piétons et engins mieux organisés.'), 'Homepage hero must retain the supporting editorial promise.');
@@ -355,7 +359,7 @@ check(contactMeta.includes("title: 'Contact & devis industriel au Maroc | RIAS C
 check(contactMeta.includes("'devis marquage au sol industriel Maroc'") && contactMeta.includes("'devis signalétique industrielle Maroc'"), 'Contact metadata must cover quote intent for the main service families.');
 check(appSource.includes('Vous recherchez un devis de marquage au sol industriel, de signalétique ou de plan de circulation au Maroc ?'), 'Contact hero must state the three commercial request types and Moroccan scope.');
 check(appSource.includes('Décrivez votre besoin pour préparer l’étude'), 'Contact page must provide a clear form introduction.');
-check(appSource.includes('Les informations facultatives peuvent être précisées plus tard'), 'Contact page must clarify that optional project details can be supplied later.');
+check(appSourceFlat.includes('Les informations facultatives peuvent être précisées plus tard'), 'Contact page must clarify that optional project details can be supplied later.');
 
 const aboutMeta = metaSource.split("  '/a-propos/': {")[1]?.split("  '/ressources/': {")[0] || '';
 check(aboutMeta.includes("primaryKeyword: 'RIAS Concept Casablanca'"), 'About page must own the brand and local entity query.');
