@@ -188,8 +188,12 @@ export const SERVICES: ServiceDetail[] = [
     ],
     solutions: [
       {
-        title: 'Allées de circulation et voies engins',
-        desc: 'Traçage des allées principales et secondaires utilisées par les chariots élévateurs et les véhicules internes, selon le plan de circulation validé par le site.',
+        title: 'Traçage au sol industriel des voies et zones',
+        desc: 'Le traçage au sol industriel matérialise les allées principales et secondaires utilisées par les chariots élévateurs et les véhicules internes, selon le plan de circulation validé par le site.',
+      },
+      {
+        title: 'Marquage au sol entrepôt : allées, stockage et quais',
+        desc: 'Dans un entrepôt, le marquage distingue les voies engins, cheminements piétons, emplacements palettes, zones de préparation et abords des quais à partir du plan validé.',
       },
       {
         title: 'Zones et cheminements piétons',
@@ -218,6 +222,7 @@ export const SERVICES: ServiceDetail[] = [
     ],
     technicalNotes: [
       'Le choix du système de marquage dépend de l’état du support, de la nature du trafic, des contraintes de nettoyage et des conditions d’exploitation.',
+      'Pour un projet de peinture sol industriel, examinez la nature et l’état du support, le trafic, le nettoyage et les conditions d’application avant de retenir un système. La peinture n’est pas automatiquement adaptée à tous les sols ou usages.',
       'Le choix entre peinture, résine, ruban ou autre solution éventuelle ne peut être arrêté sans examiner le support, le trafic, le nettoyage et les conditions d’application.',
       'Les couleurs et symboles doivent suivre le référentiel interne et les consignes applicables validés par les responsables compétents du site ; aucune couleur universelle n’est présumée ici.',
       'Les interventions sont planifiées en tenant compte des contraintes d’accès et de continuité d’activité du site.',
@@ -264,16 +269,16 @@ export const SERVICES: ServiceDetail[] = [
     ],
     solutions: [
       {
-        title: 'Panneaux de sécurité et pictogrammes',
-        desc: 'Repères d’information, d’avertissement, d’obligation et d’évacuation, à partir des consignes et pictogrammes validés par les responsables compétents du site.',
+        title: 'Signalétique usine : sécurité et identification',
+        desc: 'En usine, les panneaux et pictogrammes servent à identifier les ateliers, équipements et zones, et à présenter les informations d’avertissement, d’obligation et d’évacuation validées par les responsables compétents.',
       },
       {
-        title: 'Signalétique directionnelle et orientation',
-        desc: 'Identification des entrées, postes de garde, réceptions, quais, bureaux, parkings et accès réservés pour guider les salariés, visiteurs et transporteurs.',
+        title: 'Signalétique logistique et orientation',
+        desc: 'La signalétique logistique identifie les entrées, postes de garde, réceptions, quais, bureaux, parkings et accès réservés pour guider les salariés, visiteurs et transporteurs.',
       },
       {
-        title: 'Identification des zones, racks et locaux',
-        desc: 'Repérage des ateliers, allées, têtes de rayonnage, emplacements de stockage, locaux techniques et zones à accès contrôlé selon la nomenclature du site.',
+        title: 'Signalétique entrepôt : zones, racks et locaux',
+        desc: 'La signalétique entrepôt facilite le repérage des allées, têtes de rayonnage, emplacements de stockage, locaux techniques et zones à accès contrôlé selon la nomenclature du site.',
       },
       {
         title: 'Affichage opérationnel et consignes QHSE',
@@ -326,7 +331,7 @@ export const SERVICES: ServiceDetail[] = [
     shortTitle: 'Plans de circulation',
     title: 'Plans de circulation et organisation des flux',
     summary:
-      'RIAS Concept étudie les flux des usines et entrepôts au Maroc pour préparer un plan de circulation adapté aux usages du site. L’analyse prend en compte les déplacements réels, les origines et destinations, les parcours piétons, les chariots élévateurs, les véhicules légers et les poids lourds, ainsi que les accès, quais, intersections et zones de congestion. Les principes proposés sont présentés dans un plan de travail à examiner avec les responsables du site.',
+      'RIAS Concept étudie les flux des usines et entrepôts au Maroc pour préparer un plan de circulation adapté aux usages du site. La gestion des flux logistiques consiste à analyser les déplacements, les origines et destinations, les parcours piétons, les chariots élévateurs, les véhicules légers et les poids lourds, ainsi que les accès, quais, intersections et zones de congestion. Les principes proposés sont présentés dans un plan de travail à examiner avec les responsables du site.',
     image: IMAGES.plans,
     ctaLabel: 'Faire étudier les flux de mon site',
     problems: [

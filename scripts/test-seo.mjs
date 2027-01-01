@@ -57,7 +57,7 @@ check(methodologyMeta.includes("'diagnostic organisation site industriel'"), 'Me
 check(methodologyMeta.includes("h1: 'Notre méthodologie pour organiser un site industriel'"), 'Methodology H1 must clearly explain the page subject.');
 const sectorsMeta = metaSource.split("  '/secteurs/': {")[1]?.split("  '/methodologie/': {")[0] || '';
 check(sectorsMeta.includes("primaryKeyword: 'organisation visuelle par secteur industriel Maroc'"), 'Sectors page must own the sector-specific industrial-organisation keyword.');
-check(sectorsMeta.includes("'organisation entrepôt logistique'") && sectorsMeta.includes("'organisation flux atelier production'"), 'Sectors metadata must cover logistics and production environments.');
+check(sectorsMeta.includes("'solutions visuelles plateforme logistique'") && sectorsMeta.includes("'organisation flux atelier production'"), 'Sectors metadata must cover logistics and production environments without targeting the warehouse-organisation guide keyword.');
 check(sectorsMeta.includes("h1: 'Des solutions d’organisation adaptées à chaque secteur'"), 'Sectors H1 must express the page value proposition.');
 
 // Editorial planning documents are archived under archive/seo-geo-2027/ and

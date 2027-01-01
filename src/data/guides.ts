@@ -66,11 +66,11 @@ export const GUIDES: GuideArticle[] = [
     sections: [
       {
         id: 'relever-les-deplacements',
-        heading: 'Comment relever les déplacements avant de dessiner les allées ?',
+        heading: 'Organisation entrepôt logistique : comment relever les déplacements ?',
         answer:
           'Commencez par suivre un cycle d’activité habituel : réception, rangement, préparation, expédition et déplacements des personnes. Sur un plan existant, tracez chaque parcours avec son point de départ, sa destination et son sens. Notez les passages partagés, les attentes et les endroits où un opérateur doit contourner un obstacle.',
         paragraphs: [
-          'Un plan ancien reste utile comme fond de travail, mais vérifiez-le sur place. Les racks, postes, portes et zones tampons changent parfois alors que le document n’a pas été mis à jour. Quelques photos légendées aident à relier chaque remarque à une zone précise.',
+          'Une organisation entrepôt logistique cohérente commence par un relevé des opérations et des déplacements réels. Un plan ancien reste utile comme fond de travail, mais vérifiez-le sur place. Les racks, postes, portes et zones tampons changent parfois alors que le document n’a pas été mis à jour. Quelques photos légendées aident à relier chaque remarque à une zone précise.',
           'La logistique décrit l’enchaînement des opérations; la production signale les accès aux postes; le responsable HSE/QHSE examine les croisements. Demandez à ces équipes de montrer les trajets réellement utilisés, y compris les raccourcis et les détours.',
         ],
         bullets: [
