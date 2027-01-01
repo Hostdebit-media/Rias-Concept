@@ -24,11 +24,10 @@ const ResourceArticlePage: React.FC<{
   return (
     <>
       <PageHero
+        tone="light"
         className="resource-article-hero"
         onNavigate={onNavigate}
         maxWidthClass="max-w-6xl"
-        scrim="deep"
-        showMobileImage={false}
         breadcrumb={[
           { label: 'Accueil', route: '/' },
           { label: 'Ressources', route: '/ressources/' },
@@ -45,14 +44,6 @@ const ResourceArticlePage: React.FC<{
         lead={guide.excerpt}
         meta={<p className="m-0">Par RIAS Concept · Mis à jour le {modifiedDate}</p>}
         titleClassName="resource-article-title"
-        image={{
-          src: featuredImage.src,
-          srcSet: featuredImage.srcSet,
-          alt: featuredImage.alt,
-          width: featuredImage.width,
-          height: featuredImage.height,
-          objectPosition: 'object-[68%_center]',
-        }}
       />
 
       <section className="resource-article-shell">
@@ -62,9 +53,8 @@ const ResourceArticlePage: React.FC<{
               <OptimizedImage
                 asset={featuredImage}
                 priority
-                showCaption={false}
+                showCaption
                 aspectClass="aspect-[16/9]"
-                frameClassName="rounded-none border-0"
               />
             </div>
 
@@ -78,7 +68,9 @@ const ResourceArticlePage: React.FC<{
               >
                 Quelle réponse retenir ?
               </h2>
-              <p className="mt-3 font-serif text-[1.2rem] font-medium leading-[1.6] text-midnight">{guide.directAnswer}</p>
+              <p className="mt-3 font-serif text-[1.2rem] font-medium leading-[1.6] text-midnight">
+                {guide.directAnswer}
+              </p>
             </section>
 
             <section aria-labelledby={`${guide.id}-takeaways`}>
@@ -143,9 +135,7 @@ const ResourceArticlePage: React.FC<{
                 key={section.id}
                 className="resource-article-section scroll-mt-28"
               >
-                <h2 className="font-display text-2xl font-bold text-midnight">
-                  {section.heading}
-                </h2>
+                <h2 className="font-display text-2xl font-bold text-midnight">{section.heading}</h2>
                 <p className="mt-4 font-semibold text-midnight">{section.answer}</p>
                 {section.paragraphs.map((paragraph) => (
                   <p key={paragraph} className="mt-4">

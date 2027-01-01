@@ -11,13 +11,13 @@ const ContactPage: React.FC<{
 }> = ({ prefill, onNavigate }) => (
   <>
     <PageHero
+      tone="light"
       className="page-hero-contact"
       onNavigate={onNavigate}
       breadcrumb={[{ label: 'Accueil', route: '/' }, { label: 'Contact' }]}
       eyebrow="Demande d’échange · Maroc"
       title={ROUTE_META['/contact/'].h1}
       lead="Vous recherchez un devis de marquage au sol industriel, de signalétique ou de plan de circulation au Maroc ? Décrivez votre site, sa ville et le besoin prioritaire. Les premiers éléments suffisent pour engager l’échange. Un plan ou des photos restent facultatifs pour prendre contact."
-      scrim="deep"
       image={{
         src: '/images/facade-site-industriel-contemporain.webp',
         srcSet:
@@ -28,25 +28,25 @@ const ContactPage: React.FC<{
         objectPosition: 'object-[70%_center]',
       }}
       bottomRail={
-        <div className="flex flex-wrap items-center gap-x-8 gap-y-2 border-t border-paper/14 py-4 text-xs text-on-dark-muted">
+        <div className="flex flex-wrap items-center gap-x-8 gap-y-2 border-t border-midnight/12 py-4 text-xs text-ink-secondary">
           <a
             href={COMPANY.phoneHref}
             onClick={() => trackEvent('phone_click', { placement: 'contact_hero' })}
-            className="inline-flex min-h-9 items-center gap-2 font-semibold text-paper transition-colors hover:text-copper-soft"
+            className="inline-flex min-h-9 items-center gap-2 font-semibold text-midnight transition-colors hover:text-terracotta"
           >
-            <Phone className="h-3.5 w-3.5 text-copper-soft" aria-hidden="true" />
+            <Phone className="h-3.5 w-3.5 text-terracotta" aria-hidden="true" />
             <span className="tabular-nums">{COMPANY.phoneDisplay}</span>
           </a>
           <a
             href={`mailto:${COMPANY.email}`}
             onClick={() => trackEvent('email_click', { placement: 'contact_hero' })}
-            className="inline-flex min-h-9 max-w-full items-center gap-2 break-all font-semibold text-paper transition-colors hover:text-copper-soft"
+            className="inline-flex min-h-9 max-w-full items-center gap-2 break-all font-semibold text-midnight transition-colors hover:text-terracotta"
           >
-            <Mail className="h-3.5 w-3.5 shrink-0 text-copper-soft" aria-hidden="true" />
+            <Mail className="h-3.5 w-3.5 shrink-0 text-terracotta" aria-hidden="true" />
             <span>{COMPANY.email}</span>
           </a>
-          <span className="inline-flex min-h-9 items-center gap-2 text-on-dark-muted">
-            <MapPin className="h-3.5 w-3.5 shrink-0 text-copper-soft" aria-hidden="true" />
+          <span className="inline-flex min-h-9 items-center gap-2 text-ink-secondary">
+            <MapPin className="h-3.5 w-3.5 shrink-0 text-terracotta" aria-hidden="true" />
             <span>{COMPANY.addressLocality}, Maroc</span>
           </span>
         </div>

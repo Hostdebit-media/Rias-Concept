@@ -84,7 +84,9 @@ const ResourcesPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> =
                     {guide.title}
                   </a>
                 </h2>
-                <p className="mt-3 flex-1 text-sm leading-[1.68] text-ink-secondary">{guide.excerpt}</p>
+                <p className="mt-3 flex-1 text-sm leading-[1.68] text-ink-secondary">
+                  {guide.excerpt}
+                </p>
               </div>
             </article>
           ))}
@@ -221,7 +223,7 @@ const ResourcesPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> =
       </div>
     </section>
 
-    <ClosingCTA onNavigate={onNavigate} ctaName="ressources_closing" />
+    <ClosingCTA tone="light" onNavigate={onNavigate} ctaName="ressources_closing" />
   </>
 );
 

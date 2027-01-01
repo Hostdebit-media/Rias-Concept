@@ -13,6 +13,7 @@ const ServicePage: React.FC<{
 }> = ({ service, onNavigate, onContactRequest }) => (
   <>
     <PageHero
+      tone="light"
       className="page-hero-service"
       onNavigate={onNavigate}
       breadcrumb={[
@@ -52,31 +53,31 @@ const ServicePage: React.FC<{
                 `Je souhaite échanger sur ${service.shortTitle.toLowerCase()} pour mon site. Je peux préciser la ville, la surface et les contraintes d’exploitation.`,
               );
             }}
-            className="inline-flex min-h-12 max-w-full items-center justify-center gap-2 rounded-[4px] bg-copper px-5 py-3 text-center text-sm font-bold leading-snug text-midnight-deep transition-colors duration-150 hover:bg-copper-soft sm:whitespace-nowrap sm:px-6"
+            className="inline-flex min-h-12 max-w-full items-center justify-center gap-2 rounded-[4px] bg-terracotta px-5 py-3 text-center text-sm font-bold leading-snug text-paper transition-colors duration-150 hover:bg-midnight sm:whitespace-nowrap sm:px-6"
           >
             <span>{service.ctaLabel}</span>
             <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
           </a>
           <a
             href="#enjeux-service"
-            className="inline-flex min-h-12 max-w-full items-center justify-center gap-2 rounded-[4px] border border-paper/28 px-5 py-3 text-center text-sm font-semibold leading-snug text-paper transition-colors duration-150 hover:border-paper hover:bg-paper/10 sm:whitespace-nowrap"
+            className="inline-flex min-h-12 max-w-full items-center justify-center gap-2 rounded-[4px] border border-midnight/25 px-5 py-3 text-center text-sm font-semibold leading-snug text-midnight transition-colors duration-150 hover:border-midnight hover:bg-mineral sm:whitespace-nowrap"
           >
             Enjeux &amp; livrables
           </a>
         </>
       }
       bottomRail={
-        <div className="flex flex-wrap items-center gap-x-8 gap-y-3 border-t border-paper/14 py-4 text-xs text-on-dark-muted">
+        <div className="flex flex-wrap items-center gap-x-8 gap-y-3 border-t border-midnight/12 py-4 text-xs text-ink-secondary">
           <span className="inline-flex items-baseline gap-2">
-            <span className="tabular-nums font-display font-bold text-copper-soft">01</span>
+            <span className="tabular-nums font-display font-bold text-terracotta">01</span>
             <span>Intervention {COMPANY.addressLocality} &amp; Maroc</span>
           </span>
           <span className="inline-flex items-baseline gap-2">
-            <span className="tabular-nums font-display font-bold text-copper-soft">02</span>
+            <span className="tabular-nums font-display font-bold text-terracotta">02</span>
             <span>Périmètre cadré avant déploiement</span>
           </span>
           <span className="inline-flex items-baseline gap-2">
-            <span className="tabular-nums font-display font-bold text-copper-soft">03</span>
+            <span className="tabular-nums font-display font-bold text-terracotta">03</span>
             <span>Validation avec l’exploitant</span>
           </span>
         </div>
@@ -190,7 +191,9 @@ const ServicePage: React.FC<{
                         {sol.title}
                       </h3>
                     </div>
-                    <p className="mt-2 pl-7 text-sm leading-[1.68] text-ink-secondary">{sol.desc}</p>
+                    <p className="mt-2 pl-7 text-sm leading-[1.68] text-ink-secondary">
+                      {sol.desc}
+                    </p>
                   </div>
                 ))}
               </div>

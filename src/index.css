@@ -1,27 +1,27 @@
-@import "tailwindcss";
-@import "./styles/tokens.css";
+@import 'tailwindcss';
+@import './styles/tokens.css';
 
 @theme {
   /* Utility generation from the design tokens in styles/tokens.css.
      Components must use these utilities (bg-midnight, text-terracotta,
      font-display…) instead of arbitrary hex values; enforced by
      scripts/test-design-tokens.mjs. */
-  --color-midnight: #0F2233;
-  --color-midnight-deep: #0A1824;
-  --color-midnight-elevated: #162E43;
-  --color-terracotta: #B84A14;
-  --color-terracotta-deep: #963B0F;
-  --color-copper: #DC7F43;
-  --color-copper-soft: #E9A274;
-  --color-paper: #F6F6F3;
-  --color-paper-pure: #FFFFFF;
-  --color-mineral: #ECEEEB;
-  --color-mineral-strong: #DFE3E0;
+  --color-midnight: #0f2233;
+  --color-midnight-deep: #0a1824;
+  --color-midnight-elevated: #162e43;
+  --color-terracotta: #b84a14;
+  --color-terracotta-deep: #963b0f;
+  --color-copper: #dc7f43;
+  --color-copper-soft: #e9a274;
+  --color-paper: #f6f6f3;
+  --color-paper-pure: #ffffff;
+  --color-mineral: #eceeeb;
+  --color-mineral-strong: #dfe3e0;
   --color-ink: #111820;
-  --color-ink-secondary: #3B4954;
-  --color-ink-muted: #52616C;
-  --color-on-dark-muted: #CBD4DC;
-  --color-safety: #D9A400;
+  --color-ink-secondary: #3b4954;
+  --color-ink-muted: #52616c;
+  --color-on-dark-muted: #cbd4dc;
+  --color-safety: #d9a400;
   --font-display: 'Manrope', system-ui, -apple-system, sans-serif;
   --font-body: 'DM Sans', system-ui, -apple-system, sans-serif;
   --font-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
@@ -52,7 +52,9 @@
     color: var(--color-text);
     font-size: var(--text-body);
     line-height: var(--leading-body);
-    font-feature-settings: "kern" 1, "liga" 1;
+    font-feature-settings:
+      'kern' 1,
+      'liga' 1;
   }
 
   #root {
@@ -155,7 +157,7 @@
 
 .rias-eyebrow::before,
 .editorial-eyebrow::before {
-  content: "";
+  content: '';
   width: 1.5rem;
   height: 1px;
   flex-shrink: 0;
@@ -173,13 +175,11 @@
 /* Architectural full-bleed midnight hero system used across all inner pages. */
 .rias-page-hero,
 .page-hero-expertise,
-.page-hero-service,
 .page-hero-sectors,
 .page-hero-methodology,
 .page-hero-about,
 .page-hero-resources,
-.page-hero-faq,
-.page-hero-contact {
+.page-hero-faq {
   position: relative;
   overflow: hidden;
   background-color: var(--color-midnight-deep);
@@ -187,12 +187,28 @@
   border-bottom: 1px solid rgb(246 246 243 / 12%);
 }
 
+/* Light editorial hero variant (service fiches, guides, legal pages, contact):
+   paper background, ink text, framed figure instead of full-bleed backdrop. */
+.rias-page-hero-light {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--color-paper);
+  color: var(--color-text);
+  border-bottom: 1px solid rgb(15 34 51 / 10%);
+}
+
+.rias-page-hero-light :focus-visible {
+  outline-color: var(--color-terracotta);
+  box-shadow: 0 0 0 4px rgb(184 74 20 / 22%);
+}
+
 .rias-page-hero :focus-visible {
   outline-color: var(--color-copper-soft);
   box-shadow: 0 0 0 4px rgb(233 162 116 / 22%);
 }
 
-.rias-page-hero h1 {
+.rias-page-hero h1,
+.rias-page-hero-light h1 {
   max-width: 19ch;
   font-size: clamp(2.25rem, 3.9vw + 0.35rem, 3.85rem);
   font-weight: 700;
@@ -263,7 +279,7 @@
 }
 
 .nav-link-underline::after {
-  content: "";
+  content: '';
   position: absolute;
   right: 0.75rem;
   bottom: 0.45rem;
@@ -276,7 +292,7 @@
 }
 
 .nav-link-underline:hover::after,
-.nav-link-underline[aria-current="page"]::after {
+.nav-link-underline[aria-current='page']::after {
   transform: scaleX(1);
 }
 
@@ -289,6 +305,16 @@
   border-radius: var(--radius-card);
   background-color: var(--color-midnight-deep);
   color: var(--color-text-on-dark);
+}
+
+.rias-cta-band-light {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgb(15 34 51 / 12%);
+  border-top: 2px solid var(--color-terracotta);
+  border-radius: var(--radius-card);
+  background-color: var(--color-mineral);
+  color: var(--color-text);
 }
 
 .rias-cta-band :focus-visible {
@@ -336,7 +362,8 @@
 .home-hero .home-hero-cta {
   min-height: 50px;
   border-radius: var(--radius-control);
-  transition: background-color var(--duration-fast) var(--ease-out-expo),
+  transition:
+    background-color var(--duration-fast) var(--ease-out-expo),
     border-color var(--duration-fast) var(--ease-out-expo),
     color var(--duration-fast) var(--ease-out-expo);
 }
@@ -436,7 +463,7 @@
 .resource-article-kicker::before {
   width: 1.4rem;
   height: 1px;
-  content: "";
+  content: '';
   background-color: currentColor;
 }
 
@@ -510,7 +537,7 @@
   margin-top: 1.05rem;
 }
 
-.resource-article-content a:not([class*="bg-"]) {
+.resource-article-content a:not([class*='bg-']) {
   color: var(--color-terracotta);
   text-decoration-color: rgb(184 74 20 / 40%);
   text-underline-offset: 0.22em;
@@ -647,8 +674,8 @@ footer ul a {
     min-width: 0;
   }
 
-  main :is(.grid, [class*="grid-cols-"]) > *,
-  main :is(.flex, [class*="flex"]) > * {
+  main :is(.grid, [class*='grid-cols-']) > *,
+  main :is(.flex, [class*='flex']) > * {
     min-width: 0;
   }
 
@@ -657,8 +684,8 @@ footer ul a {
     overflow-wrap: break-word;
   }
 
-  main :is(a[href^="mailto:"], a[href^="http"]),
-  footer :is(a[href^="mailto:"], a[href^="http"]) {
+  main :is(a[href^='mailto:'], a[href^='http']),
+  footer :is(a[href^='mailto:'], a[href^='http']) {
     overflow-wrap: anywhere;
   }
 
@@ -782,9 +809,9 @@ footer ul a {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  #contact-accueil form.contact-form input:not([type="checkbox"]),
+  #contact-accueil form.contact-form input:not([type='checkbox']),
   #contact-accueil form.contact-form select,
-  form.contact-form input:not([type="checkbox"]),
+  form.contact-form input:not([type='checkbox']),
   form.contact-form select {
     min-height: 3rem;
     padding-block: 0.7rem;
@@ -797,8 +824,8 @@ footer ul a {
     font-size: 16px;
   }
 
-  #contact-accueil form.contact-form button[type="submit"],
-  form.contact-form button[type="submit"] {
+  #contact-accueil form.contact-form button[type='submit'],
+  form.contact-form button[type='submit'] {
     width: 100%;
     min-height: 3.1rem;
     justify-content: center;
@@ -839,11 +866,11 @@ footer ul a {
     scroll-margin-top: 4.75rem;
   }
 
-  main :is(button, [role="button"], input[type="submit"], input[type="button"]) {
+  main :is(button, [role='button'], input[type='submit'], input[type='button']) {
     min-height: 2.75rem;
   }
 
-  main :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), select, textarea) {
+  main :is(input:not([type='checkbox']):not([type='radio']):not([type='range']), select, textarea) {
     max-width: 100%;
     min-width: 0;
     font-size: 16px;
@@ -864,7 +891,8 @@ footer ul a {
     overscroll-behavior-x: contain;
   }
 
-  .rias-page-hero h1 {
+  .rias-page-hero h1,
+  .rias-page-hero-light h1 {
     max-width: 22ch;
     font-size: clamp(1.9rem, 8.2vw, 2.75rem);
     line-height: 1.09;

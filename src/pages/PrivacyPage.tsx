@@ -5,6 +5,7 @@ import { navigateFromLink, PageHero } from '../components/page-shared';
 const PrivacyPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> = ({ onNavigate }) => (
   <>
     <PageHero
+      tone="light"
       compact
       maxWidthClass="max-w-4xl"
       onNavigate={onNavigate}

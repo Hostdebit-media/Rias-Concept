@@ -1,12 +1,16 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { AlertCircle, CheckCircle2, Mail, MessageCircle, Phone, Send } from 'lucide-react';
+import {
+  AlertCircle,
+  CheckCircle2,
+  ChevronDown,
+  Mail,
+  MessageCircle,
+  Phone,
+  Send,
+} from 'lucide-react';
 import { COMPANY } from '../data/site';
 import { trackEvent } from '../lib/analytics';
-import {
-  CONTACT_EMAIL_RE,
-  SERVICE_CHOICES,
-  isValidOptionalPhone,
-} from '../lib/contact-services';
+import { CONTACT_EMAIL_RE, SERVICE_CHOICES, isValidOptionalPhone } from '../lib/contact-services';
 
 export interface ContactPrefill {
   service?: string;
@@ -40,6 +44,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({ prefill }) => {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [submitState, setSubmitState] = useState<SubmitState>({ kind: 'idle' });
   const [started, setStarted] = useState(false);
+  const [showOptionalFields, setShowOptionalFields] = useState(false);
   const errorSummaryRef = useRef<HTMLDivElement>(null);
   const statusRegionRef = useRef<HTMLDivElement>(null);
   const turnstileContainerRef = useRef<HTMLDivElement>(null);
@@ -67,7 +72,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({ prefill }) => {
           observer.disconnect();
         }
       },
-      { rootMargin: '320px 0px' }
+      { rootMargin: '320px 0px' },
     );
     observer.observe(container);
     return () => observer.disconnect();
@@ -77,7 +82,8 @@ export const ContactForm: React.FC<ContactFormProps> = ({ prefill }) => {
     if (!turnstileActivated) return;
 
     const renderWidget = () => {
-      if (!window.turnstile || !turnstileContainerRef.current || turnstileWidgetIdRef.current) return;
+      if (!window.turnstile || !turnstileContainerRef.current || turnstileWidgetIdRef.current)
+        return;
       const containerWidth = turnstileContainerRef.current.clientWidth;
       const useCompact = containerWidth > 0 && containerWidth < 304;
       turnstileWidgetIdRef.current = window.turnstile.render(turnstileContainerRef.current, {
@@ -163,7 +169,9 @@ export const ContactForm: React.FC<ContactFormProps> = ({ prefill }) => {
   };
 
   const buildMailtoHref = () => {
-    const subject = encodeURIComponent(`Demande d’étude — ${service} (${company || name || 'RIAS Concept'})`);
+    const subject = encodeURIComponent(
+      `Demande d’étude — ${service} (${company || name || 'RIAS Concept'})`,
+    );
     const body = encodeURIComponent(
       [
         `Nom : ${name}`,
@@ -177,7 +185,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({ prefill }) => {
         message || 'Bonjour, je souhaite échanger sur un projet d’organisation industrielle.',
       ]
         .filter(Boolean)
-        .join('\n')
+        .join('\n'),
     );
     return `mailto:${COMPANY.email}?subject=${subject}&body=${body}`;
   };
@@ -185,11 +193,16 @@ export const ContactForm: React.FC<ContactFormProps> = ({ prefill }) => {
   const validate = () => {
     const nextErrors: Record<string, string> = {};
     if (name.trim().length < 2) nextErrors.name = 'Veuillez indiquer votre nom complet.';
-    if (company.trim().length < 2) nextErrors.company = 'Veuillez indiquer le nom de votre société.';
-    if (!CONTACT_EMAIL_RE.test(email.trim())) nextErrors.email = 'Veuillez saisir une adresse e-mail valide.';
-    if (!isValidOptionalPhone(phone)) nextErrors.phone = 'Veuillez saisir un numéro de téléphone valide, ou laissez le champ vide.';
-    if (!consent) nextErrors.consent = 'Veuillez confirmer votre accord pour le traitement de votre demande.';
-    if (!turnstileToken) nextErrors.turnstile = 'Veuillez terminer la vérification de sécurité Cloudflare.';
+    if (company.trim().length < 2)
+      nextErrors.company = 'Veuillez indiquer le nom de votre société.';
+    if (!CONTACT_EMAIL_RE.test(email.trim()))
+      nextErrors.email = 'Veuillez saisir une adresse e-mail valide.';
+    if (!isValidOptionalPhone(phone))
+      nextErrors.phone = 'Veuillez saisir un numéro de téléphone valide, ou laissez le champ vide.';
+    if (!consent)
+      nextErrors.consent = 'Veuillez confirmer votre accord pour le traitement de votre demande.';
+    if (!turnstileToken)
+      nextErrors.turnstile = 'Veuillez terminer la vérification de sécurité Cloudflare.';
     setTurnstileError(nextErrors.turnstile || '');
     setErrors(nextErrors);
     return Object.keys(nextErrors).length === 0;
@@ -356,6 +369,8 @@ export const ContactForm: React.FC<ContactFormProps> = ({ prefill }) => {
     }
   };
 
+  const optionalOpen = showOptionalFields || Boolean(errors.phone);
+
   return (
     <form
       onSubmit={handleSubmit}
@@ -372,11 +387,10 @@ export const ContactForm: React.FC<ContactFormProps> = ({ prefill }) => {
           pourrez compléter les détails lors de l’échange.
         </p>
         <p className="mt-3 text-sm font-medium leading-relaxed text-midnight">
-          Pour commencer, précisez votre site, votre ville et l’expertise recherchée.
-          Plan et photos facultatifs.
+          Nom, société, e-mail et expertise concernée suffisent pour commencer.
         </p>
         <p className="mt-1.5 text-xs leading-relaxed text-ink-muted">
-          Obligatoires : nom, société, e-mail et consentement. Le reste est facultatif.
+          Le reste est facultatif. Plan et photos facultatifs.
         </p>
       </div>
 
@@ -437,7 +451,11 @@ export const ContactForm: React.FC<ContactFormProps> = ({ prefill }) => {
             }`}
           />
           {errors.name && (
-            <p id="contact-name-error" role="alert" className="mt-1 text-xs font-medium text-terracotta">
+            <p
+              id="contact-name-error"
+              role="alert"
+              className="mt-1 text-xs font-medium text-terracotta"
+            >
               {errors.name}
             </p>
           )}
@@ -467,28 +485,14 @@ export const ContactForm: React.FC<ContactFormProps> = ({ prefill }) => {
             }`}
           />
           {errors.company && (
-            <p id="contact-company-error" role="alert" className="mt-1 text-xs font-medium text-terracotta">
+            <p
+              id="contact-company-error"
+              role="alert"
+              className="mt-1 text-xs font-medium text-terracotta"
+            >
               {errors.company}
             </p>
           )}
-        </div>
-
-        <div>
-          <label htmlFor="contact-role" className="block text-sm font-medium text-midnight">
-            Fonction (optionnel)
-          </label>
-          <input
-            id="contact-role"
-            maxLength={120}
-            name="role"
-            type="text"
-            autoComplete="organization-title"
-            placeholder="Ex. : Responsable HSE"
-            value={role}
-            onFocus={markFormStarted}
-            onChange={(e) => setRole(e.target.value)}
-            className="mt-1.5 w-full rounded-[4px] border border-midnight/20 bg-paper/60 px-3.5 py-2.5 text-sm text-midnight placeholder:text-ink-muted/75 transition-colors focus:border-terracotta focus:bg-paper-pure"
-          />
         </div>
 
         <div>
@@ -515,10 +519,73 @@ export const ContactForm: React.FC<ContactFormProps> = ({ prefill }) => {
             }`}
           />
           {errors.email && (
-            <p id="contact-email-error" role="alert" className="mt-1 text-xs font-medium text-terracotta">
+            <p
+              id="contact-email-error"
+              role="alert"
+              className="mt-1 text-xs font-medium text-terracotta"
+            >
               {errors.email}
             </p>
           )}
+        </div>
+
+        <div>
+          <label htmlFor="contact-service" className="block text-sm font-medium text-midnight">
+            Expertise concernée
+          </label>
+          <select
+            id="contact-service"
+            name="service"
+            value={service}
+            onFocus={markFormStarted}
+            onChange={(e) => setService(e.target.value)}
+            className="mt-1.5 w-full rounded-[4px] border border-midnight/20 bg-paper/60 px-3.5 py-2.5 text-sm text-midnight transition-colors focus:border-terracotta focus:bg-paper-pure"
+          >
+            {SERVICE_CHOICES.map((choice) => (
+              <option key={choice} value={choice}>
+                {choice}
+              </option>
+            ))}
+          </select>
+        </div>
+      </div>
+
+      <button
+        type="button"
+        aria-expanded={optionalOpen}
+        aria-controls="contact-optional-fields"
+        onClick={() => setShowOptionalFields((v) => !v)}
+        className="mt-5 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-midnight transition-colors hover:text-terracotta"
+      >
+        <ChevronDown
+          className={`h-4 w-4 shrink-0 text-terracotta transition-transform duration-150 ${optionalOpen ? 'rotate-180' : ''}`}
+          aria-hidden="true"
+        />
+        {optionalOpen
+          ? 'Masquer les précisions optionnelles'
+          : 'Préciser : fonction, téléphone, ville (optionnel)'}
+      </button>
+
+      <div
+        id="contact-optional-fields"
+        className={`mt-4 gap-5 sm:grid-cols-2 ${optionalOpen ? 'grid' : 'hidden'}`}
+      >
+        <div>
+          <label htmlFor="contact-role" className="block text-sm font-medium text-midnight">
+            Fonction (optionnel)
+          </label>
+          <input
+            id="contact-role"
+            maxLength={120}
+            name="role"
+            type="text"
+            autoComplete="organization-title"
+            placeholder="Ex. : Responsable HSE"
+            value={role}
+            onFocus={markFormStarted}
+            onChange={(e) => setRole(e.target.value)}
+            className="mt-1.5 w-full rounded-[4px] border border-midnight/20 bg-paper/60 px-3.5 py-2.5 text-sm text-midnight placeholder:text-ink-muted/75 transition-colors focus:border-terracotta focus:bg-paper-pure"
+          />
         </div>
 
         <div>
@@ -544,13 +611,17 @@ export const ContactForm: React.FC<ContactFormProps> = ({ prefill }) => {
             }`}
           />
           {errors.phone && (
-            <p id="contact-phone-error" role="alert" className="mt-1 text-xs font-medium text-terracotta">
+            <p
+              id="contact-phone-error"
+              role="alert"
+              className="mt-1 text-xs font-medium text-terracotta"
+            >
               {errors.phone}
             </p>
           )}
         </div>
 
-        <div>
+        <div className="sm:col-span-2">
           <label htmlFor="contact-city" className="block text-sm font-medium text-midnight">
             Ville / zone industrielle (optionnel)
           </label>
@@ -566,26 +637,6 @@ export const ContactForm: React.FC<ContactFormProps> = ({ prefill }) => {
             className="mt-1.5 w-full rounded-[4px] border border-midnight/20 bg-paper/60 px-3.5 py-2.5 text-sm text-midnight placeholder:text-ink-muted/75 transition-colors focus:border-terracotta focus:bg-paper-pure"
           />
         </div>
-      </div>
-
-      <div className="mt-5">
-        <label htmlFor="contact-service" className="block text-sm font-medium text-midnight">
-          Expertise concernée
-        </label>
-        <select
-          id="contact-service"
-          name="service"
-          value={service}
-          onFocus={markFormStarted}
-          onChange={(e) => setService(e.target.value)}
-          className="mt-1.5 w-full rounded-[4px] border border-midnight/20 bg-paper/60 px-3.5 py-2.5 text-sm text-midnight transition-colors focus:border-terracotta focus:bg-paper-pure"
-        >
-          {SERVICE_CHOICES.map((choice) => (
-            <option key={choice} value={choice}>
-              {choice}
-            </option>
-          ))}
-        </select>
       </div>
 
       <div className="mt-5">
@@ -621,7 +672,10 @@ export const ContactForm: React.FC<ContactFormProps> = ({ prefill }) => {
             }}
             className="mt-0.5 h-5 w-5 shrink-0 rounded-[4px] border-midnight/30 accent-midnight"
           />
-          <label htmlFor="contact-consent" className="text-[13px] leading-relaxed text-ink-secondary">
+          <label
+            htmlFor="contact-consent"
+            className="text-[13px] leading-relaxed text-ink-secondary"
+          >
             J’accepte que les informations saisies soient utilisées par {COMPANY.brandName} pour
             traiter ma demande de contact. Consultez notre{' '}
             <a
@@ -636,7 +690,11 @@ export const ContactForm: React.FC<ContactFormProps> = ({ prefill }) => {
           </label>
         </div>
         {errors.consent && (
-          <p id="contact-consent-error" role="alert" className="mt-1.5 text-xs font-medium text-terracotta">
+          <p
+            id="contact-consent-error"
+            role="alert"
+            className="mt-1.5 text-xs font-medium text-terracotta"
+          >
             {errors.consent}
           </p>
         )}
@@ -716,7 +774,10 @@ export const ContactForm: React.FC<ContactFormProps> = ({ prefill }) => {
                 onClick={() => trackEvent('whatsapp_click', { placement: 'form_fallback' })}
                 className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-[4px] border border-midnight/25 bg-paper-pure px-4 py-2.5 text-center text-xs font-semibold text-midnight transition-colors hover:bg-mineral sm:w-auto"
               >
-                <MessageCircle className="h-3.5 w-3.5 shrink-0 text-terracotta" aria-hidden="true" />
+                <MessageCircle
+                  className="h-3.5 w-3.5 shrink-0 text-terracotta"
+                  aria-hidden="true"
+                />
                 WhatsApp
               </a>
             </div>

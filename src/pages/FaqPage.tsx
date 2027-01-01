@@ -71,7 +71,7 @@ const FaqPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> = ({ on
       onNavigate={onNavigate}
       heading="Explorer les expertises évoquées dans ces réponses"
     />
-    <ClosingCTA onNavigate={onNavigate} ctaName="faq_closing" />
+    <ClosingCTA tone="light" onNavigate={onNavigate} ctaName="faq_closing" />
   </>
 );
 

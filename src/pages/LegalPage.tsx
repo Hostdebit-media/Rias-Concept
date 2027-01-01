@@ -5,6 +5,7 @@ import { PageHero } from '../components/page-shared';
 const LegalPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> = ({ onNavigate }) => (
   <>
     <PageHero
+      tone="light"
       compact
       maxWidthClass="max-w-4xl"
       onNavigate={onNavigate}
@@ -17,9 +18,7 @@ const LegalPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> = ({ 
       <div className="mx-auto max-w-4xl px-5 sm:px-8">
         <div className="divide-y divide-midnight/10 rounded-[6px] border border-midnight/12 bg-paper-pure px-5 py-2 text-sm leading-relaxed text-ink-secondary sm:px-10 sm:py-4">
           <div className="py-7">
-            <h2 className="font-display text-lg font-bold text-midnight">
-              1. Éditeur du site
-            </h2>
+            <h2 className="font-display text-lg font-bold text-midnight">1. Éditeur du site</h2>
             <p className="mt-2.5">
               Le présent site est édité par{' '}
               <strong>

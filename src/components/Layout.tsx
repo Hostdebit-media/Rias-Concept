@@ -1,16 +1,14 @@
 import React, { useEffect, useRef, useState } from 'react';
-import {
-  ArrowRight,
-  ChevronDown,
-  Mail,
-  MapPin,
-  Menu,
-  MessageCircle,
-  Phone,
-  X,
-} from 'lucide-react';
+import { ArrowRight, ChevronDown, Mail, MapPin, Menu, MessageCircle, Phone, X } from 'lucide-react';
 import { COMPANY, CanonicalRoute, ROUTE_META, SERVICES } from '../data/site';
-import { getAnalyticsConsent, getAnalyticsConsentState, initGTMIfConfigured, isGTMConfigured, setAnalyticsConsent, trackEvent } from '../lib/analytics';
+import {
+  getAnalyticsConsent,
+  getAnalyticsConsentState,
+  initGTMIfConfigured,
+  isGTMConfigured,
+  setAnalyticsConsent,
+  trackEvent,
+} from '../lib/analytics';
 import { shouldHandleClientNavigation } from '../lib/navigation';
 
 interface LayoutProps {
@@ -87,6 +85,11 @@ export const Layout: React.FC<LayoutProps> = ({ currentRoute, onNavigate, childr
     if (!mobileMenuOpen) return;
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
+    // Move focus into the panel so keyboard users land inside the menu.
+    document
+      .getElementById('mobile-navigation')
+      ?.querySelector<HTMLElement>('a[href]')
+      ?.focus({ preventScroll: true });
     return () => {
       document.body.style.overflow = previousOverflow;
     };
@@ -94,6 +97,29 @@ export const Layout: React.FC<LayoutProps> = ({ currentRoute, onNavigate, childr
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Tab' && mobileMenuOpen) {
+        const candidates = [
+          ...(mobileMenuRef.current?.querySelectorAll<HTMLElement>('button, a[href]') ?? []),
+          ...(document
+            .getElementById('mobile-navigation')
+            ?.querySelectorAll<HTMLElement>('a[href], button') ?? []),
+        ].filter((el) => el.offsetParent !== null);
+        const first = candidates[0];
+        const last = candidates[candidates.length - 1];
+        if (first && last) {
+          const active = document.activeElement;
+          if (e.shiftKey && (active === first || !candidates.includes(active as HTMLElement))) {
+            e.preventDefault();
+            last.focus();
+          } else if (
+            !e.shiftKey &&
+            (active === last || !candidates.includes(active as HTMLElement))
+          ) {
+            e.preventDefault();
+            first.focus();
+          }
+        }
+      }
       if (e.key === 'Escape') {
         const mobileMenu = mobileMenuRef.current;
         const wasMobileOpen = mobileMenuOpen;
@@ -113,7 +139,8 @@ export const Layout: React.FC<LayoutProps> = ({ currentRoute, onNavigate, childr
       const target = e.target as Node;
       if (dropdownRef.current && !dropdownRef.current.contains(target)) setServicesOpen(false);
       const inPanel = document.getElementById('mobile-navigation')?.contains(target);
-      if (mobileMenuOpen && !inPanel && !mobileMenuRef.current?.contains(target)) setMobileMenuOpen(false);
+      if (mobileMenuOpen && !inPanel && !mobileMenuRef.current?.contains(target))
+        setMobileMenuOpen(false);
     };
     window.addEventListener('keydown', handleKeyDown);
     document.addEventListener('mousedown', handleClickOutside);
@@ -208,9 +235,7 @@ export const Layout: React.FC<LayoutProps> = ({ currentRoute, onNavigate, childr
                 aria-current={isServicesActive ? 'page' : undefined}
                 onClick={() => setServicesOpen((prev) => !prev)}
                 className={`nav-link-underline inline-flex min-h-11 shrink-0 items-center gap-1.5 px-3 text-sm font-medium whitespace-nowrap transition-colors ${
-                  isServicesActive
-                    ? 'text-terracotta'
-                    : 'text-midnight hover:text-terracotta'
+                  isServicesActive ? 'text-terracotta' : 'text-midnight hover:text-terracotta'
                 }`}
               >
                 Expertises
@@ -303,11 +328,17 @@ export const Layout: React.FC<LayoutProps> = ({ currentRoute, onNavigate, childr
                 type="button"
                 aria-expanded={mobileMenuOpen}
                 aria-controls="mobile-navigation"
-                aria-label={mobileMenuOpen ? 'Fermer le menu de navigation' : 'Ouvrir le menu de navigation'}
+                aria-label={
+                  mobileMenuOpen ? 'Fermer le menu de navigation' : 'Ouvrir le menu de navigation'
+                }
                 onClick={() => setMobileMenuOpen((open) => !open)}
                 className="mobile-menu-trigger inline-flex h-11 w-11 items-center justify-center rounded-[4px] border border-midnight/18 text-midnight transition-colors hover:bg-mineral"
               >
-                {mobileMenuOpen ? <X className="h-5 w-5" aria-hidden="true" /> : <Menu className="h-5 w-5" aria-hidden="true" />}
+                {mobileMenuOpen ? (
+                  <X className="h-5 w-5" aria-hidden="true" />
+                ) : (
+                  <Menu className="h-5 w-5" aria-hidden="true" />
+                )}
               </button>
             </div>
           </div>
@@ -339,7 +370,9 @@ export const Layout: React.FC<LayoutProps> = ({ currentRoute, onNavigate, childr
                   aria-current={currentRoute === service.route ? 'page' : undefined}
                   className="flex min-h-11 items-center gap-2 rounded-[4px] px-2 py-2 text-sm text-ink-secondary hover:bg-mineral hover:text-midnight"
                 >
-                  <span className="tabular-nums text-xs font-semibold text-terracotta">{service.number}</span>
+                  <span className="tabular-nums text-xs font-semibold text-terracotta">
+                    {service.number}
+                  </span>
                   <span>{service.shortTitle}</span>
                 </a>
               ))}
@@ -436,9 +469,7 @@ export const Layout: React.FC<LayoutProps> = ({ currentRoute, onNavigate, childr
                 </div>
                 <div>
                   <dt className="text-on-dark-muted/80">Implantation</dt>
-                  <dd className="mt-1 font-display font-semibold text-paper">
-                    Casablanca, Maroc
-                  </dd>
+                  <dd className="mt-1 font-display font-semibold text-paper">Casablanca, Maroc</dd>
                 </div>
               </dl>
             </div>
