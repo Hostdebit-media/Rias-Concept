@@ -58,11 +58,12 @@ jobs:
 
 
       - name: Start local Cloudflare Workers runtime
-        run: npx --yes wrangler@4 dev --local --ip 127.0.0.1 --port 8787 > /tmp/rias-wrangler.log 2>&1 &
+        run: npx --yes wrangler@4 dev --local --local-protocol https --ip 127.0.0.1 --port 8787 > /tmp/rias-wrangler.log 2>&1 &
 
       - name: Verify Cloudflare Static Assets routing (17 routes + 404)
         env:
-          CLOUDFLARE_TEST_BASE_URL: http://localhost:8787
+          CLOUDFLARE_TEST_BASE_URL: https://127.0.0.1:8787
+          NODE_TLS_REJECT_UNAUTHORIZED: '0'
         run: |
           for attempt in $(seq 1 45); do
             if curl -fsS "$CLOUDFLARE_TEST_BASE_URL/" > /dev/null 2>&1; then

@@ -9,7 +9,7 @@ if (urls.length !== 17) {
 }
 
 async function expectStatus(path, expectedStatus, label) {
-  const response = await fetch(`${baseUrl}${path}`, { redirect: 'manual', headers: { Host: 'localhost:8787' }, signal: AbortSignal.timeout(15000) });
+  const response = await fetch(`${baseUrl}${path}`, { redirect: 'manual', headers: { Host: 'riasconcept.sarl' }, signal: AbortSignal.timeout(15000) });
   if (response.status !== expectedStatus) {
     const body = (await response.text()).slice(0, 300);
     throw new Error(`${label}: expected HTTP ${expectedStatus}, received ${response.status}. Location: ${response.headers.get('location') || '(none)'}. Body: ${body}`);
