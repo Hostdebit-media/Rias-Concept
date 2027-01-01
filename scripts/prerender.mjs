@@ -44,9 +44,8 @@ function setRouteHead(template, route, meta, siteUrl, getRouteJsonLd) {
   const canonical = `${siteUrl}${route}`;
   const imagePath = meta.ogImage || '/images/organisation-industrielle-entrepot-maroc.webp';
   const imageUrl = `${siteUrl}${imagePath}`;
-  const isWide1376 =
-    imagePath.includes('organisation-industrielle-entrepot-maroc') ||
-    imagePath.includes('/images/guide-');
+  const imageWidth = meta.ogImageWidth;
+  const imageHeight = meta.ogImageHeight;
   const imageAlt =
     meta.ogImageAlt ||
     'Illustration d’organisation des circulations et du marquage au sol industriel';
@@ -62,8 +61,8 @@ function setRouteHead(template, route, meta, siteUrl, getRouteJsonLd) {
   html = updateMeta(html, 'property', 'og:image', imageUrl);
   html = updateMeta(html, 'property', 'og:image:alt', imageAlt);
   html = updateMeta(html, 'property', 'og:image:type', 'image/webp');
-  html = updateMeta(html, 'property', 'og:image:width', isWide1376 ? '1376' : '1200');
-  html = updateMeta(html, 'property', 'og:image:height', isWide1376 ? '768' : '670');
+  html = updateMeta(html, 'property', 'og:image:width', String(imageWidth));
+  html = updateMeta(html, 'property', 'og:image:height', String(imageHeight));
   html = updateMeta(html, 'name', 'twitter:title', meta.title);
   html = updateMeta(html, 'name', 'twitter:description', meta.description);
   html = updateMeta(html, 'name', 'twitter:image', imageUrl);

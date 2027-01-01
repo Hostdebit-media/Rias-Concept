@@ -38,10 +38,10 @@
 6. **Performance (Lighthouse mobile accueil)** : chargement différé du widget Turnstile (`IntersectionObserver`, marge 320 px) pour ne plus charger l’iframe de défi (~300 Ko) sur l’accueil avant d’arriver au formulaire. Performance **63 → 97**, TBT **1 940 ms → 60 ms**, LCP **2,4 s → 2,0 s**, CLS 0. Desktop 98 ; `/contact/` et `/marquage-au-sol-industriel/` 98 en mobile.
 7. **CSP en mode enforce** : `Content-Security-Policy` active dans `public/_headers` et `worker/index.ts` (les en-têtes `Report-Only` ont disparu). Ajout des seules sources observées pour GTM/GA4 (`stats.g.doubleclick.net` en `connect-src`, pixels `www.google.co.ma`/`www.google.com` en `img-src`). `test-seo.mjs` vérifie l’absence de Report-Only et la présence des sources. **0 violation** relevée en production sur les routes instrumentées et le parcours Turnstile.
 8. **Documentation et pilotage 2027** :
-   - `docs/seo-geo-2027/QA_RELEASE_2027.md` : résultats QA, clavier, reduced-motion, zoom 200 %, consentement, CSP, Lighthouse, tests réels du formulaire.
-   - `docs/seo-geo-2027/EDITORIAL_TRACKER_2027.csv` : suivi des 18 sujets avec gates et statut.
-   - `docs/seo-geo-2027/MEASUREMENT_BASELINE.md` + `templates/` (GSC, Keyword Planner, prompts GEO, KPI).
-   - `docs/seo-geo-2027/IMAGE_BRIEF_PENDING.md` : brief de régénération des visuels non conformes.
+   - `archive/seo-geo-2027/QA_RELEASE_2027.md` : résultats QA, clavier, reduced-motion, zoom 200 %, consentement, CSP, Lighthouse, tests réels du formulaire.
+   - `archive/seo-geo-2027/EDITORIAL_TRACKER_2027.csv` : suivi des 18 sujets avec gates et statut.
+   - `archive/seo-geo-2027/MEASUREMENT_BASELINE.md` + `templates/` (GSC, Keyword Planner, prompts GEO, KPI).
+   - `archive/seo-geo-2027/IMAGE_BRIEF_PENDING.md` : brief de régénération des visuels non conformes.
    - `docs/redirects.md` : diagnostic `http://www` (2 sauts) et correctif recommandé côté zone Cloudflare.
    - `docs/RIAS_HOMEPAGE_IMAGE_REVIEW.md` : revue corrigée (l’illustration « plan de circulation » contient bien un titre anglais et un nom de zone fictif ; `cheminement-pieton-zone-industrielle.webp` est également signalée).
 

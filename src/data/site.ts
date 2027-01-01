@@ -1,8 +1,8 @@
-import { ROUTE_ALIASES, type CanonicalRoute } from './routes';
-import { SECTORS_FAQS, SERVICE_FAQS } from './faq';
+import type { CanonicalRoute } from './routes';
+import { SERVICE_FAQS } from './faq';
 import { DEFAULT_SITE_URL, ROUTE_META } from './seo-meta';
 
-export { ROUTE_ALIASES, type CanonicalRoute } from './routes';
+export type { CanonicalRoute } from './routes';
 export { COMPANY } from './company';
 export { FAQ_GROUPS, METHODOLOGY_FAQS, SECTORS_FAQS, SERVICE_FAQS } from './faq';
 export { GUIDES, type GuideArticle } from './guides';
@@ -128,8 +128,8 @@ export const IMAGES: Record<
   },
 };
 
-export function normalizeRoutePath(rawPath: string): { route: CanonicalRoute | null; redirectedFrom?: string } {
-  const cleaned = rawPath.split('?')[0].split('#')[0].trim() || '/';
+export function normalizeRoutePath(rawPath: string): { route: CanonicalRoute | null } {
+  const cleaned = ((rawPath.split('?')[0] ?? '').split('#')[0] ?? '').trim() || '/';
   const lower = cleaned.toLowerCase();
   const withTrailing = lower === '/' ? '/' : lower.endsWith('/') ? lower : `${lower}/`;
 

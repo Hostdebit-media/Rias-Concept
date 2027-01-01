@@ -16,6 +16,3 @@ export type CanonicalRoute =
   | '/contact/'
   | '/mentions-legales/'
   | '/confidentialite/';
-
-// Kept as an empty export for compatibility; only canonical routes are accepted.
-export const ROUTE_ALIASES: Record<string, CanonicalRoute> = {};

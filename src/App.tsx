@@ -32,28 +32,42 @@ import {
 } from './data/site';
 import { initGTMIfConfigured, trackEvent } from './lib/analytics';
 import { applySEO } from './lib/seo';
+import { shouldHandleClientNavigation } from './lib/navigation';
 import { Layout } from './components/Layout';
 import { OptimizedImage } from './components/OptimizedImage';
 import { ContactForm, ContactPrefill } from './components/ContactForm';
 
-function resolveInitialRoute(): CanonicalRoute | null {
+// Pure route resolution: no history side effects during render. The URL bar
+// is normalized afterwards in an effect (see normalizeUrlBarOnMount).
+function getInitialRoute(): CanonicalRoute | null {
   if (typeof window === 'undefined') return '/';
+  const hash = window.location.hash;
+  if (hash && hash.startsWith('#/')) {
+    const hashResolved = normalizeRoutePath(hash.slice(1));
+    if (hashResolved.route) return hashResolved.route;
+  }
+  return normalizeRoutePath(window.location.pathname).route;
+}
+
+function getServiceById(id: ServiceDetail['id']): ServiceDetail {
+  const service = SERVICES.find((item) => item.id === id);
+  if (!service) throw new Error(`Unknown service id: ${id}`);
+  return service;
+}
+
+function normalizeUrlBarOnMount(): void {
   const hash = window.location.hash;
   if (hash && hash.startsWith('#/')) {
     const hashResolved = normalizeRoutePath(hash.slice(1));
     if (hashResolved.route) {
       window.history.replaceState(null, '', hashResolved.route);
-      return hashResolved.route;
+      return;
     }
   }
   const resolved = normalizeRoutePath(window.location.pathname);
-  if (resolved.route) {
-    if (window.location.pathname !== resolved.route) {
-      window.history.replaceState(null, '', resolved.route);
-    }
-    return resolved.route;
+  if (resolved.route && window.location.pathname !== resolved.route) {
+    window.history.replaceState(null, '', resolved.route);
   }
-  return null;
 }
 
 function navigateFromLink(
@@ -62,7 +76,7 @@ function navigateFromLink(
   onNavigate: (route: CanonicalRoute) => void,
   beforeNavigate?: () => void
 ): void {
-  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+  if (!shouldHandleClientNavigation(event)) return;
   event.preventDefault();
   beforeNavigate?.();
   onNavigate(route);
@@ -84,7 +98,9 @@ function renderParagraphWithLinks(
   INLINE_LINK_RE.lastIndex = 0;
 
   while ((match = INLINE_LINK_RE.exec(text)) !== null) {
-    const [fullMatch, label, href] = match;
+    const fullMatch = match[0] ?? '';
+    const label = match[1] ?? fullMatch;
+    const href = match[2] ?? '';
     if (match.index > lastIndex) {
       nodes.push(text.slice(lastIndex, match.index));
     }
@@ -547,7 +563,13 @@ const HOME_SERVICES_META = [
       alt: 'Illustration d’un plan de circulation industriel sur table d’étude détaillant les voies engins et cheminements piétons',
     },
   },
-];
+] as const;
+
+const HOME_SERVICE_META_BY_ID: Record<ServiceDetail['id'], (typeof HOME_SERVICES_META)[number]> = {
+  marquage: HOME_SERVICES_META[0],
+  signaletique: HOME_SERVICES_META[1],
+  plans: HOME_SERVICES_META[2],
+};
 
 const HOME_GUIDE_LABELS: Partial<Record<CanonicalRoute, string>> = {
   '/ressources/organiser-allees-entrepot/': 'Organiser les allées d’entrepôt',
@@ -634,7 +656,7 @@ const HomePage: React.FC<{
   };
 
   const scrollToSection = (id: string) => (e: React.MouseEvent<HTMLAnchorElement>) => {
-    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+    if (!shouldHandleClientNavigation(e)) return;
     e.preventDefault();
     const target = document.getElementById(id);
     if (target) {
@@ -896,7 +918,7 @@ const HomePage: React.FC<{
 
           <div className="divide-y divide-[#0F2233]/12 border-b border-[#0F2233]/12">
             {SERVICES.map((service, idx) => {
-              const meta = HOME_SERVICES_META[idx];
+              const meta = HOME_SERVICE_META_BY_ID[service.id];
               const isReversed = idx % 2 === 1;
               return (
                 <article
@@ -1431,7 +1453,7 @@ const ServicePage: React.FC<{
           <a
             href="/contact/"
             onClick={(e) => {
-              if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+              if (!shouldHandleClientNavigation(e)) return;
               e.preventDefault();
               trackEvent('cta_click', {
                 cta_name: `service_${service.id}`,
@@ -1742,7 +1764,7 @@ const ServicePage: React.FC<{
           <a
             href="/contact/"
             onClick={(event) => {
-              if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+              if (!shouldHandleClientNavigation(event)) return;
               event.preventDefault();
               trackEvent('cta_click', { cta_name: 'service_checklist', service_id: service.id, placement: 'service_checklist' });
               onContactRequest(
@@ -2821,7 +2843,7 @@ const ResourceArticlePage: React.FC<{
               <a
                 href="/contact/"
                 onClick={(event) => {
-                  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+                  if (!shouldHandleClientNavigation(event)) return;
                   event.preventDefault();
                   trackEvent('cta_click', {
                     cta_name: `resource_${guide.id}_contact`,
@@ -3349,11 +3371,12 @@ const NotFoundPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> = 
 
 export default function App({ initialRoute }: { initialRoute?: CanonicalRoute | null } = {}) {
   const [currentRoute, setCurrentRoute] = useState<CanonicalRoute | null>(() =>
-    initialRoute === undefined ? resolveInitialRoute() : initialRoute
+    initialRoute === undefined ? getInitialRoute() : initialRoute
   );
   const [contactPrefill, setContactPrefill] = useState<ContactPrefill | null>(null);
 
   useEffect(() => {
+    normalizeUrlBarOnMount();
     initGTMIfConfigured();
     const handlePopState = () => {
       const resolved = normalizeRoutePath(window.location.pathname);
@@ -3405,7 +3428,7 @@ export default function App({ initialRoute }: { initialRoute?: CanonicalRoute | 
       case '/marquage-au-sol-industriel/':
         return (
           <ServicePage
-            service={SERVICES[0]}
+            service={getServiceById('marquage')}
             onNavigate={navigate}
             onContactRequest={handleContactRequest}
           />
@@ -3413,7 +3436,7 @@ export default function App({ initialRoute }: { initialRoute?: CanonicalRoute | 
       case '/signaletique-industrielle/':
         return (
           <ServicePage
-            service={SERVICES[1]}
+            service={getServiceById('signaletique')}
             onNavigate={navigate}
             onContactRequest={handleContactRequest}
           />
@@ -3421,7 +3444,7 @@ export default function App({ initialRoute }: { initialRoute?: CanonicalRoute | 
       case '/plans-circulation-industrielle/':
         return (
           <ServicePage
-            service={SERVICES[2]}
+            service={getServiceById('plans')}
             onNavigate={navigate}
             onContactRequest={handleContactRequest}
           />

@@ -1,0 +1,7 @@
+# Copy to .dev.vars for `wrangler dev` local testing. Never commit .dev.vars.
+# Values below are placeholders; contact submissions also require a real
+# Turnstile secret whose widget allows the hostname you test from.
+RESEND_API_KEY=re_test_placeholder
+TURNSTILE_SECRET_KEY=placeholder
+CONTACT_FROM_EMAIL=contact@riasconcept.sarl
+CONTACT_TO_EMAIL=contact@example.test
