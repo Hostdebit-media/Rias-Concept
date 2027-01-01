@@ -17,5 +17,10 @@ export type CanonicalRoute =
   | '/mentions-legales/'
   | '/confidentialite/';
 
-// Kept as an empty export for compatibility; only canonical routes are accepted.
-export const ROUTE_ALIASES: Record<string, CanonicalRoute> = {};
+/** Resource-article routes rendered by the lazy article page. Must stay in sync with GUIDES (src/data/guides.ts); asserted by scripts/test-structured-data.mjs. */
+export const GUIDE_ROUTES: ReadonlySet<CanonicalRoute> = new Set([
+  '/ressources/organiser-allees-entrepot/',
+  '/ressources/signaletique-site-industriel/',
+  '/ressources/separer-flux-pietons-engins/',
+  '/ressources/prix-marquage-au-sol-industriel-maroc/',
+]);

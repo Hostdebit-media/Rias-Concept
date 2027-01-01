@@ -79,7 +79,7 @@ async function checkRemote(url, source, external) {
       const html = await response.text();
       const ids = new Set([...html.matchAll(/\bid\s*=\s*["']([^"']+)["']/giu)].map((m) => decode(m[1])));
       let fragment = url.hash.slice(1);
-      try { fragment = decodeURIComponent(fragment); } catch {}
+      try { fragment = decodeURIComponent(fragment); } catch { /* keep the raw fragment when it is not valid URI encoding */ }
       if (!ids.has(fragment)) fail('Broken live fragment ' + url.href + ' (from ' + source + ')');
       else stats.fragments++;
     }
@@ -114,7 +114,7 @@ async function runLocal() {
           const targetHtml = fs.readFileSync(targetPage, 'utf8');
           const ids = new Set([...targetHtml.matchAll(/\bid\s*=\s*["']([^"']+)["']/giu)].map((m) => decode(m[1])));
           let fragment = target.hash.slice(1);
-          try { fragment = decodeURIComponent(fragment); } catch {}
+          try { fragment = decodeURIComponent(fragment); } catch { /* keep the raw fragment when it is not valid URI encoding */ }
           if (!ids.has(fragment)) fail('Broken fragment ' + raw + ' linked from ' + route);
           else stats.fragments++;
         }

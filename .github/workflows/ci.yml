@@ -1,39 +1,45 @@
-name: Validate commercial content release
+name: CI
 
 on:
   pull_request:
     branches: [main]
   push:
     branches: [main]
+  workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: validate-${{ github.ref }}
+  group: ci-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
   validate:
+    name: Validate (lint, tests, build, links, visual QA)
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
-          node-version: 22
+          node-version-file: .nvmrc
+          cache: npm
 
-      - name: Install dependencies
-        run: npm install --no-audit --no-fund --no-package-lock
+      - name: Install dependencies (from lockfile)
+        run: npm ci --no-audit --no-fund
 
-      - name: TypeScript validation
+      - name: TypeScript and ESLint validation
         run: npm run lint
 
       - name: SEO regression tests
         run: npm run test:seo
+
+      - name: Structured-data behavior tests
+        run: npm run test:structured-data
 
       - name: Contact API contract tests
         run: npm run test:contact:flow
@@ -47,8 +53,11 @@ jobs:
       - name: Production build
         run: npm run build
 
+      - name: Audit internal links, fragments and local assets
+        run: npm run test:links
+
       - name: Upload production static assets
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: rias-production-dist
           path: dist/
@@ -62,17 +71,23 @@ jobs:
         run: npm run preview -- --host 127.0.0.1 > /tmp/rias-preview.log 2>&1 &
 
       - name: Wait for production preview
-        run: npx --yes wait-on http://127.0.0.1:4173
+        run: |
+          for attempt in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:4173/ > /dev/null 2>&1; then
+              exit 0
+            fi
+            sleep 2
+          done
+          echo "Preview server did not become ready:"
+          cat /tmp/rias-preview.log
+          exit 1
 
-      - name: Install Playwright runtime
-        run: npm install --no-save --no-package-lock playwright
-
-      - name: Mobile and desktop visual smoke tests
-        run: node scripts/qa-visual.mjs
+      - name: Mobile and desktop visual smoke tests (all canonical routes)
+        run: npm run test:visual
 
       - name: Upload responsive screenshots
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: rias-responsive-qa-screenshots
           path: artifacts/visual-qa/

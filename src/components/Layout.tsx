@@ -10,15 +10,14 @@ import {
   X,
 } from 'lucide-react';
 import { COMPANY, CanonicalRoute, ROUTE_META, SERVICES } from '../data/site';
-import { getAnalyticsConsent, initGTMIfConfigured, isGTMConfigured, setAnalyticsConsent, trackEvent } from '../lib/analytics';
+import { getAnalyticsConsent, getAnalyticsConsentState, initGTMIfConfigured, isGTMConfigured, setAnalyticsConsent, trackEvent } from '../lib/analytics';
+import { shouldHandleClientNavigation } from '../lib/navigation';
 
 interface LayoutProps {
   currentRoute: CanonicalRoute | null;
   onNavigate: (route: CanonicalRoute) => void;
   children: React.ReactNode;
 }
-
-const CONSENT_STORAGE_KEY = 'rias_analytics_consent';
 
 const BrandMark: React.FC<{ inverted?: boolean }> = ({ inverted = false }) => (
   <svg
@@ -77,15 +76,21 @@ export const Layout: React.FC<LayoutProps> = ({ currentRoute, onNavigate, childr
 
   useEffect(() => {
     if (!isGTMConfigured()) return;
-    try {
-      const saved = window.localStorage.getItem(CONSENT_STORAGE_KEY);
-      if (saved !== 'granted' && saved !== 'denied') {
-        setShowConsentBanner(true);
-      }
-    } catch {
-      // ignore storage errors
+    if (getAnalyticsConsentState() === 'unset') {
+      setShowConsentBanner(true);
     }
   }, []);
+
+  // Lock body scroll while the mobile menu is open (Escape/outside-click
+  // handling below restores focus to the trigger).
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [mobileMenuOpen]);
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -133,7 +138,7 @@ export const Layout: React.FC<LayoutProps> = ({ currentRoute, onNavigate, childr
   }, [currentRoute]);
 
   const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, route: CanonicalRoute) => {
-    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+    if (!shouldHandleClientNavigation(e)) return;
     e.preventDefault();
     onNavigate(route);
   };

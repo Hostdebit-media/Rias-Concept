@@ -133,7 +133,7 @@ Le benchmark concurrentiel daté du 28 décembre 2026 est une photographie, pas 
 ## 9. Fusion, déploiement et séparation des changements
 
 ### Changements documentaires seuls
-- Un changement limité à `docs/seo-geo-2027/` ne doit pas modifier le code applicatif, les assets du site ou la configuration de production.
+- Un changement limité à `archive/seo-geo-2027/` ne doit pas modifier le code applicatif, les assets du site ou la configuration de production.
 - Aucun déploiement Cloudflare n'est requis pour une opération de documentation seule.
 - Ne pas lancer de pipeline ou de publication du site sans nécessité technique et autorisation explicite.
 

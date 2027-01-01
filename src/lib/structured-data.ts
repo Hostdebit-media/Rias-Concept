@@ -12,7 +12,9 @@ const SERVICE_ROUTES = new Set<CanonicalRoute>([
   '/plans-circulation-industrielle/',
 ]);
 
-const SERVICE_FAQS_BY_ROUTE: Partial<Record<CanonicalRoute, (typeof SERVICE_FAQS)[keyof typeof SERVICE_FAQS]>> = {
+const SERVICE_FAQS_BY_ROUTE: Partial<
+  Record<CanonicalRoute, (typeof SERVICE_FAQS)[keyof typeof SERVICE_FAQS]>
+> = {
   '/marquage-au-sol-industriel/': SERVICE_FAQS.marquage,
   '/signaletique-industrielle/': SERVICE_FAQS.signaletique,
   '/plans-circulation-industrielle/': SERVICE_FAQS.plans,
@@ -31,7 +33,7 @@ function imageObject(
   path: string,
   width?: number,
   height?: number,
-  caption?: string
+  caption?: string,
 ): JsonLdNode {
   const image: JsonLdNode = {
     '@type': 'ImageObject',
@@ -83,7 +85,12 @@ function getPageType(route: CanonicalRoute): string {
   return 'WebPage';
 }
 
-function breadcrumbNodes(route: CanonicalRoute, meta: RouteMeta, canonical: string, siteUrl: string): JsonLdNode[] {
+function breadcrumbNodes(
+  route: CanonicalRoute,
+  meta: RouteMeta,
+  canonical: string,
+  siteUrl: string,
+): JsonLdNode[] {
   if (route === '/') return [];
 
   const base = siteBase(siteUrl);
@@ -93,10 +100,20 @@ function breadcrumbNodes(route: CanonicalRoute, meta: RouteMeta, canonical: stri
   const guide = GUIDES.find((item) => item.route === route);
 
   if (SERVICE_ROUTES.has(route)) {
-    items.push({ '@type': 'ListItem', position: 2, name: 'Expertises', item: `${base}/expertises/` });
+    items.push({
+      '@type': 'ListItem',
+      position: 2,
+      name: 'Expertises',
+      item: `${base}/expertises/`,
+    });
     items.push({ '@type': 'ListItem', position: 3, name: meta.breadcrumbLabel, item: canonical });
   } else if (guide) {
-    items.push({ '@type': 'ListItem', position: 2, name: 'Ressources', item: `${base}/ressources/` });
+    items.push({
+      '@type': 'ListItem',
+      position: 2,
+      name: 'Ressources',
+      item: `${base}/ressources/`,
+    });
     items.push({ '@type': 'ListItem', position: 3, name: meta.breadcrumbLabel, item: canonical });
   } else {
     items.push({ '@type': 'ListItem', position: 2, name: meta.breadcrumbLabel, item: canonical });
@@ -109,7 +126,7 @@ export function getRouteJsonLd(route: CanonicalRoute, siteUrl: string): JsonLdNo
   const base = siteBase(siteUrl);
   const meta = ROUTE_META[route];
   const canonical = `${base}${route}`;
-  const imagePath = meta.ogImage || COMPANY.primaryImagePath;
+  const imagePath = meta.ogImage;
   const guide = GUIDES.find((item) => item.route === route);
   const serviceFaqs = SERVICE_FAQS_BY_ROUTE[route];
   const graph: JsonLdNode[] = [
@@ -132,9 +149,13 @@ export function getRouteJsonLd(route: CanonicalRoute, siteUrl: string): JsonLdNo
       inLanguage: 'fr-MA',
       isPartOf: { '@id': `${base}/#website` },
       about: { '@id': `${base}/#organization` },
-      primaryImageOfPage: guide
-        ? imageObject(base, imagePath, 1376, 768, meta.ogImageAlt)
-        : imageObject(base, imagePath),
+      primaryImageOfPage: imageObject(
+        base,
+        imagePath,
+        meta.ogImageWidth,
+        meta.ogImageHeight,
+        meta.ogImageAlt,
+      ),
     },
     ...breadcrumbNodes(route, meta, canonical, base),
   ];
@@ -189,7 +210,7 @@ export function getRouteJsonLd(route: CanonicalRoute, siteUrl: string): JsonLdNo
           '@type': 'Question',
           name: item.q,
           acceptedAnswer: { '@type': 'Answer', text: item.a },
-        }))
+        })),
       ),
     });
   }
@@ -200,7 +221,7 @@ export function getRouteJsonLd(route: CanonicalRoute, siteUrl: string): JsonLdNo
       '@id': `${canonical}#article`,
       headline: guide.title,
       description: guide.excerpt,
-      image: [imageObject(base, imagePath, 1376, 768, meta.ogImageAlt)],
+      image: [imageObject(base, imagePath, meta.ogImageWidth, meta.ogImageHeight, meta.ogImageAlt)],
       mainEntityOfPage: { '@id': `${canonical}#webpage` },
       articleSection: guide.category,
       inLanguage: 'fr-MA',
