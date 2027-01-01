@@ -66,7 +66,7 @@ export const GUIDES: GuideArticle[] = [
     sections: [
       {
         id: 'relever-les-deplacements',
-        heading: 'Organisation entrepôt logistique : comment relever les déplacements ?'
+        heading: 'Organisation entrepôt logistique : comment relever les déplacements ?',
         answer:
           'Commencez par suivre un cycle d’activité habituel : réception, rangement, préparation, expédition et déplacements des personnes. Sur un plan existant, tracez chaque parcours avec son point de départ, sa destination et son sens. Notez les passages partagés, les attentes et les endroits où un opérateur doit contourner un obstacle.',
         paragraphs: [
