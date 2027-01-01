@@ -2,6 +2,11 @@ import React, { useEffect, useRef, useState } from 'react';
 import { AlertCircle, CheckCircle2, Mail, MessageCircle, Phone, Send } from 'lucide-react';
 import { COMPANY } from '../data/site';
 import { trackEvent } from '../lib/analytics';
+import {
+  CONTACT_EMAIL_RE,
+  SERVICE_CHOICES,
+  isValidOptionalPhone,
+} from '../lib/contact-services';
 
 export interface ContactPrefill {
   service?: string;
@@ -19,15 +24,6 @@ type SubmitState =
   | { kind: 'not_configured'; message: string }
   | { kind: 'error'; message: string };
 
-const SERVICE_CHOICES = [
-  'Marquage au sol industriel',
-  'Signalétique industrielle et professionnelle',
-  'Plans de circulation et organisation des flux',
-  'Démarche globale (plan, marquage et signalétique)',
-  'Autre demande d’information',
-];
-
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const TURNSTILE_SITE_KEY = '0x4AAAAAAG6hTx-ptXRMcBqd';
 
 export const ContactForm: React.FC<ContactFormProps> = ({ prefill }) => {
@@ -37,7 +33,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({ prefill }) => {
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
   const [city, setCity] = useState('');
-  const [service, setService] = useState(SERVICE_CHOICES[0]);
+  const [service, setService] = useState<string>(SERVICE_CHOICES[0]);
   const [message, setMessage] = useState('');
   const [consent, setConsent] = useState(false);
   const [honeypot, setHoneypot] = useState('');
@@ -51,6 +47,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({ prefill }) => {
   const [turnstileActivated, setTurnstileActivated] = useState(false);
   const [turnstileToken, setTurnstileToken] = useState('');
   const [turnstileError, setTurnstileError] = useState('');
+  const [turnstileAttempt, setTurnstileAttempt] = useState(0);
 
   // Load the Turnstile widget only when the verification area approaches the viewport.
   // The homepage embeds the contact form far below the fold; loading the 300 KB
@@ -103,6 +100,13 @@ export const ContactForm: React.FC<ContactFormProps> = ({ prefill }) => {
       });
     };
 
+    const handleScriptError = () => {
+      setTurnstileToken('');
+      setTurnstileError(
+        'La vérification de sécurité n’a pas pu se charger. Vérifiez votre connexion, réessayez, ou utilisez les coordonnées directes ci-dessous.',
+      );
+    };
+
     let script = document.querySelector<HTMLScriptElement>('script[data-rias-turnstile]');
     if (!script) {
       script = document.createElement('script');
@@ -111,20 +115,23 @@ export const ContactForm: React.FC<ContactFormProps> = ({ prefill }) => {
       script.defer = true;
       script.dataset.riasTurnstile = 'true';
       script.addEventListener('load', renderWidget);
+      script.addEventListener('error', handleScriptError);
       document.head.appendChild(script);
     } else {
       script.addEventListener('load', renderWidget);
+      script.addEventListener('error', handleScriptError);
       if (window.turnstile) renderWidget();
     }
 
     return () => {
       script?.removeEventListener('load', renderWidget);
+      script?.removeEventListener('error', handleScriptError);
       if (turnstileWidgetIdRef.current && window.turnstile) {
         window.turnstile.remove(turnstileWidgetIdRef.current);
         turnstileWidgetIdRef.current = null;
       }
     };
-  }, [turnstileActivated]);
+  }, [turnstileActivated, turnstileAttempt]);
 
   useEffect(() => {
     if (prefill?.service) {
@@ -134,6 +141,19 @@ export const ContactForm: React.FC<ContactFormProps> = ({ prefill }) => {
       setMessage(prefill.message);
     }
   }, [prefill]);
+
+  const handleTurnstileRetry = () => {
+    setTurnstileError('');
+    if (turnstileWidgetIdRef.current && window.turnstile) {
+      window.turnstile.reset(turnstileWidgetIdRef.current);
+      setTurnstileAttempt((attempt) => attempt + 1);
+      return;
+    }
+    // The widget script itself failed to load: drop the dead tag so the
+    // effect re-creates it, then retry the load.
+    document.querySelector('script[data-rias-turnstile]')?.remove();
+    setTurnstileAttempt((attempt) => attempt + 1);
+  };
 
   const markFormStarted = () => {
     if (!started) {
@@ -166,7 +186,8 @@ export const ContactForm: React.FC<ContactFormProps> = ({ prefill }) => {
     const nextErrors: Record<string, string> = {};
     if (name.trim().length < 2) nextErrors.name = 'Veuillez indiquer votre nom complet.';
     if (company.trim().length < 2) nextErrors.company = 'Veuillez indiquer le nom de votre société.';
-    if (!EMAIL_RE.test(email.trim())) nextErrors.email = 'Veuillez saisir une adresse e-mail valide.';
+    if (!CONTACT_EMAIL_RE.test(email.trim())) nextErrors.email = 'Veuillez saisir une adresse e-mail valide.';
+    if (!isValidOptionalPhone(phone)) nextErrors.phone = 'Veuillez saisir un numéro de téléphone valide, ou laissez le champ vide.';
     if (!consent) nextErrors.consent = 'Veuillez confirmer votre accord pour le traitement de votre demande.';
     if (!turnstileToken) nextErrors.turnstile = 'Veuillez terminer la vérification de sécurité Cloudflare.';
     setTurnstileError(nextErrors.turnstile || '');
@@ -184,8 +205,18 @@ export const ContactForm: React.FC<ContactFormProps> = ({ prefill }) => {
     }
 
     setSubmitState({ kind: 'submitting' });
+    // Bound the wait: without a client-side timeout a hung connection would
+    // leave the submit button spinning until the browser gives up. The
+    // worker itself aborts its upstream calls after 8s.
+    const abortController = new AbortController();
+    const abortTimer = setTimeout(() => abortController.abort(), 15000);
+    // Whether any HTTP response arrived. Turnstile tokens are single-use
+    // once verified server-side, so the widget is reset only in that case;
+    // on a network failure the (still unused) token is kept for a retry.
+    let responseReceived = false;
     try {
       const response = await fetch('/api/contact', {
+        signal: abortController.signal,
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -205,6 +236,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({ prefill }) => {
           turnstileToken,
         }),
       });
+      responseReceived = true;
 
       const contentType = (response.headers.get('content-type') || '').toLowerCase();
       const isJson = contentType.includes('application/json');
@@ -300,19 +332,27 @@ export const ContactForm: React.FC<ContactFormProps> = ({ prefill }) => {
           'Une erreur est survenue lors de l’envoi. Vos informations ont été conservées : merci de réessayer ou d’utiliser un contact direct.',
       });
       window.requestAnimationFrame(() => statusRegionRef.current?.focus());
-    } catch {
-      trackEvent('form_error', { form_id: 'contact_b2b', error_type: 'network_error' });
+    } catch (error) {
+      const timedOut = error instanceof Error && error.name === 'AbortError';
+      trackEvent('form_error', {
+        form_id: 'contact_b2b',
+        error_type: timedOut ? 'timeout' : 'network_error',
+      });
       setSubmitState({
         kind: 'not_configured',
-        message:
-          'Le service d’envoi n’est pas accessible depuis cet environnement. Vos informations ont été conservées : utilisez les boutons directs ci-dessous pour transmettre votre demande préremplie.',
+        message: timedOut
+          ? 'L’envoi a pris trop de temps. Vos informations ont été conservées : vérifiez votre connexion, réessayez, ou utilisez les boutons directs ci-dessous pour transmettre votre demande préremplie.'
+          : 'Le service d’envoi n’est pas accessible depuis cet environnement. Vos informations ont été conservées : utilisez les boutons directs ci-dessous pour transmettre votre demande préremplie.',
       });
       window.requestAnimationFrame(() => statusRegionRef.current?.focus());
     } finally {
-      if (turnstileWidgetIdRef.current && window.turnstile) {
-        window.turnstile.reset(turnstileWidgetIdRef.current);
+      clearTimeout(abortTimer);
+      if (responseReceived) {
+        if (turnstileWidgetIdRef.current && window.turnstile) {
+          window.turnstile.reset(turnstileWidgetIdRef.current);
+        }
+        setTurnstileToken('');
       }
-      setTurnstileToken('');
     }
   };
 
@@ -379,6 +419,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({ prefill }) => {
           </label>
           <input
             id="contact-name"
+            maxLength={120}
             name="name"
             type="text"
             required
@@ -408,6 +449,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({ prefill }) => {
           </label>
           <input
             id="contact-company"
+            maxLength={140}
             name="company"
             type="text"
             required
@@ -437,6 +479,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({ prefill }) => {
           </label>
           <input
             id="contact-role"
+            maxLength={120}
             name="role"
             type="text"
             autoComplete="organization-title"
@@ -454,6 +497,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({ prefill }) => {
           </label>
           <input
             id="contact-email"
+            maxLength={254}
             name="email"
             type="email"
             required
@@ -483,14 +527,27 @@ export const ContactForm: React.FC<ContactFormProps> = ({ prefill }) => {
           </label>
           <input
             id="contact-phone"
+            maxLength={40}
             name="phone"
             type="tel"
             autoComplete="tel"
+            aria-invalid={Boolean(errors.phone)}
+            aria-describedby={errors.phone ? 'contact-phone-error' : undefined}
             value={phone}
             onFocus={markFormStarted}
-            onChange={(e) => setPhone(e.target.value)}
-            className="mt-1.5 w-full rounded-[4px] border border-[#0F2233]/20 bg-[#F6F6F3]/60 px-3.5 py-2.5 text-sm text-[#0F2233] transition-colors focus:border-[#B84A14] focus:bg-[#FFFFFF]"
+            onChange={(e) => {
+              setPhone(e.target.value);
+              if (errors.phone) setErrors((prev) => ({ ...prev, phone: '' }));
+            }}
+            className={`mt-1.5 w-full rounded-[4px] border bg-[#F6F6F3]/60 px-3.5 py-2.5 text-sm text-[#0F2233] transition-colors focus:border-[#B84A14] focus:bg-[#FFFFFF] ${
+              errors.phone ? 'border-[#B84A14]' : 'border-[#0F2233]/20'
+            }`}
           />
+          {errors.phone && (
+            <p id="contact-phone-error" role="alert" className="mt-1 text-xs font-medium text-[#B84A14]">
+              {errors.phone}
+            </p>
+          )}
         </div>
 
         <div>
@@ -499,6 +556,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({ prefill }) => {
           </label>
           <input
             id="contact-city"
+            maxLength={100}
             name="city"
             type="text"
             placeholder="Ex. : Casablanca"
@@ -536,6 +594,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({ prefill }) => {
         </label>
         <textarea
           id="contact-message"
+          maxLength={2500}
           name="message"
           rows={4}
           value={message}
@@ -589,9 +648,25 @@ export const ContactForm: React.FC<ContactFormProps> = ({ prefill }) => {
           ref={turnstileContainerRef}
           role="group"
           aria-label="Vérification anti-robot Cloudflare"
+          aria-describedby="contact-turnstile-hint"
           className="max-w-full overflow-x-auto"
         />
-        {turnstileError && <p role="alert" className="mt-2 text-xs font-medium text-[#B84A14]">{turnstileError}</p>}
+        <p id="contact-turnstile-hint" className="mt-1.5 text-xs leading-relaxed text-[#52616C]">
+          La vérification Cloudflare se charge automatiquement. Si aucun contrôle ne s’affiche,
+          vérifiez votre connexion puis réessayez — ou utilisez un contact direct ci-dessous.
+        </p>
+        {turnstileError && (
+          <p role="alert" className="mt-2 text-xs font-medium text-[#B84A14]">
+            {turnstileError}{' '}
+            <button
+              type="button"
+              onClick={handleTurnstileRetry}
+              className="font-semibold text-[#0F2233] underline underline-offset-2 hover:text-[#B84A14]"
+            >
+              Réessayer la vérification
+            </button>
+          </p>
+        )}
       </div>
 
       <div ref={statusRegionRef} tabIndex={-1} aria-live="polite" className="outline-none">

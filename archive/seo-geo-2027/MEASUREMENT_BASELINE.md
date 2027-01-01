@@ -6,7 +6,7 @@
 
 1. Confirmer la propriété de domaine `riasconcept.sarl` (ou vérifier la propriété existante) et soumettre `https://riasconcept.sarl/sitemap.xml`.
 2. Exporter Performances → Requêtes et Pages, pays Maroc, 16 derniers mois, onglets Web + Discover séparés.
-3. Enregistrer l’export brut dans `docs/seo-geo-2027/measurement/raw/` (hors dépôt public si nécessaire) et reporter la synthèse dans `templates/gsc-baseline-template.csv`.
+3. Enregistrer l’export brut dans `archive/seo-geo-2027/measurement/raw/` (hors dépôt public si nécessaire) et reporter la synthèse dans `templates/gsc-baseline-template.csv`.
 4. Relever l’état d’indexation (Pages → Indexées / Non indexées, canonicals, sitemap).
 
 ## 2. Keyword Planner — Maroc, français et arabe séparément
@@ -22,7 +22,7 @@
 
 ## 4. GEO — 20 prompts
 
-- Exécuter `docs/seo-geo-2027/geo-prompts.md` sur les plateformes disponibles, avec le même pays (Maroc), la même langue (français) et une date de collecte unique.
+- Exécuter `archive/seo-geo-2027/geo-prompts.md` sur les plateformes disponibles, avec le même pays (Maroc), la même langue (français) et une date de collecte unique.
 - Consigner chaque réponse dans `templates/geo-prompt-results-template.csv` et archiver captures/preuves dans `measurement/evidence/`.
 - Ne pas extrapoler un échantillon de 20 prompts en part de marché.
 

@@ -24,7 +24,24 @@ let gtmInjected = false;
 const DEFAULT_GTM_ID = 'GTM-PCM8F7NJ';
 
 function getGTMId(): string {
-  return (import.meta.env.VITE_GTM_ID || DEFAULT_GTM_ID).trim();
+  const configured = (import.meta.env.VITE_GTM_ID || '').trim();
+  if (configured) return configured;
+  // The hard-coded production container is only a fallback for production
+  // builds. In local development an explicit VITE_GTM_ID is required, so a
+  // developer's browsing never pollutes production analytics.
+  return import.meta.env.PROD ? DEFAULT_GTM_ID : '';
+}
+
+export type AnalyticsConsentState = 'granted' | 'denied' | 'unset';
+
+/** Single source of truth for the consent storage key and its values. */
+export function getAnalyticsConsentState(): AnalyticsConsentState {
+  try {
+    const saved = window.localStorage.getItem(CONSENT_STORAGE_KEY);
+    return saved === 'granted' || saved === 'denied' ? saved : 'unset';
+  } catch {
+    return 'unset';
+  }
 }
 
 export function isGTMConfigured(): boolean {
@@ -54,6 +71,11 @@ export function initGTMIfConfigured(): void {
   const gtmId = getGTMId();
   if (!isGTMConfigured() || gtmInjected) return;
   if (!getAnalyticsConsent()) return;
+  // Analytics must only ever fire on the production hosts: local dev,
+  // vite preview and Cloudflare version/preview URLs would otherwise
+  // pollute the production GTM container.
+  const hostname = window.location.hostname;
+  if (hostname !== 'riasconcept.sarl' && hostname !== 'www.riasconcept.sarl') return;
 
   window.dataLayer = window.dataLayer || [];
   window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
@@ -72,7 +94,7 @@ export function initGTMIfConfigured(): void {
 export function trackEvent(
   event: AnalyticsEventName,
   params: Record<string, string | number | boolean> = {},
-  dedupeKey?: string
+  dedupeKey?: string,
 ): void {
   if (typeof window === 'undefined' || !getAnalyticsConsent()) return;
   if (dedupeKey) {

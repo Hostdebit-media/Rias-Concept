@@ -11,7 +11,9 @@ export interface RouteMeta {
   breadcrumbLabel: string;
   indexable: boolean;
   pageType: 'home' | 'hub' | 'service' | 'editorial' | 'conversion' | 'legal' | 'error';
-  ogImage?: string;
+  ogImage: string;
+  ogImageWidth: number;
+  ogImageHeight: number;
   ogImageAlt?: string;
 }
 
@@ -27,6 +29,8 @@ export const ROUTE_META: Record<CanonicalRoute, RouteMeta> = {
     indexable: true,
     pageType: 'home',
     ogImage: '/images/organisation-industrielle-entrepot-maroc.webp',
+    ogImageWidth: 1376,
+    ogImageHeight: 768,
   },
   '/expertises/': {
     title: 'Expertises en organisation industrielle au Maroc | RIAS',
@@ -39,6 +43,8 @@ export const ROUTE_META: Record<CanonicalRoute, RouteMeta> = {
     indexable: true,
     pageType: 'hub',
     ogImage: '/images/organisation-industrielle-entrepot-maroc.webp',
+    ogImageWidth: 1376,
+    ogImageHeight: 768,
   },
   '/marquage-au-sol-industriel/': {
     title: 'Marquage au sol industriel au Maroc | RIAS Concept',
@@ -51,6 +57,8 @@ export const ROUTE_META: Record<CanonicalRoute, RouteMeta> = {
     indexable: true,
     pageType: 'service',
     ogImage: '/images/marquage-au-sol-industriel-entrepot-maroc.webp',
+    ogImageWidth: 1200,
+    ogImageHeight: 670,
   },
   '/signaletique-industrielle/': {
     title: 'Signalétique industrielle au Maroc | RIAS Concept',
@@ -63,6 +71,8 @@ export const ROUTE_META: Record<CanonicalRoute, RouteMeta> = {
     indexable: true,
     pageType: 'service',
     ogImage: '/images/signaletique-industrielle-usine-maroc.webp',
+    ogImageWidth: 1200,
+    ogImageHeight: 670,
   },
   '/plans-circulation-industrielle/': {
     title: 'Plan de circulation industrielle au Maroc | RIAS Concept',
@@ -75,6 +85,8 @@ export const ROUTE_META: Record<CanonicalRoute, RouteMeta> = {
     indexable: true,
     pageType: 'service',
     ogImage: '/images/plan-circulation-entrepot-logistique.webp',
+    ogImageWidth: 1200,
+    ogImageHeight: 670,
   },
   '/secteurs/': {
     title: 'Solutions industrielles par secteur au Maroc | RIAS Concept',
@@ -87,6 +99,8 @@ export const ROUTE_META: Record<CanonicalRoute, RouteMeta> = {
     indexable: true,
     pageType: 'hub',
     ogImage: '/images/cheminement-pieton-zone-industrielle.webp',
+    ogImageWidth: 1200,
+    ogImageHeight: 670,
   },
   '/methodologie/': {
     title: 'Méthodologie industrielle au Maroc | RIAS Concept',
@@ -99,6 +113,8 @@ export const ROUTE_META: Record<CanonicalRoute, RouteMeta> = {
     indexable: true,
     pageType: 'hub',
     ogImage: '/images/etude-organisation-flux-industriels.webp',
+    ogImageWidth: 1200,
+    ogImageHeight: 670,
   },
   '/a-propos/': {
     title: 'RIAS Concept Casablanca | Organisation industrielle',
@@ -111,6 +127,8 @@ export const ROUTE_META: Record<CanonicalRoute, RouteMeta> = {
     indexable: true,
     pageType: 'editorial',
     ogImage: '/images/etude-organisation-flux-industriels.webp',
+    ogImageWidth: 1200,
+    ogImageHeight: 670,
   },
   '/ressources/': {
     title: 'Guides pratiques industriels au Maroc | RIAS Concept',
@@ -123,6 +141,8 @@ export const ROUTE_META: Record<CanonicalRoute, RouteMeta> = {
     indexable: true,
     pageType: 'editorial',
     ogImage: '/images/guide-organiser-allees-entrepot-maroc.webp',
+    ogImageWidth: 1376,
+    ogImageHeight: 768,
     ogImageAlt: 'Guides pratiques RIAS Concept sur l’organisation des entrepôts, les flux et la signalétique industrielle au Maroc',
   },
   '/ressources/organiser-allees-entrepot/': {
@@ -136,6 +156,8 @@ export const ROUTE_META: Record<CanonicalRoute, RouteMeta> = {
     indexable: true,
     pageType: 'editorial',
     ogImage: '/images/guide-organiser-allees-entrepot-maroc.webp',
+    ogImageWidth: 1376,
+    ogImageHeight: 768,
     ogImageAlt: 'Allées d’entrepôt logistique organisées avec rayonnages palettes et marquage au sol jaune et blanc délimitant les zones de circulation et de stockage',
   },
   '/ressources/signaletique-site-industriel/': {
@@ -149,6 +171,8 @@ export const ROUTE_META: Record<CanonicalRoute, RouteMeta> = {
     indexable: true,
     pageType: 'editorial',
     ogImage: '/images/guide-signaletique-site-industriel-maroc.webp',
+    ogImageWidth: 1376,
+    ogImageHeight: 768,
     ogImageAlt: 'Couloir de site industriel équipé de panneaux de signalétique directionnelle suspendus et muraux à repères géométriques',
   },
   '/ressources/separer-flux-pietons-engins/': {
@@ -162,6 +186,8 @@ export const ROUTE_META: Record<CanonicalRoute, RouteMeta> = {
     indexable: true,
     pageType: 'editorial',
     ogImage: '/images/guide-separer-flux-pietons-engins-maroc.webp',
+    ogImageWidth: 1376,
+    ogImageHeight: 768,
     ogImageAlt: 'Cheminement piéton protégé par des barrières et potelets inox avec traversée matérialisée séparé de la voie engins en entrepôt',
   },
   '/ressources/prix-marquage-au-sol-industriel-maroc/': {
@@ -175,6 +201,8 @@ export const ROUTE_META: Record<CanonicalRoute, RouteMeta> = {
     indexable: true,
     pageType: 'editorial',
     ogImage: '/images/guide-devis-marquage-au-sol-industriel-maroc.webp',
+    ogImageWidth: 1376,
+    ogImageHeight: 768,
     ogImageAlt: 'Relevé technique sur sol béton avec lignes de marquage industriel jaunes et blanches, mètre laser, fiche d’étude et casque de sécurité',
   },
   '/faq/': {
@@ -188,6 +216,8 @@ export const ROUTE_META: Record<CanonicalRoute, RouteMeta> = {
     indexable: true,
     pageType: 'editorial',
     ogImage: '/images/organisation-industrielle-entrepot-maroc.webp',
+    ogImageWidth: 1376,
+    ogImageHeight: 768,
   },
   '/contact/': {
     title: 'Contact & devis industriel au Maroc | RIAS Concept',
@@ -200,6 +230,8 @@ export const ROUTE_META: Record<CanonicalRoute, RouteMeta> = {
     indexable: true,
     pageType: 'conversion',
     ogImage: '/images/organisation-industrielle-entrepot-maroc.webp',
+    ogImageWidth: 1376,
+    ogImageHeight: 768,
   },
   '/mentions-legales/': {
     title: 'Mentions légales | RIAS Concept SARL à Casablanca',
@@ -211,6 +243,8 @@ export const ROUTE_META: Record<CanonicalRoute, RouteMeta> = {
     indexable: true,
     pageType: 'legal',
     ogImage: '/images/organisation-industrielle-entrepot-maroc.webp',
+    ogImageWidth: 1376,
+    ogImageHeight: 768,
   },
   '/confidentialite/': {
     title: 'Confidentialité et données personnelles | RIAS Concept',
@@ -222,5 +256,7 @@ export const ROUTE_META: Record<CanonicalRoute, RouteMeta> = {
     indexable: true,
     pageType: 'legal',
     ogImage: '/images/organisation-industrielle-entrepot-maroc.webp',
+    ogImageWidth: 1376,
+    ogImageHeight: 768,
   },
 };

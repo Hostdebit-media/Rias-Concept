@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { chromium } from 'playwright';
@@ -7,14 +8,12 @@ const baseUrl = process.env.QA_BASE_URL || 'http://127.0.0.1:4173';
 const output = path.resolve('artifacts/visual-qa');
 await fs.mkdir(output, { recursive: true });
 
-const routes = [
-  '/',
-  '/marquage-au-sol-industriel/',
-  '/signaletique-industrielle/',
-  '/plans-circulation-industrielle/',
-  '/ressources/',
-  '/contact/',
-];
+// Cover every canonical route from the sitemap, not a hand-picked subset.
+const sitemap = readFileSync(new URL('../public/sitemap.xml', import.meta.url), 'utf8');
+const routes = [...sitemap.matchAll(/<loc>https:\/\/riasconcept\.sarl([^<]*)<\/loc>/gu)].map(
+  (match) => match[1],
+);
+assert.ok(routes.length >= 17, `Expected at least 17 canonical routes in sitemap, found ${routes.length}`);
 const viewports = [
   { name: 'mobile', width: 390, height: 844, isMobile: true, hasTouch: true },
   { name: 'desktop', width: 1440, height: 900, isMobile: false, hasTouch: false },
