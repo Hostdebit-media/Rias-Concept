@@ -9,7 +9,7 @@ Site cible : https://riasconcept.sarl/
 
 Audit du code source GitHub et de la configuration déclarative. Le site public n'a pas pu être interrogé de façon fiable depuis l'environnement de travail. Aucun crawl HTTP, test Lighthouse/PageSpeed, inspection d'URL Search Console ni test réel de formulaire n'a donc été exécuté. Le dépôt n'a pas été cloné dans un environnement Node : compilation, lint et scripts npm restent à exécuter dans CI ou localement.
 
-Aucun changement d'URL, suppression de page, changement de framework/mode de rendu ou ajout d'outil de suivi n'a été effectué. Aucune valeur de secret ni configuration Cloudflare de production n'a été modifiée.
+Aucun changement d’URL, suppression de page, changement de framework ou ajout d’outil de suivi n’a été effectué. Une modification déclarative de la configuration Cloudflare du dépôt (`html_handling: none` → `auto-trailing-slash`) a été apportée sur la branche de correction ; elle ne prend effet en production qu’après déploiement. Aucune valeur de secret ni configuration active du compte Cloudflare n’a été modifiée.
 
 ## Architecture découverte
 
@@ -22,7 +22,7 @@ Aucun changement d'URL, suppression de page, changement de framework/mode de ren
 | SEO par page | `src/data/seo-meta.ts` ; application dynamique via `src/lib/seo.ts` et injection du head pendant le prérendu dans `scripts/prerender.mjs`. |
 | Données structurées | JSON-LD généré dans `src/lib/structured-data.ts` |
 | Hébergement | Cloudflare Workers Static Assets, répertoire `dist/` ; Worker réservé aux API et aux en-têtes ; `wrangler.jsonc`, `worker/index.ts` |
-| Erreur 404 | `not_found_handling: "404-page"` dans `wrangler.jsonc` ; page `404.html` prérendue et noindex dans `scripts/prerender.mjs`. |
+| Erreur 404 | `not_found_handling: "404-page"` dans `wrangler.jsonc` ; page `404.html` prérendue et noindex dans `scripts/prerender.mjs`. Le mode `html_handling` détermine la résolution des pages `dossier/index.html`. |
 
 `AGENTS.md` n'existe pas à la racine (réponse GitHub 404). Le README a été lu. Les documents existants de stratégie SEO/GEO sont présents sous `docs/seo-geo-2027/` ; aucun document préexistant `docs/seo/` n'a été trouvé.
 
@@ -52,6 +52,7 @@ Les 17 routes de `src/data/routes.ts` correspondent aux 17 entrées de `src/data
 
 | ID | Priorité | Sujet / preuve | Correction ou action | Statut |
 |---|---|---|---|---|
+| SEO-00 | P0 | Le rapport Ubersuggest fourni le 1er janvier 2027 signale un HTTP 404 sur les 17 URL canoniques, y compris `/`. Le build produit `dist/<route>/index.html` (`scripts/prerender.mjs`), alors que `wrangler.jsonc` configurait `html_handling: "none"`. La documentation Cloudflare confirme que ce mode ne résout pas `/dossier/` vers `/dossier/index.html`, ce qui correspond aux URL canoniques du site. | Passage à `html_handling: "auto-trailing-slash"` pour activer la résolution native des pages prérendues en dossier. Le Worker continue de normaliser les URL sans slash en interne ; aucune URL canonique ni règle de redirection n’est changée. | CORRECTION APPLIQUÉE SUR `seo/audit` ; build, déploiement et vérification HTTP en production encore requis. |
 | SEO-01 | P1 | `public/robots.txt` avait des groupes explicites OAI-SearchBot et PerplexityBot, mais pas Claude-SearchBot. | Ajout d'un groupe explicite `Claude-SearchBot` avec `Allow: /` et `Disallow: /api/`. | CORRIGÉ dans cette branche ; commit dédié. |
 | SEO-02 | P1 | `src/data/routes.ts`, `src/data/seo-meta.ts` et `public/sitemap.xml` contiennent chacun les 17 routes attendues. | Conserver l'alignement ; exécuter `npm run test:seo` et vérifier les URL en HTTP 200/indexables avant clôture. | EN ATTENTE de tests d'exécution. |
 | SEO-03 | P1 | `scripts/prerender.mjs` génère le HTML des routes avec title, description, robots et canonical ; il génère aussi `404.html` avec noindex et sans canonical. | Confirmer sur les fichiers de build et sur le site publié que le HTML livré aux robots contient les contenus, H1, liens et balises attendus. | EN ATTENTE : build et crawl non exécutés. |
@@ -83,9 +84,11 @@ Ces directives sont des règles de crawl, pas une garantie d'indexation ou de ci
 ## Changements réalisés dans cette branche
 
 1. `public/robots.txt` : ajout explicite du groupe Claude-SearchBot. Aucun changement des règles GPTBot, ClaudeBot ou Google-Extended.
-2. Ce rapport et le document d'actions manuelles sont ajoutés sous `docs/seo/`.
+2. `wrangler.jsonc` : correction de `html_handling` pour résoudre les pages prérendues `dossier/index.html`.
+3. `scripts/test-seo.mjs` : test de non-régression adapté au mode Cloudflare attendu.
+4. Ce rapport et le document d’actions manuelles sont ajoutés sous `docs/seo/`.
 
-Aucune modification du framework, du routage, du mode de rendu, des URL, des secrets, du domaine, des règles de production Cloudflare ou des outils de suivi. Le responsable a confirmé les données métier/légales actuellement présentes et le principe de traitement des anciennes URL ; cela ne remplace pas les contrôles documentaires ni l'export des anciennes URL depuis Search Console.
+Aucune modification du framework, du routage applicatif, du mode de rendu React, des URL, des secrets, du domaine ou des outils de suivi. La configuration versionnée de résolution HTML des Cloudflare Static Assets a été corrigée dans cette branche ; aucun déploiement Cloudflare n’a été déclenché. Le responsable a confirmé les données métier/légales actuellement présentes et le principe de traitement des anciennes URL ; cela ne remplace pas les contrôles documentaires ni l'export des anciennes URL depuis Search Console.
 
 ## Mesures avant / après
 
@@ -93,8 +96,9 @@ Aucune modification du framework, du routage, du mode de rendu, des URL, des sec
 |---|---|---|
 | Routes déclarées / sitemap / metadata | 17 / 17 / 17 dans le code source | Inchangé ; aucun changement de route |
 | Claude-SearchBot dans robots.txt | Groupe explicite absent | Groupe explicite présent dans la branche |
+| Résolution des 17 routes prérendues | `html_handling: none`, incompatible avec les dossiers `index.html` | `auto-trailing-slash` configuré dans la branche ; statut HTTP réel à confirmer après déploiement |
 | GPTBot / ClaudeBot / Google-Extended | Allow / inchangé | Inchangé |
-| Build / lint / tests SEO / liens | Non exécutés | Non exécutés |
+| Build / lint / tests SEO / liens | Non exécutés | Non exécutés ; test de configuration mis à jour, mais pas exécuté |
 | HTTP 200, canonicals, redirects et headers | Non mesurés | Non mesurés |
 | Lighthouse mobile / desktop | Non mesuré | Non mesuré |
 
