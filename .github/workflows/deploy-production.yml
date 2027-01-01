@@ -1,4 +1,4 @@
-name: Deploy Production
+name: Production Routing Verification
 
 on:
   push:
@@ -9,14 +9,14 @@ permissions:
   contents: read
 
 concurrency:
-  group: deploy-production
+  group: production-routing-verification
   cancel-in-progress: false
 
 jobs:
-  deploy:
-    name: Build, deploy and verify production
+  verify:
+    name: Verify 17 live routes and unknown-route 404
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 5
     steps:
       - name: Checkout merged main
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
@@ -27,19 +27,6 @@ jobs:
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version-file: .nvmrc
-          cache: npm
-
-      - name: Install dependencies
-        run: npm ci --no-audit --no-fund
-
-      - name: Build production assets
-        run: npm run build
-
-      - name: Deploy Worker and Static Assets to Cloudflare
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-        run: npx --yes wrangler@4 deploy
 
       - name: Verify all 17 production routes and unknown-route 404
         env:
