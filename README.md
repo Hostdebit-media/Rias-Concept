@@ -5,6 +5,7 @@ Public website for RIAS Concept, deployed on Cloudflare Workers with Static Asse
 ## Runtime architecture
 
 - `src/`: React website, page content, route metadata, SEO and structured data.
+- Design tokens live in `src/styles/tokens.css` and are exposed as Tailwind utilities via `@theme` in `src/index.css` (`bg-midnight`, `text-terracotta`, `font-display`…); components must not hard-code hex colors (enforced by `npm run test:tokens`). Imagery is labeled as illustration; the homepage hero is a drawn circulation-plan diagram rather than a stock photo.
 - `scripts/prerender.mjs`: generates a complete HTML page for each canonical route and a dedicated `404.html`.
 - `worker/index.ts`: Cloudflare Worker entry point. It handles host consolidation redirects, the retired `/resources` URL (410), the contact API (`/api/contact`, `/api/contact/health`: Turnstile verification and Resend delivery), and proxies every other request to Static Assets.
 - `public/`: static images, crawler files, headers, favicon and sitemap.
@@ -41,6 +42,7 @@ The local contact health endpoint is `/api/contact/health`. A successful health 
 npm run lint                   # strict TypeScript (tsc --noEmit) + ESLint
 npm run test:seo               # canonical routes, sitemap, robots, headers/CSP parity
 npm run test:structured-data   # executes the JSON-LD builder for every route
+npm run test:tokens            # design-token enforcement (no hard-coded hex in components)
 npm run test:contact:flow      # worker contract tests (Turnstile/Resend mocked)
 npm run test:mobile-navigation # SSR-rendered mobile navigation checks
 npm run test:commercial        # homepage/contact conversion regression checks

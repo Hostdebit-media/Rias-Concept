@@ -1,6 +1,32 @@
 @import "tailwindcss";
 @import "./styles/tokens.css";
 
+@theme {
+  /* Utility generation from the design tokens in styles/tokens.css.
+     Components must use these utilities (bg-midnight, text-terracotta,
+     font-display…) instead of arbitrary hex values; enforced by
+     scripts/test-design-tokens.mjs. */
+  --color-midnight: #0F2233;
+  --color-midnight-deep: #0A1824;
+  --color-midnight-elevated: #162E43;
+  --color-terracotta: #B84A14;
+  --color-terracotta-deep: #963B0F;
+  --color-copper: #DC7F43;
+  --color-copper-soft: #E9A274;
+  --color-paper: #F6F6F3;
+  --color-paper-pure: #FFFFFF;
+  --color-mineral: #ECEEEB;
+  --color-mineral-strong: #DFE3E0;
+  --color-ink: #111820;
+  --color-ink-secondary: #3B4954;
+  --color-ink-muted: #52616C;
+  --color-on-dark-muted: #CBD4DC;
+  --color-safety: #D9A400;
+  --font-display: 'Manrope', system-ui, -apple-system, sans-serif;
+  --font-body: 'DM Sans', system-ui, -apple-system, sans-serif;
+  --font-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+}
+
 @layer base {
   *,
   *::before,
@@ -902,4 +928,15 @@ footer ul a {
     scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* Marching dashed route used by circulation-plan diagrams. */
+@keyframes plan-march {
+  to {
+    stroke-dashoffset: -28;
+  }
+}
+
+.plan-route-march {
+  animation: plan-march 1.4s linear infinite;
 }

@@ -27,15 +27,15 @@ export const OptimizedImage: React.FC<OptimizedImageProps> = ({
   const [failed, setFailed] = useState(false);
 
   const captionColor =
-    captionTone === 'dark' ? 'text-[#CBD4DC]' : 'text-[#52616C]';
+    captionTone === 'dark' ? 'text-on-dark-muted' : 'text-ink-muted';
   const frameBorder =
-    captionTone === 'dark' ? 'border-[#F6F6F3]/14' : 'border-[#0F2233]/12';
+    captionTone === 'dark' ? 'border-paper/14' : 'border-midnight/12';
   const frameStyles = frameClassName ?? `rounded-[6px] border ${frameBorder}`;
 
   return (
     <figure className={`m-0 ${wrapperClassName}`}>
       <div
-        className={`relative w-full overflow-hidden bg-[#0A1824] ${frameStyles} ${aspectClass}`}
+        className={`relative w-full overflow-hidden bg-midnight-deep ${frameStyles} ${aspectClass}`}
       >
         {!failed ? (
           <img
@@ -56,17 +56,19 @@ export const OptimizedImage: React.FC<OptimizedImageProps> = ({
           <div
             role="img"
             aria-label={asset.alt}
-            className="flex h-full w-full flex-col items-center justify-center bg-[#0F2233] p-6 text-center text-[#F6F6F3]"
+            className="flex h-full w-full flex-col items-center justify-center bg-midnight p-6 text-center text-paper"
           >
-            <div className="mb-3 h-px w-10 bg-[#DC7F43]" />
-            <p className="max-w-xs text-sm font-medium text-[#F6F6F3]">{asset.alt}</p>
-            <p className="mt-1 text-xs text-[#CBD4DC]">Visuel temporairement indisponible</p>
+            <div className="mb-3 h-px w-10 bg-copper" />
+            <p className="max-w-xs text-sm font-medium text-paper">{asset.alt}</p>
+            <p className="mt-1 text-xs text-on-dark-muted">Visuel temporairement indisponible</p>
           </div>
         )}
       </div>
       {showCaption && (
         <figcaption className={`mt-2.5 text-xs leading-relaxed ${captionColor}`}>
-          {asset.caption.replace(/^Illustration visuelle\s*[—–-]\s*/i, '')}
+          {asset.caption.startsWith('Illustration')
+            ? asset.caption
+            : `Illustration visuelle — ${asset.caption}`}
         </figcaption>
       )}
     </figure>

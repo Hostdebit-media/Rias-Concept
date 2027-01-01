@@ -23,18 +23,18 @@ const FaqPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> = ({ on
       bottomRail={
         <nav
           aria-label="Catégories de questions fréquentes"
-          className="flex flex-wrap gap-x-8 gap-y-2 border-t border-[#F6F6F3]/14 py-4"
+          className="flex flex-wrap gap-x-8 gap-y-2 border-t border-paper/14 py-4"
         >
           {FAQ_GROUPS.map((group, idx) => (
             <a
               key={group.group}
               href={`#faq-section-${idx}`}
-              className="group inline-flex min-h-9 items-baseline gap-2 text-sm text-[#CBD4DC] transition-colors hover:text-[#E9A274]"
+              className="group inline-flex min-h-9 items-baseline gap-2 text-sm text-on-dark-muted transition-colors hover:text-copper-soft"
             >
-              <span className="tabular-nums font-['Manrope'] text-xs font-bold text-[#E9A274]">
+              <span className="tabular-nums font-display text-xs font-bold text-copper-soft">
                 0{idx + 1}
               </span>
-              <span className="font-semibold text-[#F6F6F3] transition-colors group-hover:text-[#E9A274]">
+              <span className="font-semibold text-paper transition-colors group-hover:text-copper-soft">
                 {group.group}
               </span>
             </a>
@@ -43,8 +43,8 @@ const FaqPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> = ({ on
       }
     />
 
-    <section className="bg-[#F6F6F3] py-20 sm:py-24 lg:py-28">
-      <div className="mx-auto max-w-7xl divide-y divide-[#0F2233]/12 px-5 sm:px-8">
+    <section className="bg-paper py-20 sm:py-24 lg:py-28">
+      <div className="mx-auto max-w-7xl divide-y divide-midnight/12 px-5 sm:px-8">
         {FAQ_GROUPS.map((group, idx) => (
           <div
             id={`faq-section-${idx}`}
@@ -52,10 +52,10 @@ const FaqPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> = ({ on
             className="scroll-mt-24 grid gap-8 py-12 first:pt-0 last:pb-0 lg:grid-cols-12 lg:items-start lg:gap-16 lg:py-16"
           >
             <div className="lg:sticky lg:top-24 lg:col-span-4">
-              <span className="tabular-nums font-['Manrope'] text-xs font-bold tracking-[0.04em] text-[#B84A14]">
+              <span className="tabular-nums font-display text-xs font-bold tracking-[0.04em] text-terracotta">
                 0{idx + 1} · {group.items.length} questions
               </span>
-              <h2 className="mt-3 font-['Manrope'] text-2xl font-bold leading-tight tracking-[-0.025em] text-[#0F2233]">
+              <h2 className="mt-3 font-display text-2xl font-bold leading-tight tracking-[-0.025em] text-midnight">
                 {group.group}
               </h2>
             </div>

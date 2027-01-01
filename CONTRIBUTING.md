@@ -21,6 +21,7 @@ For `wrangler dev`, copy `.dev.vars.example` to `.dev.vars` instead.
 npm run lint                   # strict TypeScript + ESLint
 npm run test:seo               # canonical routes, sitemap, headers, crawlers
 npm run test:structured-data   # executes the JSON-LD builder for every route
+npm run test:tokens            # design-token enforcement (no hard-coded hex)
 npm run test:contact:flow      # worker contract (Turnstile/Resend mocked)
 npm run test:mobile-navigation # SSR-rendered mobile nav regression checks
 npm run test:commercial        # homepage/contact conversion copy checks

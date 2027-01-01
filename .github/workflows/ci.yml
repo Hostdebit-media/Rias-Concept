@@ -41,6 +41,9 @@ jobs:
       - name: Structured-data behavior tests
         run: npm run test:structured-data
 
+      - name: Design-token enforcement tests
+        run: npm run test:tokens
+
       - name: Contact API contract tests
         run: npm run test:contact:flow
 

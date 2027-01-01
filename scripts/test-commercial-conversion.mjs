@@ -25,8 +25,8 @@ assert.ok(
   'Homepage leads with one clear industrial-space proposition',
 );
 assert.ok(
-  app.includes('aspect-[4/3]'),
-  'Homepage hero image uses the audited landscape composition',
+  app.includes('CirculationPlanDiagram'),
+  'Homepage hero uses the RIAS circulation-plan diagram',
 );
 assert.ok(
   app.includes('{COMPANY.legalForm}') &&

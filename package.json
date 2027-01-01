@@ -17,6 +17,7 @@
     "test:contact": "node scripts/test-contact-provider.mjs",
     "test:contact:flow": "node --import tsx scripts/test-contact-flow.mjs",
     "test:structured-data": "node --import tsx scripts/test-structured-data.mjs",
+    "test:tokens": "node scripts/test-design-tokens.mjs",
     "test:mobile-navigation": "node scripts/test-mobile-navigation.mjs",
     "test:commercial": "node scripts/test-commercial-conversion.mjs",
     "test:links": "node scripts/test-internal-links.mjs",

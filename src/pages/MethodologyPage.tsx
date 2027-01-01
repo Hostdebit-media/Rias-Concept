@@ -43,7 +43,7 @@ const MethodologyPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }>
             trackEvent('cta_click', { cta_name: 'methodo_hero_contact', placement: 'page_hero' });
             navigateFromLink(e, '/contact/', onNavigate);
           }}
-          className="inline-flex min-h-12 max-w-full items-center justify-center gap-2 rounded-[4px] bg-[#DC7F43] px-5 py-3 text-center text-sm font-bold leading-snug text-[#0A1824] transition-colors hover:bg-[#E9A274] sm:whitespace-nowrap sm:px-6"
+          className="inline-flex min-h-12 max-w-full items-center justify-center gap-2 rounded-[4px] bg-copper px-5 py-3 text-center text-sm font-bold leading-snug text-midnight-deep transition-colors hover:bg-copper-soft sm:whitespace-nowrap sm:px-6"
         >
           Présenter votre site
           <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
@@ -52,18 +52,18 @@ const MethodologyPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }>
       bottomRail={
         <nav
           aria-label="Étapes de la méthodologie"
-          className="grid grid-cols-2 border-t border-[#F6F6F3]/14 sm:grid-cols-4"
+          className="grid grid-cols-2 border-t border-paper/14 sm:grid-cols-4"
         >
           {METHODOLOGY_STEPS.map((item) => (
             <a
               key={item.step}
               href={`#etape-${item.step}`}
-              className="group flex items-baseline gap-2 border-[#F6F6F3]/12 px-2 py-3.5 text-sm transition-colors hover:text-[#E9A274] odd:border-r odd:pr-3 even:pl-3 [&:nth-child(-n+2)]:border-b sm:gap-2.5 sm:border-b-0 sm:border-l sm:px-4 sm:py-4 sm:first:border-l-0 sm:odd:border-r-0"
+              className="group flex items-baseline gap-2 border-paper/12 px-2 py-3.5 text-sm transition-colors hover:text-copper-soft odd:border-r odd:pr-3 even:pl-3 [&:nth-child(-n+2)]:border-b sm:gap-2.5 sm:border-b-0 sm:border-l sm:px-4 sm:py-4 sm:first:border-l-0 sm:odd:border-r-0"
             >
-              <span className="tabular-nums font-['Manrope'] text-xs font-bold text-[#E9A274]">
+              <span className="tabular-nums font-display text-xs font-bold text-copper-soft">
                 {item.step}
               </span>
-              <span className="font-semibold text-[#F6F6F3] transition-colors group-hover:text-[#E9A274]">
+              <span className="font-semibold text-paper transition-colors group-hover:text-copper-soft">
                 {item.title}
               </span>
             </a>
@@ -72,11 +72,11 @@ const MethodologyPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }>
       }
     />
 
-    <section className="bg-[#F6F6F3] py-20 sm:py-24 lg:py-28">
+    <section className="bg-paper py-20 sm:py-24 lg:py-28">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="max-w-2xl">
-          <p className="editorial-eyebrow text-[#B84A14]">Déroulé en quatre phases</p>
-          <h2 className="mt-4 font-['Manrope'] text-[clamp(1.75rem,2.6vw,2.4rem)] font-bold leading-[1.12] tracking-[-0.03em] text-[#0F2233]">
+          <p className="editorial-eyebrow text-terracotta">Déroulé en quatre phases</p>
+          <h2 className="mt-4 font-display text-[clamp(1.75rem,2.6vw,2.4rem)] font-bold leading-[1.12] tracking-[-0.03em] text-midnight">
             Du relevé initial à la validation sur le terrain.
           </h2>
         </div>
@@ -100,7 +100,7 @@ const MethodologyPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }>
           />
         </div>
 
-        <div className="mt-12 divide-y divide-[#0F2233]/12 border-y border-[#0F2233]/12">
+        <div className="mt-12 divide-y divide-midnight/12 border-y border-midnight/12">
           {METHODOLOGY_STEPS.map((item) => (
             <article
               id={`etape-${item.step}`}
@@ -108,22 +108,22 @@ const MethodologyPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }>
               className="scroll-mt-24 grid gap-6 py-10 sm:gap-8 sm:py-12 lg:grid-cols-12 lg:gap-12"
             >
               <div className="lg:col-span-4">
-                <span className="tabular-nums font-['Manrope'] text-3xl font-bold text-[#B84A14]">
+                <span className="tabular-nums font-display text-3xl font-bold text-terracotta">
                   {item.step}
                 </span>
-                <h3 className="mt-3 font-['Manrope'] text-2xl font-bold tracking-[-0.02em] text-[#0F2233]">
+                <h3 className="mt-3 font-display text-2xl font-bold tracking-[-0.02em] text-midnight">
                   {item.title}
                 </h3>
-                <p className="mt-3 text-sm leading-relaxed text-[#52616C]">{item.summary}</p>
+                <p className="mt-3 text-sm leading-relaxed text-ink-muted">{item.summary}</p>
               </div>
               <div className="lg:col-span-8">
-                <p className="text-xs font-semibold tracking-[0.04em] text-[#52616C]">
+                <p className="text-xs font-semibold tracking-[0.04em] text-ink-muted">
                   Points clés de cette étape
                 </p>
-                <ul className="mt-4 divide-y divide-[#0F2233]/10 border-t border-[#0F2233]/10 text-sm leading-relaxed text-[#3B4954]">
+                <ul className="mt-4 divide-y divide-midnight/10 border-t border-midnight/10 text-sm leading-relaxed text-ink-secondary">
                   {item.details.map((detail, idx) => (
                     <li key={detail} className="flex items-baseline gap-4 py-3.5">
-                      <span className="tabular-nums shrink-0 font-['Manrope'] text-xs font-bold text-[#B84A14]">
+                      <span className="tabular-nums shrink-0 font-display text-xs font-bold text-terracotta">
                         0{idx + 1}
                       </span>
                       <span>{detail}</span>
@@ -135,12 +135,12 @@ const MethodologyPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }>
           ))}
         </div>
 
-        <div className="mt-10 grid gap-8 rounded-[6px] border border-[#0F2233]/12 bg-[#FFFFFF] p-5 sm:grid-cols-2 sm:p-8">
+        <div className="mt-10 grid gap-8 rounded-[6px] border border-midnight/12 bg-paper-pure p-5 sm:grid-cols-2 sm:p-8">
           <div>
-            <h3 className="font-['Manrope'] text-base font-bold text-[#0F2233]">
+            <h3 className="font-display text-base font-bold text-midnight">
               Éléments utiles au cadrage
             </h3>
-            <ul className="mt-4 divide-y divide-[#0F2233]/10 border-t border-[#0F2233]/10 text-sm leading-relaxed text-[#3B4954]">
+            <ul className="mt-4 divide-y divide-midnight/10 border-t border-midnight/10 text-sm leading-relaxed text-ink-secondary">
               <li className="py-2.5">Type de site, activité et localisation.</li>
               <li className="py-2.5">Zones concernées et objectifs du projet.</li>
               <li className="py-2.5">Plans, croquis ou photos disponibles.</li>
@@ -148,10 +148,10 @@ const MethodologyPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }>
             </ul>
           </div>
           <div>
-            <h3 className="font-['Manrope'] text-base font-bold text-[#0F2233]">
+            <h3 className="font-display text-base font-bold text-midnight">
               Ce qui est précisé dans la proposition
             </h3>
-            <ul className="mt-4 divide-y divide-[#0F2233]/10 border-t border-[#0F2233]/10 text-sm leading-relaxed text-[#3B4954]">
+            <ul className="mt-4 divide-y divide-midnight/10 border-t border-midnight/10 text-sm leading-relaxed text-ink-secondary">
               <li className="py-2.5">Prestations et zones incluses.</li>
               <li className="py-2.5">Documents et niveau de détail attendus.</li>
               <li className="py-2.5">Hypothèses, prérequis et validations client.</li>
@@ -159,28 +159,28 @@ const MethodologyPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }>
             </ul>
           </div>
         </div>
-        <p className="mt-5 max-w-3xl text-xs leading-relaxed text-[#52616C]">
+        <p className="mt-5 max-w-3xl text-xs leading-relaxed text-ink-muted">
           Une visite, des relevés, des plans détaillés ou des contrôles spécifiques ne sont pas
           présumés inclus : leur nécessité et leur périmètre sont confirmés avec le client.
         </p>
       </div>
     </section>
 
-    <section className="bg-[#FFFFFF] py-16 sm:py-20">
+    <section className="bg-paper-pure py-16 sm:py-20">
       <div className="mx-auto max-w-4xl px-5 sm:px-8">
-        <p className="editorial-eyebrow text-[#B84A14]">Questions fréquentes</p>
-        <h2 className="mt-3 font-['Manrope'] text-[clamp(1.65rem,2.4vw,2.2rem)] font-bold leading-tight tracking-[-0.03em] text-[#0F2233]">
+        <p className="editorial-eyebrow text-terracotta">Questions fréquentes</p>
+        <h2 className="mt-3 font-display text-[clamp(1.65rem,2.4vw,2.2rem)] font-bold leading-tight tracking-[-0.03em] text-midnight">
           Préparer et conduire un projet industriel
         </h2>
         <div className="mt-7">
           <AccordionList items={METHODOLOGY_FAQS} idPrefix="methodology-faq" />
         </div>
-        <p className="mt-8 border-t border-[#0F2233]/10 pt-5 text-sm leading-relaxed text-[#3B4954]">
+        <p className="mt-8 border-t border-midnight/10 pt-5 text-sm leading-relaxed text-ink-secondary">
           Pour approfondir chaque phase avant une demande d’étude, parcourez nos{' '}
           <a
             href="/ressources/"
             onClick={(e) => navigateFromLink(e, '/ressources/', onNavigate)}
-            className="font-semibold text-[#0F2233] underline decoration-[#B84A14]/60 underline-offset-4 hover:text-[#B84A14]"
+            className="font-semibold text-midnight underline decoration-terracotta/60 underline-offset-4 hover:text-terracotta"
           >
             guides pratiques (allées, flux, signalétique et devis)
           </a>
@@ -188,7 +188,7 @@ const MethodologyPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }>
           <a
             href="/secteurs/"
             onClick={(e) => navigateFromLink(e, '/secteurs/', onNavigate)}
-            className="font-semibold text-[#0F2233] underline decoration-[#B84A14]/60 underline-offset-4 hover:text-[#B84A14]"
+            className="font-semibold text-midnight underline decoration-terracotta/60 underline-offset-4 hover:text-terracotta"
           >
             environnements accompagnés
           </a>{' '}
@@ -196,7 +196,7 @@ const MethodologyPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }>
           <a
             href="/faq/"
             onClick={(e) => navigateFromLink(e, '/faq/', onNavigate)}
-            className="font-semibold text-[#0F2233] underline decoration-[#B84A14]/60 underline-offset-4 hover:text-[#B84A14]"
+            className="font-semibold text-midnight underline decoration-terracotta/60 underline-offset-4 hover:text-terracotta"
           >
             FAQ organisation industrielle
           </a>

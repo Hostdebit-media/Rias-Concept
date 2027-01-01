@@ -57,7 +57,7 @@ const ResourceArticlePage: React.FC<{
 
       <section className="resource-article-shell">
         <div className="resource-article-layout mx-auto grid max-w-5xl gap-12 px-5 sm:px-8 lg:grid-cols-[1fr_280px]">
-          <article className="resource-article-content space-y-10 text-base leading-relaxed text-[#3B4954]">
+          <article className="resource-article-content space-y-10 text-base leading-relaxed text-ink-secondary">
             <div className="resource-article-featured">
               <OptimizedImage
                 asset={featuredImage}
@@ -74,17 +74,17 @@ const ResourceArticlePage: React.FC<{
             >
               <h2
                 id={`${guide.id}-direct-answer`}
-                className="font-['Manrope'] text-xl font-bold text-[#0F2233]"
+                className="font-display text-xl font-bold text-midnight"
               >
                 Quelle réponse retenir ?
               </h2>
-              <p className="mt-3">{guide.directAnswer}</p>
+              <p className="mt-3 font-serif text-[1.2rem] font-medium leading-[1.6] text-midnight">{guide.directAnswer}</p>
             </section>
 
             <section aria-labelledby={`${guide.id}-takeaways`}>
               <h2
                 id={`${guide.id}-takeaways`}
-                className="font-['Manrope'] text-2xl font-bold text-[#0F2233]"
+                className="font-display text-2xl font-bold text-midnight"
               >
                 Que faut-il retenir avant de commencer ?
               </h2>
@@ -95,13 +95,13 @@ const ResourceArticlePage: React.FC<{
               </ul>
             </section>
 
-            <p className="text-sm leading-relaxed text-[#3B4954]">
+            <p className="text-sm leading-relaxed text-ink-secondary">
               Pour passer de ces recommandations à un périmètre d’intervention adapté à votre site,
               consultez notre page dédiée :{' '}
               <a
                 href={guide.relatedService.route}
                 onClick={(event) => navigateFromLink(event, guide.relatedService.route, onNavigate)}
-                className="font-semibold text-[#0F2233] underline decoration-[#B84A14]/60 underline-offset-4 hover:text-[#B84A14]"
+                className="font-semibold text-midnight underline decoration-terracotta/60 underline-offset-4 hover:text-terracotta"
               >
                 {guide.relatedService.label.toLowerCase()}
               </a>
@@ -111,7 +111,7 @@ const ResourceArticlePage: React.FC<{
             <nav aria-labelledby={`${guide.id}-contents`} className="resource-article-toc">
               <h2
                 id={`${guide.id}-contents`}
-                className="font-['Manrope'] text-lg font-bold text-[#0F2233]"
+                className="font-display text-lg font-bold text-midnight"
               >
                 Quelles étapes suivre dans ce guide ?
               </h2>
@@ -119,7 +119,7 @@ const ResourceArticlePage: React.FC<{
                 {guide.sections.map((section) => (
                   <li key={section.id}>
                     <a
-                      className="underline decoration-[#0F2233]/25 underline-offset-4 hover:text-[#B84A14]"
+                      className="underline decoration-midnight/25 underline-offset-4 hover:text-terracotta"
                       href={`#${section.id}`}
                     >
                       {section.heading}
@@ -128,7 +128,7 @@ const ResourceArticlePage: React.FC<{
                 ))}
                 <li>
                   <a
-                    className="underline decoration-[#0F2233]/25 underline-offset-4 hover:text-[#B84A14]"
+                    className="underline decoration-midnight/25 underline-offset-4 hover:text-terracotta"
                     href={`#${guide.id}-faq`}
                   >
                     Questions fréquentes
@@ -143,10 +143,10 @@ const ResourceArticlePage: React.FC<{
                 key={section.id}
                 className="resource-article-section scroll-mt-28"
               >
-                <h2 className="font-['Manrope'] text-2xl font-bold text-[#0F2233]">
+                <h2 className="font-display text-2xl font-bold text-midnight">
                   {section.heading}
                 </h2>
-                <p className="mt-4 font-semibold text-[#0F2233]">{section.answer}</p>
+                <p className="mt-4 font-semibold text-midnight">{section.answer}</p>
                 {section.paragraphs.map((paragraph) => (
                   <p key={paragraph} className="mt-4">
                     {renderParagraphWithLinks(paragraph, onNavigate)}
@@ -160,18 +160,18 @@ const ResourceArticlePage: React.FC<{
                   </ul>
                 )}
                 {section.table && (
-                  <div className="table-scroll-wrap mt-5 overflow-x-auto rounded-[6px] border border-[#0F2233]/12 bg-[#FFFFFF]">
+                  <div className="table-scroll-wrap mt-5 overflow-x-auto rounded-[6px] border border-midnight/12 bg-paper-pure">
                     <table className="w-full min-w-[520px] border-collapse text-left text-sm">
-                      <caption className="px-4 py-3 text-left font-semibold text-[#0F2233]">
+                      <caption className="px-4 py-3 text-left font-semibold text-midnight">
                         {section.table.caption}
                       </caption>
-                      <thead className="bg-[#ECEEEB] text-[#0F2233]">
+                      <thead className="bg-mineral text-midnight">
                         <tr>
                           {section.table.columns.map((column) => (
                             <th
                               key={column}
                               scope="col"
-                              className="border-y border-[#0F2233]/12 px-4 py-3 font-semibold"
+                              className="border-y border-midnight/12 px-4 py-3 font-semibold"
                             >
                               {column}
                             </th>
@@ -182,21 +182,21 @@ const ResourceArticlePage: React.FC<{
                         {section.table.rows.map((row, rowIndex) => (
                           <tr
                             key={`${section.id}-row-${rowIndex}`}
-                            className="align-top even:bg-[#F6F6F3]"
+                            className="align-top even:bg-paper"
                           >
                             {row.map((cell, cellIndex) =>
                               cellIndex === 0 ? (
                                 <th
                                   key={`${cellIndex}-${cell}`}
                                   scope="row"
-                                  className="border-b border-[#0F2233]/10 px-4 py-3 font-semibold text-[#0F2233]"
+                                  className="border-b border-midnight/10 px-4 py-3 font-semibold text-midnight"
                                 >
                                   {cell}
                                 </th>
                               ) : (
                                 <td
                                   key={`${cellIndex}-${cell}`}
-                                  className="border-b border-[#0F2233]/10 px-4 py-3"
+                                  className="border-b border-midnight/10 px-4 py-3"
                                 >
                                   {cell}
                                 </td>
@@ -212,13 +212,13 @@ const ResourceArticlePage: React.FC<{
             ))}
 
             <section id={`${guide.id}-faq`} className="scroll-mt-28">
-              <h2 className="font-['Manrope'] text-2xl font-bold text-[#0F2233]">
+              <h2 className="font-display text-2xl font-bold text-midnight">
                 Quelles questions se posent souvent sur ce sujet ?
               </h2>
-              <div className="mt-4 divide-y divide-[#0F2233]/12 border-y border-[#0F2233]/12">
+              <div className="mt-4 divide-y divide-midnight/12 border-y border-midnight/12">
                 {guide.faqs.map((item) => (
                   <details key={item.q} className="py-4">
-                    <summary className="cursor-pointer font-semibold text-[#0F2233]">
+                    <summary className="cursor-pointer font-semibold text-midnight">
                       {item.q}
                     </summary>
                     <p className="mt-3 text-sm">{item.a}</p>
@@ -227,8 +227,8 @@ const ResourceArticlePage: React.FC<{
               </div>
             </section>
 
-            <section className="border-t-2 border-[#DC7F43] pt-6">
-              <h2 className="font-['Manrope'] text-2xl font-bold text-[#0F2233]">
+            <section className="border-t-2 border-copper pt-6">
+              <h2 className="font-display text-2xl font-bold text-midnight">
                 Quelle est la prochaine étape ?
               </h2>
               <p className="mt-3">
@@ -255,7 +255,7 @@ const ResourceArticlePage: React.FC<{
                     `Je souhaite échanger sur le besoin abordé dans le guide « ${guide.title} ». Je peux préciser le site, la ville, les surfaces et les contraintes concernées.`,
                   );
                 }}
-                className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-[4px] bg-[#0F2233] px-5 py-3 text-sm font-semibold text-[#F6F6F3] transition-colors hover:bg-[#B84A14]"
+                className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-[4px] bg-midnight px-5 py-3 text-sm font-semibold text-paper transition-colors hover:bg-terracotta"
               >
                 Demander une étude adaptée à ce sujet
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -264,28 +264,28 @@ const ResourceArticlePage: React.FC<{
           </article>
 
           <aside className="resource-article-sidebar h-fit">
-            <h2 className="text-xs font-semibold tracking-[0.04em] text-[#B84A14]">
+            <h2 className="text-xs font-semibold tracking-[0.04em] text-terracotta">
               Ressources liées
             </h2>
             <a
               href={guide.relatedService.route}
               onClick={(e) => navigateFromLink(e, guide.relatedService.route, onNavigate)}
-              className="mt-4 flex items-center justify-between gap-2 text-sm font-semibold text-[#0F2233] transition-colors hover:text-[#B84A14]"
+              className="mt-4 flex items-center justify-between gap-2 text-sm font-semibold text-midnight transition-colors hover:text-terracotta"
             >
               <span>{guide.relatedService.label}</span>
-              <ArrowRight className="h-4 w-4 shrink-0 text-[#B84A14]" aria-hidden="true" />
+              <ArrowRight className="h-4 w-4 shrink-0 text-terracotta" aria-hidden="true" />
             </a>
             <a
               href="/ressources/"
               onClick={(e) => navigateFromLink(e, '/ressources/', onNavigate)}
-              className="mt-3 flex items-center justify-between gap-2 text-sm font-medium text-[#52616C] transition-colors hover:text-[#B84A14]"
+              className="mt-3 flex items-center justify-between gap-2 text-sm font-medium text-ink-muted transition-colors hover:text-terracotta"
             >
               <span>Toutes les ressources</span>
               <ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
             </a>
             {guide.relatedGuides.length > 0 && (
-              <div className="mt-6 border-t border-[#0F2233]/12 pt-5">
-                <p className="text-xs font-semibold tracking-[0.04em] text-[#B84A14]">
+              <div className="mt-6 border-t border-midnight/12 pt-5">
+                <p className="text-xs font-semibold tracking-[0.04em] text-terracotta">
                   Guides associés
                 </p>
                 <ul className="mt-3 space-y-3">
@@ -294,7 +294,7 @@ const ResourceArticlePage: React.FC<{
                       <a
                         href={relatedGuide.route}
                         onClick={(e) => navigateFromLink(e, relatedGuide.route, onNavigate)}
-                        className="text-sm font-semibold leading-relaxed text-[#0F2233] underline decoration-[#0F2233]/25 underline-offset-4 hover:text-[#B84A14]"
+                        className="text-sm font-semibold leading-relaxed text-midnight underline decoration-midnight/25 underline-offset-4 hover:text-terracotta"
                       >
                         {relatedGuide.label}
                       </a>
