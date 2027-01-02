@@ -75,7 +75,7 @@ const ResourcesPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> =
                     0{idx + 1}
                   </span>
                 </div>
-                <h2 className="mt-3 font-display text-xl font-bold leading-snug tracking-[-0.02em] text-midnight sm:text-[1.35rem]">
+                <h2 className="mt-3 font-display text-xl font-bold leading-snug tracking-subhead text-midnight sm:text-[1.35rem]">
                   <a
                     href={guide.route}
                     onClick={(e) => navigateFromLink(e, guide.route, onNavigate)}
@@ -84,7 +84,7 @@ const ResourcesPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> =
                     {guide.title}
                   </a>
                 </h2>
-                <p className="mt-3 flex-1 text-sm leading-[1.68] text-ink-secondary">{guide.excerpt}</p>
+                <p className="mt-3 flex-1 text-sm leading-body text-ink-secondary">{guide.excerpt}</p>
               </div>
             </article>
           ))}
@@ -96,7 +96,7 @@ const ResourcesPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> =
       <div className="mx-auto max-w-5xl px-5 sm:px-8">
         <div className="max-w-3xl">
           <p className="editorial-eyebrow text-terracotta">Bien utiliser les ressources</p>
-          <h2 className="mt-3 font-display text-[clamp(1.65rem,2.4vw,2.2rem)] font-bold leading-tight tracking-[-0.03em] text-midnight">
+          <h2 className="mt-3 font-display text-title font-bold leading-tight tracking-heading text-midnight">
             Des guides pour comprendre, des expertises pour passer à l’action
           </h2>
           <p className="mt-4 text-sm leading-relaxed text-ink-secondary">

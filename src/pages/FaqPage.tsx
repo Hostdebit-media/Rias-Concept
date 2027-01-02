@@ -52,10 +52,10 @@ const FaqPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> = ({ on
             className="scroll-mt-24 grid gap-8 py-12 first:pt-0 last:pb-0 lg:grid-cols-12 lg:items-start lg:gap-16 lg:py-16"
           >
             <div className="lg:sticky lg:top-24 lg:col-span-4">
-              <span className="tabular-nums font-display text-xs font-bold tracking-[0.04em] text-terracotta">
+              <span className="tabular-nums font-display text-xs font-bold tracking-eyebrow text-terracotta">
                 0{idx + 1} · {group.items.length} questions
               </span>
-              <h2 className="mt-3 font-display text-2xl font-bold leading-tight tracking-[-0.025em] text-midnight">
+              <h2 className="mt-3 font-display text-2xl font-bold leading-tight tracking-tight text-midnight">
                 {group.group}
               </h2>
             </div>

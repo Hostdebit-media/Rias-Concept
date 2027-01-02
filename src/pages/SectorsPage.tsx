@@ -59,10 +59,10 @@ const SectorsPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> = (
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="mb-9 max-w-3xl sm:mb-12">
           <p className="editorial-eyebrow text-terracotta">Lecture par environnement</p>
-          <h2 className="mt-3 font-display text-[clamp(1.7rem,2.6vw,2.25rem)] font-bold leading-tight tracking-[-0.03em] text-midnight">
+          <h2 className="mt-3 font-display text-title-lg font-bold leading-tight tracking-heading text-midnight">
             Partir des usages réels du site
           </h2>
-          <p className="mt-4 text-sm leading-[1.8] text-ink-secondary sm:text-base">
+          <p className="mt-4 text-sm leading-body-lg text-ink-secondary sm:text-base">
             Les exemples ci-dessous décrivent des sujets à examiner, pas des solutions standard
             imposées. Le choix des prestations et des repères dépend des plans disponibles, des flux
             observés ou décrits, des supports, des règles internes et des validations des
@@ -86,14 +86,14 @@ const SectorsPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> = (
                 <span className="tabular-nums font-display text-sm font-bold text-terracotta">
                   {sector.number}
                 </span>
-                <h3 className="mt-2.5 font-display text-xl font-bold leading-snug tracking-[-0.02em] text-midnight">
+                <h3 className="mt-2.5 font-display text-xl font-bold leading-snug tracking-subhead text-midnight">
                   {sector.title}
                 </h3>
                 <p className="mt-1.5 text-xs font-medium text-ink-muted">{sector.env}</p>
                 <p className="mt-4 text-sm font-semibold leading-relaxed text-midnight">
                   {sector.shortDesc}
                 </p>
-                <p className="mt-2.5 flex-1 text-sm leading-[1.7] text-ink-secondary">{sector.needs}</p>
+                <p className="mt-2.5 flex-1 text-sm leading-body-lg text-ink-secondary">{sector.needs}</p>
               </div>
             </article>
           ))}
@@ -109,10 +109,10 @@ const SectorsPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> = (
       <div className="mx-auto grid max-w-7xl gap-8 px-5 sm:px-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
         <div>
           <p className="editorial-eyebrow text-terracotta">Cadrage du projet</p>
-          <h2 className="mt-3 font-display text-[clamp(1.65rem,2.4vw,2.1rem)] font-bold leading-tight tracking-[-0.03em] text-midnight">
+          <h2 className="mt-3 font-display text-title font-bold leading-tight tracking-heading text-midnight">
             Les paramètres qui orientent la réponse
           </h2>
-          <p className="mt-4 text-sm leading-[1.8] text-ink-secondary">
+          <p className="mt-4 text-sm leading-body-lg text-ink-secondary">
             Le secteur donne un contexte. La configuration et les contraintes propres à votre
             établissement déterminent le périmètre à étudier avec vos équipes.
           </p>
@@ -161,7 +161,7 @@ const SectorsPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> = (
     <section className="bg-paper-pure py-16 sm:py-20">
       <div className="mx-auto max-w-4xl px-5 sm:px-8">
         <p className="editorial-eyebrow text-terracotta">Questions fréquentes</p>
-        <h2 className="mt-3 font-display text-[clamp(1.65rem,2.4vw,2.2rem)] font-bold leading-tight tracking-[-0.03em] text-midnight">
+        <h2 className="mt-3 font-display text-title font-bold leading-tight tracking-heading text-midnight">
           Des réponses selon votre environnement
         </h2>
         <div className="mt-7">

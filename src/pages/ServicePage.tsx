@@ -90,7 +90,7 @@ const ServicePage: React.FC<{
       <div className="mx-auto grid max-w-7xl items-start gap-10 px-5 sm:px-8 lg:grid-cols-12 lg:gap-12">
         <div className="lg:sticky lg:top-24 lg:col-span-4">
           <p className="editorial-eyebrow text-terracotta">Diagnostic terrain</p>
-          <h2 className="mt-4 font-display text-2xl font-bold leading-[1.14] tracking-[-0.028em] text-midnight sm:text-3xl">
+          <h2 className="mt-4 font-display text-2xl font-bold leading-heading tracking-heading text-midnight sm:text-3xl">
             Enjeux courants rencontrés sur site
           </h2>
         </div>
@@ -100,7 +100,7 @@ const ServicePage: React.FC<{
               <span className="tabular-nums font-display text-sm font-bold text-terracotta">
                 0{idx + 1}
               </span>
-              <p className="mt-3 text-sm leading-[1.68] text-midnight">{problem}</p>
+              <p className="mt-3 text-sm leading-body text-midnight">{problem}</p>
             </div>
           ))}
         </div>
@@ -112,12 +112,12 @@ const ServicePage: React.FC<{
         <div className="mb-10 grid items-end gap-8 border-b border-midnight/12 pb-8 lg:grid-cols-12">
           <div className="lg:col-span-6">
             <p className="editorial-eyebrow text-terracotta">Périmètre d’intervention</p>
-            <h2 className="mt-4 font-display text-2xl font-bold tracking-[-0.028em] text-midnight sm:text-3xl">
+            <h2 className="mt-4 font-display text-2xl font-bold tracking-heading text-midnight sm:text-3xl">
               Ce que couvre notre intervention
             </h2>
           </div>
           <div className="lg:col-span-6">
-            <p className="max-w-[54ch] text-sm leading-[1.68] text-ink-secondary lg:ml-auto">
+            <p className="max-w-[54ch] text-sm leading-body text-ink-secondary lg:ml-auto">
               {
                 {
                   marquage:
@@ -186,11 +186,11 @@ const ServicePage: React.FC<{
                       <span className="tabular-nums font-display text-xs font-bold text-terracotta">
                         0{idx + 1}
                       </span>
-                      <h3 className="font-display text-lg font-bold tracking-[-0.02em] text-midnight">
+                      <h3 className="font-display text-lg font-bold tracking-subhead text-midnight">
                         {sol.title}
                       </h3>
                     </div>
-                    <p className="mt-2 pl-7 text-sm leading-[1.68] text-ink-secondary">{sol.desc}</p>
+                    <p className="mt-2 pl-7 text-sm leading-body text-ink-secondary">{sol.desc}</p>
                   </div>
                 ))}
               </div>
@@ -224,11 +224,11 @@ const ServicePage: React.FC<{
                         <span className="tabular-nums font-display text-xs font-bold text-terracotta">
                           0{idx + 1}
                         </span>
-                        <h3 className="font-display text-lg font-bold tracking-[-0.02em] text-midnight">
+                        <h3 className="font-display text-lg font-bold tracking-subhead text-midnight">
                           {sol.title}
                         </h3>
                       </div>
-                      <p className="text-sm leading-[1.68] text-ink-secondary md:col-span-7">
+                      <p className="text-sm leading-body text-ink-secondary md:col-span-7">
                         {sol.desc}
                       </p>
                     </div>
@@ -240,10 +240,10 @@ const ServicePage: React.FC<{
                       <span className="tabular-nums text-xs font-semibold text-terracotta">
                         0{idx + 1}
                       </span>
-                      <h3 className="mt-3 font-display text-xl font-bold tracking-[-0.02em] text-midnight">
+                      <h3 className="mt-3 font-display text-xl font-bold tracking-subhead text-midnight">
                         {sol.title}
                       </h3>
-                      <p className="mt-2.5 text-sm leading-[1.68] text-ink-secondary">{sol.desc}</p>
+                      <p className="mt-2.5 text-sm leading-body text-ink-secondary">{sol.desc}</p>
                     </div>
                   ),
                 )}
@@ -255,10 +255,10 @@ const ServicePage: React.FC<{
         {service.renovation && (
           <div className="mt-10 rounded-card border border-midnight/12 bg-paper p-5 sm:p-8">
             <p className="editorial-eyebrow text-terracotta">Reprise &amp; rénovation</p>
-            <h3 className="mt-3 font-display text-xl font-bold tracking-[-0.02em] text-midnight sm:text-2xl">
+            <h3 className="mt-3 font-display text-xl font-bold tracking-subhead text-midnight sm:text-2xl">
               Rénover un marquage au sol industriel
             </h3>
-            <p className="mt-3 max-w-3xl text-sm leading-[1.68] text-ink-secondary">
+            <p className="mt-3 max-w-3xl text-sm leading-body text-ink-secondary">
               {service.renovation.intro}
             </p>
             <ul className="mt-6 grid gap-x-8 gap-y-4 border-t border-midnight/10 pt-5 sm:grid-cols-2">
@@ -283,10 +283,10 @@ const ServicePage: React.FC<{
         <div className="mt-10 rounded-card border border-midnight/12 bg-midnight-deep p-5 text-paper sm:p-10">
           <div className="max-w-3xl">
             <p className="editorial-eyebrow text-copper-soft">Supports &amp; documents</p>
-            <h3 className="mt-3 font-display text-2xl font-bold tracking-[-0.025em] text-paper">
+            <h3 className="mt-3 font-display text-2xl font-bold tracking-tight text-paper">
               Livrables possibles
             </h3>
-            <p className="mt-2.5 text-sm leading-[1.68] text-on-dark-muted">
+            <p className="mt-2.5 text-sm leading-body text-on-dark-muted">
               Les documents et supports remis sont définis selon le périmètre retenu, les données
               disponibles et les validations du site. La liste ci-dessous présente des exemples, pas
               un engagement automatique pour chaque intervention.
@@ -312,7 +312,7 @@ const ServicePage: React.FC<{
 
         <div className="mt-10 grid gap-px overflow-hidden rounded-card border border-midnight/12 bg-midnight/12 lg:grid-cols-3">
           <div className="bg-paper-pure p-5 sm:p-7">
-            <h3 className="text-xs font-semibold tracking-[0.04em] text-terracotta">
+            <h3 className="text-xs font-semibold tracking-eyebrow text-terracotta">
               Zones d’application
             </h3>
             <ul className="mt-4 divide-y divide-midnight/8 text-sm text-ink-secondary">
@@ -324,7 +324,7 @@ const ServicePage: React.FC<{
             </ul>
           </div>
           <div className="bg-paper-pure p-5 sm:p-7">
-            <h3 className="text-xs font-semibold tracking-[0.04em] text-terracotta">
+            <h3 className="text-xs font-semibold tracking-eyebrow text-terracotta">
               Précisions techniques
             </h3>
             <ul className="mt-4 divide-y divide-midnight/8 text-sm leading-relaxed text-ink-secondary">
@@ -336,7 +336,7 @@ const ServicePage: React.FC<{
             </ul>
           </div>
           <div className="bg-paper p-5 sm:p-7">
-            <h3 className="text-xs font-semibold tracking-[0.04em] text-terracotta">
+            <h3 className="text-xs font-semibold tracking-eyebrow text-terracotta">
               Bénéfices recherchés
             </h3>
             <ul className="mt-4 divide-y divide-midnight/10 text-sm font-medium text-midnight">
@@ -355,10 +355,10 @@ const ServicePage: React.FC<{
       <div className="mx-auto grid max-w-7xl gap-10 px-5 sm:px-8 lg:grid-cols-12 lg:items-center lg:gap-12">
         <div className="lg:col-span-5">
           <p className="editorial-eyebrow text-terracotta">Préparer votre demande</p>
-          <h2 className="mt-4 font-display text-2xl font-bold leading-[1.14] tracking-[-0.028em] text-midnight sm:text-3xl">
+          <h2 className="mt-4 font-display text-2xl font-bold leading-heading tracking-heading text-midnight sm:text-3xl">
             Les informations utiles pour cadrer votre projet
           </h2>
-          <p className="mt-4 text-sm leading-[1.68] text-ink-secondary sm:text-base">
+          <p className="mt-4 text-sm leading-body text-ink-secondary sm:text-base">
             Vous n’avez pas besoin d’un dossier complet pour commencer. Quelques informations
             permettent de comprendre le site, de préciser le périmètre et d’identifier les éléments
             à vérifier.
@@ -413,7 +413,7 @@ const ServicePage: React.FC<{
       <div className="mx-auto grid max-w-7xl items-start gap-12 px-5 sm:px-8 lg:grid-cols-12">
         <div className="lg:col-span-7">
           <p className="editorial-eyebrow text-terracotta">FAQ dédiée</p>
-          <h2 className="mt-3 font-display text-2xl font-bold tracking-[-0.025em] text-midnight sm:text-3xl">
+          <h2 className="mt-3 font-display text-2xl font-bold tracking-tight text-midnight sm:text-3xl">
             Questions fréquentes sur ce service
           </h2>
           <div className="mt-7">
@@ -422,7 +422,7 @@ const ServicePage: React.FC<{
         </div>
         <div className="lg:sticky lg:top-24 lg:col-span-5">
           <p className="editorial-eyebrow text-terracotta">Aller plus loin</p>
-          <h2 className="mt-3 font-display text-2xl font-bold tracking-[-0.025em] text-midnight">
+          <h2 className="mt-3 font-display text-2xl font-bold tracking-tight text-midnight">
             Pages complémentaires
           </h2>
           <ul className="mt-6 divide-y divide-midnight/12 border-y border-midnight/12">
