@@ -156,11 +156,17 @@ const HomePage: React.FC<{
       >
         {!heroImgFailed && (
           <div aria-hidden="true" className="pointer-events-none absolute inset-0 hidden lg:block">
-            <img
-              src="/images/organisation-industrielle-entrepot-maroc.webp"
-              srcSet="/images/organisation-industrielle-entrepot-maroc-640.webp 640w, /images/organisation-industrielle-entrepot-maroc-960.webp 960w, /images/organisation-industrielle-entrepot-maroc.webp 1376w"
-              sizes="100vw"
-              width={1376}
+            {/* <picture media> keeps the desktop-only hero image out of the mobile
+                download budget: below lg the hidden fallback is a 1px pixel. */}
+            <picture>
+              <source
+                media="(min-width: 1024px)"
+                srcSet="/images/organisation-industrielle-entrepot-maroc-640.webp 640w, /images/organisation-industrielle-entrepot-maroc-960.webp 960w, /images/organisation-industrielle-entrepot-maroc.webp 1376w"
+                sizes="100vw"
+              />
+              <img
+                src="data:image/gif;base64,R0lGODlhAQABAAAAACw="
+                width={1376}
               height={768}
               alt=""
               loading="eager"
@@ -169,7 +175,8 @@ const HomePage: React.FC<{
               referrerPolicy="no-referrer"
               onError={() => setHeroImgFailed(true)}
               className="h-full w-full object-cover object-[72%_center]"
-            />
+              />
+            </picture>
             <div className="hero-scrim-x absolute inset-0" />
             <div className="hero-scrim-y absolute inset-0" />
           </div>

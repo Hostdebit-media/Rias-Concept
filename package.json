@@ -20,6 +20,7 @@
     "test:mobile-navigation": "node scripts/test-mobile-navigation.mjs",
     "test:commercial": "node scripts/test-commercial-conversion.mjs",
     "test:links": "node scripts/test-internal-links.mjs",
+    "test:prerender": "node scripts/test-prerender-output.mjs",
     "test:links:production": "node scripts/test-internal-links.mjs --base-url=https://riasconcept.sarl",
     "test:links:production:all": "node scripts/test-internal-links.mjs --base-url=https://riasconcept.sarl --check-external",
     "test:visual": "node scripts/qa-visual.mjs",

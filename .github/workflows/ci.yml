@@ -56,6 +56,9 @@ jobs:
       - name: Audit internal links, fragments and local assets
         run: npm run test:links
 
+      - name: Prerender output regression tests
+        run: npm run test:prerender
+
 
       - name: Start local Cloudflare Workers runtime
         run: npx --yes wrangler@4 dev --local --local-protocol https --ip 127.0.0.1 --port 8787 > /tmp/rias-wrangler.log 2>&1 &
