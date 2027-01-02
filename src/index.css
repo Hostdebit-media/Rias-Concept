@@ -154,15 +154,6 @@
 /* --------------------------------------------------------------------------
    Shared layout primitives
    -------------------------------------------------------------------------- */
-.rias-container {
-  width: min(100% - (var(--page-gutter) * 2), var(--container-max));
-  margin-inline: auto;
-}
-
-.rias-section {
-  padding-block: var(--section-space);
-}
-
 .max-w-7xl {
   max-width: var(--container-max);
 }
@@ -172,7 +163,6 @@
 }
 
 /* Quiet editorial kicker / eyebrow (no thick badges or all-caps clutter) */
-.rias-eyebrow,
 .editorial-eyebrow {
   display: inline-flex;
   align-items: center;
@@ -183,21 +173,12 @@
   line-height: 1.4;
 }
 
-.rias-eyebrow::before,
 .editorial-eyebrow::before {
   content: "";
   width: 1.5rem;
   height: 1px;
   flex-shrink: 0;
   background-color: currentColor;
-}
-
-/* Legacy class retained for semantic continuity; renders unified Manrope display weight. */
-.font-editorial-serif {
-  font-family: var(--font-display);
-  font-style: normal;
-  font-weight: 700;
-  letter-spacing: -0.03em;
 }
 
 /* Architectural full-bleed midnight hero system used across all inner pages. */
@@ -273,18 +254,6 @@
     rgb(10 24 36 / 72%) 76%,
     rgb(10 24 36 / 44%) 100%
   );
-}
-
-/* Unified single-level hairline card surface. */
-.rias-card {
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-card);
-  background-color: var(--color-paper-pure);
-  transition: border-color var(--duration-base) var(--ease-out-expo);
-}
-
-.rias-card:hover {
-  border-color: rgb(184 74 20 / 45%);
 }
 
 /* Subtle header link underline interaction. */
@@ -672,10 +641,11 @@ footer ul a {
   footer section,
   footer nav,
   header,
-  header > div,
-  .rias-container {
+  header > div {
     min-width: 0;
   }
+  header,
+
 
   main :is(.grid, [class*="grid-cols-"]) > *,
   main :is(.flex, [class*="flex"]) > * {
@@ -938,7 +908,6 @@ footer ul a {
 }
 
 @media (hover: none) {
-  .rias-card:hover,
   .resource-index-card:hover {
     transform: none;
     box-shadow: none;

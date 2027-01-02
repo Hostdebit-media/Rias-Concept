@@ -54,10 +54,6 @@
   --color-border-strong: rgb(15 34 51 / 20%);
   --color-border-on-dark: rgb(246 246 243 / 16%);
 
-  /* Dual-tone accessible focus indicator. */
-  --rias-focus-dark: #0F2233;
-  --rias-focus-light: #FFFFFF;
-
   /* Typography — 2 families max (Manrope display + DM Sans prose). */
   --palette-font-display: 'Manrope', system-ui, -apple-system, sans-serif;
   --palette-font-body: 'DM Sans', system-ui, -apple-system, sans-serif;
@@ -146,23 +142,4 @@
   --duration-base: 200ms;
   --tap-min: 44px;
 
-  /* Semantic aliases retained for backward compatibility across modules. */
-  --rias-midnight: var(--color-midnight);
-  --rias-terracotta: var(--color-terracotta);
-  --rias-copper: var(--color-copper);
-  --rias-warm-white: var(--color-paper);
-  --rias-mineral-grey: var(--color-mineral);
-  --rias-paper-pure: var(--color-paper-pure);
-  --rias-dark: var(--color-text);
-  --rias-muted: var(--color-text-muted);
-  --rias-line: var(--color-border);
-  --rias-border-strong: var(--color-border-strong);
-  --rias-content: var(--container-max);
-  --rias-gutter: var(--page-gutter);
-  --rias-section-space: var(--section-space);
-  --rias-radius-sm: var(--radius-control);
-  --rias-radius-md: var(--radius-card);
-  --rias-radius-lg: var(--radius-shell);
-  --rias-ease: var(--ease-out-expo);
-  --rias-duration: var(--duration-base);
 }
