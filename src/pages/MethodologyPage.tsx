@@ -76,7 +76,7 @@ const MethodologyPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }>
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="max-w-2xl">
           <p className="editorial-eyebrow text-terracotta">Déroulé en quatre phases</p>
-          <h2 className="mt-4 font-display text-[clamp(1.75rem,2.6vw,2.4rem)] font-bold leading-[1.12] tracking-[-0.03em] text-midnight">
+          <h2 className="mt-4 font-display text-title-lg font-bold leading-heading tracking-heading text-midnight">
             Du relevé initial à la validation sur le terrain.
           </h2>
         </div>
@@ -111,13 +111,13 @@ const MethodologyPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }>
                 <span className="tabular-nums font-display text-3xl font-bold text-terracotta">
                   {item.step}
                 </span>
-                <h3 className="mt-3 font-display text-2xl font-bold tracking-[-0.02em] text-midnight">
+                <h3 className="mt-3 font-display text-2xl font-bold tracking-subhead text-midnight">
                   {item.title}
                 </h3>
                 <p className="mt-3 text-sm leading-relaxed text-ink-muted">{item.summary}</p>
               </div>
               <div className="lg:col-span-8">
-                <p className="text-xs font-semibold tracking-[0.04em] text-ink-muted">
+                <p className="text-xs font-semibold tracking-eyebrow text-ink-muted">
                   Points clés de cette étape
                 </p>
                 <ul className="mt-4 divide-y divide-midnight/10 border-t border-midnight/10 text-sm leading-relaxed text-ink-secondary">
@@ -169,7 +169,7 @@ const MethodologyPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }>
     <section className="bg-paper-pure py-16 sm:py-20">
       <div className="mx-auto max-w-4xl px-5 sm:px-8">
         <p className="editorial-eyebrow text-terracotta">Questions fréquentes</p>
-        <h2 className="mt-3 font-display text-[clamp(1.65rem,2.4vw,2.2rem)] font-bold leading-tight tracking-[-0.03em] text-midnight">
+        <h2 className="mt-3 font-display text-title font-bold leading-tight tracking-heading text-midnight">
           Préparer et conduire un projet industriel
         </h2>
         <div className="mt-7">

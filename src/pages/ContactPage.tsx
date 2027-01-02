@@ -169,10 +169,10 @@ const ContactPage: React.FC<{
         <div className="lg:col-span-8">
           <div className="mb-6 max-w-2xl">
             <p className="editorial-eyebrow text-terracotta">Votre projet industriel</p>
-            <h2 className="mt-2 font-display text-2xl font-bold tracking-[-0.03em] text-midnight sm:text-3xl">
+            <h2 className="mt-2 font-display text-2xl font-bold tracking-heading text-midnight sm:text-3xl">
               Décrivez votre besoin pour préparer l’étude
             </h2>
-            <p className="mt-3 text-sm leading-[1.75] text-ink-secondary">
+            <p className="mt-3 text-sm leading-body-lg text-ink-secondary">
               Sélectionnez la prestation concernée — marquage au sol, signalétique industrielle,
               plan de circulation ou démarche combinée — puis indiquez le contexte du site. Les
               informations facultatives peuvent être précisées plus tard avec les équipes

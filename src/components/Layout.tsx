@@ -184,7 +184,7 @@ export const Layout: React.FC<LayoutProps> = ({ currentRoute, onNavigate, childr
             aria-label="RIAS Concept — Accueil"
           >
             <BrandMark />
-            <span className="font-display text-[15.5px] font-bold tracking-[-0.025em] text-midnight sm:text-[17px]">
+            <span className="font-display text-body-sm font-bold tracking-tight text-midnight sm:text-lead">
               RIAS Concept
             </span>
           </a>
@@ -419,11 +419,11 @@ export const Layout: React.FC<LayoutProps> = ({ currentRoute, onNavigate, childr
                 className="inline-flex min-h-11 items-center gap-3 no-underline"
               >
                 <BrandMark inverted />
-                <span className="font-display text-lg font-bold tracking-[-0.03em] text-paper">
+                <span className="font-display text-lg font-bold tracking-heading text-paper">
                   {COMPANY.brandName}
                 </span>
               </a>
-              <p className="mt-4 max-w-sm text-[13.5px] leading-[1.7] text-on-dark-muted">
+              <p className="mt-4 max-w-sm text-small leading-body-lg text-on-dark-muted">
                 {COMPANY.signature} Marquage au sol industriel, signalétique professionnelle et
                 plans de circulation pour les sites industriels et logistiques au Maroc.
               </p>
@@ -444,10 +444,10 @@ export const Layout: React.FC<LayoutProps> = ({ currentRoute, onNavigate, childr
             </div>
 
             <div className="lg:col-span-3">
-              <p className="footer-title text-xs font-semibold tracking-[0.04em] text-copper-soft">
+              <p className="footer-title text-xs font-semibold tracking-eyebrow text-copper-soft">
                 Expertises
               </p>
-              <ul className="mt-3 space-y-0 text-[13.5px] sm:mt-4 sm:space-y-0.5">
+              <ul className="mt-3 space-y-0 text-small sm:mt-4 sm:space-y-0.5">
                 <li>
                   <a
                     href="/expertises/"
@@ -481,10 +481,10 @@ export const Layout: React.FC<LayoutProps> = ({ currentRoute, onNavigate, childr
             </div>
 
             <div className="lg:col-span-2">
-              <p className="footer-title text-xs font-semibold tracking-[0.04em] text-copper-soft">
+              <p className="footer-title text-xs font-semibold tracking-eyebrow text-copper-soft">
                 Navigation
               </p>
-              <ul className="mt-3 space-y-0 text-[13.5px] sm:mt-4 sm:space-y-0.5">
+              <ul className="mt-3 space-y-0 text-small sm:mt-4 sm:space-y-0.5">
                 <li>
                   <a
                     href="/secteurs/"
@@ -534,10 +534,10 @@ export const Layout: React.FC<LayoutProps> = ({ currentRoute, onNavigate, childr
             </div>
 
             <div className="col-span-2 lg:col-span-3">
-              <p className="footer-title text-xs font-semibold tracking-[0.04em] text-copper-soft">
+              <p className="footer-title text-xs font-semibold tracking-eyebrow text-copper-soft">
                 Contact direct
               </p>
-              <ul className="mt-3 divide-y divide-paper/8 text-[13.5px] text-on-dark-muted sm:mt-4">
+              <ul className="mt-3 divide-y divide-paper/8 text-small text-on-dark-muted sm:mt-4">
                 <li>
                   <a
                     href={COMPANY.phoneHref}
@@ -572,7 +572,7 @@ export const Layout: React.FC<LayoutProps> = ({ currentRoute, onNavigate, childr
                     <span>WhatsApp</span>
                   </a>
                 </li>
-                <li className="flex items-start gap-3 py-3 text-[12.5px] leading-relaxed text-on-dark-muted/85">
+                <li className="flex items-start gap-3 py-3 text-caption leading-relaxed text-on-dark-muted/85">
                   <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-copper" aria-hidden="true" />
                   <span>{COMPANY.address}</span>
                 </li>

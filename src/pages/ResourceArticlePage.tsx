@@ -264,7 +264,7 @@ const ResourceArticlePage: React.FC<{
           </article>
 
           <aside className="resource-article-sidebar h-fit">
-            <h2 className="text-xs font-semibold tracking-[0.04em] text-terracotta">
+            <h2 className="text-xs font-semibold tracking-eyebrow text-terracotta">
               Ressources liées
             </h2>
             <a
@@ -285,7 +285,7 @@ const ResourceArticlePage: React.FC<{
             </a>
             {guide.relatedGuides.length > 0 && (
               <div className="mt-6 border-t border-midnight/12 pt-5">
-                <p className="text-xs font-semibold tracking-[0.04em] text-terracotta">
+                <p className="text-xs font-semibold tracking-eyebrow text-terracotta">
                   Guides associés
                 </p>
                 <ul className="mt-3 space-y-3">

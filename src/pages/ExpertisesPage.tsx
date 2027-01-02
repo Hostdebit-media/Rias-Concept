@@ -60,7 +60,7 @@ const ExpertisesPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> 
               href={`#expertise-${service.id}`}
               className="group inline-flex min-h-9 items-baseline gap-2 font-medium text-on-dark-muted transition-colors hover:text-paper"
             >
-              <span className="tabular-nums text-[11px] font-semibold text-copper-soft">
+              <span className="tabular-nums text-micro font-semibold text-copper-soft">
                 {service.number}
               </span>
               <span className="border-b border-transparent pb-0.5 transition-colors group-hover:border-copper-soft">
@@ -96,10 +96,10 @@ const ExpertisesPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> 
                 Expertise {service.number}
               </span>
             </div>
-            <h2 className="mt-3 font-display text-[clamp(1.75rem,2.8vw,2.45rem)] font-bold leading-[1.12] tracking-[-0.03em] text-midnight">
+            <h2 className="mt-3 font-display text-title-lg font-bold leading-heading tracking-heading text-midnight">
               {service.title}
             </h2>
-            <p className="mt-4 max-w-xl text-base leading-[1.68] text-ink-secondary">
+            <p className="mt-4 max-w-xl text-base leading-body text-ink-secondary">
               {service.summary}
             </p>
             <ul className="mt-7 divide-y divide-midnight/10 border-y border-midnight/10">
@@ -108,7 +108,7 @@ const ExpertisesPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> 
                   key={sol.title}
                   className="flex items-baseline gap-3.5 py-3 text-sm font-medium text-midnight"
                 >
-                  <span className="tabular-nums text-[11px] font-semibold text-terracotta">
+                  <span className="tabular-nums text-micro font-semibold text-terracotta">
                     0{sIdx + 1}
                   </span>
                   <span>{sol.title}</span>
@@ -138,10 +138,10 @@ const ExpertisesPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> 
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="max-w-3xl">
           <p className="editorial-eyebrow text-terracotta">Choisir le bon point de départ</p>
-          <h2 className="mt-3 font-display text-[clamp(1.75rem,2.6vw,2.35rem)] font-bold leading-[1.12] tracking-[-0.03em] text-midnight">
+          <h2 className="mt-3 font-display text-title-lg font-bold leading-heading tracking-heading text-midnight">
             Quelle expertise correspond à votre besoin actuel ?
           </h2>
-          <p className="mt-4 text-base leading-[1.7] text-ink-secondary">
+          <p className="mt-4 text-base leading-body-lg text-ink-secondary">
             Le choix dépend de la question à traiter sur votre site. Ces trois repères pratiques
             permettent de cadrer le besoin avant de définir les prestations et les validations
             nécessaires.
@@ -152,7 +152,7 @@ const ExpertisesPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> 
             <h3 className="font-display text-lg font-bold text-midnight">
               Les déplacements sont à clarifier
             </h3>
-            <p className="mt-3 flex-1 text-sm leading-[1.7] text-ink-secondary">
+            <p className="mt-3 flex-1 text-sm leading-body-lg text-ink-secondary">
               Vous devez représenter les accès, les parcours, les croisements ou les interactions
               entre piétons et véhicules.
             </p>
@@ -171,7 +171,7 @@ const ExpertisesPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> 
             <h3 className="font-display text-lg font-bold text-midnight">
               Les parcours doivent être matérialisés
             </h3>
-            <p className="mt-3 flex-1 text-sm leading-[1.7] text-ink-secondary">
+            <p className="mt-3 flex-1 text-sm leading-body-lg text-ink-secondary">
               Vous souhaitez rendre visibles les voies, traversées, zones de stockage ou
               emplacements déjà définis.
             </p>
@@ -190,7 +190,7 @@ const ExpertisesPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> 
             <h3 className="font-display text-lg font-bold text-midnight">
               Les espaces doivent être identifiés
             </h3>
-            <p className="mt-3 flex-1 text-sm leading-[1.7] text-ink-secondary">
+            <p className="mt-3 flex-1 text-sm leading-body-lg text-ink-secondary">
               Vous devez orienter les personnes, identifier les zones ou rendre les informations
               visibles aux bons endroits.
             </p>
@@ -207,7 +207,7 @@ const ExpertisesPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> 
           </article>
         </div>
         <div className="mt-8 rounded-card border border-midnight/12 bg-paper-pure px-5 py-4 sm:px-6">
-          <p className="text-sm leading-[1.7] text-ink-secondary">
+          <p className="text-sm leading-body-lg text-ink-secondary">
             <strong className="text-midnight">
               Un projet peut associer plusieurs expertises.
             </strong>{' '}

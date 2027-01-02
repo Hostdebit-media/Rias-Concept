@@ -25,6 +25,29 @@
   --color-on-dark-faint: var(--palette-on-dark-faint);
   --font-display: var(--palette-font-display);
   --font-body: var(--palette-font-body);
+  --text-display: var(--palette-text-display);
+  --text-h2: var(--palette-text-h2);
+  --text-h3: var(--palette-text-h3);
+  --text-micro: var(--palette-text-micro);
+  --text-caption: var(--palette-text-caption);
+  --text-fine: var(--palette-text-fine);
+  --text-small: var(--palette-text-small);
+  --text-body-sm: var(--palette-text-body-sm);
+  --text-body: var(--palette-text-body);
+  --text-lead: var(--palette-text-lead);
+  --text-title-sm: var(--palette-text-title-sm);
+  --text-title: var(--palette-text-title);
+  --text-title-lg: var(--palette-text-title-lg);
+  --text-cta-title: var(--palette-text-cta-title);
+  --leading-display: var(--palette-leading-display);
+  --leading-heading: var(--palette-leading-heading);
+  --leading-lead: var(--palette-leading-lead);
+  --leading-body: var(--palette-leading-body);
+  --leading-body-lg: var(--palette-leading-body-lg);
+  --tracking-display: var(--palette-tracking-display);
+  --tracking-heading: var(--palette-tracking-heading);
+  --tracking-subhead: var(--palette-tracking-subhead);
+  --tracking-eyebrow: var(--palette-tracking-eyebrow);
   --radius-media: var(--palette-radius-media);
   --radius-control: var(--palette-radius-control);
   --radius-card: var(--palette-radius-card);
@@ -131,15 +154,6 @@
 /* --------------------------------------------------------------------------
    Shared layout primitives
    -------------------------------------------------------------------------- */
-.rias-container {
-  width: min(100% - (var(--page-gutter) * 2), var(--container-max));
-  margin-inline: auto;
-}
-
-.rias-section {
-  padding-block: var(--section-space);
-}
-
 .max-w-7xl {
   max-width: var(--container-max);
 }
@@ -149,7 +163,6 @@
 }
 
 /* Quiet editorial kicker / eyebrow (no thick badges or all-caps clutter) */
-.rias-eyebrow,
 .editorial-eyebrow {
   display: inline-flex;
   align-items: center;
@@ -160,21 +173,12 @@
   line-height: 1.4;
 }
 
-.rias-eyebrow::before,
 .editorial-eyebrow::before {
   content: "";
   width: 1.5rem;
   height: 1px;
   flex-shrink: 0;
   background-color: currentColor;
-}
-
-/* Legacy class retained for semantic continuity; renders unified Manrope display weight. */
-.font-editorial-serif {
-  font-family: var(--font-display);
-  font-style: normal;
-  font-weight: 700;
-  letter-spacing: -0.03em;
 }
 
 /* Architectural full-bleed midnight hero system used across all inner pages. */
@@ -250,18 +254,6 @@
     rgb(10 24 36 / 72%) 76%,
     rgb(10 24 36 / 44%) 100%
   );
-}
-
-/* Unified single-level hairline card surface. */
-.rias-card {
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-card);
-  background-color: var(--color-paper-pure);
-  transition: border-color var(--duration-base) var(--ease-out-expo);
-}
-
-.rias-card:hover {
-  border-color: rgb(184 74 20 / 45%);
 }
 
 /* Subtle header link underline interaction. */
@@ -649,10 +641,11 @@ footer ul a {
   footer section,
   footer nav,
   header,
-  header > div,
-  .rias-container {
+  header > div {
     min-width: 0;
   }
+  header,
+
 
   main :is(.grid, [class*="grid-cols-"]) > *,
   main :is(.flex, [class*="flex"]) > * {
@@ -915,7 +908,6 @@ footer ul a {
 }
 
 @media (hover: none) {
-  .rias-card:hover,
   .resource-index-card:hover {
     transform: none;
     box-shadow: none;

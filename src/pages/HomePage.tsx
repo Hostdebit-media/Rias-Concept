@@ -177,7 +177,7 @@ const HomePage: React.FC<{
 
         <div className="relative z-10 mx-auto flex max-w-7xl flex-col justify-between px-5 pt-10 pb-0 sm:px-8 sm:pt-16 lg:min-h-[640px] lg:pt-20 xl:min-h-[680px]">
           <div className="mx-auto max-w-[660px] pb-10 text-center sm:pb-14 md:mx-0 md:text-left lg:my-auto lg:pb-16">
-            <div className="flex items-center justify-center gap-3 text-[12px] font-semibold tracking-[0.06em] text-copper-soft md:justify-start">
+            <div className="flex items-center justify-center gap-3 text-caption font-semibold tracking-eyebrow text-copper-soft md:justify-start">
               <span aria-hidden="true" className="h-px w-8 shrink-0 bg-copper-soft" />
               <span>Organisation visuelle industrielle · Maroc</span>
               <span aria-hidden="true" className="h-px w-8 shrink-0 bg-copper-soft md:hidden" />
@@ -185,17 +185,17 @@ const HomePage: React.FC<{
 
             <h1
               id="home-hero-title"
-              className="mt-6 max-w-[17ch] font-display font-bold tracking-[-0.045em] text-paper"
+              className="mt-6 max-w-[17ch] font-display font-bold tracking-display text-paper"
             >
               Organisation visuelle des sites industriels au Maroc
               <span className="mt-1 block text-copper-soft">pensée pour vos flux.</span>
             </h1>
 
-            <p className="mx-auto mt-6 max-w-[44ch] font-display text-[1.125rem] font-normal leading-[1.45] tracking-[-0.015em] text-paper/95 sm:text-[1.28rem] md:mx-0">
+            <p className="mx-auto mt-6 max-w-[44ch] font-display text-[1.125rem] font-normal leading-lead tracking-subhead text-paper/95 sm:text-[1.28rem] md:mx-0">
               Des espaces lisibles. Des flux piétons et engins mieux organisés.
             </p>
 
-            <p className="mx-auto mt-3.5 max-w-[52ch] text-[15px] leading-[1.68] text-on-dark-muted/90 md:mx-0">
+            <p className="mx-auto mt-3.5 max-w-[52ch] text-body-sm leading-body text-on-dark-muted/90 md:mx-0">
               RIAS Concept accompagne les usines, entrepôts et plateformes logistiques au Maroc :
               diagnostic des flux, plans de circulation, marquage au sol industriel et signalétique.
             </p>
@@ -231,7 +231,7 @@ const HomePage: React.FC<{
               </a>
             </div>
 
-            <div className="mt-9 flex flex-nowrap items-center justify-center gap-x-4 border-t border-paper/12 pt-5 text-[13px] text-on-dark-muted sm:gap-x-6 sm:text-[13.5px] md:justify-start">
+            <div className="mt-9 flex flex-nowrap items-center justify-center gap-x-4 border-t border-paper/12 pt-5 text-fine text-on-dark-muted sm:gap-x-6 sm:text-small md:justify-start">
               <a
                 href={COMPANY.phoneHref}
                 onClick={() => trackEvent('phone_click', { placement: 'home_hero' })}
@@ -241,7 +241,7 @@ const HomePage: React.FC<{
                   className="h-4 w-4 shrink-0 text-copper-soft transition-transform duration-200 group-hover:scale-105"
                   aria-hidden="true"
                 />
-                <span className="tabular-nums font-medium tracking-[0.01em] text-paper">
+                <span className="tabular-nums font-medium tracking-normal text-paper">
                   {COMPANY.phoneDisplay}
                 </span>
               </a>
@@ -288,25 +288,25 @@ const HomePage: React.FC<{
           {/* Compact verified identity rail */}
           <dl className="grid grid-cols-2 gap-x-6 gap-y-4 border-t border-paper/15 py-5 sm:grid-cols-4 sm:gap-x-8 lg:py-6">
             <div>
-              <dt className="text-[11px] font-medium text-on-dark-muted/75">Structure</dt>
+              <dt className="text-micro font-medium text-on-dark-muted/75">Structure</dt>
               <dd className="mt-1 font-display text-sm font-semibold text-paper">
                 {COMPANY.legalForm}
               </dd>
             </div>
             <div>
-              <dt className="text-[11px] font-medium text-on-dark-muted/75">Création</dt>
+              <dt className="text-micro font-medium text-on-dark-muted/75">Création</dt>
               <dd className="mt-1 tabular-nums font-display text-sm font-semibold text-paper">
                 {COMPANY.foundedYear}
               </dd>
             </div>
             <div>
-              <dt className="text-[11px] font-medium text-on-dark-muted/75">Siège</dt>
+              <dt className="text-micro font-medium text-on-dark-muted/75">Siège</dt>
               <dd className="mt-1 font-display text-sm font-semibold text-paper">
                 {COMPANY.addressLocality}
               </dd>
             </div>
             <div>
-              <dt className="text-[11px] font-medium text-on-dark-muted/75">Zone prioritaire</dt>
+              <dt className="text-micro font-medium text-on-dark-muted/75">Zone prioritaire</dt>
               <dd className="mt-1 font-display text-sm font-semibold text-paper">
                 Casablanca-Settat
               </dd>
@@ -356,7 +356,7 @@ const HomePage: React.FC<{
                   <span className="tabular-nums text-xs font-semibold text-terracotta">
                     {sector.number}
                   </span>
-                  <h3 className="mt-2 font-display text-lg font-bold leading-snug tracking-[-0.02em] text-midnight">
+                  <h3 className="mt-2 font-display text-lg font-bold leading-snug tracking-subhead text-midnight">
                     {sector.title}
                   </h3>
                   <p className="mt-1.5 text-sm leading-relaxed text-ink-secondary">
@@ -428,10 +428,10 @@ const HomePage: React.FC<{
                       <span aria-hidden="true">·</span>
                       <span>{meta.scope}</span>
                     </p>
-                    <h3 className="mt-3 max-w-[24ch] font-display text-[clamp(1.45rem,2.3vw,2rem)] font-bold leading-[1.15] tracking-[-0.025em] text-midnight">
+                    <h3 className="mt-3 max-w-[24ch] font-display text-title-sm font-bold leading-heading tracking-tight text-midnight">
                       {meta.title}
                     </h3>
-                    <p className="mt-3 max-w-[48ch] text-[15.5px] leading-[1.68] text-ink-secondary">
+                    <p className="mt-3 max-w-[48ch] text-body-sm leading-body text-ink-secondary">
                       {meta.shortDesc}
                     </p>
                     <ul className="mt-5 grid gap-x-6 gap-y-2 border-t border-midnight/10 pt-4 text-sm text-midnight sm:grid-cols-2">
@@ -566,7 +566,7 @@ const HomePage: React.FC<{
               <p className="editorial-eyebrow text-terracotta">Pourquoi RIAS Concept</p>
               <h2
                 id="differentiators-title"
-                className="mt-3.5 font-display text-[clamp(1.75rem,2.5vw,2.3rem)] font-bold leading-[1.12] tracking-[-0.03em] text-midnight"
+                className="mt-3.5 font-display text-title-lg font-bold leading-heading tracking-heading text-midnight"
               >
                 Une approche pragmatique, ancrée sur le terrain.
               </h2>
@@ -652,11 +652,11 @@ const HomePage: React.FC<{
                 <p className="editorial-eyebrow text-copper-soft">Étude &amp; devis</p>
                 <h2
                   id="contact-home-title"
-                  className="mt-4 max-w-[19ch] font-display text-[clamp(1.9rem,3.3vw,2.9rem)] font-bold leading-[1.06] tracking-[-0.035em] text-paper [text-wrap:balance]"
+                  className="mt-4 max-w-[19ch] font-display text-cta-title font-bold leading-display tracking-heading text-paper [text-wrap:balance]"
                 >
                   Parlons de votre site industriel.
                 </h2>
-                <p className="mt-4 max-w-[46ch] text-[15.5px] leading-[1.68] text-on-dark-muted sm:text-base">
+                <p className="mt-4 max-w-[46ch] text-body-sm leading-body text-on-dark-muted sm:text-base">
                   Ville, type de site et besoin suffisent pour amorcer l’échange.
                 </p>
               </div>

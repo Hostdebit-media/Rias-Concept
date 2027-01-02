@@ -201,7 +201,7 @@ export const PageHero: React.FC<{
             </p>
           )}
           <h1
-            className={`mt-4 font-display font-bold tracking-[-0.04em] text-paper ${
+            className={`mt-4 font-display font-bold tracking-display text-paper ${
               centered ? 'mx-auto' : ''
             } ${titleClassName}`}
           >
@@ -209,7 +209,7 @@ export const PageHero: React.FC<{
           </h1>
           {lead && (
             <p
-              className={`mt-5 max-w-[56ch] text-base leading-[1.68] text-on-dark-muted sm:text-[17px] ${
+              className={`mt-5 max-w-[56ch] text-base leading-body text-on-dark-muted sm:text-lead ${
                 centered ? 'mx-auto' : ''
               }`}
             >
@@ -285,7 +285,7 @@ export const AccordionList: React.FC<{
                 onClick={() => setOpenIndex(isOpen ? null : idx)}
                 className="flex w-full items-center justify-between gap-4 py-4 text-left transition-colors hover:text-terracotta sm:gap-6 sm:py-5"
               >
-                <span className="font-display text-base font-semibold text-midnight sm:text-[17px]">
+                <span className="font-display text-base font-semibold text-midnight sm:text-lead">
                   {item.q}
                 </span>
                 <ChevronDown
@@ -333,10 +333,10 @@ export const ClosingCTA: React.FC<{
         <div className="relative grid gap-8 px-6 py-12 sm:px-12 sm:py-16 lg:grid-cols-12 lg:items-center lg:gap-12 lg:px-16 lg:py-20">
           <div className="lg:col-span-7">
             <p className="editorial-eyebrow text-copper-soft">Étude &amp; devis</p>
-            <h2 className="mt-4 max-w-[20ch] font-display text-[clamp(1.9rem,3.3vw,2.9rem)] font-bold leading-[1.06] tracking-[-0.035em] text-paper [text-wrap:balance]">
+            <h2 className="mt-4 max-w-[20ch] font-display text-cta-title font-bold leading-display tracking-heading text-paper [text-wrap:balance]">
               {title}
             </h2>
-            <p className="mt-4 max-w-[50ch] text-[15.5px] leading-[1.68] text-on-dark-muted sm:text-base">
+            <p className="mt-4 max-w-[50ch] text-body-sm leading-body text-on-dark-muted sm:text-base">
               {description}
             </p>
           </div>
@@ -379,7 +379,7 @@ export const RelatedServices: React.FC<{
   <section className="border-t border-midnight/10 bg-mineral py-16 sm:py-20">
     <div className="mx-auto max-w-7xl px-5 sm:px-8">
       <p className="editorial-eyebrow text-terracotta">Expertises liées</p>
-      <h2 className="mt-3 font-display text-2xl font-bold tracking-[-0.025em] text-midnight sm:text-3xl">
+      <h2 className="mt-3 font-display text-2xl font-bold tracking-tight text-midnight sm:text-3xl">
         {heading}
       </h2>
       <div className="mt-8 grid gap-px overflow-hidden rounded-card border border-midnight/12 bg-midnight/12 md:grid-cols-3">
@@ -394,7 +394,7 @@ export const RelatedServices: React.FC<{
               <span className="tabular-nums text-xs font-semibold text-terracotta">
                 {service.number}
               </span>
-              <h3 className="mt-3 font-display text-lg font-bold leading-snug tracking-[-0.02em] text-midnight transition-colors group-hover:text-terracotta">
+              <h3 className="mt-3 font-display text-lg font-bold leading-snug tracking-subhead text-midnight transition-colors group-hover:text-terracotta">
                 {service.title}
               </h3>
             </div>

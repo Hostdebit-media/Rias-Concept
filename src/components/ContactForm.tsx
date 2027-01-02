@@ -364,7 +364,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({ prefill }) => {
       aria-label="Formulaire de demande d’étude ou de devis"
     >
       <div className="mb-6 border-b border-midnight/10 pb-6 sm:mb-7">
-        <h2 className="font-display text-2xl font-bold tracking-[-0.025em] text-midnight">
+        <h2 className="font-display text-2xl font-bold tracking-tight text-midnight">
           Décrire votre projet
         </h2>
         <p className="mt-2 text-sm leading-relaxed text-ink-secondary">
@@ -621,7 +621,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({ prefill }) => {
             }}
             className="mt-0.5 h-5 w-5 shrink-0 rounded-control border-midnight/30 accent-midnight"
           />
-          <label htmlFor="contact-consent" className="text-[13px] leading-relaxed text-ink-secondary">
+          <label htmlFor="contact-consent" className="text-fine leading-relaxed text-ink-secondary">
             J’accepte que les informations saisies soient utilisées par {COMPANY.brandName} pour
             traiter ma demande de contact. Consultez notre{' '}
             <a

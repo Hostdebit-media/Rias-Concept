@@ -54,30 +54,65 @@
   --color-border-strong: rgb(15 34 51 / 20%);
   --color-border-on-dark: rgb(246 246 243 / 16%);
 
-  /* Dual-tone accessible focus indicator. */
-  --rias-focus-dark: #0F2233;
-  --rias-focus-light: #FFFFFF;
-
   /* Typography — 2 families max (Manrope display + DM Sans prose). */
   --palette-font-display: 'Manrope', system-ui, -apple-system, sans-serif;
   --palette-font-body: 'DM Sans', system-ui, -apple-system, sans-serif;
   --font-display: var(--palette-font-display);
   --font-body: var(--palette-font-body);
 
-  /* Responsive type scale. */
-  --text-display: clamp(2.35rem, 3.4vw + 0.9rem, 4.25rem);
-  --text-h2: clamp(1.85rem, 2.2vw + 0.85rem, 2.85rem);
-  --text-h3: clamp(1.2rem, 1.3vw + 0.45rem, 1.5rem);
-  --text-body: 1rem;
-  --text-lead: 1.0625rem;
-  --text-small: 0.875rem;
-  --text-caption: 0.75rem;
+  /* Responsive type scale — primitives feed both the base headings (index.css)
+     and the Tailwind text-* utilities (@theme inline in index.css). */
+  --palette-text-display: clamp(2.35rem, 3.4vw + 0.9rem, 4.25rem);
+  --palette-text-h2: clamp(1.85rem, 2.2vw + 0.85rem, 2.85rem);
+  --palette-text-h3: clamp(1.2rem, 1.3vw + 0.45rem, 1.5rem);
+  --palette-text-micro: 0.6875rem;
+  --palette-text-caption: 0.75rem;
+  --palette-text-fine: 0.8125rem;
+  --palette-text-small: 0.875rem;
+  --palette-text-body-sm: 0.9375rem;
+  --palette-text-body: 1rem;
+  --palette-text-lead: 1.0625rem;
+  --palette-text-title-sm: clamp(1.45rem, 2.3vw, 2rem);
+  --palette-text-title: clamp(1.65rem, 2.4vw, 2.2rem);
+  --palette-text-title-lg: clamp(1.75rem, 2.6vw, 2.35rem);
+  --palette-text-cta-title: clamp(1.9rem, 3.3vw, 2.9rem);
+  --text-display: var(--palette-text-display);
+  --text-h2: var(--palette-text-h2);
+  --text-h3: var(--palette-text-h3);
+  --text-micro: var(--palette-text-micro);
+  --text-caption: var(--palette-text-caption);
+  --text-fine: var(--palette-text-fine);
+  --text-small: var(--palette-text-small);
+  --text-body-sm: var(--palette-text-body-sm);
+  --text-body: var(--palette-text-body);
+  --text-lead: var(--palette-text-lead);
+  --text-title-sm: var(--palette-text-title-sm);
+  --text-title: var(--palette-text-title);
+  --text-title-lg: var(--palette-text-title-lg);
+  --text-cta-title: var(--palette-text-cta-title);
 
   /* Line heights & measure. */
-  --leading-display: 1.04;
-  --leading-heading: 1.12;
-  --leading-body: 1.65;
+  --palette-leading-display: 1.04;
+  --palette-leading-heading: 1.12;
+  --palette-leading-lead: 1.45;
+  --palette-leading-body: 1.65;
+  --palette-leading-body-lg: 1.7;
+  --leading-display: var(--palette-leading-display);
+  --leading-heading: var(--palette-leading-heading);
+  --leading-lead: var(--palette-leading-lead);
+  --leading-body: var(--palette-leading-body);
+  --leading-body-lg: var(--palette-leading-body-lg);
   --reading-width: 70ch;
+
+  /* Letter spacing scale (Tailwind tracking-* utilities). */
+  --palette-tracking-display: -0.04em;
+  --palette-tracking-heading: -0.03em;
+  --palette-tracking-subhead: -0.02em;
+  --palette-tracking-eyebrow: 0.04em;
+  --tracking-display: var(--palette-tracking-display);
+  --tracking-heading: var(--palette-tracking-heading);
+  --tracking-subhead: var(--palette-tracking-subhead);
+  --tracking-eyebrow: var(--palette-tracking-eyebrow);
 
   /* Spatial rhythm. */
   --container-max: 80rem;
@@ -107,23 +142,4 @@
   --duration-base: 200ms;
   --tap-min: 44px;
 
-  /* Semantic aliases retained for backward compatibility across modules. */
-  --rias-midnight: var(--color-midnight);
-  --rias-terracotta: var(--color-terracotta);
-  --rias-copper: var(--color-copper);
-  --rias-warm-white: var(--color-paper);
-  --rias-mineral-grey: var(--color-mineral);
-  --rias-paper-pure: var(--color-paper-pure);
-  --rias-dark: var(--color-text);
-  --rias-muted: var(--color-text-muted);
-  --rias-line: var(--color-border);
-  --rias-border-strong: var(--color-border-strong);
-  --rias-content: var(--container-max);
-  --rias-gutter: var(--page-gutter);
-  --rias-section-space: var(--section-space);
-  --rias-radius-sm: var(--radius-control);
-  --rias-radius-md: var(--radius-card);
-  --rias-radius-lg: var(--radius-shell);
-  --rias-ease: var(--ease-out-expo);
-  --rias-duration: var(--duration-base);
 }
