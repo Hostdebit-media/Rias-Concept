@@ -109,4 +109,6 @@ npx wrangler deploy
 
 To roll back, use the deployment history in the Cloudflare dashboard (or `npx wrangler rollback`) to return to the previous Worker version, then redeploy the matching `dist/` assets.
 
+If the **Workers Builds: rias** production check fails on a merge commit while the pull-request preview build and GitHub Actions CI pass, treat it as a build/deploy retry case rather than a code failure: open the failed production build from the check’s dashboard link to read the log, retry the build there (or merge a follow-up change to `main` to retrigger it), and confirm the result with the **Production Routing Verification** workflow (`deploy-production.yml`, manual dispatch on `main`), which probes all 17 live routes and the unknown-route 404. This intermittent pattern was observed on commits `ca5e484` (2027-01-01) and `a858035` (2027-01-02) while lint, tests, build and the Workers Builds preview all succeeded; a local `npx wrangler deploy --dry-run` against the built `dist/` validates the bundle and assets without deploying.
+
 Preserve the existing Cloudflare contact rate-limit ruleset, Turnstile widget, contact-provider secrets and production domain routing when deploying changes.
