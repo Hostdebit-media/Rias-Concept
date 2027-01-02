@@ -11,8 +11,8 @@
       <image:title>Organisation des espaces industriels et logistiques</image:title>
     </image:image>
     <image:image>
-      <image:loc>https://riasconcept.sarl/images/cheminement-pieton-zone-industrielle.webp</image:loc>
-      <image:title>Cheminement piéton en zone industrielle</image:title>
+      <image:loc>https://riasconcept.sarl/images/guide-separer-flux-pietons-engins-maroc.webp</image:loc>
+      <image:title>Cheminement piéton protégé séparé de la voie engins en entrepôt</image:title>
     </image:image>
   </url>
   <url>
@@ -26,12 +26,12 @@
       <image:title>Marquage au sol industriel en entrepôt</image:title>
     </image:image>
     <image:image>
-      <image:loc>https://riasconcept.sarl/images/signaletique-industrielle-usine-maroc.webp</image:loc>
-      <image:title>Signalétique industrielle en usine</image:title>
+      <image:loc>https://riasconcept.sarl/images/signaletique-industrielle-francaise-maroc.webp</image:loc>
+      <image:title>Signalétique industrielle en français au Maroc</image:title>
     </image:image>
     <image:image>
-      <image:loc>https://riasconcept.sarl/images/plan-circulation-entrepot-logistique.webp</image:loc>
-      <image:title>Plan de circulation en entrepôt logistique</image:title>
+      <image:loc>https://riasconcept.sarl/images/plan-circulation-industriel-16x9.webp</image:loc>
+      <image:title>Plan de circulation industriel et flux piétons engins</image:title>
     </image:image>
   </url>
   <url>
@@ -52,10 +52,6 @@
       <image:title>Signalétique industrielle et panneaux de sécurité</image:title>
     </image:image>
     <image:image>
-      <image:loc>https://riasconcept.sarl/images/signaletique-industrielle-usine-maroc.webp</image:loc>
-      <image:title>Signalétique industrielle en usine</image:title>
-    </image:image>
-    <image:image>
       <image:loc>https://riasconcept.sarl/images/signaletique-industrielle-francaise-maroc.webp</image:loc>
       <image:title>Signalétique industrielle en français au Maroc</image:title>
     </image:image>
@@ -65,10 +61,6 @@
     <image:image>
       <image:loc>https://riasconcept.sarl/images/plan-circulation-industriel-flux-pietons-engins.webp</image:loc>
       <image:title>Plan de circulation industriel et flux piétons engins</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://riasconcept.sarl/images/plan-circulation-entrepot-logistique.webp</image:loc>
-      <image:title>Plan de circulation en entrepôt logistique</image:title>
     </image:image>
     <image:image>
       <image:loc>https://riasconcept.sarl/images/plan-circulation-industriel-16x9.webp</image:loc>
@@ -103,6 +95,10 @@
     <image:image>
       <image:loc>https://riasconcept.sarl/images/etude-organisation-flux-industriels.webp</image:loc>
       <image:title>Étude d’organisation des flux industriels</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://riasconcept.sarl/images/guide-separer-flux-pietons-engins-maroc.webp</image:loc>
+      <image:title>Cheminement piéton protégé séparé de la voie engins en entrepôt</image:title>
     </image:image>
   </url>
   <url>

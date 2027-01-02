@@ -13,11 +13,11 @@ const LegalPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> = ({ 
       title="Mentions légales"
     />
 
-    <section className="bg-[#F6F6F3] py-14 sm:py-24">
+    <section className="bg-paper py-14 sm:py-24">
       <div className="mx-auto max-w-4xl px-5 sm:px-8">
-        <div className="divide-y divide-[#0F2233]/10 rounded-[6px] border border-[#0F2233]/12 bg-[#FFFFFF] px-5 py-2 text-sm leading-relaxed text-[#3B4954] sm:px-10 sm:py-4">
+        <div className="divide-y divide-midnight/10 rounded-card border border-midnight/12 bg-paper-pure px-5 py-2 text-sm leading-relaxed text-ink-secondary sm:px-10 sm:py-4">
           <div className="py-7">
-            <h2 className="font-['Manrope'] text-lg font-bold text-[#0F2233]">
+            <h2 className="font-display text-lg font-bold text-midnight">
               1. Éditeur du site
             </h2>
             <p className="mt-2.5">
@@ -30,11 +30,11 @@ const LegalPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> = ({ 
             <ul className="mt-3 space-y-1.5">
               <li>
                 Registre de Commerce (RC) :{' '}
-                <span className="tabular-nums font-medium text-[#0F2233]">{COMPANY.rc}</span>
+                <span className="tabular-nums font-medium text-midnight">{COMPANY.rc}</span>
               </li>
               <li>
                 Identifiant Commun de l’Entreprise (ICE) :{' '}
-                <span className="tabular-nums font-medium text-[#0F2233]">{COMPANY.ice}</span>
+                <span className="tabular-nums font-medium text-midnight">{COMPANY.ice}</span>
               </li>
               <li>Siège social : {COMPANY.address}</li>
               <li>Directeur de la publication : {COMPANY.publicationDirector}</li>
@@ -42,12 +42,12 @@ const LegalPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> = ({ 
           </div>
 
           <div className="py-7">
-            <h2 className="font-['Manrope'] text-lg font-bold text-[#0F2233]">2. Contact</h2>
+            <h2 className="font-display text-lg font-bold text-midnight">2. Contact</h2>
             <p className="mt-2.5">
               E-mail :{' '}
               <a
                 href={`mailto:${COMPANY.email}`}
-                className="font-medium text-[#B84A14] underline underline-offset-4 hover:text-[#0F2233]"
+                className="font-medium text-terracotta underline underline-offset-4 hover:text-midnight"
               >
                 {COMPANY.email}
               </a>
@@ -55,7 +55,7 @@ const LegalPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> = ({ 
               Téléphone :{' '}
               <a
                 href={COMPANY.phoneHref}
-                className="tabular-nums font-medium text-[#B84A14] underline underline-offset-4 hover:text-[#0F2233]"
+                className="tabular-nums font-medium text-terracotta underline underline-offset-4 hover:text-midnight"
               >
                 {COMPANY.phoneDisplay}
               </a>
@@ -63,7 +63,7 @@ const LegalPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> = ({ 
           </div>
 
           <div className="py-7">
-            <h2 className="font-['Manrope'] text-lg font-bold text-[#0F2233]">3. Hébergement</h2>
+            <h2 className="font-display text-lg font-bold text-midnight">3. Hébergement</h2>
             <p className="mt-2.5">
               Hébergeur : {COMPANY.hostingProvider}
               <br />
@@ -74,7 +74,7 @@ const LegalPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> = ({ 
                 href={COMPANY.hostingWebsite}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="break-all font-medium text-[#B84A14] underline underline-offset-4 hover:text-[#0F2233]"
+                className="break-all font-medium text-terracotta underline underline-offset-4 hover:text-midnight"
               >
                 {COMPANY.hostingWebsite}
               </a>
@@ -82,7 +82,7 @@ const LegalPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> = ({ 
           </div>
 
           <div className="py-7">
-            <h2 className="font-['Manrope'] text-lg font-bold text-[#0F2233]">
+            <h2 className="font-display text-lg font-bold text-midnight">
               4. Propriété intellectuelle
             </h2>
             <p className="mt-2.5">
@@ -92,7 +92,7 @@ const LegalPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> = ({ 
           </div>
 
           <div className="py-7">
-            <h2 className="font-['Manrope'] text-lg font-bold text-[#0F2233]">5. Objet du site</h2>
+            <h2 className="font-display text-lg font-bold text-midnight">5. Objet du site</h2>
             <p className="mt-2.5">
               Le site présente les activités et expertises de {COMPANY.brandName} :{' '}
               {COMPANY.descriptionFr}

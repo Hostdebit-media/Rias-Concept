@@ -29,7 +29,7 @@ const NotFoundPage = lazy(() => import('./pages/NotFoundPage'));
 const PageFallback: React.FC = () => (
   <section
     aria-busy="true"
-    className="flex min-h-[480px] items-center justify-center bg-[#0A1824] text-[#F6F6F3]"
+    className="flex min-h-[480px] items-center justify-center bg-midnight-deep text-paper"
   >
     <span className="text-sm font-medium">Chargement…</span>
   </section>

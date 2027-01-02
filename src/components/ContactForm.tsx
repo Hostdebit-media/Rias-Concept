@@ -360,22 +360,22 @@ export const ContactForm: React.FC<ContactFormProps> = ({ prefill }) => {
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="contact-form rounded-[6px] border border-[#0F2233]/12 bg-[#FFFFFF] p-5 sm:p-7 lg:p-9"
+      className="contact-form rounded-card border border-midnight/12 bg-paper-pure p-5 sm:p-7 lg:p-9"
       aria-label="Formulaire de demande d’étude ou de devis"
     >
-      <div className="mb-6 border-b border-[#0F2233]/10 pb-6 sm:mb-7">
-        <h2 className="font-['Manrope'] text-2xl font-bold tracking-[-0.025em] text-[#0F2233]">
+      <div className="mb-6 border-b border-midnight/10 pb-6 sm:mb-7">
+        <h2 className="font-display text-2xl font-bold tracking-[-0.025em] text-midnight">
           Décrire votre projet
         </h2>
-        <p className="mt-2 text-sm leading-relaxed text-[#3B4954]">
+        <p className="mt-2 text-sm leading-relaxed text-ink-secondary">
           Présentez votre site et le besoin à traiter. Une description initiale suffit ; vous
           pourrez compléter les détails lors de l’échange.
         </p>
-        <p className="mt-3 text-sm font-medium leading-relaxed text-[#0F2233]">
+        <p className="mt-3 text-sm font-medium leading-relaxed text-midnight">
           Pour commencer, précisez votre site, votre ville et l’expertise recherchée.
           Plan et photos facultatifs.
         </p>
-        <p className="mt-1.5 text-xs leading-relaxed text-[#52616C]">
+        <p className="mt-1.5 text-xs leading-relaxed text-ink-muted">
           Obligatoires : nom, société, e-mail et consentement. Le reste est facultatif.
         </p>
       </div>
@@ -385,7 +385,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({ prefill }) => {
           ref={errorSummaryRef}
           tabIndex={-1}
           role="alert"
-          className="mb-6 rounded-[6px] border border-[#B84A14]/40 bg-[#B84A14]/8 p-4 text-sm text-[#0F2233] outline-none"
+          className="mb-6 rounded-card border border-terracotta/40 bg-terracotta/8 p-4 text-sm text-midnight outline-none"
         >
           <p className="font-semibold">Veuillez corriger les champs suivants :</p>
           <ul className="mt-2 list-disc space-y-1 pl-5 text-xs">
@@ -414,7 +414,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({ prefill }) => {
 
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
-          <label htmlFor="contact-name" className="block text-sm font-medium text-[#0F2233]">
+          <label htmlFor="contact-name" className="block text-sm font-medium text-midnight">
             Nom et prénom *
           </label>
           <input
@@ -432,19 +432,19 @@ export const ContactForm: React.FC<ContactFormProps> = ({ prefill }) => {
               setName(e.target.value);
               if (errors.name) setErrors((prev) => ({ ...prev, name: '' }));
             }}
-            className={`mt-1.5 w-full rounded-[4px] border bg-[#F6F6F3]/60 px-3.5 py-2.5 text-sm text-[#0F2233] transition-colors focus:border-[#B84A14] focus:bg-[#FFFFFF] ${
-              errors.name ? 'border-[#B84A14]' : 'border-[#0F2233]/20'
+            className={`mt-1.5 w-full rounded-control border bg-paper/60 px-3.5 py-2.5 text-sm text-midnight transition-colors focus:border-terracotta focus:bg-paper-pure ${
+              errors.name ? 'border-terracotta' : 'border-midnight/20'
             }`}
           />
           {errors.name && (
-            <p id="contact-name-error" role="alert" className="mt-1 text-xs font-medium text-[#B84A14]">
+            <p id="contact-name-error" role="alert" className="mt-1 text-xs font-medium text-terracotta">
               {errors.name}
             </p>
           )}
         </div>
 
         <div>
-          <label htmlFor="contact-company" className="block text-sm font-medium text-[#0F2233]">
+          <label htmlFor="contact-company" className="block text-sm font-medium text-midnight">
             Société *
           </label>
           <input
@@ -462,19 +462,19 @@ export const ContactForm: React.FC<ContactFormProps> = ({ prefill }) => {
               setCompany(e.target.value);
               if (errors.company) setErrors((prev) => ({ ...prev, company: '' }));
             }}
-            className={`mt-1.5 w-full rounded-[4px] border bg-[#F6F6F3]/60 px-3.5 py-2.5 text-sm text-[#0F2233] transition-colors focus:border-[#B84A14] focus:bg-[#FFFFFF] ${
-              errors.company ? 'border-[#B84A14]' : 'border-[#0F2233]/20'
+            className={`mt-1.5 w-full rounded-control border bg-paper/60 px-3.5 py-2.5 text-sm text-midnight transition-colors focus:border-terracotta focus:bg-paper-pure ${
+              errors.company ? 'border-terracotta' : 'border-midnight/20'
             }`}
           />
           {errors.company && (
-            <p id="contact-company-error" role="alert" className="mt-1 text-xs font-medium text-[#B84A14]">
+            <p id="contact-company-error" role="alert" className="mt-1 text-xs font-medium text-terracotta">
               {errors.company}
             </p>
           )}
         </div>
 
         <div>
-          <label htmlFor="contact-role" className="block text-sm font-medium text-[#0F2233]">
+          <label htmlFor="contact-role" className="block text-sm font-medium text-midnight">
             Fonction (optionnel)
           </label>
           <input
@@ -487,12 +487,12 @@ export const ContactForm: React.FC<ContactFormProps> = ({ prefill }) => {
             value={role}
             onFocus={markFormStarted}
             onChange={(e) => setRole(e.target.value)}
-            className="mt-1.5 w-full rounded-[4px] border border-[#0F2233]/20 bg-[#F6F6F3]/60 px-3.5 py-2.5 text-sm text-[#0F2233] placeholder:text-[#52616C]/75 transition-colors focus:border-[#B84A14] focus:bg-[#FFFFFF]"
+            className="mt-1.5 w-full rounded-control border border-midnight/20 bg-paper/60 px-3.5 py-2.5 text-sm text-midnight placeholder:text-ink-muted/75 transition-colors focus:border-terracotta focus:bg-paper-pure"
           />
         </div>
 
         <div>
-          <label htmlFor="contact-email" className="block text-sm font-medium text-[#0F2233]">
+          <label htmlFor="contact-email" className="block text-sm font-medium text-midnight">
             Adresse e-mail *
           </label>
           <input
@@ -510,19 +510,19 @@ export const ContactForm: React.FC<ContactFormProps> = ({ prefill }) => {
               setEmail(e.target.value);
               if (errors.email) setErrors((prev) => ({ ...prev, email: '' }));
             }}
-            className={`mt-1.5 w-full rounded-[4px] border bg-[#F6F6F3]/60 px-3.5 py-2.5 text-sm text-[#0F2233] transition-colors focus:border-[#B84A14] focus:bg-[#FFFFFF] ${
-              errors.email ? 'border-[#B84A14]' : 'border-[#0F2233]/20'
+            className={`mt-1.5 w-full rounded-control border bg-paper/60 px-3.5 py-2.5 text-sm text-midnight transition-colors focus:border-terracotta focus:bg-paper-pure ${
+              errors.email ? 'border-terracotta' : 'border-midnight/20'
             }`}
           />
           {errors.email && (
-            <p id="contact-email-error" role="alert" className="mt-1 text-xs font-medium text-[#B84A14]">
+            <p id="contact-email-error" role="alert" className="mt-1 text-xs font-medium text-terracotta">
               {errors.email}
             </p>
           )}
         </div>
 
         <div>
-          <label htmlFor="contact-phone" className="block text-sm font-medium text-[#0F2233]">
+          <label htmlFor="contact-phone" className="block text-sm font-medium text-midnight">
             Téléphone (optionnel)
           </label>
           <input
@@ -539,19 +539,19 @@ export const ContactForm: React.FC<ContactFormProps> = ({ prefill }) => {
               setPhone(e.target.value);
               if (errors.phone) setErrors((prev) => ({ ...prev, phone: '' }));
             }}
-            className={`mt-1.5 w-full rounded-[4px] border bg-[#F6F6F3]/60 px-3.5 py-2.5 text-sm text-[#0F2233] transition-colors focus:border-[#B84A14] focus:bg-[#FFFFFF] ${
-              errors.phone ? 'border-[#B84A14]' : 'border-[#0F2233]/20'
+            className={`mt-1.5 w-full rounded-control border bg-paper/60 px-3.5 py-2.5 text-sm text-midnight transition-colors focus:border-terracotta focus:bg-paper-pure ${
+              errors.phone ? 'border-terracotta' : 'border-midnight/20'
             }`}
           />
           {errors.phone && (
-            <p id="contact-phone-error" role="alert" className="mt-1 text-xs font-medium text-[#B84A14]">
+            <p id="contact-phone-error" role="alert" className="mt-1 text-xs font-medium text-terracotta">
               {errors.phone}
             </p>
           )}
         </div>
 
         <div>
-          <label htmlFor="contact-city" className="block text-sm font-medium text-[#0F2233]">
+          <label htmlFor="contact-city" className="block text-sm font-medium text-midnight">
             Ville / zone industrielle (optionnel)
           </label>
           <input
@@ -563,13 +563,13 @@ export const ContactForm: React.FC<ContactFormProps> = ({ prefill }) => {
             value={city}
             onFocus={markFormStarted}
             onChange={(e) => setCity(e.target.value)}
-            className="mt-1.5 w-full rounded-[4px] border border-[#0F2233]/20 bg-[#F6F6F3]/60 px-3.5 py-2.5 text-sm text-[#0F2233] placeholder:text-[#52616C]/75 transition-colors focus:border-[#B84A14] focus:bg-[#FFFFFF]"
+            className="mt-1.5 w-full rounded-control border border-midnight/20 bg-paper/60 px-3.5 py-2.5 text-sm text-midnight placeholder:text-ink-muted/75 transition-colors focus:border-terracotta focus:bg-paper-pure"
           />
         </div>
       </div>
 
       <div className="mt-5">
-        <label htmlFor="contact-service" className="block text-sm font-medium text-[#0F2233]">
+        <label htmlFor="contact-service" className="block text-sm font-medium text-midnight">
           Expertise concernée
         </label>
         <select
@@ -578,7 +578,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({ prefill }) => {
           value={service}
           onFocus={markFormStarted}
           onChange={(e) => setService(e.target.value)}
-          className="mt-1.5 w-full rounded-[4px] border border-[#0F2233]/20 bg-[#F6F6F3]/60 px-3.5 py-2.5 text-sm text-[#0F2233] transition-colors focus:border-[#B84A14] focus:bg-[#FFFFFF]"
+          className="mt-1.5 w-full rounded-control border border-midnight/20 bg-paper/60 px-3.5 py-2.5 text-sm text-midnight transition-colors focus:border-terracotta focus:bg-paper-pure"
         >
           {SERVICE_CHOICES.map((choice) => (
             <option key={choice} value={choice}>
@@ -589,7 +589,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({ prefill }) => {
       </div>
 
       <div className="mt-5">
-        <label htmlFor="contact-message" className="block text-sm font-medium text-[#0F2233]">
+        <label htmlFor="contact-message" className="block text-sm font-medium text-midnight">
           Contexte et précisions (surface, type de site, besoin)
         </label>
         <textarea
@@ -601,7 +601,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({ prefill }) => {
           onFocus={markFormStarted}
           onChange={(e) => setMessage(e.target.value)}
           placeholder="Ex. : entrepôt à Casablanca, réorganisation des flux piétons et chariots, marquage des allées et des zones de stockage..."
-          className="mt-1.5 w-full rounded-[4px] border border-[#0F2233]/20 bg-[#F6F6F3]/60 px-3.5 py-2.5 text-sm leading-relaxed text-[#0F2233] placeholder:text-[#52616C]/75 transition-colors focus:border-[#B84A14] focus:bg-[#FFFFFF]"
+          className="mt-1.5 w-full rounded-control border border-midnight/20 bg-paper/60 px-3.5 py-2.5 text-sm leading-relaxed text-midnight placeholder:text-ink-muted/75 transition-colors focus:border-terracotta focus:bg-paper-pure"
         />
       </div>
 
@@ -619,16 +619,16 @@ export const ContactForm: React.FC<ContactFormProps> = ({ prefill }) => {
               setConsent(e.target.checked);
               if (errors.consent) setErrors((prev) => ({ ...prev, consent: '' }));
             }}
-            className="mt-0.5 h-5 w-5 shrink-0 rounded-[4px] border-[#0F2233]/30 accent-[#0F2233]"
+            className="mt-0.5 h-5 w-5 shrink-0 rounded-control border-midnight/30 accent-midnight"
           />
-          <label htmlFor="contact-consent" className="text-[13px] leading-relaxed text-[#3B4954]">
+          <label htmlFor="contact-consent" className="text-[13px] leading-relaxed text-ink-secondary">
             J’accepte que les informations saisies soient utilisées par {COMPANY.brandName} pour
             traiter ma demande de contact. Consultez notre{' '}
             <a
               href="/confidentialite/"
               target="_blank"
               rel="noopener noreferrer"
-              className="font-medium text-[#B84A14] underline underline-offset-2 hover:text-[#0F2233]"
+              className="font-medium text-terracotta underline underline-offset-2 hover:text-midnight"
             >
               politique de confidentialité
             </a>
@@ -636,14 +636,14 @@ export const ContactForm: React.FC<ContactFormProps> = ({ prefill }) => {
           </label>
         </div>
         {errors.consent && (
-          <p id="contact-consent-error" role="alert" className="mt-1.5 text-xs font-medium text-[#B84A14]">
+          <p id="contact-consent-error" role="alert" className="mt-1.5 text-xs font-medium text-terracotta">
             {errors.consent}
           </p>
         )}
       </div>
 
       <div className="mt-5">
-        <p className="mb-2 text-sm font-medium text-[#0F2233]">Vérification de sécurité *</p>
+        <p className="mb-2 text-sm font-medium text-midnight">Vérification de sécurité *</p>
         <div
           ref={turnstileContainerRef}
           role="group"
@@ -651,17 +651,17 @@ export const ContactForm: React.FC<ContactFormProps> = ({ prefill }) => {
           aria-describedby="contact-turnstile-hint"
           className="max-w-full overflow-x-auto"
         />
-        <p id="contact-turnstile-hint" className="mt-1.5 text-xs leading-relaxed text-[#52616C]">
+        <p id="contact-turnstile-hint" className="mt-1.5 text-xs leading-relaxed text-ink-muted">
           La vérification Cloudflare se charge automatiquement. Si aucun contrôle ne s’affiche,
           vérifiez votre connexion puis réessayez — ou utilisez un contact direct ci-dessous.
         </p>
         {turnstileError && (
-          <p role="alert" className="mt-2 text-xs font-medium text-[#B84A14]">
+          <p role="alert" className="mt-2 text-xs font-medium text-terracotta">
             {turnstileError}{' '}
             <button
               type="button"
               onClick={handleTurnstileRetry}
-              className="font-semibold text-[#0F2233] underline underline-offset-2 hover:text-[#B84A14]"
+              className="font-semibold text-midnight underline underline-offset-2 hover:text-terracotta"
             >
               Réessayer la vérification
             </button>
@@ -673,9 +673,9 @@ export const ContactForm: React.FC<ContactFormProps> = ({ prefill }) => {
         {submitState.kind === 'success' && (
           <div
             role="status"
-            className="mt-6 flex items-start gap-3 rounded-[6px] border border-[#0F2233]/20 bg-[#ECEEEB] p-4 text-sm text-[#0F2233]"
+            className="mt-6 flex items-start gap-3 rounded-card border border-midnight/20 bg-mineral p-4 text-sm text-midnight"
           >
-            <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#0F2233]" aria-hidden="true" />
+            <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-midnight" aria-hidden="true" />
             <p>{submitState.message}</p>
           </div>
         )}
@@ -683,20 +683,20 @@ export const ContactForm: React.FC<ContactFormProps> = ({ prefill }) => {
         {submitState.kind === 'not_configured' && (
           <div
             role="alert"
-            className="mt-6 rounded-[6px] border border-[#B84A14]/35 bg-[#B84A14]/8 p-5 text-sm text-[#0F2233]"
+            className="mt-6 rounded-card border border-terracotta/35 bg-terracotta/8 p-5 text-sm text-midnight"
           >
             <div className="flex items-start gap-3">
-              <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-[#B84A14]" aria-hidden="true" />
+              <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-terracotta" aria-hidden="true" />
               <div>
-                <p className="font-semibold text-[#0F2233]">Transmission directe recommandée</p>
-                <p className="mt-1 leading-relaxed text-[#3B4954]">{submitState.message}</p>
+                <p className="font-semibold text-midnight">Transmission directe recommandée</p>
+                <p className="mt-1 leading-relaxed text-ink-secondary">{submitState.message}</p>
               </div>
             </div>
             <div className="mt-4 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap">
               <a
                 href={buildMailtoHref()}
                 onClick={() => trackEvent('email_click', { placement: 'form_fallback' })}
-                className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-[4px] bg-[#0F2233] px-4 py-2.5 text-center text-xs font-semibold text-[#F6F6F3] transition-colors hover:bg-[#B84A14] sm:w-auto"
+                className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-control bg-midnight px-4 py-2.5 text-center text-xs font-semibold text-paper transition-colors hover:bg-terracotta sm:w-auto"
               >
                 <Mail className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                 Envoyer par e-mail prérempli
@@ -704,9 +704,9 @@ export const ContactForm: React.FC<ContactFormProps> = ({ prefill }) => {
               <a
                 href={COMPANY.phoneHref}
                 onClick={() => trackEvent('phone_click', { placement: 'form_fallback' })}
-                className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-[4px] border border-[#0F2233]/25 bg-[#FFFFFF] px-4 py-2.5 text-center text-xs font-semibold text-[#0F2233] transition-colors hover:bg-[#ECEEEB] sm:w-auto"
+                className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-control border border-midnight/25 bg-paper-pure px-4 py-2.5 text-center text-xs font-semibold text-midnight transition-colors hover:bg-mineral sm:w-auto"
               >
-                <Phone className="h-3.5 w-3.5 shrink-0 text-[#B84A14]" aria-hidden="true" />
+                <Phone className="h-3.5 w-3.5 shrink-0 text-terracotta" aria-hidden="true" />
                 <span className="tabular-nums">Appeler {COMPANY.phoneDisplay}</span>
               </a>
               <a
@@ -714,9 +714,9 @@ export const ContactForm: React.FC<ContactFormProps> = ({ prefill }) => {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => trackEvent('whatsapp_click', { placement: 'form_fallback' })}
-                className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-[4px] border border-[#0F2233]/25 bg-[#FFFFFF] px-4 py-2.5 text-center text-xs font-semibold text-[#0F2233] transition-colors hover:bg-[#ECEEEB] sm:w-auto"
+                className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-control border border-midnight/25 bg-paper-pure px-4 py-2.5 text-center text-xs font-semibold text-midnight transition-colors hover:bg-mineral sm:w-auto"
               >
-                <MessageCircle className="h-3.5 w-3.5 shrink-0 text-[#B84A14]" aria-hidden="true" />
+                <MessageCircle className="h-3.5 w-3.5 shrink-0 text-terracotta" aria-hidden="true" />
                 WhatsApp
               </a>
             </div>
@@ -726,24 +726,24 @@ export const ContactForm: React.FC<ContactFormProps> = ({ prefill }) => {
         {submitState.kind === 'error' && (
           <div
             role="alert"
-            className="mt-6 rounded-[6px] border border-[#B84A14]/40 bg-[#B84A14]/10 p-4 text-sm text-[#0F2233]"
+            className="mt-6 rounded-card border border-terracotta/40 bg-terracotta/10 p-4 text-sm text-midnight"
           >
             <div className="flex items-start gap-3">
-              <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-[#B84A14]" aria-hidden="true" />
+              <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-terracotta" aria-hidden="true" />
               <p>{submitState.message}</p>
             </div>
             <div className="mt-3 flex flex-wrap gap-3 text-xs font-semibold">
               <a
                 href={buildMailtoHref()}
                 onClick={() => trackEvent('email_click', { placement: 'form_error_fallback' })}
-                className="inline-flex min-h-11 items-center px-2 text-[#0F2233] underline underline-offset-2 hover:text-[#B84A14]"
+                className="inline-flex min-h-11 items-center px-2 text-midnight underline underline-offset-2 hover:text-terracotta"
               >
                 Envoyer par e-mail prérempli
               </a>
               <a
                 href={COMPANY.phoneHref}
                 onClick={() => trackEvent('phone_click', { placement: 'form_error_fallback' })}
-                className="inline-flex min-h-11 items-center px-2 text-[#0F2233] underline underline-offset-2 hover:text-[#B84A14]"
+                className="inline-flex min-h-11 items-center px-2 text-midnight underline underline-offset-2 hover:text-terracotta"
               >
                 {COMPANY.phoneDisplay}
               </a>
@@ -752,7 +752,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({ prefill }) => {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => trackEvent('whatsapp_click', { placement: 'form_error_fallback' })}
-                className="inline-flex min-h-11 items-center px-2 text-[#0F2233] underline underline-offset-2 hover:text-[#B84A14]"
+                className="inline-flex min-h-11 items-center px-2 text-midnight underline underline-offset-2 hover:text-terracotta"
               >
                 WhatsApp
               </a>
@@ -765,7 +765,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({ prefill }) => {
         <button
           type="submit"
           disabled={submitState.kind === 'submitting'}
-          className="inline-flex min-h-12 items-center justify-center gap-2 rounded-[4px] bg-[#0F2233] px-7 py-3 text-sm font-semibold text-[#F6F6F3] transition-colors duration-150 hover:bg-[#B84A14] disabled:cursor-not-allowed disabled:opacity-60"
+          className="inline-flex min-h-12 items-center justify-center gap-2 rounded-control bg-midnight px-7 py-3 text-sm font-semibold text-paper transition-colors duration-150 hover:bg-terracotta disabled:cursor-not-allowed disabled:opacity-60"
         >
           <Send className="h-4 w-4" aria-hidden="true" />
           {submitState.kind === 'submitting' ? 'Envoi en cours…' : 'Envoyer ma demande'}

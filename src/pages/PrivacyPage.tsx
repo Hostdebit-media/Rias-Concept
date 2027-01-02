@@ -14,11 +14,11 @@ const PrivacyPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> = (
       lead="Informations sur les données utilisées lors de votre navigation et lorsque vous contactez RIAS Concept."
     />
 
-    <section className="bg-[#F6F6F3] py-14 sm:py-24">
+    <section className="bg-paper py-14 sm:py-24">
       <div className="mx-auto max-w-4xl px-5 sm:px-8">
-        <div className="divide-y divide-[#0F2233]/10 rounded-[6px] border border-[#0F2233]/12 bg-[#FFFFFF] px-5 py-2 text-sm leading-relaxed text-[#3B4954] sm:px-10 sm:py-4">
+        <div className="divide-y divide-midnight/10 rounded-card border border-midnight/12 bg-paper-pure px-5 py-2 text-sm leading-relaxed text-ink-secondary sm:px-10 sm:py-4">
           <div className="py-7">
-            <h2 className="font-['Manrope'] text-lg font-bold text-[#0F2233]">
+            <h2 className="font-display text-lg font-bold text-midnight">
               1. Responsable du traitement
             </h2>
             <p className="mt-2.5">
@@ -30,7 +30,7 @@ const PrivacyPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> = (
               pouvez écrire à{' '}
               <a
                 href={`mailto:${COMPANY.email}`}
-                className="break-all font-medium text-[#B84A14] underline underline-offset-4 hover:text-[#0F2233]"
+                className="break-all font-medium text-terracotta underline underline-offset-4 hover:text-midnight"
               >
                 {COMPANY.email}
               </a>
@@ -39,7 +39,7 @@ const PrivacyPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> = (
           </div>
 
           <div className="py-7">
-            <h2 className="font-['Manrope'] text-lg font-bold text-[#0F2233]">
+            <h2 className="font-display text-lg font-bold text-midnight">
               2. Données concernées et finalités
             </h2>
             <p className="mt-2.5">
@@ -58,7 +58,7 @@ const PrivacyPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> = (
           </div>
 
           <div className="py-7">
-            <h2 className="font-['Manrope'] text-lg font-bold text-[#0F2233]">
+            <h2 className="font-display text-lg font-bold text-midnight">
               3. Caractère des informations demandées
             </h2>
             <p className="mt-2.5">
@@ -71,7 +71,7 @@ const PrivacyPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> = (
           </div>
 
           <div className="py-7">
-            <h2 className="font-['Manrope'] text-lg font-bold text-[#0F2233]">
+            <h2 className="font-display text-lg font-bold text-midnight">
               4. Destinataires et prestataires techniques
             </h2>
             <p className="mt-2.5">
@@ -90,7 +90,7 @@ const PrivacyPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> = (
           </div>
 
           <div className="py-7">
-            <h2 className="font-['Manrope'] text-lg font-bold text-[#0F2233]">
+            <h2 className="font-display text-lg font-bold text-midnight">
               5. Conservation des données
             </h2>
             <p className="mt-2.5">
@@ -108,7 +108,7 @@ const PrivacyPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> = (
           </div>
 
           <div className="py-7">
-            <h2 className="font-['Manrope'] text-lg font-bold text-[#0F2233]">
+            <h2 className="font-display text-lg font-bold text-midnight">
               6. Cookies et mesure d’audience
             </h2>
             <p className="mt-2.5">
@@ -126,7 +126,7 @@ const PrivacyPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> = (
           </div>
 
           <div className="py-7">
-            <h2 className="font-['Manrope'] text-lg font-bold text-[#0F2233]">
+            <h2 className="font-display text-lg font-bold text-midnight">
               7. Vos droits et contact
             </h2>
             <p className="mt-2.5">
@@ -136,7 +136,7 @@ const PrivacyPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> = (
               les conditions prévues par la réglementation applicable, à l’adresse{' '}
               <a
                 href={`mailto:${COMPANY.email}`}
-                className="font-medium text-[#B84A14] underline underline-offset-4 hover:text-[#0F2233]"
+                className="font-medium text-terracotta underline underline-offset-4 hover:text-midnight"
               >
                 {COMPANY.email}
               </a>
@@ -144,7 +144,7 @@ const PrivacyPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> = (
               <a
                 href="/contact/"
                 onClick={(e) => navigateFromLink(e, '/contact/', onNavigate)}
-                className="font-medium text-[#B84A14] underline underline-offset-4 hover:text-[#0F2233]"
+                className="font-medium text-terracotta underline underline-offset-4 hover:text-midnight"
               >
                 formulaire de contact
               </a>
@@ -158,7 +158,7 @@ const PrivacyPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> = (
           </div>
 
           <div className="py-7">
-            <h2 className="font-['Manrope'] text-lg font-bold text-[#0F2233]">
+            <h2 className="font-display text-lg font-bold text-midnight">
               8. Mise à jour de cette politique
             </h2>
             <p className="mt-2.5">
