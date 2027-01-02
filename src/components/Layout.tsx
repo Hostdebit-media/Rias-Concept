@@ -582,7 +582,7 @@ export const Layout: React.FC<LayoutProps> = ({ currentRoute, onNavigate, childr
 
           {/* Legal bottom bar */}
           <div className="flex flex-col gap-3 border-t border-paper/12 pt-6 text-xs leading-relaxed text-on-dark-muted/85 sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:pt-7">
-            <p className="tabular-nums">
+            <p className="tabular-nums" suppressHydrationWarning>
               © {new Date().getFullYear()} {COMPANY.brandName} {COMPANY.legalForm}. RC {COMPANY.rc}{' '}
               · ICE {COMPANY.ice}.
             </p>

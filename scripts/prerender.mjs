@@ -1,7 +1,6 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { createElement } from 'react';
-import { renderToPipeableStream } from 'react-dom/server';
 import { Writable } from 'node:stream';
 import { createServer } from 'vite';
 
@@ -99,39 +98,40 @@ function setNotFoundHead(template) {
   return html;
 }
 
-function renderPageMarkup(App, initialRoute) {
-  // Route pages are lazy chunks; renderToString cannot resolve Suspense
-  // boundaries, so collect the streamed output until every boundary is ready.
-  return new Promise((resolveMarkup, rejectMarkup) => {
-    const chunks = [];
-    const writable = new Writable({
-      write(chunk, _encoding, callback) {
-        chunks.push(Buffer.from(chunk));
+async function renderPageMarkup(App, initialRoute) {
+  // Route pages are lazy chunks. Streaming emits inline scripts ($RB/$RV)
+  // that our CSP blocks (no 'unsafe-inline'), which leaves Suspense content
+  // hidden and breaks hydration (React error #419). First pass streams until
+  // every lazy chunk is resolved, then a second synchronous pass produces
+  // plain markup with no inline scripts.
+  const { renderToPipeableStream, renderToString } = await import('react-dom/server');
+  const element = createElement(App, { initialRoute });
+  const streamReady = new Promise((resolveStream, rejectStream) => {
+    const sink = new Writable({
+      write(_chunk, _encoding, callback) {
         callback();
       },
     });
-    writable.on('finish', () => resolveMarkup(Buffer.concat(chunks).toString('utf8')));
-    writable.on('error', rejectMarkup);
-    let piped = false;
-    const { pipe } = renderToPipeableStream(createElement(App, { initialRoute }), {
+    sink.on('finish', resolveStream);
+    sink.on('error', rejectStream);
+    const { pipe } = renderToPipeableStream(element, {
       onAllReady() {
-        if (!piped) {
-          piped = true;
-          pipe(writable);
-        }
+        pipe(sink);
       },
       onError(error) {
-        rejectMarkup(error);
+        rejectStream(error);
       },
     });
-  }).then((markup) => {
-    const preloadPattern = /<link\b(?=[^>]*\brel="preload")[^>]*>/gi;
-    const preloadLinks = [...markup.matchAll(preloadPattern)].map(([tag]) => tag);
-    return {
-      markup: markup.replace(preloadPattern, ''),
-      preloadLinks,
-    };
   });
+  await streamReady;
+  const fullMarkup = renderToString(element);
+  const preloadPattern = /<link\b(?=[^>]*\brel="preload")[^>]*>/gi;
+  const preloadLinks = [...fullMarkup.matchAll(preloadPattern)].map(([tag]) => tag);
+  const markup = fullMarkup.replace(preloadPattern, '');
+  if (/<script[^>]*>(?!$)/i.test(markup)) {
+    throw new Error(`Prerender produced an inline executable script for route ${initialRoute}.`);
+  }
+  return { markup, preloadLinks };
 }
 
 function addPreloadLinks(html, preloadLinks) {
