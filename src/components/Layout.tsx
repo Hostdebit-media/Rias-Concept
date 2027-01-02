@@ -32,7 +32,7 @@ const BrandMark: React.FC<{ inverted?: boolean }> = ({ inverted = false }) => (
       width="64"
       height="64"
       rx="14"
-      fill={inverted ? '#F6F6F3' : '#0A1824'}
+      className={inverted ? 'fill-paper' : 'fill-midnight-deep'}
     />
     <rect
       x="1.5"
@@ -41,18 +41,18 @@ const BrandMark: React.FC<{ inverted?: boolean }> = ({ inverted = false }) => (
       height="61"
       rx="12.5"
       fill="none"
-      stroke={inverted ? '#0A1824' : '#F6F6F3'}
+      className={inverted ? 'stroke-midnight-deep' : 'stroke-paper'}
       strokeOpacity={inverted ? '0.12' : '0.14'}
       strokeWidth="1.5"
     />
     <path
-      fill={inverted ? '#0A1824' : '#F6F6F3'}
+      className={inverted ? 'fill-midnight-deep' : 'fill-paper'}
       fillRule="evenodd"
       clipRule="evenodd"
       d="M16 14h19c8 0 13.4 4.8 13.4 11.6 0 6.8-5.4 11.6-13.4 11.6H24V50h-8V14Zm8 7.2v8.8h10.6c3.8 0 6-1.8 6-4.4s-2.2-4.4-6-4.4H24Z"
     />
     <path
-      fill={inverted ? '#B84A14' : '#DC7F43'}
+      className={inverted ? 'fill-terracotta' : 'fill-copper'}
       d="M32 39.8h9.4L48.8 50h-9.4L32 39.8Z"
     />
   </svg>
@@ -162,17 +162,17 @@ export const Layout: React.FC<LayoutProps> = ({ currentRoute, onNavigate, childr
   };
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#F6F6F3] text-[#111820]">
+    <div className="flex min-h-screen flex-col bg-paper text-ink">
       <a
         href="#contenu"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-[4px] focus:bg-[#0F2233] focus:px-4 focus:py-2.5 focus:text-sm focus:font-medium focus:text-[#F6F6F3]"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-control focus:bg-midnight focus:px-4 focus:py-2.5 focus:text-sm focus:font-medium focus:text-paper"
       >
         Aller au contenu principal
       </a>
 
       <header
-        className={`sticky top-0 z-50 border-b bg-[#F6F6F3] transition-colors duration-150 ${
-          isScrolled ? 'border-[#0F2233]/18' : 'border-[#0F2233]/10'
+        className={`sticky top-0 z-50 border-b bg-paper transition-colors duration-150 ${
+          isScrolled ? 'border-midnight/18' : 'border-midnight/10'
         }`}
       >
         <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between gap-3 px-4 sm:gap-8 sm:px-8">
@@ -180,11 +180,11 @@ export const Layout: React.FC<LayoutProps> = ({ currentRoute, onNavigate, childr
           <a
             href="/"
             onClick={(e) => handleLinkClick(e, '/')}
-            className="flex shrink-0 items-center gap-2 whitespace-nowrap text-[#0F2233] no-underline sm:gap-2.5"
+            className="flex shrink-0 items-center gap-2 whitespace-nowrap text-midnight no-underline sm:gap-2.5"
             aria-label="RIAS Concept — Accueil"
           >
             <BrandMark />
-            <span className="font-['Manrope'] text-[15.5px] font-bold tracking-[-0.025em] text-[#0F2233] sm:text-[17px]">
+            <span className="font-display text-[15.5px] font-bold tracking-[-0.025em] text-midnight sm:text-[17px]">
               RIAS Concept
             </span>
           </a>
@@ -209,8 +209,8 @@ export const Layout: React.FC<LayoutProps> = ({ currentRoute, onNavigate, childr
                 onClick={() => setServicesOpen((prev) => !prev)}
                 className={`nav-link-underline inline-flex min-h-11 shrink-0 items-center gap-1.5 px-3 text-sm font-medium whitespace-nowrap transition-colors ${
                   isServicesActive
-                    ? 'text-[#B84A14]'
-                    : 'text-[#0F2233] hover:text-[#B84A14]'
+                    ? 'text-terracotta'
+                    : 'text-midnight hover:text-terracotta'
                 }`}
               >
                 Expertises
@@ -223,33 +223,33 @@ export const Layout: React.FC<LayoutProps> = ({ currentRoute, onNavigate, childr
               {servicesOpen && (
                 <div
                   id="expertises-menu"
-                  className="absolute top-full left-0 mt-2 w-[310px] rounded-[6px] border border-[#0F2233]/14 bg-[#FFFFFF] p-2 shadow-[0_18px_42px_rgba(15,34,51,0.12)]"
+                  className="absolute top-full left-0 mt-2 w-[310px] rounded-card border border-midnight/14 bg-paper-pure p-2 shadow-menu"
                 >
                   <a
                     href="/expertises/"
                     onClick={(e) => handleLinkClick(e, '/expertises/')}
                     aria-current={currentRoute === '/expertises/' ? 'page' : undefined}
-                    className="flex items-center justify-between rounded-[4px] px-3.5 py-2.5 text-sm font-semibold text-[#0F2233] transition-colors hover:bg-[#ECEEEB]"
+                    className="flex items-center justify-between rounded-control px-3.5 py-2.5 text-sm font-semibold text-midnight transition-colors hover:bg-mineral"
                   >
                     <span>Vue d’ensemble</span>
-                    <ArrowRight className="h-3.5 w-3.5 text-[#B84A14]" aria-hidden="true" />
+                    <ArrowRight className="h-3.5 w-3.5 text-terracotta" aria-hidden="true" />
                   </a>
-                  <div className="my-1.5 h-px bg-[#0F2233]/10" />
+                  <div className="my-1.5 h-px bg-midnight/10" />
                   {SERVICES.map((service) => (
                     <a
                       key={service.id}
                       href={service.route}
                       onClick={(e) => handleLinkClick(e, service.route)}
                       aria-current={currentRoute === service.route ? 'page' : undefined}
-                      className={`block rounded-[4px] px-3.5 py-2.5 transition-colors hover:bg-[#ECEEEB] ${
-                        currentRoute === service.route ? 'bg-[#ECEEEB]/80' : ''
+                      className={`block rounded-control px-3.5 py-2.5 transition-colors hover:bg-mineral ${
+                        currentRoute === service.route ? 'bg-mineral/80' : ''
                       }`}
                     >
                       <span className="flex items-baseline gap-2.5">
-                        <span className="tabular-nums text-xs font-semibold text-[#B84A14]">
+                        <span className="tabular-nums text-xs font-semibold text-terracotta">
                           {service.number}
                         </span>
-                        <span className="text-sm font-medium text-[#0F2233]">
+                        <span className="text-sm font-medium text-midnight">
                           {service.shortTitle}
                         </span>
                       </span>
@@ -262,7 +262,7 @@ export const Layout: React.FC<LayoutProps> = ({ currentRoute, onNavigate, childr
             {(
               [
                 { label: 'Secteurs', route: '/secteurs/' },
-                { label: 'Méthode', route: '/methodologie/' },
+                { label: 'Méthodologie', route: '/methodologie/' },
                 { label: 'Ressources', route: '/ressources/' },
                 { label: 'À propos', route: '/a-propos/' },
               ] as const
@@ -274,8 +274,8 @@ export const Layout: React.FC<LayoutProps> = ({ currentRoute, onNavigate, childr
                 aria-current={currentRoute === item.route ? 'page' : undefined}
                 className={`nav-link-underline inline-flex min-h-11 shrink-0 items-center px-3 text-sm font-medium whitespace-nowrap transition-colors ${
                   currentRoute === item.route
-                    ? 'text-[#B84A14]'
-                    : 'text-[#0F2233] hover:text-[#B84A14]'
+                    ? 'text-terracotta'
+                    : 'text-midnight hover:text-terracotta'
                 }`}
               >
                 {item.label}
@@ -291,7 +291,7 @@ export const Layout: React.FC<LayoutProps> = ({ currentRoute, onNavigate, childr
                 trackEvent('cta_click', { cta_name: 'header_devis', placement: 'header' });
                 handleLinkClick(e, '/contact/');
               }}
-              className="inline-flex min-h-[42px] shrink-0 items-center gap-1.5 rounded-[4px] bg-[#0F2233] px-3.5 py-2 text-xs font-semibold whitespace-nowrap text-[#F6F6F3] transition-colors duration-150 hover:bg-[#B84A14] sm:gap-2 sm:px-4 sm:text-sm"
+              className="inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-control bg-midnight px-3.5 py-2 text-xs font-semibold whitespace-nowrap text-paper transition-colors duration-150 hover:bg-terracotta sm:gap-2 sm:px-4 sm:text-sm"
             >
               <span className="sm:hidden">Devis</span>
               <span className="hidden sm:inline">Demander un devis</span>
@@ -305,7 +305,7 @@ export const Layout: React.FC<LayoutProps> = ({ currentRoute, onNavigate, childr
                 aria-controls="mobile-navigation"
                 aria-label={mobileMenuOpen ? 'Fermer le menu de navigation' : 'Ouvrir le menu de navigation'}
                 onClick={() => setMobileMenuOpen((open) => !open)}
-                className="mobile-menu-trigger inline-flex h-11 w-11 items-center justify-center rounded-[4px] border border-[#0F2233]/18 text-[#0F2233] transition-colors hover:bg-[#ECEEEB]"
+                className="mobile-menu-trigger inline-flex h-11 w-11 items-center justify-center rounded-control border border-midnight/18 text-midnight transition-colors hover:bg-mineral"
               >
                 {mobileMenuOpen ? <X className="h-5 w-5" aria-hidden="true" /> : <Menu className="h-5 w-5" aria-hidden="true" />}
               </button>
@@ -319,27 +319,27 @@ export const Layout: React.FC<LayoutProps> = ({ currentRoute, onNavigate, childr
           onClick={(e) => {
             if ((e.target as HTMLElement).closest('a')) setMobileMenuOpen(false);
           }}
-          className="border-t border-[#0F2233]/10 bg-[#F6F6F3] px-5 pt-4 pb-6 lg:hidden"
+          className="border-t border-midnight/10 bg-paper px-5 pt-4 pb-6 lg:hidden"
         >
           <nav aria-label="Navigation mobile" className="flex flex-col gap-0.5">
             <a
               href="/expertises/"
               onClick={(e) => handleLinkClick(e, '/expertises/')}
               aria-current={isServicesActive ? 'page' : undefined}
-              className="flex min-h-11 items-center rounded-[4px] px-3 py-2 text-base font-semibold text-[#0F2233] hover:bg-[#ECEEEB]"
+              className="flex min-h-11 items-center rounded-control px-3 py-2 text-base font-semibold text-midnight hover:bg-mineral"
             >
               Expertises
             </a>
-            <div className="ml-3 flex flex-col gap-0.5 border-l border-[#0F2233]/12 pl-3">
+            <div className="ml-3 flex flex-col gap-0.5 border-l border-midnight/12 pl-3">
               {SERVICES.map((service) => (
                 <a
                   key={service.id}
                   href={service.route}
                   onClick={(e) => handleLinkClick(e, service.route)}
                   aria-current={currentRoute === service.route ? 'page' : undefined}
-                  className="flex min-h-11 items-center gap-2 rounded-[4px] px-2 py-2 text-sm text-[#3B4954] hover:bg-[#ECEEEB] hover:text-[#0F2233]"
+                  className="flex min-h-11 items-center gap-2 rounded-control px-2 py-2 text-sm text-ink-secondary hover:bg-mineral hover:text-midnight"
                 >
-                  <span className="tabular-nums text-xs font-semibold text-[#B84A14]">{service.number}</span>
+                  <span className="tabular-nums text-xs font-semibold text-terracotta">{service.number}</span>
                   <span>{service.shortTitle}</span>
                 </a>
               ))}
@@ -348,7 +348,7 @@ export const Layout: React.FC<LayoutProps> = ({ currentRoute, onNavigate, childr
               [
                 { label: 'Secteurs', route: '/secteurs/' },
                 { label: 'Méthodologie', route: '/methodologie/' },
-                { label: 'Ressources & guides', route: '/ressources/' },
+                { label: 'Ressources', route: '/ressources/' },
                 { label: 'Questions fréquentes', route: '/faq/' },
                 { label: 'À propos', route: '/a-propos/' },
                 { label: 'Contact', route: '/contact/' },
@@ -359,8 +359,8 @@ export const Layout: React.FC<LayoutProps> = ({ currentRoute, onNavigate, childr
                 href={item.route}
                 onClick={(e) => handleLinkClick(e, item.route)}
                 aria-current={currentRoute === item.route ? 'page' : undefined}
-                className={`flex min-h-11 items-center rounded-[4px] px-3 py-2 text-base font-medium hover:bg-[#ECEEEB] ${
-                  currentRoute === item.route ? 'text-[#B84A14]' : 'text-[#0F2233]'
+                className={`flex min-h-11 items-center rounded-control px-3 py-2 text-base font-medium hover:bg-mineral ${
+                  currentRoute === item.route ? 'text-terracotta' : 'text-midnight'
                 }`}
               >
                 {item.label}
@@ -368,14 +368,14 @@ export const Layout: React.FC<LayoutProps> = ({ currentRoute, onNavigate, childr
             ))}
           </nav>
 
-          <div className="mt-5 border-t border-[#0F2233]/10 pt-4">
+          <div className="mt-5 border-t border-midnight/10 pt-4">
             <a
               href="/contact/"
               onClick={(e) => {
                 trackEvent('cta_click', { cta_name: 'mobile_devis', placement: 'mobile_menu' });
                 handleLinkClick(e, '/contact/');
               }}
-              className="flex min-h-12 w-full items-center justify-center gap-2 rounded-[4px] bg-[#0F2233] px-4 py-3 text-sm font-semibold text-[#F6F6F3] hover:bg-[#B84A14]"
+              className="flex min-h-12 w-full items-center justify-center gap-2 rounded-control bg-midnight px-4 py-3 text-sm font-semibold text-paper hover:bg-terracotta"
             >
               Demander un devis
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -384,9 +384,9 @@ export const Layout: React.FC<LayoutProps> = ({ currentRoute, onNavigate, childr
               <a
                 href={COMPANY.phoneHref}
                 onClick={() => trackEvent('phone_click', { placement: 'mobile_menu' })}
-                className="inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap text-[#0F2233] hover:text-[#B84A14]"
+                className="inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap text-midnight hover:text-terracotta"
               >
-                <Phone className="h-4 w-4 shrink-0 text-[#B84A14]" aria-hidden="true" />
+                <Phone className="h-4 w-4 shrink-0 text-terracotta" aria-hidden="true" />
                 <span className="tabular-nums">{COMPANY.phoneDisplay}</span>
               </a>
               <a
@@ -394,9 +394,9 @@ export const Layout: React.FC<LayoutProps> = ({ currentRoute, onNavigate, childr
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => trackEvent('whatsapp_click', { placement: 'mobile_menu' })}
-                className="inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap text-[#0F2233] hover:text-[#B84A14]"
+                className="inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap text-midnight hover:text-terracotta"
               >
-                <MessageCircle className="h-4 w-4 shrink-0 text-[#B84A14]" aria-hidden="true" />
+                <MessageCircle className="h-4 w-4 shrink-0 text-terracotta" aria-hidden="true" />
                 <span>WhatsApp</span>
               </a>
             </div>
@@ -408,7 +408,7 @@ export const Layout: React.FC<LayoutProps> = ({ currentRoute, onNavigate, childr
         {children}
       </main>
 
-      <footer className="relative border-t-2 border-t-[#DC7F43] bg-[#0A1824] text-[#F6F6F3]">
+      <footer className="relative border-t-2 border-t-copper bg-midnight-deep text-paper">
         <div className="mx-auto max-w-7xl px-5 pt-12 pb-10 sm:px-8 sm:pt-16 sm:pb-12 lg:pt-16 lg:pb-12">
           {/* Structured directory grid */}
           <div className="grid grid-cols-2 gap-x-6 gap-y-10 pb-10 sm:pb-12 lg:grid-cols-12 lg:gap-x-10 lg:pb-14">
@@ -419,24 +419,24 @@ export const Layout: React.FC<LayoutProps> = ({ currentRoute, onNavigate, childr
                 className="inline-flex min-h-11 items-center gap-3 no-underline"
               >
                 <BrandMark inverted />
-                <span className="font-['Manrope'] text-lg font-bold tracking-[-0.03em] text-[#F6F6F3]">
+                <span className="font-display text-lg font-bold tracking-[-0.03em] text-paper">
                   {COMPANY.brandName}
                 </span>
               </a>
-              <p className="mt-4 max-w-sm text-[13.5px] leading-[1.7] text-[#CBD4DC]">
+              <p className="mt-4 max-w-sm text-[13.5px] leading-[1.7] text-on-dark-muted">
                 {COMPANY.signature} Marquage au sol industriel, signalétique professionnelle et
                 plans de circulation pour les sites industriels et logistiques au Maroc.
               </p>
-              <dl className="mt-6 grid max-w-xs grid-cols-2 gap-4 border-t border-[#F6F6F3]/12 pt-5 text-xs">
+              <dl className="mt-6 grid max-w-xs grid-cols-2 gap-4 border-t border-paper/12 pt-5 text-xs">
                 <div>
-                  <dt className="text-[#CBD4DC]/80">Création</dt>
-                  <dd className="mt-1 tabular-nums font-['Manrope'] font-semibold text-[#F6F6F3]">
+                  <dt className="text-on-dark-muted/80">Création</dt>
+                  <dd className="mt-1 tabular-nums font-display font-semibold text-paper">
                     {COMPANY.foundedYear}
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-[#CBD4DC]/80">Implantation</dt>
-                  <dd className="mt-1 font-['Manrope'] font-semibold text-[#F6F6F3]">
+                  <dt className="text-on-dark-muted/80">Implantation</dt>
+                  <dd className="mt-1 font-display font-semibold text-paper">
                     Casablanca, Maroc
                   </dd>
                 </div>
@@ -444,7 +444,7 @@ export const Layout: React.FC<LayoutProps> = ({ currentRoute, onNavigate, childr
             </div>
 
             <div className="lg:col-span-3">
-              <p className="footer-title text-xs font-semibold tracking-[0.04em] text-[#E9A274]">
+              <p className="footer-title text-xs font-semibold tracking-[0.04em] text-copper-soft">
                 Expertises
               </p>
               <ul className="mt-3 space-y-0 text-[13.5px] sm:mt-4 sm:space-y-0.5">
@@ -452,7 +452,7 @@ export const Layout: React.FC<LayoutProps> = ({ currentRoute, onNavigate, childr
                   <a
                     href="/expertises/"
                     onClick={(e) => handleLinkClick(e, '/expertises/')}
-                    className="text-[#CBD4DC]/85 transition-colors hover:text-[#F6F6F3]"
+                    className="text-on-dark-muted/85 transition-colors hover:text-paper"
                   >
                     Toutes nos expertises
                   </a>
@@ -462,7 +462,7 @@ export const Layout: React.FC<LayoutProps> = ({ currentRoute, onNavigate, childr
                     <a
                       href={service.route}
                       onClick={(e) => handleLinkClick(e, service.route)}
-                      className="text-[#CBD4DC]/85 transition-colors hover:text-[#F6F6F3]"
+                      className="text-on-dark-muted/85 transition-colors hover:text-paper"
                     >
                       {service.shortTitle}
                     </a>
@@ -472,7 +472,7 @@ export const Layout: React.FC<LayoutProps> = ({ currentRoute, onNavigate, childr
                   <a
                     href="/methodologie/"
                     onClick={(e) => handleLinkClick(e, '/methodologie/')}
-                    className="text-[#CBD4DC]/85 transition-colors hover:text-[#F6F6F3]"
+                    className="text-on-dark-muted/85 transition-colors hover:text-paper"
                   >
                     Méthodologie
                   </a>
@@ -481,7 +481,7 @@ export const Layout: React.FC<LayoutProps> = ({ currentRoute, onNavigate, childr
             </div>
 
             <div className="lg:col-span-2">
-              <p className="footer-title text-xs font-semibold tracking-[0.04em] text-[#E9A274]">
+              <p className="footer-title text-xs font-semibold tracking-[0.04em] text-copper-soft">
                 Navigation
               </p>
               <ul className="mt-3 space-y-0 text-[13.5px] sm:mt-4 sm:space-y-0.5">
@@ -489,7 +489,7 @@ export const Layout: React.FC<LayoutProps> = ({ currentRoute, onNavigate, childr
                   <a
                     href="/secteurs/"
                     onClick={(e) => handleLinkClick(e, '/secteurs/')}
-                    className="text-[#CBD4DC]/85 transition-colors hover:text-[#F6F6F3]"
+                    className="text-on-dark-muted/85 transition-colors hover:text-paper"
                   >
                     Secteurs ciblés
                   </a>
@@ -498,7 +498,7 @@ export const Layout: React.FC<LayoutProps> = ({ currentRoute, onNavigate, childr
                   <a
                     href="/a-propos/"
                     onClick={(e) => handleLinkClick(e, '/a-propos/')}
-                    className="text-[#CBD4DC]/85 transition-colors hover:text-[#F6F6F3]"
+                    className="text-on-dark-muted/85 transition-colors hover:text-paper"
                   >
                     À propos
                   </a>
@@ -507,7 +507,7 @@ export const Layout: React.FC<LayoutProps> = ({ currentRoute, onNavigate, childr
                   <a
                     href="/ressources/"
                     onClick={(e) => handleLinkClick(e, '/ressources/')}
-                    className="text-[#CBD4DC]/85 transition-colors hover:text-[#F6F6F3]"
+                    className="text-on-dark-muted/85 transition-colors hover:text-paper"
                   >
                     Ressources
                   </a>
@@ -516,16 +516,16 @@ export const Layout: React.FC<LayoutProps> = ({ currentRoute, onNavigate, childr
                   <a
                     href="/faq/"
                     onClick={(e) => handleLinkClick(e, '/faq/')}
-                    className="text-[#CBD4DC]/85 transition-colors hover:text-[#F6F6F3]"
+                    className="text-on-dark-muted/85 transition-colors hover:text-paper"
                   >
-                    FAQ
+                    Questions fréquentes
                   </a>
                 </li>
                 <li>
                   <a
                     href="/contact/"
                     onClick={(e) => handleLinkClick(e, '/contact/')}
-                    className="text-[#CBD4DC]/85 transition-colors hover:text-[#F6F6F3]"
+                    className="text-on-dark-muted/85 transition-colors hover:text-paper"
                   >
                     Contact
                   </a>
@@ -534,18 +534,18 @@ export const Layout: React.FC<LayoutProps> = ({ currentRoute, onNavigate, childr
             </div>
 
             <div className="col-span-2 lg:col-span-3">
-              <p className="footer-title text-xs font-semibold tracking-[0.04em] text-[#E9A274]">
+              <p className="footer-title text-xs font-semibold tracking-[0.04em] text-copper-soft">
                 Contact direct
               </p>
-              <ul className="mt-3 divide-y divide-[#F6F6F3]/8 text-[13.5px] text-[#CBD4DC] sm:mt-4">
+              <ul className="mt-3 divide-y divide-paper/8 text-[13.5px] text-on-dark-muted sm:mt-4">
                 <li>
                   <a
                     href={COMPANY.phoneHref}
                     onClick={() => trackEvent('phone_click', { placement: 'footer' })}
-                    className="group inline-flex w-full items-center gap-3 whitespace-nowrap py-1.5 transition-colors hover:text-[#F6F6F3]"
+                    className="group inline-flex w-full items-center gap-3 whitespace-nowrap py-1.5 transition-colors hover:text-paper"
                   >
-                    <Phone className="h-4 w-4 shrink-0 text-[#DC7F43]" aria-hidden="true" />
-                    <span className="tabular-nums font-medium text-[#F6F6F3]/95 group-hover:text-[#F6F6F3]">
+                    <Phone className="h-4 w-4 shrink-0 text-copper" aria-hidden="true" />
+                    <span className="tabular-nums font-medium text-paper/95 group-hover:text-paper">
                       {COMPANY.phoneDisplay}
                     </span>
                   </a>
@@ -554,9 +554,9 @@ export const Layout: React.FC<LayoutProps> = ({ currentRoute, onNavigate, childr
                   <a
                     href={`mailto:${COMPANY.email}`}
                     onClick={() => trackEvent('email_click', { placement: 'footer' })}
-                    className="inline-flex min-w-0 max-w-full items-center gap-3 break-all py-1.5 transition-colors hover:text-[#F6F6F3]"
+                    className="inline-flex min-w-0 max-w-full items-center gap-3 break-all py-1.5 transition-colors hover:text-paper"
                   >
-                    <Mail className="h-4 w-4 shrink-0 text-[#DC7F43]" aria-hidden="true" />
+                    <Mail className="h-4 w-4 shrink-0 text-copper" aria-hidden="true" />
                     <span>{COMPANY.email}</span>
                   </a>
                 </li>
@@ -566,14 +566,14 @@ export const Layout: React.FC<LayoutProps> = ({ currentRoute, onNavigate, childr
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={() => trackEvent('whatsapp_click', { placement: 'footer' })}
-                    className="inline-flex w-full items-center gap-3 py-1.5 transition-colors hover:text-[#F6F6F3]"
+                    className="inline-flex w-full items-center gap-3 py-1.5 transition-colors hover:text-paper"
                   >
-                    <MessageCircle className="h-4 w-4 shrink-0 text-[#DC7F43]" aria-hidden="true" />
+                    <MessageCircle className="h-4 w-4 shrink-0 text-copper" aria-hidden="true" />
                     <span>WhatsApp</span>
                   </a>
                 </li>
-                <li className="flex items-start gap-3 py-3 text-[12.5px] leading-relaxed text-[#CBD4DC]/85">
-                  <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#DC7F43]" aria-hidden="true" />
+                <li className="flex items-start gap-3 py-3 text-[12.5px] leading-relaxed text-on-dark-muted/85">
+                  <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-copper" aria-hidden="true" />
                   <span>{COMPANY.address}</span>
                 </li>
               </ul>
@@ -581,7 +581,7 @@ export const Layout: React.FC<LayoutProps> = ({ currentRoute, onNavigate, childr
           </div>
 
           {/* Legal bottom bar */}
-          <div className="flex flex-col gap-3 border-t border-[#F6F6F3]/12 pt-6 text-xs leading-relaxed text-[#CBD4DC]/85 sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:pt-7">
+          <div className="flex flex-col gap-3 border-t border-paper/12 pt-6 text-xs leading-relaxed text-on-dark-muted/85 sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:pt-7">
             <p className="tabular-nums">
               © {new Date().getFullYear()} {COMPANY.brandName} {COMPANY.legalForm}. RC {COMPANY.rc}{' '}
               · ICE {COMPANY.ice}.
@@ -590,14 +590,14 @@ export const Layout: React.FC<LayoutProps> = ({ currentRoute, onNavigate, childr
               <a
                 href="/mentions-legales/"
                 onClick={(e) => handleLinkClick(e, '/mentions-legales/')}
-                className="inline-flex items-center transition-colors hover:text-[#F6F6F3]"
+                className="inline-flex items-center transition-colors hover:text-paper"
               >
                 Mentions légales
               </a>
               <a
                 href="/confidentialite/"
                 onClick={(e) => handleLinkClick(e, '/confidentialite/')}
-                className="inline-flex items-center transition-colors hover:text-[#F6F6F3]"
+                className="inline-flex items-center transition-colors hover:text-paper"
               >
                 Politique de confidentialité
               </a>
@@ -610,23 +610,23 @@ export const Layout: React.FC<LayoutProps> = ({ currentRoute, onNavigate, childr
         <div
           role="region"
           aria-label="Préférences de mesure d’audience"
-          className="fixed bottom-[max(1rem,env(safe-area-inset-bottom))] left-4 z-50 w-[min(22rem,calc(100vw-2rem))] rounded-[6px] border border-[#F6F6F3]/15 bg-[#0F2233] p-4 text-[#F6F6F3] shadow-[0_18px_42px_rgba(10,24,36,0.3)] sm:bottom-5 sm:left-5"
+          className="fixed bottom-[max(1rem,env(safe-area-inset-bottom))] left-4 z-50 w-[min(22rem,calc(100vw-2rem))] rounded-card border border-paper/15 bg-midnight p-4 text-paper shadow-menu sm:bottom-5 sm:left-5"
         >
-          <p className="text-sm leading-relaxed text-[#F6F6F3]/90">
+          <p className="text-sm leading-relaxed text-paper/90">
             Mesure d’audience anonyme pour améliorer le site. Vous pouvez accepter ou refuser.
           </p>
           <div className="mt-3 flex gap-2">
             <button
               type="button"
               onClick={() => handleConsent(true)}
-              className="min-h-11 flex-1 rounded-[4px] bg-[#DC7F43] px-4 py-2 text-xs font-semibold text-[#0A1824] transition-colors hover:bg-[#F6F6F3] sm:flex-none"
+              className="min-h-11 flex-1 rounded-control bg-copper px-4 py-2 text-xs font-semibold text-midnight-deep transition-colors hover:bg-paper sm:flex-none"
             >
               Accepter
             </button>
             <button
               type="button"
               onClick={() => handleConsent(false)}
-              className="min-h-11 flex-1 rounded-[4px] border border-[#F6F6F3]/30 px-4 py-2 text-xs font-semibold text-[#F6F6F3] transition-colors hover:bg-[#F6F6F3]/10 sm:flex-none"
+              className="min-h-11 flex-1 rounded-control border border-paper/30 px-4 py-2 text-xs font-semibold text-paper transition-colors hover:bg-paper/10 sm:flex-none"
             >
               Refuser
             </button>

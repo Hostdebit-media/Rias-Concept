@@ -1,6 +1,39 @@
 @import "tailwindcss";
 @import "./styles/tokens.css";
 
+/* Tailwind v4 theme wiring: utilities resolve to the --palette-* primitives in
+   tokens.css (single source of truth). Components use semantic utilities
+   (bg-midnight, text-terracotta, font-display, rounded-card, shadow-menu…)
+   instead of arbitrary hex / font / radius values. */
+@theme inline {
+  --color-midnight: var(--palette-midnight);
+  --color-midnight-elevated: var(--palette-midnight-elevated);
+  --color-midnight-deep: var(--palette-midnight-deep);
+  --color-terracotta: var(--palette-terracotta);
+  --color-terracotta-deep: var(--palette-terracotta-deep);
+  --color-copper: var(--palette-copper);
+  --color-copper-soft: var(--palette-copper-soft);
+  --color-paper: var(--palette-paper);
+  --color-paper-pure: var(--palette-paper-pure);
+  --color-mineral: var(--palette-mineral);
+  --color-mineral-strong: var(--palette-mineral-strong);
+  --color-ink: var(--palette-ink);
+  --color-ink-secondary: var(--palette-ink-secondary);
+  --color-ink-muted: var(--palette-ink-muted);
+  --color-on-dark: var(--palette-on-dark);
+  --color-on-dark-muted: var(--palette-on-dark-muted);
+  --color-on-dark-faint: var(--palette-on-dark-faint);
+  --font-display: var(--palette-font-display);
+  --font-body: var(--palette-font-body);
+  --radius-media: var(--palette-radius-media);
+  --radius-control: var(--palette-radius-control);
+  --radius-card: var(--palette-radius-card);
+  --radius-shell: var(--palette-radius-shell);
+  --shadow-menu: var(--palette-shadow-menu);
+  --shadow-float: var(--palette-shadow-float);
+  --ease-out-expo: var(--palette-ease-out-expo);
+}
+
 @layer base {
   *,
   *::before,
@@ -596,7 +629,7 @@ footer a {
 
 footer ul a {
   display: inline-flex;
-  min-height: 2.25rem;
+  min-height: var(--tap-min);
   align-items: center;
 }
 

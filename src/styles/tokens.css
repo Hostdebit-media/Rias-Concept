@@ -1,29 +1,53 @@
 /* RIAS Concept — Unified Swiss-Industrial B2B Design Tokens.
-   Single source of truth for palette, typography, spacing, geometry, and motion. */
+   Single source of truth for palette, typography, spacing, geometry, and motion.
+   `--palette-*` primitives hold the literal values; semantic `--color-*` / `--font-*` /
+   `--radius-*` / `--shadow-*` / `--ease-*` variables alias them, and the `@theme inline`
+   block in src/index.css maps those primitives to Tailwind v4 utilities
+   (bg-midnight, text-terracotta, font-display, rounded-card, shadow-menu, …). */
 :root {
   color-scheme: light;
 
+  /* Palette primitives — the only place brand hex values are defined. */
+  --palette-midnight: #0F2233;
+  --palette-midnight-elevated: #162E43;
+  --palette-midnight-deep: #0A1824;
+  --palette-terracotta: #B84A14;
+  --palette-terracotta-deep: #963B0F;
+  --palette-copper: #DC7F43;
+  --palette-copper-soft: #E9A274;
+  --palette-paper: #F6F6F3;
+  --palette-paper-pure: #FFFFFF;
+  --palette-mineral: #ECEEEB;
+  --palette-mineral-strong: #DFE3E0;
+  --palette-ink: #111820;
+  --palette-ink-secondary: #3B4954;
+  --palette-ink-muted: #52616C;
+  --palette-on-dark: #F6F6F3;
+  --palette-on-dark-muted: #CBD4DC;
+  --palette-on-dark-faint: #9AA8B4;
+
   /* Core brand palette — precision navy, crisp architectural neutrals, controlled industrial copper. */
-  --color-midnight: #0F2233;
-  --color-midnight-elevated: #162E43;
-  --color-midnight-deep: #0A1824;
-  --color-terracotta: #B84A14;
-  --color-terracotta-deep: #963B0F;
-  --color-copper: #DC7F43;
-  --color-copper-soft: #E9A274;
+  --color-midnight: var(--palette-midnight);
+  --color-midnight-elevated: var(--palette-midnight-elevated);
+  --color-midnight-deep: var(--palette-midnight-deep);
+  --color-terracotta: var(--palette-terracotta);
+  --color-terracotta-deep: var(--palette-terracotta-deep);
+  --color-copper: var(--palette-copper);
+  --color-copper-soft: var(--palette-copper-soft);
 
   /* Neutral surfaces (cool architectural mineral tint, < 2% saturation). */
-  --color-paper: #F6F6F3;
-  --color-paper-pure: #FFFFFF;
-  --color-mineral: #ECEEEB;
-  --color-mineral-strong: #DFE3E0;
+  --color-paper: var(--palette-paper);
+  --color-paper-pure: var(--palette-paper-pure);
+  --color-mineral: var(--palette-mineral);
+  --color-mineral-strong: var(--palette-mineral-strong);
 
   /* Ink hierarchy (WCAG AA+ contrast on light and dark surfaces). */
-  --color-text: #111820;
-  --color-text-secondary: #3B4954;
-  --color-text-muted: #52616C;
-  --color-text-on-dark: #F6F6F3;
-  --color-text-on-dark-muted: #CBD4DC;
+  --color-text: var(--palette-ink);
+  --color-text-secondary: var(--palette-ink-secondary);
+  --color-text-muted: var(--palette-ink-muted);
+  --color-text-on-dark: var(--palette-on-dark);
+  --color-text-on-dark-muted: var(--palette-on-dark-muted);
+  --color-text-on-dark-faint: var(--palette-on-dark-faint);
 
   /* Hairline borders & structural dividers. */
   --color-border: rgb(15 34 51 / 12%);
@@ -35,8 +59,10 @@
   --rias-focus-light: #FFFFFF;
 
   /* Typography — 2 families max (Manrope display + DM Sans prose). */
-  --font-display: 'Manrope', system-ui, -apple-system, sans-serif;
-  --font-body: 'DM Sans', system-ui, -apple-system, sans-serif;
+  --palette-font-display: 'Manrope', system-ui, -apple-system, sans-serif;
+  --palette-font-body: 'DM Sans', system-ui, -apple-system, sans-serif;
+  --font-display: var(--palette-font-display);
+  --font-body: var(--palette-font-body);
 
   /* Responsive type scale. */
   --text-display: clamp(2.35rem, 3.4vw + 0.9rem, 4.25rem);
@@ -59,16 +85,24 @@
   --section-space: clamp(4rem, 6.5vw, 6rem);
 
   /* Unified architectural geometry (no mixed pill / 2xl / 3px inconsistency). */
-  --radius-media: 4px;
-  --radius-control: 4px;
-  --radius-card: 6px;
-  --radius-shell: 6px;
+  --palette-radius-media: 4px;
+  --palette-radius-control: 4px;
+  --palette-radius-card: 6px;
+  --palette-radius-shell: 6px;
+  --radius-media: var(--palette-radius-media);
+  --radius-control: var(--palette-radius-control);
+  --radius-card: var(--palette-radius-card);
+  --radius-shell: var(--palette-radius-shell);
 
-  /* Restrained single-tier elevation (menus & overlays only). */
-  --shadow-menu: 0 18px 42px rgb(15 34 51 / 12%), 0 2px 8px rgb(15 34 51 / 6%);
+  /* Restrained elevation (menus & overlays only). */
+  --palette-shadow-menu: 0 18px 42px rgb(15 34 51 / 12%), 0 2px 8px rgb(15 34 51 / 6%);
+  --palette-shadow-float: 0 6px 18px rgb(10 24 36 / 22%);
+  --shadow-menu: var(--palette-shadow-menu);
+  --shadow-float: var(--palette-shadow-float);
 
   /* Motion — snappy compositor-only curves. */
-  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --palette-ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-expo: var(--palette-ease-out-expo);
   --duration-fast: 160ms;
   --duration-base: 200ms;
   --tap-min: 44px;

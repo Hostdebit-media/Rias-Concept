@@ -14,3 +14,15 @@ No client project, client identity, certification, testimonial or performance cl
 ## Extended review (publication set, 27 December 2026)
 
 `public/images/cheminement-pieton-zone-industrielle.webp` (used on `/secteurs/`, not on the homepage) also shows English signage: “ZONE 3 ROBOTIC ASSEMBLY”, “QC STATION” and “RACK 04”. **Replacement is required**; it is tracked with the assets above in `docs/seo-geo-2027/IMAGE_BRIEF_PENDING.md`. No replacement has been applied yet: the regeneration is on hold pending image-generation capacity and owner validation.
+
+## Résolution — 2 janvier 2027
+
+Les trois visuels signalés ont été remplacés par des actifs déjà présents dans le dépôt et relus visuellement (aucun texte anglais ni site fictif), puis les fichiers signalés ont été supprimés de `public/images/` :
+
+| Ancien actif (supprimé) | Remplacement | Usages mis à jour |
+|---|---|---|
+| `signaletique-industrielle-usine-maroc.webp` (« SAFETY FIRST », « MANDATORY PPE »…) | `signaletique-industrielle-francaise-maroc.webp` (panneaux en français) | Carte service accueil (déjà), showcase secondaire `/signaletique-industrielle/`, OG de la page, `image-sitemap.xml` |
+| `plan-circulation-entrepot-logistique.webp` (« CASABLANCA INDUSTRIAL HUB – TRAFFIC FLOW PLAN », « AÏN SEBAA ») | `plan-circulation-industriel-16x9.webp` (plan abstrait sans texte) | Carte service accueil (déjà), showcase secondaire `/plans-circulation-industrielle/`, OG de la page, `image-sitemap.xml` |
+| `cheminement-pieton-zone-industrielle.webp` (« ZONE 3 ROBOTIC ASSEMBLY », « QC STATION ») | `guide-separer-flux-pietons-engins-maroc.webp` (cheminement piéton protégé, sans texte) | Section méthodologie, OG `/secteurs/`, `image-sitemap.xml` |
+
+Tous les remplacements conservent `isIllustration: true` et une mention « Illustration… » visible ; aucun ne constitue une preuve de chantier RIAS. Point de vigilance inchangé : le petit marquage « INDUSTRIAL ENG » sur le gilet orange de `etude-organisation-flux-industriels.webp` (peu lisible) reste à traiter si ce visuel est régénéré — voir le plan d’imagerie réelle dans `docs/IMAGE_PROOF_PLAN.md`.

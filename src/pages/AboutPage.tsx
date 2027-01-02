@@ -30,29 +30,29 @@ const AboutPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> = ({ 
             trackEvent('cta_click', { cta_name: 'apropos_hero_contact', placement: 'page_hero' });
             navigateFromLink(e, '/contact/', onNavigate);
           }}
-          className="inline-flex min-h-12 max-w-full items-center justify-center gap-2 rounded-[4px] bg-[#DC7F43] px-5 py-3 text-center text-sm font-bold leading-snug text-[#0A1824] transition-colors hover:bg-[#E9A274] sm:whitespace-nowrap sm:px-6"
+          className="inline-flex min-h-12 max-w-full items-center justify-center gap-2 rounded-control bg-copper px-5 py-3 text-center text-sm font-bold leading-snug text-midnight-deep transition-colors hover:bg-copper-soft sm:whitespace-nowrap sm:px-6"
         >
           Échanger avec nous
           <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
         </a>
       }
       bottomRail={
-        <dl className="grid grid-cols-2 gap-x-4 gap-y-4 border-t border-[#F6F6F3]/14 py-5 sm:grid-cols-3 sm:gap-x-8">
+        <dl className="grid grid-cols-2 gap-x-4 gap-y-4 border-t border-paper/14 py-5 sm:grid-cols-3 sm:gap-x-8">
           <div>
-            <dt className="text-[11px] font-medium text-[#CBD4DC]/75">Structure juridique</dt>
-            <dd className="mt-1 font-['Manrope'] text-sm font-semibold text-[#F6F6F3] sm:text-[15px]">
+            <dt className="text-[11px] font-medium text-on-dark-muted/75">Structure juridique</dt>
+            <dd className="mt-1 font-display text-sm font-semibold text-paper sm:text-[15px]">
               {COMPANY.legalForm}
             </dd>
           </div>
           <div>
-            <dt className="text-[11px] font-medium text-[#CBD4DC]/75">Création</dt>
-            <dd className="mt-1 tabular-nums font-['Manrope'] text-sm font-semibold text-[#F6F6F3] sm:text-[15px]">
+            <dt className="text-[11px] font-medium text-on-dark-muted/75">Création</dt>
+            <dd className="mt-1 tabular-nums font-display text-sm font-semibold text-paper sm:text-[15px]">
               {COMPANY.foundedYear}
             </dd>
           </div>
           <div>
-            <dt className="text-[11px] font-medium text-[#CBD4DC]/75">Implantation</dt>
-            <dd className="mt-1 font-['Manrope'] text-sm font-semibold text-[#F6F6F3] sm:text-[15px]">
+            <dt className="text-[11px] font-medium text-on-dark-muted/75">Implantation</dt>
+            <dd className="mt-1 font-display text-sm font-semibold text-paper sm:text-[15px]">
               {COMPANY.addressLocality}
             </dd>
           </div>
@@ -60,11 +60,11 @@ const AboutPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> = ({ 
       }
     />
 
-    <section className="bg-[#FFFFFF] py-20 sm:py-24 lg:py-28">
+    <section className="bg-paper-pure py-20 sm:py-24 lg:py-28">
       <div className="mx-auto grid max-w-7xl gap-12 px-5 sm:px-8 lg:grid-cols-12 lg:items-start lg:gap-16">
-        <div className="space-y-6 text-base leading-[1.75] text-[#3B4954] lg:col-span-7">
-          <p className="editorial-eyebrow text-[#B84A14]">Positionnement</p>
-          <h2 className="font-['Manrope'] text-[clamp(1.75rem,2.6vw,2.35rem)] font-bold leading-[1.15] tracking-[-0.03em] text-[#0F2233]">
+        <div className="space-y-6 text-base leading-[1.75] text-ink-secondary lg:col-span-7">
+          <p className="editorial-eyebrow text-terracotta">Positionnement</p>
+          <h2 className="font-display text-[clamp(1.75rem,2.6vw,2.35rem)] font-bold leading-[1.15] tracking-[-0.03em] text-midnight">
             Des repères clairs pour les sites industriels et logistiques
           </h2>
           <p>
@@ -80,7 +80,7 @@ const AboutPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> = ({ 
             <a
               href="/marquage-au-sol-industriel/"
               onClick={(e) => navigateFromLink(e, '/marquage-au-sol-industriel/', onNavigate)}
-              className="font-semibold text-[#B84A14] underline decoration-[#B84A14]/45 underline-offset-4 transition-colors hover:text-[#0F2233]"
+              className="font-semibold text-terracotta underline decoration-terracotta/45 underline-offset-4 transition-colors hover:text-midnight"
             >
               marquage au sol industriel
             </a>
@@ -88,7 +88,7 @@ const AboutPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> = ({ 
             <a
               href="/signaletique-industrielle/"
               onClick={(e) => navigateFromLink(e, '/signaletique-industrielle/', onNavigate)}
-              className="font-semibold text-[#B84A14] underline decoration-[#B84A14]/45 underline-offset-4 transition-colors hover:text-[#0F2233]"
+              className="font-semibold text-terracotta underline decoration-terracotta/45 underline-offset-4 transition-colors hover:text-midnight"
             >
               signalétique professionnelle
             </a>{' '}
@@ -96,7 +96,7 @@ const AboutPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> = ({ 
             <a
               href="/plans-circulation-industrielle/"
               onClick={(e) => navigateFromLink(e, '/plans-circulation-industrielle/', onNavigate)}
-              className="font-semibold text-[#B84A14] underline decoration-[#B84A14]/45 underline-offset-4 transition-colors hover:text-[#0F2233]"
+              className="font-semibold text-terracotta underline decoration-terracotta/45 underline-offset-4 transition-colors hover:text-midnight"
             >
               plans de circulation
             </a>
@@ -132,30 +132,30 @@ const AboutPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> = ({ 
           </div>
         </div>
 
-        <aside className="h-fit rounded-[6px] border border-[#0F2233]/12 bg-[#F6F6F3] p-5 sm:p-8 lg:sticky lg:top-24 lg:col-span-5">
-          <h2 className="editorial-eyebrow text-[#B84A14]">Informations d’entreprise publiées</h2>
-          <dl className="mt-6 divide-y divide-[#0F2233]/10 text-sm">
+        <aside className="h-fit rounded-card border border-midnight/12 bg-paper p-5 sm:p-8 lg:sticky lg:top-24 lg:col-span-5">
+          <h2 className="editorial-eyebrow text-terracotta">Informations d’entreprise publiées</h2>
+          <dl className="mt-6 divide-y divide-midnight/10 text-sm">
             <div className="flex flex-col gap-0.5 py-3.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
-              <dt className="text-[#52616C]">Dénomination</dt>
-              <dd className="font-semibold text-[#0F2233] sm:text-right">
+              <dt className="text-ink-muted">Dénomination</dt>
+              <dd className="font-semibold text-midnight sm:text-right">
                 {COMPANY.brandName} {COMPANY.legalForm}
               </dd>
             </div>
             <div className="flex flex-col gap-0.5 py-3.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
-              <dt className="text-[#52616C]">Création</dt>
-              <dd className="tabular-nums font-semibold text-[#0F2233]">{COMPANY.foundedYear}</dd>
+              <dt className="text-ink-muted">Création</dt>
+              <dd className="tabular-nums font-semibold text-midnight">{COMPANY.foundedYear}</dd>
             </div>
             <div className="flex flex-col gap-0.5 py-3.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
-              <dt className="text-[#52616C]">RC</dt>
-              <dd className="tabular-nums font-semibold text-[#0F2233]">{COMPANY.rc}</dd>
+              <dt className="text-ink-muted">RC</dt>
+              <dd className="tabular-nums font-semibold text-midnight">{COMPANY.rc}</dd>
             </div>
             <div className="flex flex-col gap-0.5 py-3.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
-              <dt className="text-[#52616C]">ICE</dt>
-              <dd className="tabular-nums font-semibold text-[#0F2233]">{COMPANY.ice}</dd>
+              <dt className="text-ink-muted">ICE</dt>
+              <dd className="tabular-nums font-semibold text-midnight">{COMPANY.ice}</dd>
             </div>
             <div className="py-3.5">
-              <dt className="text-[#52616C]">Zone d’action prioritaire</dt>
-              <dd className="mt-1.5 font-medium leading-relaxed text-[#0F2233]">
+              <dt className="text-ink-muted">Zone d’action prioritaire</dt>
+              <dd className="mt-1.5 font-medium leading-relaxed text-midnight">
                 {COMPANY.serviceArea}
               </dd>
             </div>
@@ -164,85 +164,85 @@ const AboutPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> = ({ 
       </div>
     </section>
 
-    <section className="bg-[#F6F6F3] py-16 sm:py-20 lg:py-24">
+    <section className="bg-paper py-16 sm:py-20 lg:py-24">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="max-w-3xl">
-          <p className="editorial-eyebrow text-[#B84A14]">Trois expertises complémentaires</p>
-          <h2 className="mt-3 font-['Manrope'] text-[clamp(1.75rem,2.6vw,2.35rem)] font-bold leading-[1.12] tracking-[-0.03em] text-[#0F2233]">
+          <p className="editorial-eyebrow text-terracotta">Trois expertises complémentaires</p>
+          <h2 className="mt-3 font-display text-[clamp(1.75rem,2.6vw,2.35rem)] font-bold leading-[1.12] tracking-[-0.03em] text-midnight">
             Du diagnostic des flux à leur matérialisation sur le site
           </h2>
-          <p className="mt-4 max-w-2xl text-base leading-[1.75] text-[#3B4954]">
+          <p className="mt-4 max-w-2xl text-base leading-[1.75] text-ink-secondary">
             Selon le besoin exprimé, le projet peut porter sur une seule expertise ou associer
             plusieurs volets. Le périmètre, les documents attendus et les validations sont précisés
             avec les interlocuteurs du site.
           </p>
         </div>
         <div className="mt-9 grid gap-4 md:grid-cols-3">
-          <article className="flex flex-col rounded-[6px] border border-[#0F2233]/12 bg-[#FFFFFF] p-6 sm:p-7">
-            <span className="tabular-nums text-xs font-semibold text-[#B84A14]">01 · Étude</span>
-            <h3 className="mt-3 font-['Manrope'] text-lg font-bold text-[#0F2233]">
+          <article className="flex flex-col rounded-card border border-midnight/12 bg-paper-pure p-6 sm:p-7">
+            <span className="tabular-nums text-xs font-semibold text-terracotta">01 · Étude</span>
+            <h3 className="mt-3 font-display text-lg font-bold text-midnight">
               Plans de circulation industrielle
             </h3>
-            <p className="mt-3 flex-1 text-sm leading-[1.7] text-[#3B4954]">
+            <p className="mt-3 flex-1 text-sm leading-[1.7] text-ink-secondary">
               Représenter les accès, parcours piétons et engins, intersections et zones d’activité à
               partir des informations disponibles sur le site.
             </p>
             <a
               href="/plans-circulation-industrielle/"
               onClick={(e) => navigateFromLink(e, '/plans-circulation-industrielle/', onNavigate)}
-              className="mt-5 inline-flex min-h-10 items-center gap-2 border-t border-[#0F2233]/10 pt-4 text-sm font-semibold text-[#B84A14] transition-colors hover:text-[#0F2233]"
+              className="mt-5 inline-flex min-h-11 items-center gap-2 border-t border-midnight/10 pt-4 text-sm font-semibold text-terracotta transition-colors hover:text-midnight"
             >
               Découvrir les plans de circulation{' '}
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </a>
           </article>
-          <article className="flex flex-col rounded-[6px] border border-[#0F2233]/12 bg-[#FFFFFF] p-6 sm:p-7">
-            <span className="tabular-nums text-xs font-semibold text-[#B84A14]">02 · Marquage</span>
-            <h3 className="mt-3 font-['Manrope'] text-lg font-bold text-[#0F2233]">
+          <article className="flex flex-col rounded-card border border-midnight/12 bg-paper-pure p-6 sm:p-7">
+            <span className="tabular-nums text-xs font-semibold text-terracotta">02 · Marquage</span>
+            <h3 className="mt-3 font-display text-lg font-bold text-midnight">
               Marquage au sol industriel
             </h3>
-            <p className="mt-3 flex-1 text-sm leading-[1.7] text-[#3B4954]">
+            <p className="mt-3 flex-1 text-sm leading-[1.7] text-ink-secondary">
               Matérialiser les parcours, zones et emplacements définis pour les usages de l’usine,
               de l’atelier ou de l’entrepôt.
             </p>
             <a
               href="/marquage-au-sol-industriel/"
               onClick={(e) => navigateFromLink(e, '/marquage-au-sol-industriel/', onNavigate)}
-              className="mt-5 inline-flex min-h-10 items-center gap-2 border-t border-[#0F2233]/10 pt-4 text-sm font-semibold text-[#B84A14] transition-colors hover:text-[#0F2233]"
+              className="mt-5 inline-flex min-h-11 items-center gap-2 border-t border-midnight/10 pt-4 text-sm font-semibold text-terracotta transition-colors hover:text-midnight"
             >
               Découvrir le marquage au sol <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </a>
           </article>
-          <article className="flex flex-col rounded-[6px] border border-[#0F2233]/12 bg-[#FFFFFF] p-6 sm:p-7">
-            <span className="tabular-nums text-xs font-semibold text-[#B84A14]">
+          <article className="flex flex-col rounded-card border border-midnight/12 bg-paper-pure p-6 sm:p-7">
+            <span className="tabular-nums text-xs font-semibold text-terracotta">
               03 · Signalétique
             </span>
-            <h3 className="mt-3 font-['Manrope'] text-lg font-bold text-[#0F2233]">
+            <h3 className="mt-3 font-display text-lg font-bold text-midnight">
               Signalétique industrielle
             </h3>
-            <p className="mt-3 flex-1 text-sm leading-[1.7] text-[#3B4954]">
+            <p className="mt-3 flex-1 text-sm leading-[1.7] text-ink-secondary">
               Identifier les espaces et faciliter l’orientation grâce aux informations et panneaux
               définis selon les besoins du site.
             </p>
             <a
               href="/signaletique-industrielle/"
               onClick={(e) => navigateFromLink(e, '/signaletique-industrielle/', onNavigate)}
-              className="mt-5 inline-flex min-h-10 items-center gap-2 border-t border-[#0F2233]/10 pt-4 text-sm font-semibold text-[#B84A14] transition-colors hover:text-[#0F2233]"
+              className="mt-5 inline-flex min-h-11 items-center gap-2 border-t border-midnight/10 pt-4 text-sm font-semibold text-terracotta transition-colors hover:text-midnight"
             >
               Découvrir la signalétique <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </a>
           </article>
         </div>
-        <div className="mt-8 rounded-[6px] border border-[#0F2233]/12 bg-[#FFFFFF] px-5 py-4 sm:px-6">
-          <p className="text-sm leading-[1.7] text-[#3B4954]">
-            <strong className="text-[#0F2233]">Implantation :</strong> RIAS Concept est basée à{' '}
+        <div className="mt-8 rounded-card border border-midnight/12 bg-paper-pure px-5 py-4 sm:px-6">
+          <p className="text-sm leading-[1.7] text-ink-secondary">
+            <strong className="text-midnight">Implantation :</strong> RIAS Concept est basée à{' '}
             {COMPANY.addressLocality}. La zone prioritaire annoncée est {COMPANY.serviceArea}. Les
             demandes hors de cette zone sont examinées selon leur localisation et leur périmètre.
             Consultez nos{' '}
             <a
               href="/secteurs/"
               onClick={(e) => navigateFromLink(e, '/secteurs/', onNavigate)}
-              className="font-semibold text-[#0F2233] underline decoration-[#B84A14]/60 underline-offset-4 hover:text-[#B84A14]"
+              className="font-semibold text-midnight underline decoration-terracotta/60 underline-offset-4 hover:text-terracotta"
             >
               secteurs d’intervention
             </a>{' '}
@@ -250,7 +250,7 @@ const AboutPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> = ({ 
             <a
               href="/ressources/"
               onClick={(e) => navigateFromLink(e, '/ressources/', onNavigate)}
-              className="font-semibold text-[#0F2233] underline decoration-[#B84A14]/60 underline-offset-4 hover:text-[#B84A14]"
+              className="font-semibold text-midnight underline decoration-terracotta/60 underline-offset-4 hover:text-terracotta"
             >
               guides pratiques
             </a>{' '}
@@ -260,34 +260,34 @@ const AboutPage: React.FC<{ onNavigate: (route: CanonicalRoute) => void }> = ({ 
       </div>
     </section>
 
-    <section className="bg-[#ECEEEB] py-20 sm:py-24">
+    <section className="bg-mineral py-20 sm:py-24">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="grid gap-12 lg:grid-cols-12 lg:items-start lg:gap-16">
           <div className="lg:sticky lg:top-24 lg:col-span-4">
-            <p className="editorial-eyebrow text-[#B84A14]">Pourquoi RIAS Concept</p>
-            <h2 className="mt-4 font-['Manrope'] text-[clamp(1.65rem,2.4vw,2.2rem)] font-bold leading-[1.14] tracking-[-0.03em] text-[#0F2233]">
+            <p className="editorial-eyebrow text-terracotta">Pourquoi RIAS Concept</p>
+            <h2 className="mt-4 font-display text-[clamp(1.65rem,2.4vw,2.2rem)] font-bold leading-[1.14] tracking-[-0.03em] text-midnight">
               Une démarche pragmatique, adaptée aux contraintes industrielles.
             </h2>
             <a
               href="/methodologie/"
               onClick={(e) => navigateFromLink(e, '/methodologie/', onNavigate)}
-              className="mt-6 inline-flex min-h-10 items-center gap-2 text-sm font-semibold text-[#B84A14] transition-colors hover:text-[#0F2233]"
+              className="mt-6 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-terracotta transition-colors hover:text-midnight"
             >
               Notre méthodologie d’intervention
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </a>
           </div>
 
-          <div className="grid gap-px overflow-hidden rounded-[6px] border border-[#0F2233]/12 bg-[#0F2233]/12 sm:grid-cols-2 lg:col-span-8">
+          <div className="grid gap-px overflow-hidden rounded-card border border-midnight/12 bg-midnight/12 sm:grid-cols-2 lg:col-span-8">
             {DIFFERENTIATORS.map((item) => (
-              <div key={item.number} className="flex flex-col bg-[#FFFFFF] p-5 sm:p-8">
-                <span className="tabular-nums font-['Manrope'] text-sm font-bold text-[#B84A14]">
+              <div key={item.number} className="flex flex-col bg-paper-pure p-5 sm:p-8">
+                <span className="tabular-nums font-display text-sm font-bold text-terracotta">
                   {item.number}
                 </span>
-                <h3 className="mt-4 font-['Manrope'] text-lg font-bold leading-snug tracking-[-0.015em] text-[#0F2233]">
+                <h3 className="mt-4 font-display text-lg font-bold leading-snug tracking-[-0.015em] text-midnight">
                   {item.title}
                 </h3>
-                <p className="mt-2.5 text-sm leading-[1.65] text-[#3B4954]">{item.desc}</p>
+                <p className="mt-2.5 text-sm leading-[1.65] text-ink-secondary">{item.desc}</p>
               </div>
             ))}
           </div>

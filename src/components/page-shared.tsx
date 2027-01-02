@@ -45,7 +45,7 @@ export function renderParagraphWithLinks(
           key={`${href}-${match.index}`}
           href={href}
           onClick={(event) => navigateFromLink(event, href, onNavigate)}
-          className="font-semibold text-[#0F2233] underline decoration-[#B84A14]/60 underline-offset-4 transition-colors hover:text-[#B84A14]"
+          className="font-semibold text-midnight underline decoration-terracotta/60 underline-offset-4 transition-colors hover:text-terracotta"
         >
           {label}
         </a>,
@@ -67,9 +67,9 @@ export const Breadcrumb: React.FC<{
   tone?: 'light' | 'dark';
 }> = ({ items, onNavigate, tone = 'light' }) => {
   const linkClass =
-    tone === 'dark' ? 'text-[#CBD4DC] hover:text-[#F6F6F3]' : 'text-[#52616C] hover:text-[#B84A14]';
-  const currentClass = tone === 'dark' ? 'text-[#F6F6F3]' : 'text-[#0F2233]';
-  const sepClass = tone === 'dark' ? 'text-[#CBD4DC]/45' : 'text-[#0F2233]/35';
+    tone === 'dark' ? 'text-on-dark-muted hover:text-paper' : 'text-ink-muted hover:text-terracotta';
+  const currentClass = tone === 'dark' ? 'text-paper' : 'text-midnight';
+  const sepClass = tone === 'dark' ? 'text-on-dark-muted/45' : 'text-midnight/35';
 
   return (
     <nav aria-label="Fil d’Ariane" className="mb-5 text-xs font-medium sm:mb-6">
@@ -156,7 +156,7 @@ export const PageHero: React.FC<{
 
   return (
     <section
-      className={`rias-page-hero relative flex flex-col justify-end overflow-hidden bg-[#0A1824] text-[#F6F6F3] ${className}`}
+      className={`rias-page-hero relative flex flex-col justify-end overflow-hidden bg-midnight-deep text-paper ${className}`}
     >
       {/* Full-bleed architectural backdrop on desktop */}
       {image && !imgFailed ? (
@@ -196,12 +196,12 @@ export const PageHero: React.FC<{
         >
           {breadcrumb && <Breadcrumb tone="dark" onNavigate={onNavigate} items={breadcrumb} />}
           {eyebrow && (
-            <p className={`editorial-eyebrow text-[#E9A274] ${centered ? 'justify-center' : ''}`}>
+            <p className={`editorial-eyebrow text-copper-soft ${centered ? 'justify-center' : ''}`}>
               {eyebrow}
             </p>
           )}
           <h1
-            className={`mt-4 font-['Manrope'] font-bold tracking-[-0.04em] text-[#F6F6F3] ${
+            className={`mt-4 font-display font-bold tracking-[-0.04em] text-paper ${
               centered ? 'mx-auto' : ''
             } ${titleClassName}`}
           >
@@ -209,7 +209,7 @@ export const PageHero: React.FC<{
           </h1>
           {lead && (
             <p
-              className={`mt-5 max-w-[56ch] text-base leading-[1.68] text-[#CBD4DC] sm:text-[17px] ${
+              className={`mt-5 max-w-[56ch] text-base leading-[1.68] text-on-dark-muted sm:text-[17px] ${
                 centered ? 'mx-auto' : ''
               }`}
             >
@@ -218,7 +218,7 @@ export const PageHero: React.FC<{
           )}
           {meta && (
             <div
-              className={`mt-6 text-xs text-[#CBD4DC]/80 ${centered ? 'flex justify-center' : ''}`}
+              className={`mt-6 text-xs text-on-dark-muted/80 ${centered ? 'flex justify-center' : ''}`}
             >
               {meta}
             </div>
@@ -237,7 +237,7 @@ export const PageHero: React.FC<{
         {/* Crisp framed architectural visual for mobile & tablet */}
         {image && showMobileImage && !imgFailed && (
           <figure className={`m-0 ${bottomRail ? 'mb-8' : 'mt-8'} lg:hidden`}>
-            <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[6px] border border-[#F6F6F3]/14 bg-[#0F2233]">
+            <div className="relative aspect-[16/10] w-full overflow-hidden rounded-card border border-paper/14 bg-midnight">
               <img
                 src={image.src}
                 srcSet={image.srcSet}
@@ -269,7 +269,7 @@ export const AccordionList: React.FC<{
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <div className="divide-y divide-[#0F2233]/12 border-y border-[#0F2233]/12">
+    <div className="divide-y divide-midnight/12 border-y border-midnight/12">
       {items.map((item, idx) => {
         const isOpen = openIndex === idx;
         const panelId = `${idPrefix}-panel-${idx}`;
@@ -283,13 +283,13 @@ export const AccordionList: React.FC<{
                 aria-expanded={isOpen}
                 aria-controls={panelId}
                 onClick={() => setOpenIndex(isOpen ? null : idx)}
-                className="flex w-full items-center justify-between gap-4 py-4 text-left transition-colors hover:text-[#B84A14] sm:gap-6 sm:py-5"
+                className="flex w-full items-center justify-between gap-4 py-4 text-left transition-colors hover:text-terracotta sm:gap-6 sm:py-5"
               >
-                <span className="font-['Manrope'] text-base font-semibold text-[#0F2233] sm:text-[17px]">
+                <span className="font-display text-base font-semibold text-midnight sm:text-[17px]">
                   {item.q}
                 </span>
                 <ChevronDown
-                  className={`h-4 w-4 shrink-0 text-[#B84A14] transition-transform duration-150 ${
+                  className={`h-4 w-4 shrink-0 text-terracotta transition-transform duration-150 ${
                     isOpen ? 'rotate-180' : ''
                   }`}
                   aria-hidden="true"
@@ -301,7 +301,7 @@ export const AccordionList: React.FC<{
               role="region"
               aria-labelledby={triggerId}
               hidden={!isOpen}
-              className="pb-5 text-sm leading-relaxed text-[#3B4954] sm:pr-8"
+              className="pb-5 text-sm leading-relaxed text-ink-secondary sm:pr-8"
             >
               {item.a}
             </div>
@@ -323,7 +323,7 @@ export const ClosingCTA: React.FC<{
   description = 'Décrivez votre environnement industriel ou logistique afin de cadrer les besoins de marquage au sol, de signalétique ou de plan de circulation.',
   ctaName = 'closing_cta',
 }) => (
-  <section className="bg-[#FFFFFF] py-16 sm:py-24 lg:py-28">
+  <section className="bg-paper-pure py-16 sm:py-24 lg:py-28">
     <div className="mx-auto max-w-7xl px-4 sm:px-8">
       <div className="rias-cta-band">
         <div
@@ -332,11 +332,11 @@ export const ClosingCTA: React.FC<{
         />
         <div className="relative grid gap-8 px-6 py-12 sm:px-12 sm:py-16 lg:grid-cols-12 lg:items-center lg:gap-12 lg:px-16 lg:py-20">
           <div className="lg:col-span-7">
-            <p className="editorial-eyebrow text-[#E9A274]">Étude &amp; devis</p>
-            <h2 className="mt-4 max-w-[20ch] font-['Manrope'] text-[clamp(1.9rem,3.3vw,2.9rem)] font-bold leading-[1.06] tracking-[-0.035em] text-[#F6F6F3] [text-wrap:balance]">
+            <p className="editorial-eyebrow text-copper-soft">Étude &amp; devis</p>
+            <h2 className="mt-4 max-w-[20ch] font-display text-[clamp(1.9rem,3.3vw,2.9rem)] font-bold leading-[1.06] tracking-[-0.035em] text-paper [text-wrap:balance]">
               {title}
             </h2>
-            <p className="mt-4 max-w-[50ch] text-[15.5px] leading-[1.68] text-[#CBD4DC] sm:text-base">
+            <p className="mt-4 max-w-[50ch] text-[15.5px] leading-[1.68] text-on-dark-muted sm:text-base">
               {description}
             </p>
           </div>
@@ -349,7 +349,7 @@ export const ClosingCTA: React.FC<{
                   trackEvent('cta_click', { cta_name: ctaName, placement: 'closing_band' }),
                 )
               }
-              className="group inline-flex min-h-12 w-full items-center justify-center gap-2.5 rounded-[4px] bg-[#DC7F43] px-7 text-center text-sm font-semibold text-[#0A1824] transition-colors duration-150 hover:bg-[#F6F6F3] sm:w-auto sm:whitespace-nowrap"
+              className="group inline-flex min-h-12 w-full items-center justify-center gap-2.5 rounded-control bg-copper px-7 text-center text-sm font-semibold text-midnight-deep transition-colors duration-150 hover:bg-paper sm:w-auto sm:whitespace-nowrap"
             >
               Demander un devis
               <ArrowRight
@@ -360,9 +360,9 @@ export const ClosingCTA: React.FC<{
             <a
               href={COMPANY.phoneHref}
               onClick={() => trackEvent('phone_click', { placement: 'closing_band' })}
-              className="inline-flex min-h-12 w-full items-center justify-center gap-2.5 rounded-[4px] border border-[#F6F6F3]/28 px-6 text-center text-sm font-medium text-[#F6F6F3] transition-colors duration-150 hover:border-[#E9A274] hover:bg-[#F6F6F3]/10 sm:w-auto sm:whitespace-nowrap"
+              className="inline-flex min-h-12 w-full items-center justify-center gap-2.5 rounded-control border border-paper/28 px-6 text-center text-sm font-medium text-paper transition-colors duration-150 hover:border-copper-soft hover:bg-paper/10 sm:w-auto sm:whitespace-nowrap"
             >
-              <Phone className="h-4 w-4 shrink-0 text-[#E9A274]" aria-hidden="true" />
+              <Phone className="h-4 w-4 shrink-0 text-copper-soft" aria-hidden="true" />
               <span className="tabular-nums whitespace-nowrap">{COMPANY.phoneDisplay}</span>
             </a>
           </div>
@@ -376,32 +376,32 @@ export const RelatedServices: React.FC<{
   onNavigate: (route: CanonicalRoute) => void;
   heading: string;
 }> = ({ onNavigate, heading }) => (
-  <section className="border-t border-[#0F2233]/10 bg-[#ECEEEB] py-16 sm:py-20">
+  <section className="border-t border-midnight/10 bg-mineral py-16 sm:py-20">
     <div className="mx-auto max-w-7xl px-5 sm:px-8">
-      <p className="editorial-eyebrow text-[#B84A14]">Expertises liées</p>
-      <h2 className="mt-3 font-['Manrope'] text-2xl font-bold tracking-[-0.025em] text-[#0F2233] sm:text-3xl">
+      <p className="editorial-eyebrow text-terracotta">Expertises liées</p>
+      <h2 className="mt-3 font-display text-2xl font-bold tracking-[-0.025em] text-midnight sm:text-3xl">
         {heading}
       </h2>
-      <div className="mt-8 grid gap-px overflow-hidden rounded-[6px] border border-[#0F2233]/12 bg-[#0F2233]/12 md:grid-cols-3">
+      <div className="mt-8 grid gap-px overflow-hidden rounded-card border border-midnight/12 bg-midnight/12 md:grid-cols-3">
         {SERVICES.map((service) => (
           <a
             key={service.route}
             href={service.route}
             onClick={(e) => navigateFromLink(e, service.route, onNavigate)}
-            className="group flex flex-col justify-between gap-6 bg-[#FFFFFF] p-5 transition-colors duration-150 hover:bg-[#F6F6F3] sm:p-7"
+            className="group flex flex-col justify-between gap-6 bg-paper-pure p-5 transition-colors duration-150 hover:bg-paper sm:p-7"
           >
             <div>
-              <span className="tabular-nums text-xs font-semibold text-[#B84A14]">
+              <span className="tabular-nums text-xs font-semibold text-terracotta">
                 {service.number}
               </span>
-              <h3 className="mt-3 font-['Manrope'] text-lg font-bold leading-snug tracking-[-0.02em] text-[#0F2233] transition-colors group-hover:text-[#B84A14]">
+              <h3 className="mt-3 font-display text-lg font-bold leading-snug tracking-[-0.02em] text-midnight transition-colors group-hover:text-terracotta">
                 {service.title}
               </h3>
             </div>
-            <span className="inline-flex items-center gap-2 text-sm font-semibold text-[#0F2233] transition-colors group-hover:text-[#B84A14]">
+            <span className="inline-flex items-center gap-2 text-sm font-semibold text-midnight transition-colors group-hover:text-terracotta">
               <span>Explorer</span>
               <ArrowRight
-                className="h-4 w-4 text-[#B84A14] transition-transform duration-150 group-hover:translate-x-0.5"
+                className="h-4 w-4 text-terracotta transition-transform duration-150 group-hover:translate-x-0.5"
                 aria-hidden="true"
               />
             </span>
@@ -425,11 +425,11 @@ export const EditorialImg: React.FC<{
       <div
         role="img"
         aria-label={asset.alt}
-        className={`flex h-full w-full flex-col items-center justify-center bg-[#0F2233] p-6 text-center text-[#F6F6F3] ${className}`}
+        className={`flex h-full w-full flex-col items-center justify-center bg-midnight p-6 text-center text-paper ${className}`}
       >
-        <div className="mb-3 h-px w-10 bg-[#DC7F43]" />
-        <p className="max-w-xs text-sm font-medium text-[#F6F6F3]">{asset.alt}</p>
-        <p className="mt-1 text-xs text-[#CBD4DC]">Visuel temporairement indisponible</p>
+        <div className="mb-3 h-px w-10 bg-copper" />
+        <p className="max-w-xs text-sm font-medium text-paper">{asset.alt}</p>
+        <p className="mt-1 text-xs text-on-dark-muted">Visuel temporairement indisponible</p>
       </div>
     );
   }

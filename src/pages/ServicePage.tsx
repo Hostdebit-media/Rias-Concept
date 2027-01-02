@@ -52,31 +52,31 @@ const ServicePage: React.FC<{
                 `Je souhaite échanger sur ${service.shortTitle.toLowerCase()} pour mon site. Je peux préciser la ville, la surface et les contraintes d’exploitation.`,
               );
             }}
-            className="inline-flex min-h-12 max-w-full items-center justify-center gap-2 rounded-[4px] bg-[#DC7F43] px-5 py-3 text-center text-sm font-bold leading-snug text-[#0A1824] transition-colors duration-150 hover:bg-[#E9A274] sm:whitespace-nowrap sm:px-6"
+            className="inline-flex min-h-12 max-w-full items-center justify-center gap-2 rounded-control bg-copper px-5 py-3 text-center text-sm font-bold leading-snug text-midnight-deep transition-colors duration-150 hover:bg-copper-soft sm:whitespace-nowrap sm:px-6"
           >
             <span>{service.ctaLabel}</span>
             <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
           </a>
           <a
             href="#enjeux-service"
-            className="inline-flex min-h-12 max-w-full items-center justify-center gap-2 rounded-[4px] border border-[#F6F6F3]/28 px-5 py-3 text-center text-sm font-semibold leading-snug text-[#F6F6F3] transition-colors duration-150 hover:border-[#F6F6F3] hover:bg-[#F6F6F3]/10 sm:whitespace-nowrap"
+            className="inline-flex min-h-12 max-w-full items-center justify-center gap-2 rounded-control border border-paper/28 px-5 py-3 text-center text-sm font-semibold leading-snug text-paper transition-colors duration-150 hover:border-paper hover:bg-paper/10 sm:whitespace-nowrap"
           >
             Enjeux &amp; livrables
           </a>
         </>
       }
       bottomRail={
-        <div className="flex flex-wrap items-center gap-x-8 gap-y-3 border-t border-[#F6F6F3]/14 py-4 text-xs text-[#CBD4DC]">
+        <div className="flex flex-wrap items-center gap-x-8 gap-y-3 border-t border-paper/14 py-4 text-xs text-on-dark-muted">
           <span className="inline-flex items-baseline gap-2">
-            <span className="tabular-nums font-['Manrope'] font-bold text-[#E9A274]">01</span>
+            <span className="tabular-nums font-display font-bold text-copper-soft">01</span>
             <span>Intervention {COMPANY.addressLocality} &amp; Maroc</span>
           </span>
           <span className="inline-flex items-baseline gap-2">
-            <span className="tabular-nums font-['Manrope'] font-bold text-[#E9A274]">02</span>
+            <span className="tabular-nums font-display font-bold text-copper-soft">02</span>
             <span>Périmètre cadré avant déploiement</span>
           </span>
           <span className="inline-flex items-baseline gap-2">
-            <span className="tabular-nums font-['Manrope'] font-bold text-[#E9A274]">03</span>
+            <span className="tabular-nums font-display font-bold text-copper-soft">03</span>
             <span>Validation avec l’exploitant</span>
           </span>
         </div>
@@ -85,39 +85,39 @@ const ServicePage: React.FC<{
 
     <section
       id="enjeux-service"
-      className="scroll-mt-20 border-b border-[#0F2233]/10 bg-[#ECEEEB] py-16 sm:py-24"
+      className="scroll-mt-20 border-b border-midnight/10 bg-mineral py-16 sm:py-24"
     >
       <div className="mx-auto grid max-w-7xl items-start gap-10 px-5 sm:px-8 lg:grid-cols-12 lg:gap-12">
         <div className="lg:sticky lg:top-24 lg:col-span-4">
-          <p className="editorial-eyebrow text-[#B84A14]">Diagnostic terrain</p>
-          <h2 className="mt-4 font-['Manrope'] text-2xl font-bold leading-[1.14] tracking-[-0.028em] text-[#0F2233] sm:text-3xl">
+          <p className="editorial-eyebrow text-terracotta">Diagnostic terrain</p>
+          <h2 className="mt-4 font-display text-2xl font-bold leading-[1.14] tracking-[-0.028em] text-midnight sm:text-3xl">
             Enjeux courants rencontrés sur site
           </h2>
         </div>
-        <div className="grid gap-px overflow-hidden rounded-[6px] border border-[#0F2233]/12 bg-[#0F2233]/12 sm:grid-cols-2 lg:col-span-8">
+        <div className="grid gap-px overflow-hidden rounded-card border border-midnight/12 bg-midnight/12 sm:grid-cols-2 lg:col-span-8">
           {service.problems.map((problem, idx) => (
-            <div key={problem} className="bg-[#FFFFFF] p-5 sm:p-7">
-              <span className="tabular-nums font-['Manrope'] text-sm font-bold text-[#B84A14]">
+            <div key={problem} className="bg-paper-pure p-5 sm:p-7">
+              <span className="tabular-nums font-display text-sm font-bold text-terracotta">
                 0{idx + 1}
               </span>
-              <p className="mt-3 text-sm leading-[1.68] text-[#0F2233]">{problem}</p>
+              <p className="mt-3 text-sm leading-[1.68] text-midnight">{problem}</p>
             </div>
           ))}
         </div>
       </div>
     </section>
 
-    <section className="bg-[#FFFFFF] py-16 sm:py-24">
+    <section className="bg-paper-pure py-16 sm:py-24">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        <div className="mb-10 grid items-end gap-8 border-b border-[#0F2233]/12 pb-8 lg:grid-cols-12">
+        <div className="mb-10 grid items-end gap-8 border-b border-midnight/12 pb-8 lg:grid-cols-12">
           <div className="lg:col-span-6">
-            <p className="editorial-eyebrow text-[#B84A14]">Périmètre d’intervention</p>
-            <h2 className="mt-4 font-['Manrope'] text-2xl font-bold tracking-[-0.028em] text-[#0F2233] sm:text-3xl">
+            <p className="editorial-eyebrow text-terracotta">Périmètre d’intervention</p>
+            <h2 className="mt-4 font-display text-2xl font-bold tracking-[-0.028em] text-midnight sm:text-3xl">
               Ce que couvre notre intervention
             </h2>
           </div>
           <div className="lg:col-span-6">
-            <p className="max-w-[54ch] text-sm leading-[1.68] text-[#3B4954] lg:ml-auto">
+            <p className="max-w-[54ch] text-sm leading-[1.68] text-ink-secondary lg:ml-auto">
               {
                 {
                   marquage:
@@ -146,23 +146,23 @@ const ServicePage: React.FC<{
               isIllustration: true as const,
             },
             signaletique: {
-              src: '/images/signaletique-industrielle-usine-maroc.webp',
+              src: '/images/signaletique-industrielle-francaise-maroc.webp',
               srcSet:
-                '/images/signaletique-industrielle-usine-maroc-640.webp 640w, /images/signaletique-industrielle-usine-maroc-960.webp 960w, /images/signaletique-industrielle-usine-maroc.webp 1200w',
-              width: 1200,
-              height: 670,
-              alt: 'Illustration de panneaux de signalétique industrielle installés dans une usine au Maroc',
+                '/images/signaletique-industrielle-francaise-maroc-640.webp 640w, /images/signaletique-industrielle-francaise-maroc-960.webp 960w, /images/signaletique-industrielle-francaise-maroc.webp 1376w',
+              width: 1376,
+              height: 774,
+              alt: 'Illustration de panneaux de signalétique industrielle en français indiquant zone piétons, accès quais et port des EPI',
               caption:
                 'Illustration d’implantation de signalétique directionnelle et sécurité en usine',
               isIllustration: true as const,
             },
             plans: {
-              src: '/images/plan-circulation-entrepot-logistique.webp',
+              src: '/images/plan-circulation-industriel-16x9.webp',
               srcSet:
-                '/images/plan-circulation-entrepot-logistique-640.webp 640w, /images/plan-circulation-entrepot-logistique-960.webp 960w, /images/plan-circulation-entrepot-logistique.webp 1200w',
-              width: 1200,
-              height: 670,
-              alt: 'Illustration d’un plan de circulation pour entrepôt logistique détaillant accès et zones',
+                '/images/plan-circulation-industriel-16x9-640.webp 640w, /images/plan-circulation-industriel-16x9-960.webp 960w, /images/plan-circulation-industriel-16x9.webp 1376w',
+              width: 1376,
+              height: 774,
+              alt: 'Illustration d’un plan de circulation industriel détaillant les voies engins et les cheminements piétons',
               caption:
                 'Illustration de structuration des flux et des zones sur plan de circulation',
               isIllustration: true as const,
@@ -179,18 +179,18 @@ const ServicePage: React.FC<{
                   sizes="(min-width: 1024px) 48vw, 100vw"
                 />
               </div>
-              <div className="divide-y divide-[#0F2233]/12 border-y border-[#0F2233]/12 lg:col-span-6">
+              <div className="divide-y divide-midnight/12 border-y border-midnight/12 lg:col-span-6">
                 {service.solutions.map((sol, idx) => (
                   <div key={sol.title} className="py-5">
                     <div className="flex items-baseline gap-3">
-                      <span className="tabular-nums font-['Manrope'] text-xs font-bold text-[#B84A14]">
+                      <span className="tabular-nums font-display text-xs font-bold text-terracotta">
                         0{idx + 1}
                       </span>
-                      <h3 className="font-['Manrope'] text-lg font-bold tracking-[-0.02em] text-[#0F2233]">
+                      <h3 className="font-display text-lg font-bold tracking-[-0.02em] text-midnight">
                         {sol.title}
                       </h3>
                     </div>
-                    <p className="mt-2 pl-7 text-sm leading-[1.68] text-[#3B4954]">{sol.desc}</p>
+                    <p className="mt-2 pl-7 text-sm leading-[1.68] text-ink-secondary">{sol.desc}</p>
                   </div>
                 ))}
               </div>
@@ -210,7 +210,7 @@ const ServicePage: React.FC<{
               <div
                 className={
                   service.id === 'plans'
-                    ? 'divide-y divide-[#0F2233]/12 border-y border-[#0F2233]/12'
+                    ? 'divide-y divide-midnight/12 border-y border-midnight/12'
                     : 'grid gap-5 md:grid-cols-2'
                 }
               >
@@ -221,29 +221,29 @@ const ServicePage: React.FC<{
                       className="grid gap-3 py-6 md:grid-cols-12 md:items-baseline md:gap-8"
                     >
                       <div className="flex items-baseline gap-3 md:col-span-5">
-                        <span className="tabular-nums font-['Manrope'] text-xs font-bold text-[#B84A14]">
+                        <span className="tabular-nums font-display text-xs font-bold text-terracotta">
                           0{idx + 1}
                         </span>
-                        <h3 className="font-['Manrope'] text-lg font-bold tracking-[-0.02em] text-[#0F2233]">
+                        <h3 className="font-display text-lg font-bold tracking-[-0.02em] text-midnight">
                           {sol.title}
                         </h3>
                       </div>
-                      <p className="text-sm leading-[1.68] text-[#3B4954] md:col-span-7">
+                      <p className="text-sm leading-[1.68] text-ink-secondary md:col-span-7">
                         {sol.desc}
                       </p>
                     </div>
                   ) : (
                     <div
                       key={sol.title}
-                      className="rounded-[6px] border border-[#0F2233]/12 bg-[#F6F6F3] p-5 sm:p-8"
+                      className="rounded-card border border-midnight/12 bg-paper p-5 sm:p-8"
                     >
-                      <span className="tabular-nums text-xs font-semibold text-[#B84A14]">
+                      <span className="tabular-nums text-xs font-semibold text-terracotta">
                         0{idx + 1}
                       </span>
-                      <h3 className="mt-3 font-['Manrope'] text-xl font-bold tracking-[-0.02em] text-[#0F2233]">
+                      <h3 className="mt-3 font-display text-xl font-bold tracking-[-0.02em] text-midnight">
                         {sol.title}
                       </h3>
-                      <p className="mt-2.5 text-sm leading-[1.68] text-[#3B4954]">{sol.desc}</p>
+                      <p className="mt-2.5 text-sm leading-[1.68] text-ink-secondary">{sol.desc}</p>
                     </div>
                   ),
                 )}
@@ -253,23 +253,23 @@ const ServicePage: React.FC<{
         })()}
 
         {service.renovation && (
-          <div className="mt-10 rounded-[6px] border border-[#0F2233]/12 bg-[#F6F6F3] p-5 sm:p-8">
-            <p className="editorial-eyebrow text-[#B84A14]">Reprise &amp; rénovation</p>
-            <h3 className="mt-3 font-['Manrope'] text-xl font-bold tracking-[-0.02em] text-[#0F2233] sm:text-2xl">
+          <div className="mt-10 rounded-card border border-midnight/12 bg-paper p-5 sm:p-8">
+            <p className="editorial-eyebrow text-terracotta">Reprise &amp; rénovation</p>
+            <h3 className="mt-3 font-display text-xl font-bold tracking-[-0.02em] text-midnight sm:text-2xl">
               Rénover un marquage au sol industriel
             </h3>
-            <p className="mt-3 max-w-3xl text-sm leading-[1.68] text-[#3B4954]">
+            <p className="mt-3 max-w-3xl text-sm leading-[1.68] text-ink-secondary">
               {service.renovation.intro}
             </p>
-            <ul className="mt-6 grid gap-x-8 gap-y-4 border-t border-[#0F2233]/10 pt-5 sm:grid-cols-2">
+            <ul className="mt-6 grid gap-x-8 gap-y-4 border-t border-midnight/10 pt-5 sm:grid-cols-2">
               {service.renovation.items.map((item, rIdx) => (
                 <li
                   key={item}
-                  className="flex items-baseline gap-3 text-sm leading-relaxed text-[#0F2233]"
+                  className="flex items-baseline gap-3 text-sm leading-relaxed text-midnight"
                 >
                   <span
                     aria-hidden="true"
-                    className="tabular-nums text-xs font-bold text-[#B84A14]"
+                    className="tabular-nums text-xs font-bold text-terracotta"
                   >
                     0{rIdx + 1}
                   </span>
@@ -280,27 +280,27 @@ const ServicePage: React.FC<{
           </div>
         )}
 
-        <div className="mt-10 rounded-[6px] border border-[#0F2233]/12 bg-[#0A1824] p-5 text-[#F6F6F3] sm:p-10">
+        <div className="mt-10 rounded-card border border-midnight/12 bg-midnight-deep p-5 text-paper sm:p-10">
           <div className="max-w-3xl">
-            <p className="editorial-eyebrow text-[#E9A274]">Supports &amp; documents</p>
-            <h3 className="mt-3 font-['Manrope'] text-2xl font-bold tracking-[-0.025em] text-[#F6F6F3]">
+            <p className="editorial-eyebrow text-copper-soft">Supports &amp; documents</p>
+            <h3 className="mt-3 font-display text-2xl font-bold tracking-[-0.025em] text-paper">
               Livrables possibles
             </h3>
-            <p className="mt-2.5 text-sm leading-[1.68] text-[#CBD4DC]">
+            <p className="mt-2.5 text-sm leading-[1.68] text-on-dark-muted">
               Les documents et supports remis sont définis selon le périmètre retenu, les données
               disponibles et les validations du site. La liste ci-dessous présente des exemples, pas
               un engagement automatique pour chaque intervention.
             </p>
           </div>
-          <ul className="mt-7 grid gap-x-8 divide-y divide-[#F6F6F3]/12 border-t border-[#F6F6F3]/12 sm:grid-cols-2">
+          <ul className="mt-7 grid gap-x-8 divide-y divide-paper/12 border-t border-paper/12 sm:grid-cols-2">
             {service.deliverables.map((item, dIdx) => (
               <li
                 key={item}
-                className="flex items-baseline gap-3.5 py-3.5 text-sm leading-relaxed text-[#F6F6F3]"
+                className="flex items-baseline gap-3.5 py-3.5 text-sm leading-relaxed text-paper"
               >
                 <span
                   aria-hidden="true"
-                  className="tabular-nums text-xs font-semibold text-[#E9A274]"
+                  className="tabular-nums text-xs font-semibold text-copper-soft"
                 >
                   0{dIdx + 1}
                 </span>
@@ -310,12 +310,12 @@ const ServicePage: React.FC<{
           </ul>
         </div>
 
-        <div className="mt-10 grid gap-px overflow-hidden rounded-[6px] border border-[#0F2233]/12 bg-[#0F2233]/12 lg:grid-cols-3">
-          <div className="bg-[#FFFFFF] p-5 sm:p-7">
-            <h3 className="text-xs font-semibold tracking-[0.04em] text-[#B84A14]">
+        <div className="mt-10 grid gap-px overflow-hidden rounded-card border border-midnight/12 bg-midnight/12 lg:grid-cols-3">
+          <div className="bg-paper-pure p-5 sm:p-7">
+            <h3 className="text-xs font-semibold tracking-[0.04em] text-terracotta">
               Zones d’application
             </h3>
-            <ul className="mt-4 divide-y divide-[#0F2233]/8 text-sm text-[#3B4954]">
+            <ul className="mt-4 divide-y divide-midnight/8 text-sm text-ink-secondary">
               {service.applications.map((item) => (
                 <li key={item} className="py-2.5 first:pt-0 last:pb-0">
                   {item}
@@ -323,11 +323,11 @@ const ServicePage: React.FC<{
               ))}
             </ul>
           </div>
-          <div className="bg-[#FFFFFF] p-5 sm:p-7">
-            <h3 className="text-xs font-semibold tracking-[0.04em] text-[#B84A14]">
+          <div className="bg-paper-pure p-5 sm:p-7">
+            <h3 className="text-xs font-semibold tracking-[0.04em] text-terracotta">
               Précisions techniques
             </h3>
-            <ul className="mt-4 divide-y divide-[#0F2233]/8 text-sm leading-relaxed text-[#3B4954]">
+            <ul className="mt-4 divide-y divide-midnight/8 text-sm leading-relaxed text-ink-secondary">
               {service.technicalNotes.map((item) => (
                 <li key={item} className="py-2.5 first:pt-0 last:pb-0">
                   {item}
@@ -335,11 +335,11 @@ const ServicePage: React.FC<{
               ))}
             </ul>
           </div>
-          <div className="bg-[#F6F6F3] p-5 sm:p-7">
-            <h3 className="text-xs font-semibold tracking-[0.04em] text-[#B84A14]">
+          <div className="bg-paper p-5 sm:p-7">
+            <h3 className="text-xs font-semibold tracking-[0.04em] text-terracotta">
               Bénéfices recherchés
             </h3>
-            <ul className="mt-4 divide-y divide-[#0F2233]/10 text-sm font-medium text-[#0F2233]">
+            <ul className="mt-4 divide-y divide-midnight/10 text-sm font-medium text-midnight">
               {service.benefits.map((item) => (
                 <li key={item} className="py-2.5 first:pt-0 last:pb-0">
                   {item}
@@ -351,14 +351,14 @@ const ServicePage: React.FC<{
       </div>
     </section>
 
-    <section className="border-y border-[#0F2233]/10 bg-[#F6F6F3] py-16 sm:py-24">
+    <section className="border-y border-midnight/10 bg-paper py-16 sm:py-24">
       <div className="mx-auto grid max-w-7xl gap-10 px-5 sm:px-8 lg:grid-cols-12 lg:items-center lg:gap-12">
         <div className="lg:col-span-5">
-          <p className="editorial-eyebrow text-[#B84A14]">Préparer votre demande</p>
-          <h2 className="mt-4 font-['Manrope'] text-2xl font-bold leading-[1.14] tracking-[-0.028em] text-[#0F2233] sm:text-3xl">
+          <p className="editorial-eyebrow text-terracotta">Préparer votre demande</p>
+          <h2 className="mt-4 font-display text-2xl font-bold leading-[1.14] tracking-[-0.028em] text-midnight sm:text-3xl">
             Les informations utiles pour cadrer votre projet
           </h2>
-          <p className="mt-4 text-sm leading-[1.68] text-[#3B4954] sm:text-base">
+          <p className="mt-4 text-sm leading-[1.68] text-ink-secondary sm:text-base">
             Vous n’avez pas besoin d’un dossier complet pour commencer. Quelques informations
             permettent de comprendre le site, de préciser le périmètre et d’identifier les éléments
             à vérifier.
@@ -378,30 +378,30 @@ const ServicePage: React.FC<{
                 `Je souhaite cadrer un projet de ${service.title.toLowerCase()}. Voici les éléments que je peux partager : ville et type de site, zones concernées, plans ou croquis, photos et contraintes d’exploitation. Je souhaite être accompagné pour préciser le périmètre.`,
               );
             }}
-            className="mt-7 inline-flex min-h-12 items-center gap-2 rounded-[4px] bg-[#0F2233] px-6 py-3 text-sm font-semibold text-[#F6F6F3] transition-colors duration-150 hover:bg-[#B84A14]"
+            className="mt-7 inline-flex min-h-12 items-center gap-2 rounded-control bg-midnight px-6 py-3 text-sm font-semibold text-paper transition-colors duration-150 hover:bg-terracotta"
           >
             Préparer mon étude
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </a>
         </div>
-        <div className="rounded-[6px] border border-[#0F2233]/12 bg-[#FFFFFF] p-5 sm:p-9 lg:col-span-7">
-          <h3 className="font-['Manrope'] text-lg font-bold text-[#0F2233]">
+        <div className="rounded-card border border-midnight/12 bg-paper-pure p-5 sm:p-9 lg:col-span-7">
+          <h3 className="font-display text-lg font-bold text-midnight">
             Pour un premier échange, rassemblez si possible :
           </h3>
           <ul className="mt-6 grid gap-4 sm:grid-cols-2">
             {service.preparationChecklist.map((item, index) => (
               <li
                 key={item}
-                className="flex items-baseline gap-3 border-t border-[#0F2233]/10 pt-3.5 text-sm leading-relaxed text-[#0F2233]"
+                className="flex items-baseline gap-3 border-t border-midnight/10 pt-3.5 text-sm leading-relaxed text-midnight"
               >
-                <span className="tabular-nums text-xs font-bold text-[#B84A14]" aria-hidden="true">
+                <span className="tabular-nums text-xs font-bold text-terracotta" aria-hidden="true">
                   0{index + 1}
                 </span>
                 <span>{item}</span>
               </li>
             ))}
           </ul>
-          <p className="mt-6 border-t border-[#0F2233]/10 pt-4 text-xs leading-relaxed text-[#52616C]">
+          <p className="mt-6 border-t border-midnight/10 pt-4 text-xs leading-relaxed text-ink-muted">
             Un plan, des photos ou une estimation de surface sont utiles, mais restent facultatifs
             pour une première prise de contact.
           </p>
@@ -409,11 +409,11 @@ const ServicePage: React.FC<{
       </div>
     </section>
 
-    <section className="bg-[#FFFFFF] py-16 sm:py-24">
+    <section className="bg-paper-pure py-16 sm:py-24">
       <div className="mx-auto grid max-w-7xl items-start gap-12 px-5 sm:px-8 lg:grid-cols-12">
         <div className="lg:col-span-7">
-          <p className="editorial-eyebrow text-[#B84A14]">FAQ dédiée</p>
-          <h2 className="mt-3 font-['Manrope'] text-2xl font-bold tracking-[-0.025em] text-[#0F2233] sm:text-3xl">
+          <p className="editorial-eyebrow text-terracotta">FAQ dédiée</p>
+          <h2 className="mt-3 font-display text-2xl font-bold tracking-[-0.025em] text-midnight sm:text-3xl">
             Questions fréquentes sur ce service
           </h2>
           <div className="mt-7">
@@ -421,21 +421,21 @@ const ServicePage: React.FC<{
           </div>
         </div>
         <div className="lg:sticky lg:top-24 lg:col-span-5">
-          <p className="editorial-eyebrow text-[#B84A14]">Aller plus loin</p>
-          <h2 className="mt-3 font-['Manrope'] text-2xl font-bold tracking-[-0.025em] text-[#0F2233]">
+          <p className="editorial-eyebrow text-terracotta">Aller plus loin</p>
+          <h2 className="mt-3 font-display text-2xl font-bold tracking-[-0.025em] text-midnight">
             Pages complémentaires
           </h2>
-          <ul className="mt-6 divide-y divide-[#0F2233]/12 border-y border-[#0F2233]/12">
+          <ul className="mt-6 divide-y divide-midnight/12 border-y border-midnight/12">
             {service.relatedRoutes.map((rel) => (
               <li key={rel.route}>
                 <a
                   href={rel.route}
                   onClick={(e) => navigateFromLink(e, rel.route, onNavigate)}
-                  className="group flex items-center justify-between gap-4 py-4 text-sm font-semibold text-[#0F2233] transition-colors hover:text-[#B84A14]"
+                  className="group flex items-center justify-between gap-4 py-4 text-sm font-semibold text-midnight transition-colors hover:text-terracotta"
                 >
                   <span>{rel.label}</span>
                   <ArrowRight
-                    className="h-4 w-4 shrink-0 text-[#B84A14] transition-transform duration-150 group-hover:translate-x-0.5"
+                    className="h-4 w-4 shrink-0 text-terracotta transition-transform duration-150 group-hover:translate-x-0.5"
                     aria-hidden="true"
                   />
                 </a>
